@@ -1,0 +1,55 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 73,
+      "failed_ids": []
+    },
+    {
+      "name": "reject_explicit_legacy",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "771bba4b0f79c32eada90576c2974b01ddd141bd84e53dda6b8cb0fbf4689e2c",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: legacy funded STOCK checkout must succeed, got HTTP403: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-legacy-dict]"
+      ]
+    },
+    {
+      "name": "wrong_expiry",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "725256d756ece28cbaf931f8052462cdea1473ee1eede832e0c5e96af63ed5cd"
+      },
+      "failure_messages": [
+        "AssertionError: assert (datetime.datetime(2026, 12, 14, 22, 37, 11, 59140) - datetime.datetime(2026, 11, 13, 22, 37, 11, 59140)) == datetime.timedelta(days=30)\n +  where datetime.datetime(2026, 12, 14, 22, 37, 11, 59140) = <built-in method fromisoformat of type object at 0xa50d20>('2026-12-14T22:37:11.059140')\n +    where <built-in method fromisoformat of type object at 0xa50d20> = <class 'datetime.datetime'>.fromisoformat\n +  and   datetime.datetime(2026, 11, 13, 22, 37, 11, 59140) = <built-in method fromisoformat of type object at 0xa50d20>('2026-11-13T22:37:11.059140')\n +    where <built-in method fromisoformat of type object at 0xa50d20> = <class 'datetime.datetime'>.fromisoformat\n +  and   datetime.timedelta(days=30) = <class 'datetime.timedelta'>(days=30)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    }
+  ]
+}

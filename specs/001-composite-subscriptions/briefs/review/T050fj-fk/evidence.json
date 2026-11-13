@@ -1,0 +1,375 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 73,
+      "failed_ids": []
+    },
+    {
+      "name": "guard_omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Mini App wallet STOCK admission before debit/alert\nassert (not ['add_wallet_credit', 'create_order', 'take_unused_configs', 'approve_order', 'check_low_stock_alert_state', 'reward_referrer_if_first_purchase', ...])\n +  where ['add_wallet_credit', 'create_order', 'take_unused_configs', 'approve_order', 'check_low_stock_alert_state', 'reward_referrer_if_first_purchase', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-q43hr1_w/miniapp/server.py'>, main=<data...ase.Database object at 0x7c838af71f70>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))).trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_composite_wallet_stock_before_debit[0-0-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b4028c4671290ead2fb97c628ce8ad1c7a2bc71e38e1f7f55500cf0e2c6a2207",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: legacy funded STOCK checkout must succeed, got HTTP403: composite_unsupported"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "guard_absent",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d393b7d5160309f848f226ac5e25a1399621bf16a3fcdff0d2c9e82334b163f1",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: legacy funded STOCK checkout must succeed, got HTTP403: composite_unsupported"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "guard_reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0983611ba502b29a20e8383d49f29fc97256d9135f186c3d46dc4b94f0148ce5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit Mini App wallet STOCK refusal\nassert (403 == 403 and 'composite' in \"{'detail': 'unsupported'}\")\n +  where \"{'detail': 'unsupported'}\" = <built-in method lower of str object at 0x7e15607956b0>()\n +    where <built-in method lower of str object at 0x7e15607956b0> = \"{'detail': 'unsupported'}\".lower\n +      where \"{'detail': 'unsupported'}\" = str({'detail': 'unsupported'})"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_composite_wallet_stock_before_debit[0-0-dict]"
+      ]
+    },
+    {
+      "name": "guard_leak",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "26b5481d90245aa15dc9703dcb4dd6051366625874ec4ba6d695aa0b0f6f765f",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert ('Mini Stock' not in \"{'detail': ...Mini Stock'}\"\n  \n  'Mini Stock' is contained here:\n    {'detail': 'composite_unsupported Mini Stock'}\n  ?                                   ++++++++++)"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_composite_wallet_stock_before_debit[0-0-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "402e9ef4dbbc9be6a58b49c1d9e72c6282e58da14b7ac4d883da4c16f001fd33",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Mini App wallet STOCK admission before debit/alert\nassert (not ['add_wallet_credit'])\n +  where ['add_wallet_credit'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-q43hr1_w/miniapp/server.py'>, main=<data...ase.Database object at 0x758e940979b0>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))).trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_composite_wallet_stock_before_debit[0-0-dict]"
+      ]
+    },
+    {
+      "name": "skip_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4244cbe53e0341f1053ba2972173a257c396c98007bc714673004083d89ed81d",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['add_wallet_...allet_credit'] == ['add_wallet_...urchase', ...]\n  \n  At index 4 diff: 'reward_referrer_if_first_purchase' != 'check_low_stock_alert_state'\n  Right contains one more item: 'add_wallet_credit'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9b279743e6c067ee6988fda05ac5c1d774596564d35b6b5cf1c6b8c92c183b1f",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 0 == 1)\n +  where 0 = latch(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-q43hr1_w/miniapp/server.py'>, main=<data...ase.Database object at 0x729ab71f36e0>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0517b38231f9063dcca22089f5422efbeefa8027ef88c856fead51e88328de67",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: legacy funded STOCK checkout must succeed, got HTTP500: \u062e\u0637\u0627\u06cc \u063a\u06cc\u0631\u0645\u0646\u062a\u0638\u0631\u0647\u200c\u0627\u06cc \u0631\u062e \u062f\u0627\u062f. \u0645\u0628\u0644\u063a \u06a9\u0633\u0631\u0634\u062f\u0647 (\u062f\u0631 \u0635\u0648\u0631\u062a \u0648\u062c\u0648\u062f) \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0627\u0632\u06af\u0631\u062f\u0627\u0646\u062f\u0647 \u0634\u062f."
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "reward_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b4e7985d1799f6c4cd39f467d638067f4b37fded5cfaf2bfa1b09184e008fd5f",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['add_wallet_...rst_purchase'] == ['add_wallet_...urchase', ...]\n  \n  Right contains one more item: 'add_wallet_credit'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e2e7db5caae9db0c42489ff0625c56326ccd715384c1c72eecb30ef5c3be9fc0",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'a...mini-0'], ...} == {'status': 'a...mini-1'], ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'links': ['vless://mini-0']} != {'links': ['vless://mini-0', 'vless://mini-1']}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "768a3aecbd635c78eb2392c848376396af216830a614c89facdb95654b20c1f9",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert ([(1, 5102, 1), (1, 5102, 1)] == [(1, 5101, 1), (1, 5101, 1)]\n  \n  At index 0 diff: (1, 5102, 1) != (1, 5101, 1)\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7ef7f663f505a3801c1b2c4fe0b365063b8ff16e7dbdc75e156ef9ec6afbbc02",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert [5101, 5101] == [9001, 9002]\n  \n  At index 0 diff: 5101 != 9001\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "links",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "189ef0f0b19464dd0f3da5f8e98c06757394dd87031756b4c0677e79a0021c90",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'a...mini-0'], ...} == {'status': 'a...mini-1'], ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'links': ['vless://mini-0']} != {'links': ['vless://mini-0', 'vless://mini-1']}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "preflight",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "faa75fb8ea9fce3a43c3e007ca426d520aba6ae8b406fb703636e178e982ca48",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: legacy funded STOCK checkout must succeed, got HTTP500: \u062e\u0637\u0627\u06cc \u063a\u06cc\u0631\u0645\u0646\u062a\u0638\u0631\u0647\u200c\u0627\u06cc \u0631\u062e \u062f\u0627\u062f. \u0645\u0628\u0644\u063a \u06a9\u0633\u0631\u0634\u062f\u0647 (\u062f\u0631 \u0635\u0648\u0631\u062a \u0648\u062c\u0648\u062f) \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0627\u0632\u06af\u0631\u062f\u0627\u0646\u062f\u0647 \u0634\u062f."
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_faults[count-dict]"
+      ]
+    },
+    {
+      "name": "send_isolation",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "29eef73f5766e4aea1d2d9f38dae40ffb9bd454519474baf00a0876fd022659e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert [9001] == [9001, 9002]\n  \n  Right contains one more item: 9002\n  Use -v to get more diff"
+      ],
+      "cases": 35,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_faults[send_first-dict]"
+      ]
+    },
+    {
+      "name": "wrong_debit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a2508a2647d8ac803855d23fa6d2163d432d52adf1f979566976a79046e3b0ca",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (200776 == 777)\n +  where 200776 = get_wallet_credit(5101)\n +    where get_wallet_credit = <database.Database object at 0x7e56df8376e0>.get_wallet_credit\n +      where <database.Database object at 0x7e56df8376e0> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-q43hr1_w/miniapp/server.py'>, main=<data...ase.Database object at 0x7e56df8376e0>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))).db"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_reject",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b6373f6fa4272e01ad25801cf0e90fa0023e88ac43e2f6b64f2761687c98106e",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'approve_order' == 'reject_order'\n  \n  - reject_order\n  + approve_order"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_faults[state-dict]"
+      ]
+    },
+    {
+      "name": "equality",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "54d62f7d4f3ab56a228d8123d2755ad11604484eec7edf63f0f1103ad316036b"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 0 == 1)\n +  where 0 = latch(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-q43hr1_w/miniapp/server.py'>, main=<data...ase.Database object at 0x74d3772cf710>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "repeat_latch",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "7672fde74ac3af2c4baa57a7f72493dea391f87cf80f720d9624cf8bf6b50cc9"
+      },
+      "failure_messages": [
+        "assert [9001, 9002] == []\n  \n  Left contains 2 more items, first extra item: 9001\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[1-1-1-1-False-None-dict]"
+      ]
+    },
+    {
+      "name": "latch",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "ea0b5ca1ddaaf36b7066c569e87c87f24cea1b4bbc8d8520d8fbbd3022bbd6ba"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 0 == 1)\n +  where 0 = latch(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-q43hr1_w/miniapp/server.py'>, main=<data...ase.Database object at 0x7e2d6b2eb4a0>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "reset",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533e245f7d012a2bb77fabefec8ca12474caee5d38c56c7dc989305b1987dbd5",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "d5405af64075ebdf5695d0533c7b1dd372020d5a544cb72240c0bff010a20fda"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 1 == 0)\n +  where 1 = latch(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-q43hr1_w/miniapp/server.py'>, main=<data...ase.Database object at 0x7b809abb43e0>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))))"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_threshold[2-1-1-0-False-None-dict]"
+      ]
+    }
+  ]
+}
