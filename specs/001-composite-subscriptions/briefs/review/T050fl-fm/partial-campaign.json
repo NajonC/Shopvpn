@@ -1,0 +1,408 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "ca16d4928ebfbdfa6fa156b1817394b667e9bfed2ecd0c04e6f2b14c8da8a293",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 79,
+      "failed_ids": []
+    },
+    {
+      "name": "guard_omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Mini App paid STOCK admission before claim/alert\nassert (not ['claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase', 'add_wallet_credit', 'check_low_stock_alert_state'])\n +  where ['claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase', 'add_wallet_credit', 'check_low_stock_alert_state'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]).trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_composite_paid_stock_before_claim[0-0-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6e92225d4fa7f0b8461ae6a1f16c50859ee438054724a8c5299e741f61e53f14",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Mini App paid STOCK admission before claim/alert\nassert (not ['claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase', 'add_wallet_credit', 'check_low_stock_alert_state'])\n +  where ['claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase', 'add_wallet_credit', 'check_low_stock_alert_state'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]).trace"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_composite_paid_stock_before_claim[0-0-order-dict]"
+      ]
+    },
+    {
+      "name": "guard_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "597bd515c5e05316e283cc71455172e41dbc9b25693dab541591a7143f720c57",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Mini App paid STOCK admission before claim/alert\nassert (not ['claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase', 'add_wallet_credit', 'check_low_stock_alert_state'])\n +  where ['claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase', 'add_wallet_credit', 'check_low_stock_alert_state'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]).trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_composite_paid_stock_before_claim[0-0-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "55ad01637cb8510b81147dd85ff45cda9e47dde95a16f08a7af3efa8d5aab158",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None is None and HTTPException(status_code=403, detail='composite_unsupported') is None)\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...status': 'completed'}, main_error=HTTPException(status_code=403, detail='composite_unsupported'), background_errors=[]))\n +  and   HTTPException(status_code=403, detail='composite_unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...status': 'completed'}, main_error=HTTPException(status_code=403, detail='composite_unsupported'), background_errors=[]).main_error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "guard_absent",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "54cc6b2b0c9c62f5daa4d89b30f2581c2e7b89ca0529693498b8e24e1d160b43",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None is None and HTTPException(status_code=403, detail='composite_unsupported') is None)\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...status': 'completed'}, main_error=HTTPException(status_code=403, detail='composite_unsupported'), background_errors=[]))\n +  and   HTTPException(status_code=403, detail='composite_unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...status': 'completed'}, main_error=HTTPException(status_code=403, detail='composite_unsupported'), background_errors=[]).main_error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "guard_legacy",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "91eccade33ee1b46eb70a1271a1509d6be210a30db8238936d21aaf6fc2ab7e3",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None is None and HTTPException(status_code=403, detail='composite_unsupported') is None)\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...status': 'completed'}, main_error=HTTPException(status_code=403, detail='composite_unsupported'), background_errors=[]))\n +  and   HTTPException(status_code=403, detail='composite_unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...status': 'completed'}, main_error=HTTPException(status_code=403, detail='composite_unsupported'), background_errors=[]).main_error"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-legacy-dict]"
+      ]
+    },
+    {
+      "name": "guard_reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3c3072f3717a9e424e92fcf41d809be927ac2ca478aefea1c2d84122d7e3c7c7",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit Mini App paid STOCK refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...man': 7, 'status': 'completed'}, main_error=HTTPException(status_code=403, detail='unsupported'), background_errors=[]).main_error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...man': 7, 'status': 'completed'}, main_error=HTTPException(status_code=403, detail='unsupported'), background_errors=[]).main_error\n +  and   'unsupported' = <built-in method lower of str object at 0x7226f99d7ef0>()\n +    where <built-in method lower of str object at 0x7226f99d7ef0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...man': 7, 'status': 'completed'}, main_error=HTTPException(status_code=403, detail='unsupported'), background_errors=[]).main_error"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_composite_paid_stock_before_claim[0-0-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_leak",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "751c59c8be13a56e238b22baedbb1ab134d79238a127b260a164d27f0a314cfa",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('Mini Stock' not in 'composite_u...d Mini Stock'\n  \n  'Mini Stock' is contained here:\n    composite_unsupported Mini Stock\n  ?                       ++++++++++)"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_composite_paid_stock_before_claim[0-0-product-dict]"
+      ]
+    },
+    {
+      "name": "late_claim_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f7e308e757a572602bff79f12931de9d89368e9d590a95127b25ffea50d58025",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Mini App paid STOCK admission before claim/alert\nassert (not ['claim_order'])\n +  where ['claim_order'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...status': 'completed'}, main_error=HTTPException(status_code=403, detail='composite_unsupported'), background_errors=[]).trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_composite_paid_stock_before_claim[0-0-product-dict]"
+      ]
+    },
+    {
+      "name": "skip_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "afe4e6d04828e763b511547aaad4804fa93817acb935e0caf3bbeec18b3e5d1b",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['claim_order...allet_credit'] == ['claim_order..._alert_state']\n  \n  Right contains one more item: 'check_low_stock_alert_state'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3f1a60788b4b1017d3abe24b819fd204081c6dd6202268629cf40c3cbec0b4cf",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(1, 5101, 1), (1, 5101, 1)] == [(1, 5101, 1), (1, 5101, 1)]\n  \n  Use -v to get more diff and 0 == 0 and 0 == 1)\n +  where 0 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x7f10df8afef0>.count_available_configs\n +      where <database.Database object at 0x7f10df8afef0> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]).db\n +    and   1 = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]).pid\n +  and   0 = latch(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c7da9ce851ab8f808d7996ad906b640e1e60cb69e499c7447adf23a252ba7e68",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['claim_order..._alert_state'] == ['claim_order..._alert_state']\n  \n  At index 2 diff: 'reward_referrer_if_first_purchase' != 'approve_order'\n  Right contains one more item: 'check_low_stock_alert_state'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "reward_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "04766af87c80bc852cab59c0ac3cef65bbaed94406eb2786a4851991f4e5022b",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['claim_order..._alert_state'] == ['claim_order..._alert_state']\n  \n  At index 4 diff: 'check_low_stock_alert_state' != 'add_wallet_credit'\n  Right contains one more item: 'check_low_stock_alert_state'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "36998e9b3f154329d7bc250251792a7fc48cb4219b6c2fbf5d5d39d5227b0dac",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert ([(1, 5101, 1)] == [(1, 5101, 1), (1, 5101, 1)]\n  \n  Right contains one more item: (1, 5101, 1)\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3cb2aa31b5ee9d1ef34a3a8f5c0eb283b53fe9740120a7b12a42f1d1839d2e72",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert ([(1, 9999, 1), (1, 9999, 1)] == [(1, 5101, 1), (1, 5101, 1)]\n  \n  At index 0 diff: (1, 9999, 1) != (1, 5101, 1)\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "summary_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "949048ff3d5cc4c6c91cbbd7325b552f1305da876ec95072dca890a079c74c60",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...2 \u0639\u062f\u062f \u06a9\u0627\u0646\u0641\u06cc\u06af)' == '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...2 \u0639\u062f\u062f \u06a9\u0627\u0646\u0641\u06cc\u06af)'\n  \n  - \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 180,000 \u062a\u0648\u0645\u0627\u0646 (2 \u0639\u062f\u062f \u06a9\u0627\u0646\u0641\u06cc\u06af)\n  ?                       ^^^^^^^\n  + \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646 (2 \u0639\u062f\u062f \u06a9\u0627\u0646\u0641\u06cc\u06af)\n  ?                       ^"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "090bf767afffff72a41e607ff23ac65340bee0135611e56999494f0ddd8d85f3",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (2 == 2 and False)\n +  where 2 = len([('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\xd8\\x00\\x00\\x00\\...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')])\n +    where [('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\xd8\\x00\\x00\\x00\\...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]).photos\n +  and   False = all(<generator object test_paid_stock_alert_threshold_repeat.<locals>.<genexpr> at 0x735249da0b40>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_links",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b727e7da8818dd5c122aa48d5d1f3e6b40a24af149c67709dfe86033f1d53c93",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\ud83d\udd17 \u0644\u06cc\u0646\u06a9 \u0627\u0634\u062a\u0631...ss://mini-0`'] == ['\ud83d\udd17 \u0644\u06cc\u0646\u06a9 \u0627\u0634\u062a\u0631...ss://mini-1`']\n  \n  Right contains one more item: '\ud83d\udd17 \u0644\u06cc\u0646\u06a9 \u0627\u0634\u062a\u0631\u0627\u06a9 \u0634\u0645\u0627 (\u0628\u0631\u0627\u06cc \u06a9\u067e\u06cc):\\n`vless://mini-1`'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "331e6f9d8c6d45ef2034d95820e4d596150cefb5667e93b8f87f52e483611dda",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == ['\ud83d\udd17 \u0644\u06cc\u0646\u06a9 \u0627\u0634\u062a\u0631...ss://mini-1`']\n  \n  Right contains 2 more items, first extra item: '\ud83d\udd17 \u0644\u06cc\u0646\u06a9 \u0627\u0634\u062a\u0631\u0627\u06a9 \u0634\u0645\u0627 (\u0628\u0631\u0627\u06cc \u06a9\u067e\u06cc):\\n`vless://mini-0`'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "alert_before_delivery_schedule",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "91e0b02ea9a56ee9d2f99cebe6cbe268c7ef6c2906d037e759a71b54635626f9",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert 0 == 2\n +  where 0 = len([])\n +    where [] = links(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...'amount_toman': 7, 'status': 'completed'}, main_error=RuntimeError('synthetic paid stock fault'), background_errors=[]))"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_faults[state-dict]"
+      ]
+    },
+    {
+      "name": "skip_notify",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f7cc44d78495e8ea19dbe166fdffea8549ab8e5dd292ae3bcd0b5d069a7a2327",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('https://api...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.'}) == ('https://api... Mini Stock'})\n  \n  At index 1 diff: {'chat_id': 9001, 'text': '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abMini Stock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 0).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.'} != {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "repeat_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "18076fc17555fd8491f7e9042cc9970bdcfb1be80812a8ce4aad94cb11ed523a",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (not ['claim_order'])\n +  where ['claim_order'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-yr4hyo3p/miniapp/server.py'>, main=<data...order', 'ref_id': 1, 'user_id': 9999, 'amount_toman': 7, 'status': 'completed'}, main_error=None, background_errors=[]).trace"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_notify_recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1114a480fec083c07957b3ba7aa4028fec798f9e49d550e1c505c9828f33fa69",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('https://api... Mini Stock'}) == ('https://api... Mini Stock'})\n  \n  At index 1 diff: {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'} != {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_threshold_repeat[0-0-0-1-True-None-dict]"
+      ]
+    },
+    {
+      "name": "preflight",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ca16d4928ebfbdfa6fa156b1817394b667e9bfed2ecd0c04e6f2b14c8da8a293",
+        "stock_alerts.py": "faa75fb8ea9fce3a43c3e007ca426d520aba6ae8b406fb703636e178e982ca48",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (<class 'Runt... stock fault') == (<class 'NoneType'>, 'None')\n  \n  At index 0 diff: <class 'RuntimeError'> != <class 'NoneType'>\n  Use -v to get more diff"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_paid_stock_alerts::test_paid_stock_alert_faults[count-dict]"
+      ]
+    }
+  ]
+}
