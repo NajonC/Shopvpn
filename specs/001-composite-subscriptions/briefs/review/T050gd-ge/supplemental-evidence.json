@@ -1,0 +1,76 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "tests/integration/test_composite_custom_return_upstream.py": "3e3e4d0cd20d895efea9867ae97405b5eb473b5a33696578319899faf0d2f86b",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_custom_webhook_upstream.py": "498977810e8f2611fa56f72cdc00247cc15fe5faaab81932fd8011c73899786c"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "3b4652e62b0ff7b7e2e32074c579efe9b7287e7b0c319b565ac02a7fa13fe4ad"
+      },
+      "failure_messages": [],
+      "cases": 88,
+      "failed_ids": []
+    },
+    {
+      "name": "swallow_compute_only",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7ae4910938e6328598bb6509e1b55ba31fe8d6e6753015bc074f90ecdad4571e"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 40,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_upstream::test_return_fault_retry[compute-new-dict]"
+      ]
+    },
+    {
+      "name": "swallow_remote_only",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "624342bbfeeea2d1a880df311424a1bcfaa8da5b75fae37499c5647843050e42"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 44,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_upstream::test_return_fault_retry[remote-new-dict]"
+      ]
+    },
+    {
+      "name": "swallow_generic_helper_only",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "356f61a290a46eecf48697d798c46aa383f168426facf68cc134efa1e3e54f2c"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 52,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_upstream::test_return_fault_retry[helper-new-dict]"
+      ]
+    },
+    {
+      "name": "swallow_status_only",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f21391e274a99bc7d91ced458c287bf00f39b222e560c33891806be8e47e4462"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 48,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_upstream::test_return_fault_retry[status-new-dict]"
+      ]
+    }
+  ]
+}
