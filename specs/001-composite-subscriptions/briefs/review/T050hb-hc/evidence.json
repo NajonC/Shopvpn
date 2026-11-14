@@ -1,0 +1,432 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3",
+    "tests/integration/test_composite_miniapp_aban_direct.py": "8269c7047765f2febfcb6f5fa2f3bee7033227f3fea99d57de064319e5f2683d",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_plisio_custom_renewal.py": "979a260e8a8d2a5ad8a02388ed02b635bbf80474a32414d1493a5faec9445a80",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_aban_inline_stock.py": "9195e0bee9c422ee7e041ba2fd7081331b9b894244156696ae0730f4ca024583",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_plisio_pool_renewal.py": "06d2d0e3f65865dde5e2acef22b60b2e09777db6042f51eef3801d19fbe99951"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [],
+      "cases": 85,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "374da1d7e31322ab2ef80be9892ca911273dcf23114d2896cecf43ae89f81854",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban DIRECT admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...chosen_2'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "75b03df477be1821c5214a93db0a077ee4126fa11f6eea656beb5b304d9887bd",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit DIRECT refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...nts=[], sid=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...nts=[], sid=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x7e7eec366830>()\n +    where <built-in method lower of str object at 0x7e7eec366830> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...nts=[], sid=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a39110d2d79d312a0da4ff09f2ba1cdf05c2e91d0ee30c6c019bd858ee24cb51",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban DIRECT admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...chosen_2'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ed4219d0e4e7c3c54adb0f87bd6a8bfb8ae05ddb78fcca8a7708ff7d75c77e09",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban DIRECT admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...chosen_2'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_composite_direct_before_log_and_provider[False-product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "bede08efdc38b4598b013808150fc57d592316336f384985cfcaaec782fdf9d5",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...d=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-legacy-dict]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2c144876d2fd605e743e67ba0319a17580a1a89e695606e5a146e64925aaf13e",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "late",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d224bab44c821d047f7cea3a64e427480bdc21bb486851248be1a69b3cbff6f3",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban DIRECT admission\nassert (not ['verify', 'log_webhook_event'])\n +  where ['verify', 'log_webhook_event'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...d=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "50291f32dda1adfa0d068cad25b70109568abc181b63bfd51d166ad174742037",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...er_auto', ...] == ['verify', 'l..._config', ...]\n  \n  At index 2 diff: 'factory' != 'claim_order'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ade9251d3382b69f4442c99ca48ca7ab892a4ff5f66f08e12b9dccf7e4dfae63",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l..._config', ...] == ['verify', 'l...'create', ...]\n  \n  At index 5 diff: 'add_custom_config' != 'create'\n  Right contains 2 more items, first extra item: 'approve_order_auto'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[2-17-10-None-dict]"
+      ]
+    },
+    {
+      "name": "approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0aae37f289594618a6b4b6cc722d559879b94c1c7af6f40cab20f7ddafcadd9e",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l..._config', ...] == ['verify', 'l..._config', ...]\n  \n  At index 6 diff: 'reward_referrer_if_first_purchase' != 'approve_order_auto'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "dbaffcd16fa25d9d228ef72369b1224c5ab9a9643336d8234a6b1c0e4e353985",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l..._config', ...] == ['verify', 'l..._config', ...]\n  \n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "reward_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3044101c20b33193509a4223ef250428fd0c25bac5decaaa2f3d3450b08778fd",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (777 == 777 and 0 == 23400)\n +  where 777 = get_wallet_credit(5101)\n +    where get_wallet_credit = <database.Database object at 0x78fbde5ad490>.get_wallet_credit\n +      where <database.Database object at 0x78fbde5ad490> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).db\n +  and   0 = get_wallet_credit(5102)\n +    where get_wallet_credit = <database.Database object at 0x78fbde5ad490>.get_wallet_credit\n +      where <database.Database object at 0x78fbde5ad490> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).db"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1ae13b3b297c4e89a69e410caaa5bfd100b49a74501068cb058eefd3beb59f45",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...Mini Stock'})] == [('https://ap...Mini Stock'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9dc0444eb1ee254d167c5ebb6d2c7a4d4577c1e4ddbf70818c10b304f56ae7a7",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and False)\n +  where 1 = len([('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x018\\x00\\x00\\x018\\x0...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')])\n +    where [('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x018\\x00\\x00\\x018\\x0...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).photos\n +  and   False = all(<generator object test_direct_effects_and_repeat.<locals>.<genexpr> at 0x79a7a5033a40>)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "fd2fcf026d28dbcedd2f110617e21f9ff7b2205b5344c9e3ba63bf0c58d9956a",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646' == '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...180,000 \u062a\u0648\u0645\u0627\u0646'\n  \n  - \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 180,000 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^^^^^^^\n  + \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "654bddcf66fd4bc74cbea57e5d47a9ba07ce3e9c6f2af8d642e08a80027b1384",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...'list_admins'] == ['verify', 'l...'list_admins']\n  \n  At index 3 diff: 'list_admins' != 'release_order_claim'\n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "30d6c3ceb5cc2930f95f9f0daa1c9eb6606baa1b23b54359e22812f1fb24c22e",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l..._order_claim'] == ['verify', 'l...'list_admins']\n  \n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "typed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "29d431c98bfdd91c9ba117f70b2c3543b54cabac6093599b8048169bdec5be41",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "inactive",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "ac63d523a3a8ed842eee69886c92f34b5346107a9eb261289ffe93c086152c07"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...'create', ...] == ['verify', 'l...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 5 more items, first extra item: 'create'\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "b9d15134b5367365e9eba5c189c5160cbbd5b7e7e7693e16fe30d866cb532273"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'chosen', 1, 0)] == [('create', 'chosen', 0, 0)]\n  \n  At index 0 diff: ('create', 'chosen', 1, 0) != ('create', 'chosen', 0, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "duration",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "f92d54b182498fe09335e2e226844bf22333ada1f80def915d56ea83842a0e96"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'chosen', 0, 30)] == [('create', 'chosen', 0, 0)]\n  \n  At index 0 diff: ('create', 'chosen', 0, 30) != ('create', 'chosen', 0, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "names",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "54a8f2d448ca7a7b7b85ad747f0298fde005fdec2cd02d9cded59edbb010f707"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'wrong', 0, 0)] == [('create', 'chosen', 0, 0)]\n  \n  At index 0 diff: ('create', 'wrong', 0, 0) != ('create', 'chosen', 0, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "rollback",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "fefa747f77ac14978989befa87929acf44b884ed456ce8bef4a550c23a568f33"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...'create', ...] == ['verify', 'l...'create', ...]\n  \n  At index 6 diff: 'release_order_claim' != 'delete'\n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_fault_persistence_fresh_retry[second-dict]"
+      ]
+    },
+    {
+      "name": "persist",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "32c34469d38251619814256eee42c17b4b5cdcef71e916d50cb5f91a79d901a1"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...er_auto', ...] == ['verify', 'l..._config', ...]\n  \n  At index 5 diff: 'approve_order_auto' != 'add_custom_config'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "ba53ce21bcdd624940909616e17ec94b604667aeff6e2931551d80c79de791ba"
+      },
+      "failure_messages": [
+        "AssertionError: assert 0 == 1\n +  where 0 = len([])\n +    where [] = rows(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-3lvo70j5/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]))"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "linkage",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "80df9aa5a4f7c337665b3b797f2c863184f33dbc2f4ee9a294b14b1fb76620d3"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'username': ...d': None, ...} == {'username': ...r_id': 1, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'order_id': None} != {'order_id': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda",
+        "direct_panel_provision.py": "450bcfe0fd994821e37331ad939847fb2370d475b916ba7015e97d3b6b536cf2"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_direct::test_direct_fault_persistence_fresh_retry[add_custom_config-dict]"
+      ]
+    }
+  ]
+}
