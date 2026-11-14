@@ -1,0 +1,271 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "tests/integration/test_composite_custom_completion_upstream.py": "fa1d35072d500319732ee714af9ff0c326fa6f4c6290405363c2075872e4506c",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "153cab32efbfdec1fca65ccf00b69476617687328574481168dfe9180766674e"
+      },
+      "failure_messages": [],
+      "cases": 77,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 custom completion before status/helper\nassert (not [('status', 1, 'completed'), ('helper', 1)])\n +  where [('status', 1, 'completed'), ('helper', 1)] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-qqfxs0r7/miniapp/server.py'>, main=<data...namespace(db=<database.Database object at 0x7d2a2fd2d400>, tenant_id='', bot_token='synthetic'), representation='dict').trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_composite_before_status[new-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "68f84a18f50b619839d2c09a5bfed8e09653136959ef1b0097b8e1fe6dc2c989"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit custom completion refusal\nassert (HTTPException(status_code=403, detail='unsupported') is not None and 403 == 403 and 'composite' in 'unsupported')\n +  where 403 = HTTPException(status_code=403, detail='unsupported').status_code\n +  and   'unsupported' = <built-in method lower of str object at 0x710508d1e0f0>()\n +    where <built-in method lower of str object at 0x710508d1e0f0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_composite_before_status[new-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d9ba05463f990b3ebee5a66544c1cd27441bd38aaa471fe1e39cd9d40bfbc037"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 custom completion before status/helper\nassert (not [('status', 1, 'completed'), ('helper', 1)])\n +  where [('status', 1, 'completed'), ('helper', 1)] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-qqfxs0r7/miniapp/server.py'>, main=<data...namespace(db=<database.Database object at 0x792a754276b0>, tenant_id='', bot_token='synthetic'), representation='dict').trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_composite_before_status[new-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "47193b64055d5379b2b5545da21c62a9969792ba4c5c8887ed2c3276e5ca0a0b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 custom completion before status/helper\nassert (not [('status', 1, 'completed'), ('helper', 1)])\n +  where [('status', 1, 'completed'), ('helper', 1)] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-qqfxs0r7/miniapp/server.py'>, main=<data...namespace(db=<database.Database object at 0x75e151f225a0>, tenant_id='', bot_token='synthetic'), representation='dict').trace"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_composite_before_status[new-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1a74a78f075aef2ae07bfd0e49fa7c2d6d43a5f511ce9b04c55f273bad43d78e"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[new-None-dict]"
+      ]
+    },
+    {
+      "name": "kind_scope",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6ba4289c6c3451ba94996b9b3e1d0295c445f8477f30817c56ff7ed476565c51"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 43,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_unrelated_composite_not_blanket_ban[wallet_topup-dict]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "81126df2cee7e5d313c1964c323367125a591b34b817e08cec60306e5c5f512a"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None is None and not [('status', 1, 'completed'), ('helper', 1)])\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-qqfxs0r7/miniapp/server.py'>, main=<data...namespace(db=<database.Database object at 0x7bc2c57660c0>, tenant_id='', bot_token='synthetic'), representation='dict'))\n +  and   [('status', 1, 'completed'), ('helper', 1)] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-qqfxs0r7/miniapp/server.py'>, main=<data...namespace(db=<database.Database object at 0x7bc2c57660c0>, tenant_id='', bot_token='synthetic'), representation='dict').trace"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[new-None-dict]"
+      ]
+    },
+    {
+      "name": "terminal_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f7208352647be44989823ac8ac0eb5e1cfd62dab971fb65a0d3dfd18717a129f"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == [('status', 1...('helper', 1)]\n  \n  Right contains 2 more items, first extra item: ('status', 1, 'completed')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[expired-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a4e2b81b9889cbc58c460e89cd9f68dd702ad2859ac0e1437f4a930dac8cfcc9"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'new' == 'completed'\n  \n  - completed\n  + new"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[new-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "75cb63f211706e5dd3b3647ec05ce2cd83ee3e64cc379bbb57dcca46c0121465"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'new' == 'completed'\n  \n  - completed\n  + new"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[new-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a9fdb23ce05667cb6fe7a04589f69bfa2b44b9645cf746cac18596c8195dd3d9"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'pending' == 'completed'\n  \n  - completed\n  + pending"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[new-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3b8263b95984f1f70d9814bfef93fa4bbf42020362de20fd4e56b5864bc1910b"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('status', 1, 'completed')] == [('status', 1...('helper', 1)]\n  \n  Right contains one more item: ('helper', 1)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[new-None-dict]"
+      ]
+    },
+    {
+      "name": "helper_before_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eb9d9ca93fd7c08fff86f973fe958b2264c273c9ca71a5210163d1a62a1abef7"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'new' == 'completed'\n  \n  - completed\n  + new"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_completion_lifecycle[new-None-dict]"
+      ]
+    },
+    {
+      "name": "late_status_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "533d665832b21853cc6ca1cad337afdb7bf42ca7f571d7d6a4c3687059fe60b6"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 custom completion before status/helper\nassert (not [('status', 1, 'completed')])\n +  where [('status', 1, 'completed')] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-qqfxs0r7/miniapp/server.py'>, main=<data...namespace(db=<database.Database object at 0x7a14906a6bd0>, tenant_id='', bot_token='synthetic'), representation='dict').trace"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_composite_before_status[new-order-dict]"
+      ]
+    },
+    {
+      "name": "late_repeat_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "79aa84f7ad811c766eee56135fd2071afee02058e24d4772293858d765ce832f"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit custom completion refusal\nassert (None is not None)"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_composite_before_status[completed-order-dict]"
+      ]
+    },
+    {
+      "name": "swallow_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "47ed002971c0fd84d6faa21831aec8ab7b452f1150abd09610718c74211d9f07"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_fault_retry[status-new-dict]"
+      ]
+    },
+    {
+      "name": "swallow_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6c898469545b1e3762c3c190333440314d09ad2fe0d4706b7eb84e4ee993b986"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_fault_retry[helper-new-dict]"
+      ]
+    },
+    {
+      "name": "stale_fresh_dedup",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d151c46fe1b141cffe3aec422a249f943d9dfceba2a9edd32b0f9d311b1d6aae"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('status', 1...('helper', 1)] == [('status', 1...('helper', 1)]\n  \n  Right contains 2 more items, first extra item: ('status', 1, 'completed')\n  Use -v to get more diff)"
+      ],
+      "cases": 41,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_completion_upstream::test_custom_stale_invoice_repeats_helper[dict]"
+      ]
+    }
+  ]
+}
