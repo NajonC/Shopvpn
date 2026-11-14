@@ -1,0 +1,48 @@
+{
+  "hashes": {
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_direct_stock_database.py": "2ba749d6cba7477f64637d6389b8d0d016a010841065c332f2ef3f3bd74b7768",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_gateway_stock_guards.py": "ac13e25ef64931523941bf9b5e614b66e90a54f6dfa0a7599f017f4ba9ba9597"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "database.py": "9fbda5267b318ee932fb8643792ccf23bee474aa085df2f0d1b53149c28f5382"
+      },
+      "failure_messages": [],
+      "cases": 101,
+      "failed_ids": []
+    },
+    {
+      "name": "count_available_configs_omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "d82550c0a12cc0f69cdd967c88725ae38d280ed2b581be4babcb81961b9df00c"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 direct stock database admission\nassert 'composite' in ''\n +  where '' = <built-in method lower of str object at 0xb3c3f0>()\n +    where <built-in method lower of str object at 0xb3c3f0> = ''.lower"
+      ],
+      "cases": 61,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_composite_refused[0-0-count_available_configs]"
+      ]
+    },
+    {
+      "name": "count_available_configs_reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "1cd9216842a98daf68e1b5be8bc327815683e42e89fec2370190a5cb1176fabb"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 direct stock database admission\nassert 'composite' in 'unavailable'\n +  where 'unavailable' = <built-in method lower of str object at 0x77a826253130>()\n +    where <built-in method lower of str object at 0x77a826253130> = 'Unavailable'.lower"
+      ],
+      "cases": 61,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_composite_refused[0-0-count_available_configs]"
+      ]
+    }
+  ]
+}

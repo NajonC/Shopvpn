@@ -1,0 +1,328 @@
+{
+  "hashes": {
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_direct_stock_database.py": "2ba749d6cba7477f64637d6389b8d0d016a010841065c332f2ef3f3bd74b7768",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_gateway_stock_guards.py": "ac13e25ef64931523941bf9b5e614b66e90a54f6dfa0a7599f017f4ba9ba9597"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "database.py": "9fbda5267b318ee932fb8643792ccf23bee474aa085df2f0d1b53149c28f5382"
+      },
+      "failure_messages": [],
+      "cases": 101,
+      "failed_ids": []
+    },
+    {
+      "name": "count_available_configs_omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "d82550c0a12cc0f69cdd967c88725ae38d280ed2b581be4babcb81961b9df00c"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 direct stock database admission\nassert 'composite' in ''\n +  where '' = <built-in method lower of str object at 0xb3c3f0>()\n +    where <built-in method lower of str object at 0xb3c3f0> = ''.lower"
+      ],
+      "cases": 61,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_composite_refused[0-0-count_available_configs]"
+      ]
+    },
+    {
+      "name": "count_available_configs_reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "1cd9216842a98daf68e1b5be8bc327815683e42e89fec2370190a5cb1176fabb"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 direct stock database admission\nassert 'composite' in 'unavailable'\n +  where 'unavailable' = <built-in method lower of str object at 0x740d767bb1f0>()\n +    where <built-in method lower of str object at 0x740d767bb1f0> = 'Unavailable'.lower"
+      ],
+      "cases": 61,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_composite_refused[0-0-count_available_configs]"
+      ]
+    },
+    {
+      "name": "count_available_configs_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "4618ef9ef4a91716b20b554472b7fc3871208dce8dfa22c17b8b356db0b80023"
+      },
+      "failure_messages": [
+        "ValueError: Unsupported composite legacy stock database operation"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[0-1000000000-0-None]"
+      ]
+    },
+    {
+      "name": "check_low_stock_alert_state_omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "4875b968af1f42118138da7d23dc88cdef1942a2cd3d33396c3e56a06dcf750b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 direct stock database admission\nassert 'composite' in ''\n +  where '' = <built-in method lower of str object at 0xb3c3f0>()\n +    where <built-in method lower of str object at 0xb3c3f0> = ''.lower"
+      ],
+      "cases": 62,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_composite_refused[0-0-check_low_stock_alert_state]"
+      ]
+    },
+    {
+      "name": "check_low_stock_alert_state_reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "8b4a96f555ca552f67856bedd6e032da1ecb25c3564a04cab50e1391ec3f5298"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 direct stock database admission\nassert 'composite' in 'unavailable'\n +  where 'unavailable' = <built-in method lower of str object at 0x71a716947170>()\n +    where <built-in method lower of str object at 0x71a716947170> = 'Unavailable'.lower"
+      ],
+      "cases": 62,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_composite_refused[0-0-check_low_stock_alert_state]"
+      ]
+    },
+    {
+      "name": "check_low_stock_alert_state_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "ee59deef8452ceea37eb13d4dbcf2335f0b3764f66ca28a210fa2167326a1f19"
+      },
+      "failure_messages": [
+        "ValueError: Unsupported composite legacy stock database operation"
+      ],
+      "cases": 38,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[0-1-0-True-1-None]"
+      ]
+    },
+    {
+      "name": "cap_clamp",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "a3271aab75d9e5b6f98a366d6d35610db453f65de625e88337cdb1cf3497fc0b"
+      },
+      "failure_messages": [
+        "AssertionError: assert -2 == 1000000000\n +  where -2 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x7ba318756c60>.count_available_configs\n +      where <database.Database object at 0x7ba318756c60> = namespace(db=<database.Database object at 0x7ba318756c60>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7ba318...fig_pick_product at 0x7ba316658c20>, configure=<function catalog.<locals>.configure at 0x7ba316643100>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x7ba318756c60>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7ba318...fig_pick_product at 0x7ba316658c20>, configure=<function catalog.<locals>.configure at 0x7ba316643100>, pid=1, other=2).pid"
+      ],
+      "cases": 16,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[-2-1000000000-1-absent]"
+      ]
+    },
+    {
+      "name": "invalid_cap",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "377705255401cbfe1b436be5fdf7e3672351489d83c3455ff0f54aee8e0a10a2"
+      },
+      "failure_messages": [
+        "AssertionError: assert 7 == 1000000000\n +  where 7 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x742510a3a750>.count_available_configs\n +      where <database.Database object at 0x742510a3a750> = namespace(db=<database.Database object at 0x742510a3a750>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x742510...fig_pick_product at 0x74250eb079c0>, configure=<function catalog.<locals>.configure at 0x74250eb1cc20>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x742510a3a750>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x742510...fig_pick_product at 0x74250eb079c0>, configure=<function catalog.<locals>.configure at 0x74250eb1cc20>, pid=1, other=2).pid"
+      ],
+      "cases": 22,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[invalid-1000000000-1-absent]"
+      ]
+    },
+    {
+      "name": "ignore_cap",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "90ff2404c8e20268e8c8fb2405fad24eb71a7efb52eecca80b60e97ab514dad7"
+      },
+      "failure_messages": [
+        "AssertionError: assert 1000000000 == 4\n +  where 1000000000 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x71104806f9e0>.count_available_configs\n +      where <database.Database object at 0x71104806f9e0> = namespace(db=<database.Database object at 0x71104806f9e0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x711048...fig_pick_product at 0x711045ef44a0>, configure=<function catalog.<locals>.configure at 0x71104620d620>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x71104806f9e0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x711048...fig_pick_product at 0x711045ef44a0>, configure=<function catalog.<locals>.configure at 0x71104620d620>, pid=1, other=2).pid"
+      ],
+      "cases": 10,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[4-4-1-absent]"
+      ]
+    },
+    {
+      "name": "unlimited",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2c339468624ff962685601b3237e4e492d44c36fc924b42b84728110c302ec44"
+      },
+      "failure_messages": [
+        "AssertionError: assert 99 == 1000000000\n +  where 99 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x76edeb943ad0>.count_available_configs\n +      where <database.Database object at 0x76edeb943ad0> = namespace(db=<database.Database object at 0x76edeb943ad0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x76edeb...fig_pick_product at 0x76ede9a69a80>, configure=<function catalog.<locals>.configure at 0x76ede9a5a020>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x76edeb943ad0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x76edeb...fig_pick_product at 0x76ede9a69a80>, configure=<function catalog.<locals>.configure at 0x76ede9a5a020>, pid=1, other=2).pid"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[0-1000000000-1-absent]"
+      ]
+    },
+    {
+      "name": "stock_used",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2a9713c32f03b4c615cf9254c147f80953b58a5218d56b5a224f261952dde128"
+      },
+      "failure_messages": [
+        "AssertionError: assert 1 == 2\n +  where 1 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x7459848128d0>.count_available_configs\n +      where <database.Database object at 0x7459848128d0> = namespace(db=<database.Database object at 0x7459848128d0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x745984...fig_pick_product at 0x74598276f880>, configure=<function catalog.<locals>.configure at 0x745982703e20>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x7459848128d0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x745984...fig_pick_product at 0x74598276f880>, configure=<function catalog.<locals>.configure at 0x745982703e20>, pid=1, other=2).pid"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[0-1000000000-0-absent]"
+      ]
+    },
+    {
+      "name": "stock_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "5218a7cc0cd0f6285b28eec96f2117a113b2633839465e1d0ad0381d7e3a503a"
+      },
+      "failure_messages": [
+        "AssertionError: assert 0 == 2\n +  where 0 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x71e770bff080>.count_available_configs\n +      where <database.Database object at 0x71e770bff080> = namespace(db=<database.Database object at 0x71e770bff080>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x71e770...fig_pick_product at 0x71e76ec5b920>, configure=<function catalog.<locals>.configure at 0x71e76ec47ec0>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x71e770bff080>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x71e770...fig_pick_product at 0x71e76ec5b920>, configure=<function catalog.<locals>.configure at 0x71e76ec47ec0>, pid=1, other=2).pid"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[0-1000000000-0-absent]"
+      ]
+    },
+    {
+      "name": "auto_branch",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "38e80b44921fff3588c7d2e48d1e0241efeb01da2e689798e78a8c819c9548e7"
+      },
+      "failure_messages": [
+        "AssertionError: assert 1000000000 == 2\n +  where 1000000000 = count_available_configs(1)\n +    where count_available_configs = <database.Database object at 0x7f57e6274080>.count_available_configs\n +      where <database.Database object at 0x7f57e6274080> = namespace(db=<database.Database object at 0x7f57e6274080>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7f57e6...fig_pick_product at 0x7f57e5d5b920>, configure=<function catalog.<locals>.configure at 0x7f57e4333ec0>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x7f57e6274080>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7f57e6...fig_pick_product at 0x7f57e5d5b920>, configure=<function catalog.<locals>.configure at 0x7f57e4333ec0>, pid=1, other=2).pid"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_count_legacy[0-1000000000-0-absent]"
+      ]
+    },
+    {
+      "name": "equality",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "57ba800e4a133062d8c6c7b9a395b79428732159de1da5466b03a50ef2fb1a14"
+      },
+      "failure_messages": [
+        "AssertionError: assert False is True\n +  where False = check_low_stock_alert_state(1, 1, 1)\n +    where check_low_stock_alert_state = <database.Database object at 0x71de8414f290>.check_low_stock_alert_state\n +      where <database.Database object at 0x71de8414f290> = namespace(db=<database.Database object at 0x71de8414f290>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x71de84...fig_pick_product at 0x71de825ffa60>, configure=<function catalog.<locals>.configure at 0x71de82442660>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x71de8414f290>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x71de84...fig_pick_product at 0x71de825ffa60>, configure=<function catalog.<locals>.configure at 0x71de82442660>, pid=1, other=2).pid"
+      ],
+      "cases": 40,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[1-1-0-True-1-absent]"
+      ]
+    },
+    {
+      "name": "dedup",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2aafc93254ff647770deac6680a7ae5af9c66d168f7dd00aea911fb6337f0cd4"
+      },
+      "failure_messages": [
+        "AssertionError: assert (True is False)\n +  where True = check_low_stock_alert_state(1, 0, 1)\n +    where check_low_stock_alert_state = <database.Database object at 0x73ceee1ee420>.check_low_stock_alert_state\n +      where <database.Database object at 0x73ceee1ee420> = namespace(db=<database.Database object at 0x73ceee1ee420>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x73ceee...fig_pick_product at 0x73ceec4f7600>, configure=<function catalog.<locals>.configure at 0x73ceec507060>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x73ceee1ee420>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x73ceee...fig_pick_product at 0x73ceec4f7600>, configure=<function catalog.<locals>.configure at 0x73ceec507060>, pid=1, other=2).pid"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[0-1-0-True-1-absent]"
+      ]
+    },
+    {
+      "name": "latch",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "63efc557e9414f8cb7618d431b5059dc855fb778c3b85e96292120888f4e21c7"
+      },
+      "failure_messages": [
+        "assert 0 == 1"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[0-1-0-True-1-absent]"
+      ]
+    },
+    {
+      "name": "reset",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2b467e37d882a4b7e1c5639e8179c292e8fcea897cc1656a39b429d0639322f7"
+      },
+      "failure_messages": [
+        "assert 1 == 0"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[2-1-1-False-0-absent]"
+      ]
+    },
+    {
+      "name": "reset_equality",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "c06e29a252a1799c32ac73956bd3ef3adb8b58413d21e1b4f522882a2889052b"
+      },
+      "failure_messages": [
+        "assert (False is False and ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n +  where False = check_low_stock_alert_state(1, 1, 1)\n +    where check_low_stock_alert_state = <database.Database object at 0x7e2f322777a0>.check_low_stock_alert_state\n +      where <database.Database object at 0x7e2f322777a0> = namespace(db=<database.Database object at 0x7e2f322777a0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7e2f32...fig_pick_product at 0x7e2f306c7d80>, configure=<function catalog.<locals>.configure at 0x7e2f30661c60>, pid=1, other=2).db\n +    and   1 = namespace(db=<database.Database object at 0x7e2f322777a0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7e2f32...fig_pick_product at 0x7e2f306c7d80>, configure=<function catalog.<locals>.configure at 0x7e2f30661c60>, pid=1, other=2).pid\n  \n  At index 41 diff: 'INSERT INTO \"products\" VALUES(1,1,\\'Selected\\',1000,\\'\\',1,NULL,30,0,0,NULL,NULL);' != 'INSERT INTO \"products\" VALUES(1,1,\\'Selected\\',1000,\\'\\',1,NULL,30,1,0,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 40,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[1-1-0-True-1-absent]"
+      ]
+    },
+    {
+      "name": "reset_write",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "b2af0ce3626b951179797ce43f3bac4190091b456724945302ea2efdd498c1a7"
+      },
+      "failure_messages": [
+        "assert 1 == 0"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[2-1-1-False-0-absent]"
+      ]
+    },
+    {
+      "name": "wrong_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "18f2355c7e909906afe0d91274c8965512edc3ea9b9a2c35a1ff342d6b3522ba"
+      },
+      "failure_messages": [
+        "assert 0 == 1"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_latch_legacy[0-1-0-True-1-absent]"
+      ]
+    },
+    {
+      "name": "missing",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "eb536b6e55eaa5844f492f3259075195804293361db59e7d3ec4d7c21d5244df"
+      },
+      "failure_messages": [
+        "AssertionError: assert False is True\n +  where False = check_low_stock_alert_state(99999, 0, 1)\n +    where check_low_stock_alert_state = <database.Database object at 0x7091b7d24500>.check_low_stock_alert_state\n +      where <database.Database object at 0x7091b7d24500> = namespace(db=<database.Database object at 0x7091b7d24500>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7091b7...fig_pick_product at 0x7091b6761b20>, configure=<function catalog.<locals>.configure at 0x7091b625d800>, pid=1, other=2).db"
+      ],
+      "cases": 70,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_missing_product"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "333b988dc31cc5c08fbda0fbf23279636db8ad8f47e41efd3db962a5d2c97e12"
+      },
+      "failure_messages": [
+        "assert ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 41 diff: 'INSERT INTO \"products\" VALUES(1,1,\\'Selected\\',1000,\\'\\',1,NULL,30,1,0,NULL,NULL,\\'composite\\');' != 'INSERT INTO \"products\" VALUES(1,1,\\'Selected\\',1000,\\'\\',1,NULL,30,0,0,NULL,NULL,\\'composite\\');'\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_stock_database::test_direct_composite_refused[0-0-check_low_stock_alert_state]"
+      ]
+    }
+  ]
+}
