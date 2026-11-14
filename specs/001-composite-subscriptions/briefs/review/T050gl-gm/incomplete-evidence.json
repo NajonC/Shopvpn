@@ -1,0 +1,147 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "tests/integration/test_composite_miniapp_aban_inline_stock.py": "762cee3e1283087667a620ca06beeef283e14f3fc94808cdca81c03670f35e55",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "eed612a852f41b15ae5cd33fb68be6c7b8530d9e7a5161f50523004725c38bda"
+      },
+      "failure_messages": [],
+      "cases": 69,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "374da1d7e31322ab2ef80be9892ca911273dcf23114d2896cecf43ae89f81854"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent abangateway inline STOCK admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...'verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "75b03df477be1821c5214a93db0a077ee4126fa11f6eea656beb5b304d9887bd"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit inline STOCK refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...abase object at 0x799cdd8819d0>>, events=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...abase object at 0x799cdd8819d0>>, events=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x799cdecc8af0>()\n +    where <built-in method lower of str object at 0x799cdecc8af0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...abase object at 0x799cdd8819d0>>, events=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a39110d2d79d312a0da4ff09f2ba1cdf05c2e91d0ee30c6c019bd858ee24cb51"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent abangateway inline STOCK admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...'verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ed4219d0e4e7c3c54adb0f87bd6a8bfb8ae05ddb78fcca8a7708ff7d75c77e09"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent abangateway inline STOCK admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...'verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'], error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_composite_before_verification_log_claim[1-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "bede08efdc38b4598b013808150fc57d592316336f384985cfcaaec782fdf9d5"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...ct at 0x7cdff796e7b0>>, events=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-legacy-dict]"
+      ]
+    },
+    {
+      "name": "repeat_gate",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2c144876d2fd605e743e67ba0319a17580a1a89e695606e5a146e64925aaf13e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "log_verified",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e75d547ec7642aa6f4dde63a40ecacb9c4fd2d6e0ec3bb8d85da92d954832d1a"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 'abangateway' == 'abangateway'\n +  where 1 = len([{'id': 1, 'gateway': 'abangateway', 'txn_id': 'synthetic-inline', 'verified': 0, ...}])\n  \n    abangateway and 'synthetic-inline' == 'synthetic-inline'\n  \n    synthetic-inline and 0 == 1)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "log_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "160ac3c8974757d9fc5dfbc58a45915d4cd88b77c37028a7223fff64e9424db6"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 'abangateway' == 'abangateway'\n +  where 1 = len([{'id': 1, 'gateway': 'abangateway', 'txn_id': 'synthetic-inline', 'verified': 1, ...}])\n  \n    abangateway and 'synthetic-inline' == 'synthetic-inline'\n  \n    synthetic-inline and 1 == 1 and 'wrong' == 'verified_now'\n  \n  - verified_now\n  + wrong)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ffb4c48658799d8e51b92dd0d9db338cb176566806214fe67c2414dd42019485"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent abangateway inline STOCK admission\nassert (not ['verify'])\n +  where ['verify'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8o_a5bzj/miniapp/server.py'>, main=<data...7d4abd61e180>>, events=['verify'], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    }
+  ]
+}
