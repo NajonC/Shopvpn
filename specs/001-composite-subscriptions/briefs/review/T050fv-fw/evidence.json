@@ -1,0 +1,306 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006",
+    "tests/integration/test_composite_noapay_webhook_upstream.py": "728c0e5917baacd61241ad9c7fa6bb31f71735b8960756db4e7cbf9b0aa41e68",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [],
+      "cases": 70,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Noapay webhook admission before remote/status/log\nassert (['get_noapay_...ebhook_event'] == ['get_noapay_...ice_by_token']\n  \n  Left contains 3 more items, first extra item: 'remote'\n  Use -v to get more diff)"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_composite_before_settlement[pending-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "02ab99696f5185b8bf1ad076e84dc3a7781da3eb900f89f2dea55d2b73630026",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit Noapay webhook refusal\nassert (HTTPException(status_code=403, detail='unsupported') is not None and 403 == 403 and 'composite' in 'unsupported')\n +  where 403 = HTTPException(status_code=403, detail='unsupported').status_code\n +  and   'unsupported' = <built-in method lower of str object at 0x7552f190e370>()\n +    where <built-in method lower of str object at 0x7552f190e370> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_composite_before_settlement[pending-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "114f036335dd69606a85658d4f538c0bfb732d5507fd3a8e374ff8903c7dd7f3",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Noapay webhook admission before remote/status/log\nassert (['get_noapay_...ebhook_event'] == ['get_noapay_...ice_by_token']\n  \n  Left contains 3 more items, first extra item: 'remote'\n  Use -v to get more diff)"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_composite_before_settlement[pending-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9d745f5fee12540d5a37079afd3b2ae272ea98f8ebbe793fd29da54b2298d992",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Noapay webhook admission before remote/status/log\nassert (['get_noapay_...ebhook_event'] == ['get_noapay_...ice_by_token']\n  \n  Left contains 3 more items, first extra item: 'remote'\n  Use -v to get more diff)"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_composite_before_settlement[pending-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "5c1652244839de5787e00b4bc67766199449a799b2cf7de08a6b56607b5ec309",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[None-not_paid_yet-new-None-dict]"
+      ]
+    },
+    {
+      "name": "signature",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "39a5885a21b61183141b2bf1f1982ad6c2710460007bb7c6469c29bbdb2a1310",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE HTTPException"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_webhook_auth_lookup[invalid]"
+      ]
+    },
+    {
+      "name": "verified_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "29e2e06448378a2881ca74e8137ddc5b1963ba676affa6d9a0a39762245c5dad",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "assert ('noapay', 's...r_id\": 9999}') == ('noapay', 's...r_id\": 9999}')\n  \n  At index 2 diff: 0 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[completed-ok-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "result_branch",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "53f15d168a53106bb364b18d1a7c8792e17c96abb730f983ed9f5408a7845fac",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == {'status': 'not_paid_yet'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'not_paid_yet'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[None-not_paid_yet-new-None-dict]"
+      ]
+    },
+    {
+      "name": "refresh",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ed71fbd76d2058b72edb4eed5f94a2c678d428f9e03e5c3af2a9d2c19800d1e4",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_noapay_...', 'complete'] == ['get_noapay_...', 'complete']\n  \n  At index 4 diff: 'complete' != 'get_noapay_invoice_by_token'\n  Right contains one more item: 'complete'\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[completed-ok-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_complete",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "981040375607d5e71d8c75ed8efb73456ed8c092def7a7eecedb054b742214fa",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_noapay_...ice_by_token'] == ['get_noapay_...', 'complete']\n  \n  Right contains one more item: 'complete'\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[completed-ok-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "aeac4bb23969b5e788dfaaa8b06ceb8650a1615cb0db49ad97efc8e5f1ffcd82",
+        "noapay_payment.py": "2b2ae3df52f577a2a6ea8767e09dc03587c77cfa4d812805db2415d58f90e006"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Noapay webhook admission before remote/status/log\nassert (['get_noapay_...voice_status'] == ['get_noapay_...ice_by_token']\n  \n  Left contains 2 more items, first extra item: 'remote'\n  Use -v to get more diff)"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_composite_before_settlement[pending-order-dict]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "a9c3a9111433d95b0f8fdf5cbced7fcf92d12d57d5c23951e4a5302b340b1c98"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[completed-ok-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "remote_key",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "69c64634f75fbfb294853acfa5c14579ef43f0994b04ed4b41ac2802187f00c1"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('wrong-key',...etic-invoice') == ('synthetic-k...etic-invoice')\n  \n  At index 0 diff: 'wrong-key' != 'synthetic-key'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[None-not_paid_yet-new-None-dict]"
+      ]
+    },
+    {
+      "name": "remote_token",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "a7e2e822a69628af16dbe56fc1a24198d288008a83977a63da8e9262e096d61b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('synthetic-k...'wrong-token') == ('synthetic-k...etic-invoice')\n  \n  At index 1 diff: 'wrong-token' != 'synthetic-invoice'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[None-not_paid_yet-new-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "4a156448a0d2349c25b6f537dd32756c594d95e57388259d4fb389c174258566"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_noapay_...', 'complete'] == ['get_noapay_...', 'complete']\n  \n  At index 2 diff: 'log_webhook_event' != 'update_noapay_invoice_status'\n  Right contains one more item: 'complete'\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[completed-ok-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "terminal",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "be67046662cc4b7bd8f18e0516f9ff49cc0870528e4eab027e436549b5fe1677"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'not_paid_yet'} == {'status': 'rejected'}\n  \n  Differing items:\n  {'status': 'not_paid_yet'} != {'status': 'rejected'}\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[rejected-rejected-rejected-None-dict]"
+      ]
+    },
+    {
+      "name": "pending",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "f81ded0b4794207ec968efe67a55821adcefc1c43395ae811407898485c90367"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == {'status': 'not_paid_yet'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'not_paid_yet'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[None-not_paid_yet-new-None-dict]"
+      ]
+    },
+    {
+      "name": "fallback",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "a855a7d4484048f47ff869b1c7e08d2e6a70e5e8fb95eaa67382ba11e414d773"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'pending' == 'new'\n  \n  - new\n  + pending"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_signed_settlement[None-not_paid_yet-new-None-dict]"
+      ]
+    },
+    {
+      "name": "remote_swallow",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f5302eee4a7d7c10185252d968418e6049de65d0c2b81a037384f7bd66987ffd",
+        "noapay_payment.py": "c760a6873091129b5b96df14b033f73865d304e147901a5175ec7a38f629198c"
+      },
+      "failure_messages": [
+        "noapay_client.NoapayError: synthetic remote"
+      ],
+      "cases": 35,
+      "failed_ids": [
+        "tests.integration.test_composite_noapay_webhook_upstream::test_fault_retry_ordering[remote]"
+      ]
+    }
+  ]
+}
