@@ -32,7 +32,7 @@ def main():
         for name,*texts in variants_list:
             for p,s in zip(SOURCES,texts):(scratch/p).write_text(s)
             xml=scratch/'result.xml'
-            proc=subprocess.run([sys.executable,'-m','pytest',*(TESTS if name=='reference' else PACKET),'--network=deny','-q','--tb=line',*([] if name=='reference' else ['-x']),f'--junitxml={xml}'],cwd=scratch,env=env,capture_output=True,text=True,timeout=1800)
+            proc=subprocess.run([sys.executable,'-m','pytest',*(TESTS if name=='reference' else PACKET),'--network=deny','-q','--tb=line',f'--basetemp={scratch}/pytest-state',*([] if name=='reference' else ['-x']),f'--junitxml={xml}'],cwd=scratch,env=env,capture_output=True,text=True,timeout=1800)
             tree=ET.parse(xml);cases=list(tree.iter('testcase'));failed=[c for c in cases if c.find('failure') is not None]
             assert cases and not list(tree.iter('error')) and not list(tree.iter('skipped')),(name,proc.stdout,proc.stderr)
             if name == 'reference':assert proc.returncode==0 and not failed,(proc.stdout,proc.stderr)

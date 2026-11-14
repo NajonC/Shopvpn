@@ -1,0 +1,398 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "tests/integration/test_composite_custom_webhook_terminal.py": "6ef80d3ae1d1a96ddecee9ccb3b7b7b5bd510e55a1830786ce3e2801d24e4fb5",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_custom_webhook_upstream.py": "498977810e8f2611fa56f72cdc00247cc15fe5faaab81932fd8011c73899786c"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "bf010616f7adbfe7ec2945421cf3b634a0f383f7fa9e9bca5c91ad0a6203871d"
+      },
+      "failure_messages": [],
+      "cases": 99,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "121597725a0069bd561e050f7893fe8faef055c09ae4e9f3d09665d97b4649c4"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 completed custom webhook before log/status/wrapper\nassert (not ['log'])\n +  where ['log'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-swk50inb/miniapp/server.py'>, main=<data...f4710>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_completed_composite_before_log[paid-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0acce9a9092b9dfebd0ad9fd577a31238a09c3b88f44fd5adb2bf10988f3f170"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit completed webhook refusal\nassert (HTTPException(status_code=403, detail='unsupported') is not None and 403 == 403 and 'composite' in 'unsupported')\n +  where 403 = HTTPException(status_code=403, detail='unsupported').status_code\n +  and   'unsupported' = <built-in method lower of str object at 0x76583bc26bb0>()\n +    where <built-in method lower of str object at 0x76583bc26bb0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_completed_composite_before_log[paid-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4c96a2aa87cf9481b8856b52edef9defce305e417911b0a4b560a72a1fb8b206"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 completed custom webhook before log/status/wrapper\nassert (not ['log'])\n +  where ['log'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-swk50inb/miniapp/server.py'>, main=<data...ff710>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_completed_composite_before_log[paid-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "73591b5d25dd8d59787ddbaacbc512f768ccafe134d6e7eb56ba7bf13f85f1fa"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 completed custom webhook before log/status/wrapper\nassert (not ['log'])\n +  where ['log'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-swk50inb/miniapp/server.py'>, main=<data...49eb0>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_completed_composite_before_log[paid-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "23c7918cddd567d5b535d4eab24d7cb3a36d1fb91551013d7f2608beb99e399d"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-completed-legacy-dict]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6cb49a0781e06fb5836c56530c030b10efbb47b07e2fecb000b8951284625ae6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == ['log']\n  \n  Right contains one more item: 'log'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "log_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "044ba922a4c96a4fe7221a9b4c120e739f9a34a4e93d4918610e56e46c99ed6d"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 'wrong' == 'True'\n +  where 1 = len([{'id': 1, 'gateway': 'custom:synthetic', 'txn_id': 'synthetic-txn', 'verified': 1, ...}])\n  \n  - True\n  + wrong)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "log_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e8cb9df5045687c62675bc0fe446d573a63d694013da42c8a8aead9335fceeaf"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('custom:synthetic' == 'custom:synthetic'\n  \n    custom:synthetic and 'wrong' == 'synthetic-txn'\n  \n  - synthetic-txn\n  + wrong)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "log_verified",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "523051381d93128305bed8f3bc4cda094b876c404a44df2ae0001516b9336c2c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('custom:synthetic' == 'custom:synthetic'\n  \n    custom:synthetic and 'synthetic-txn' == 'synthetic-txn'\n  \n    synthetic-txn and 0 == 1)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_wrapper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1cc716b4684bad83e831675bafd39fad3a79a73d169b6ac9dc33319f169390db"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'expired' == 'completed'\n  \n  - completed\n  + expired"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-expired-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_failed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d6e8264d242de32feb78f48b8f576409c4d72d1ce8bb5970d02d253a0c71b295"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'completed' == 'failed'\n  \n  - failed\n  + completed"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[failed-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_unmapped",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "df82e2400cbd134b26d184920a5e7fc8f7fd1d80007459d4810d7501abd1d042"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'completed' == 'pending'\n  \n  - pending\n  + completed"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[unmapped-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "unmapped_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "af6c23c7e14ebd2d9dd58f8e9306ce1de943a098cc016bd6eed7287451360d8b"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'failed' == 'pending'\n  \n  - pending\n  + failed"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[unmapped-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "04767a859c8d1058a8c4456afc0bd7cecb26eba961d6db15fdd460a5170f03ab"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 completed custom webhook before log/status/wrapper\nassert (not ['log'])\n +  where ['log'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-swk50inb/miniapp/server.py'>, main=<data...09670>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_completed_composite_before_log[paid-order-dict]"
+      ]
+    },
+    {
+      "name": "completed_earlyreturn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "97af2a2e5e56c396e1cacc42b0b444b66c64f8544df964fd0d3e4c4787d708d9"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == ['log']\n  \n  Right contains one more item: 'log'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "expired_earlyreturn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d04ae32cc0b85746b7c0cd9deb5d8ebd75227dd6d9e429209dd08a84dce9116e"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'expired' == 'completed'\n  \n  - completed\n  + expired"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-expired-None-dict]"
+      ]
+    },
+    {
+      "name": "rejected_earlyreturn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3e18377afbcc9017f7bde798621cab401c804ea16eb057cbf487463112af41d4"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'rejected' == 'completed'\n  \n  - completed\n  + rejected"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-rejected-None-dict]"
+      ]
+    },
+    {
+      "name": "failed_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8fdc436f9ab322ede40fbf3eab1d8c271698d935161431dd6d2fc7d118a10204"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'pending' == 'failed'\n  \n  - failed\n  + pending"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[failed-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrapper_repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "11563ba158ff816916a796676436d73cc13ded02626887f5c4f7f1ad59ea99b8"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log', 'status', 'helper'] == ['log']\n  \n  Left contains 2 more items, first extra item: 'status'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b8bddcb1f032518eeb9788c2ee04a5e1321f1ff458e4cce19e90f688d98d8648"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'expired' == 'completed'\n  \n  - completed\n  + expired"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-expired-None-dict]"
+      ]
+    },
+    {
+      "name": "helper_before_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a0fe69460fff727681f1f5d2c25221336c6621063a371db0a2701be2c1577c15"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'expired' == 'completed'\n  \n  - completed\n  + expired"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-expired-None-dict]"
+      ]
+    },
+    {
+      "name": "helper_before_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9bf84bf83f6bd4fcdc51569993ca61d0a5839cf44c5e561a5a8473c5b2b34919"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['status', 'helper', 'log'] == ['log', 'status', 'helper']\n  \n  At index 0 diff: 'status' != 'log'\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_webhook_lifecycle[paid-expired-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "58afd2ea6849f3ed73f134a2bd81c3275029ab779ee74fffadcd441b87c73c30"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_paid_fault_retry[log-expired-dict]"
+      ]
+    },
+    {
+      "name": "swallow_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "43f5f6579c87f629d784b6b33b426cc0acaf3ed1df1d94c43aba9031dae26fbe"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 53,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_paid_fault_retry[status-expired-dict]"
+      ]
+    },
+    {
+      "name": "swallow_generic_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d27dbb5aef0bafe2328812360243ef8cd4cdbaf696cdb918db56a134f9d807c6"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 57,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_terminal_paid_fault_retry[helper-expired-dict]"
+      ]
+    },
+    {
+      "name": "swallow_failed_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63089520d6297528de6b46f7257ef1d4b0c8c6b375d1d4aa2ad4d48048c9720a"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 65,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_completed_negative_fault_retry[status-failed-dict]"
+      ]
+    },
+    {
+      "name": "swallow_unmapped_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "17b3cffc41fe9d9dfdcfd1a7976728849e3dd31b081a7e6692bcd3a628cf15da"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 67,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal::test_completed_negative_fault_retry[status-unmapped-dict]"
+      ]
+    }
+  ]
+}
