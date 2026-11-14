@@ -1,0 +1,414 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_plisio_auto.py": "9ee9918ef21432d70b702002fdf3efc78b988e1477cc8aa5ae1107850c931e91",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_plisio_direct.py": "22bd7d8c1918a63c030fbeab859f0bb702c04fb6f48bdc95923d6dbeea1f4d02",
+    "tests/integration/test_composite_miniapp_plisio_custom_renewal.py": "979a260e8a8d2a5ad8a02388ed02b635bbf80474a32414d1493a5faec9445a80",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_plisio_inline_stock.py": "4f7c23d302395d66f9cbf69ba08e20d5d4957032ff143eb9a234713fc4c7b951",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_plisio_pool_renewal.py": "06d2d0e3f65865dde5e2acef22b60b2e09777db6042f51eef3801d19fbe99951"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 121,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4905896eaab0ea13013ebced43d3f98bbfc388cf388d584e6cca4eb3517ba938",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio AUTO admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...ct_product', 'product_id': None}), ('approve_order_auto', (1,), {})], model='volume_credit', error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_composite_auto_before_log_credit_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d1efcc31a3d28b380b78e9af7aad3f90d6680ef722b5a7d8a6fa4ad90b038def",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit AUTO refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...}, calls=[], args=[], model='volume_credit', error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...}, calls=[], args=[], model='volume_credit', error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x7227923450b0>()\n +    where <built-in method lower of str object at 0x7227923450b0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...}, calls=[], args=[], model='volume_credit', error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_composite_auto_before_log_credit_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3bf221e49820b56e4f2c1639aed0643949072c01b0f9850fb9ae2e3697f5baa7",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio AUTO admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...ct_product', 'product_id': None}), ('approve_order_auto', (1,), {})], model='volume_credit', error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_composite_auto_before_log_credit_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "04ec1f1c4ecaecacbdf09319825e5cdbba68bde115b12dd227849bb49c90c3a6",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio AUTO admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...ct_product', 'product_id': None}), ('approve_order_auto', (1,), {})], model='volume_credit', error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_composite_auto_before_log_credit_remote[False-product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "559b62d7ed88aa23fe0421697a1ead740c60b9c78d2bca327997466b201915b1",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...], args=[], model='volume_credit', error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 12,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-legacy-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "820a399af30a3e7fd2d60a309e01ef4d3130f85387dbf1131fa59e2a7636e8b6",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_completed'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_completed'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "late",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c8be5b1d89588e89214d3023105a444f591c3553bffb63705722731e677da08e",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio AUTO admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...], args=[], model='volume_credit', error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_composite_auto_before_log_credit_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4b192c8ad988b789cc9125199e5e590ed822e962c9e2f2c66633a9cd55e38868",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'mirror', ...] == ['log_webhook..._credit', ...]\n  \n  At index 2 diff: 'factory' != 'claim_order'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "227ff6d3a6cc52bfd7f808f9167e52c119f98ff2eeb720c8223020fdb0a0ab03",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._credit', ...] == ['log_webhook...'create', ...]\n  \n  At index 5 diff: 'consume_reseller_credit' != 'create'\n  Right contains 2 more items, first extra item: 'approve_order_auto'\n  Use -v to get more diff"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[2-17-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "989ea8bc4edbdd80e8dcc70d2e6f0303cc00c22bc49e1b0b10cc4ca98904e0b6",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._credit', ...] == ['log_webhook..._credit', ...]\n  \n  At index 8 diff: 'reward_referrer_if_first_purchase' != 'approve_order_auto'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "fb1565930df5f9b61a62ec8a47f1d8835cf56e6d84f5c604ca74156269c428ff",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._credit', ...] == ['log_webhook..._credit', ...]\n  \n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "reward_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8b0eeaacc9a45b109770e017c10d99483b4135ad33708f33814bc0479aa05d0e",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (777 == 777 and 0 == 23400)\n +  where 777 = get_wallet_credit(5101)\n +    where get_wallet_credit = <database.Database object at 0x76f40480b500>.get_wallet_credit\n +      where <database.Database object at 0x76f40480b500> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...ct_product', 'product_id': None}), ('approve_order_auto', (1,), {})], model='volume_credit', error=None, background=[]).db\n +  and   0 = get_wallet_credit(5102)\n +    where get_wallet_credit = <database.Database object at 0x76f40480b500>.get_wallet_credit\n +      where <database.Database object at 0x76f40480b500> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...ct_product', 'product_id': None}), ('approve_order_auto', (1,), {})], model='volume_credit', error=None, background=[]).db"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "74c16f01793c42e953171d406cb4429733e54d04d20c2c4de8a79b65550b432c",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...Mini Stock'})] == [('https://ap...Mini Stock'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u06a9\u0631\u06cc\u067e\u062a\u0648 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u06a9\u0631\u06cc\u067e\u062a\u0648 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "delivery_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8e62a52449b2324f3bdfb29d597e14c6e682d2602b588cdfbe7631b2a0841e5e",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and False)\n +  where 1 = len([('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x018\\x00\\x00\\x018\\x0...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')])\n +    where [('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x018\\x00\\x00\\x018\\x0...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-4gqex5rz/miniapp/server.py'>, main=<data...ct_product', 'product_id': None}), ('approve_order_auto', (1,), {})], model='volume_credit', error=None, background=[]).photos\n +  and   False = all(<generator object test_auto_credit_mirror_effects_delivery_repeat.<locals>.<genexpr> at 0x72d377921440>)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "delivery_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f24ed511194664edb32a7a0f4468edf97f28eae380aa2d7f7b6938b1c0fcdc2a",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646' == '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...180,000 \u062a\u0648\u0645\u0627\u0646'\n  \n  - \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 180,000 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^^^^^^^\n  + \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "20c67b7807ef983cbf4c4b74fdfdce8d9c85170e87ada6b1b8c898d45aab929c",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'list_admins'] == ['log_webhook...'list_admins']\n  \n  At index 3 diff: 'list_admins' != 'release_order_claim'\n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_fault_credit_persistence_fresh_retry[disabled-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "adbcb39c5e823e0160613d5f6bc761257941ef1f3a8156b4ea1c17e04ff39a20",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._order_claim'] == ['log_webhook...'list_admins']\n  \n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_fault_credit_persistence_fresh_retry[disabled-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "typed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2c27d59f174894c24ec51441760794497ac39058128d3a0950a9cc66a232cca7",
+        "reseller_auto_provision.py": "5eddd2e0098f879631fa2863f8c2f38b9068f63c34345e58719dcf5052972c73",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_fault_credit_persistence_fresh_retry[disabled-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "reseller",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "reseller_auto_provision.py": "3c76bdd6cbe825e2e45f1d0d91ea3c9e20732381f8f95a2f249e44e57972254a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'create', ...] == ['log_webhook...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 7 more items, first extra item: 'create'\n  Use -v to get more diff"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_fault_credit_persistence_fresh_retry[disabled-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "reseller_auto_provision.py": "b612e53bc3a2ed70c0d52c3a7659972182ba125ac1a3a403bfcca99dfd5b6f9b",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'r1', 1, 0)] == [('create', 'r1', 10, 0)]\n  \n  At index 0 diff: ('create', 'r1', 1, 0) != ('create', 'r1', 10, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "duration",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "reseller_auto_provision.py": "72c9232cd52691cfa5d2a49f9a395ec99ea66cae1f61d335544add4e3abb9630",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'r1', 10, 30)] == [('create', 'r1', 10, 0)]\n  \n  At index 0 diff: ('create', 'r1', 10, 30) != ('create', 'r1', 10, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[0-0-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "total",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "reseller_auto_provision.py": "a084e10cfa8730ecc95915f4f4ab7bd58442430eab788c8557137796cc539b03",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('consume_res... Stock\u00bb \u00d7 2'}) == ('consume_res... Stock\u00bb \u00d7 2'})\n  \n  At index 1 diff: (9001, 10) != (9001, 20)\n  Use -v to get more diff"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_credit_mirror_effects_delivery_repeat[2-17-None-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "shortage_gb",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "reseller_auto_provision.py": "478a0d25dd6fb2d0b938ef446b08f9776a871de8108776f90c2028112bde6518",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'create', ...] == ['log_webhook...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 6 more items, first extra item: 'create'\n  Use -v to get more diff"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_fault_credit_persistence_fresh_retry[shortage-dict-volume_credit]"
+      ]
+    },
+    {
+      "name": "shortage_fixed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "reseller_auto_provision.py": "f48212f45799d69acb4bcb4d056b7d9bc981be1f07f9b876fb77211739570740",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'create', ...] == ['log_webhook...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 6 more items, first extra item: 'create'\n  Use -v to get more diff"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_auto::test_auto_fault_credit_persistence_fresh_retry[shortage-dict-fixed_product]"
+      ]
+    }
+  ]
+}
