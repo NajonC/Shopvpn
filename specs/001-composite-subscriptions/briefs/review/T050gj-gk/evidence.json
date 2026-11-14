@@ -1,0 +1,524 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "tests/integration/test_composite_custom_webhook_terminal_amount.py": "17983f95ac29fb46fab66ed3130718c47bd40fbdf87d4b63dbcbcf1eeeb948d8",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_custom_webhook_upstream.py": "498977810e8f2611fa56f72cdc00247cc15fe5faaab81932fd8011c73899786c"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "bf010616f7adbfe7ec2945421cf3b634a0f383f7fa9e9bca5c91ad0a6203871d"
+      },
+      "failure_messages": [],
+      "cases": 201,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "121597725a0069bd561e050f7893fe8faef055c09ae4e9f3d09665d97b4649c4"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal amount webhook before log/status/wrapper\nassert (not ['log', 'status', 'helper'])\n +  where ['log', 'status', 'helper'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-5vi832pt/miniapp/server.py'>, main=<data...df170>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 45,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_admission[failed-paid-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0acce9a9092b9dfebd0ad9fd577a31238a09c3b88f44fd5adb2bf10988f3f170"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit terminal amount webhook refusal\nassert (HTTPException(status_code=403, detail='unsupported') is not None and 403 == 403 and 'composite' in 'unsupported')\n +  where 403 = HTTPException(status_code=403, detail='unsupported').status_code\n +  and   'unsupported' = <built-in method lower of str object at 0x7cc93ad12ef0>()\n +    where <built-in method lower of str object at 0x7cc93ad12ef0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail"
+      ],
+      "cases": 45,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_admission[failed-paid-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4c96a2aa87cf9481b8856b52edef9defce305e417911b0a4b560a72a1fb8b206"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal amount webhook before log/status/wrapper\nassert (not ['log', 'status', 'helper'])\n +  where ['log', 'status', 'helper'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-5vi832pt/miniapp/server.py'>, main=<data...2a270>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 45,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_admission[failed-paid-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "73591b5d25dd8d59787ddbaacbc512f768ccafe134d6e7eb56ba7bf13f85f1fa"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal amount webhook before log/status/wrapper\nassert (not ['log', 'status', 'helper'])\n +  where ['log', 'status', 'helper'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-5vi832pt/miniapp/server.py'>, main=<data...6d4f0>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_admission[failed-paid-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "23c7918cddd567d5b535d4eab24d7cb3a36d1fb91551013d7f2608beb99e399d"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-legacy-dict]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6cb49a0781e06fb5836c56530c030b10efbb47b07e2fecb000b8951284625ae6"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'completed' == 'completed'\n  \n    completed and ['status', 'helper'] == ['log', 'status', 'helper']\n  \n  At index 0 diff: 'status' != 'log'\n  Right contains one more item: 'helper'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "log_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "044ba922a4c96a4fe7221a9b4c120e739f9a34a4e93d4918610e56e46c99ed6d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['wrong'] == ['True']\n  \n  At index 0 diff: 'wrong' != 'True'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "log_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e8cb9df5045687c62675bc0fe446d573a63d694013da42c8a8aead9335fceeaf"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = all(<generator object test_webhook_failed_and_terminal_amount.<locals>.<genexpr> at 0x7314d7bf9a80>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "log_verified",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "523051381d93128305bed8f3bc4cda094b876c404a44df2ae0001516b9336c2c"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = all(<generator object test_webhook_failed_and_terminal_amount.<locals>.<genexpr> at 0x784f1bf11a80>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_wrapper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1cc716b4684bad83e831675bafd39fad3a79a73d169b6ac9dc33319f169390db"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'failed' == 'completed'\n  \n  - completed\n  + failed)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_failed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d6e8264d242de32feb78f48b8f576409c4d72d1ce8bb5970d02d253a0c71b295"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'completed' == 'failed'\n  \n  - failed\n  + completed)"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-failed-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_unmapped",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "df82e2400cbd134b26d184920a5e7fc8f7fd1d80007459d4810d7501abd1d042"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'completed' == 'pending'\n  \n  - pending\n  + completed)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-unmapped-None-dict]"
+      ]
+    },
+    {
+      "name": "unmapped_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "af6c23c7e14ebd2d9dd58f8e9306ce1de943a098cc016bd6eed7287451360d8b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'failed' == 'pending'\n  \n  - pending\n  + failed)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-unmapped-None-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "04767a859c8d1058a8c4456afc0bd7cecb26eba961d6db15fdd460a5170f03ab"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal amount webhook before log/status/wrapper\nassert (not ['log'])\n +  where ['log'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-5vi832pt/miniapp/server.py'>, main=<data...5ba70>, tenant_id='', bot_token='synthetic'), body={'txn': 'synthetic-txn', 'status': 'paid', 'amount': 891}, query={}).trace"
+      ],
+      "cases": 45,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_admission[failed-paid-order-dict]"
+      ]
+    },
+    {
+      "name": "completed_earlyreturn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "97af2a2e5e56c396e1cacc42b0b444b66c64f8544df964fd0d3e4c4787d708d9"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == ['log']\n  \n  Right contains one more item: 'log'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "expired_earlyreturn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d04ae32cc0b85746b7c0cd9deb5d8ebd75227dd6d9e429209dd08a84dce9116e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'expired' == 'failed'\n  \n  - failed\n  + expired)"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[expired-low-None-dict]"
+      ]
+    },
+    {
+      "name": "rejected_earlyreturn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3e18377afbcc9017f7bde798621cab401c804ea16eb057cbf487463112af41d4"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'rejected' == 'failed'\n  \n  - failed\n  + rejected)"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[rejected-low-None-dict]"
+      ]
+    },
+    {
+      "name": "failed_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8fdc436f9ab322ede40fbf3eab1d8c271698d935161431dd6d2fc7d118a10204"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'pending' == 'failed'\n  \n  - failed\n  + pending)"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-failed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrapper_repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "11563ba158ff816916a796676436d73cc13ded02626887f5c4f7f1ad59ea99b8"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['log', 'status', 'helper'] == ['log']\n  \n  Left contains 2 more items, first extra item: 'status'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b8bddcb1f032518eeb9788c2ee04a5e1321f1ff458e4cce19e90f688d98d8648"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'failed' == 'completed'\n  \n  - completed\n  + failed"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "helper_before_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a0fe69460fff727681f1f5d2c25221336c6621063a371db0a2701be2c1577c15"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'failed' == 'completed'\n  \n  - completed\n  + failed"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "helper_before_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9bf84bf83f6bd4fcdc51569993ca61d0a5839cf44c5e561a5a8473c5b2b34919"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'completed' == 'completed'\n  \n    completed and ['status', 'helper', 'log'] == ['log', 'status', 'helper']\n  \n  At index 0 diff: 'status' != 'log'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "58afd2ea6849f3ed73f134a2bd81c3275029ab779ee74fffadcd441b87c73c30"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 113,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_fault_retry[failed-paid-log-dict]"
+      ]
+    },
+    {
+      "name": "swallow_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "43f5f6579c87f629d784b6b33b426cc0acaf3ed1df1d94c43aba9031dae26fbe"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 115,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_fault_retry[failed-paid-status-dict]"
+      ]
+    },
+    {
+      "name": "swallow_generic_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d27dbb5aef0bafe2328812360243ef8cd4cdbaf696cdb918db56a134f9d807c6"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 117,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_fault_retry[failed-paid-helper-dict]"
+      ]
+    },
+    {
+      "name": "swallow_failed_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63089520d6297528de6b46f7257ef1d4b0c8c6b375d1d4aa2ad4d48048c9720a"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 121,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_fault_retry[failed-failed-status-dict]"
+      ]
+    },
+    {
+      "name": "swallow_unmapped_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "17b3cffc41fe9d9dfdcfd1a7976728849e3dd31b081a7e6692bcd3a628cf15da"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 125,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_fault_retry[failed-unmapped-status-dict]"
+      ]
+    },
+    {
+      "name": "amount_bypass",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4d748f11d18e0403111f30d64c4742a519d1266d145f01b420615f88d7223654"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'completed' == 'failed'\n  \n  - failed\n  + completed)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[completed-low-None-dict]"
+      ]
+    },
+    {
+      "name": "strict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4a104aa71af3527ff7d20c43a607d40f3ce17960de376995d8070edeeb6ff4b0"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'failed' == 'completed'\n  \n  - completed\n  + failed)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    },
+    {
+      "name": "loose",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ff4625614cda7188bd18ab7f69a1c41915022dbfabc5ed24e8c7295f8141ef6a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'completed' == 'failed'\n  \n  - failed\n  + completed)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[completed-low-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cd1be6b43a266d338cdaa6be00e9f56a280596038601032a68143e8869951cf6"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'failed' == 'completed'\n  \n  - completed\n  + failed)"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[completed-missing-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_mismatch_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c251038935fe857a71d24c9b6735da481f423002fc16ded1c9034a3acd4fa6c8"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'failed' == 'failed'\n  \n    failed and ['log', 'status'] == ['log', 'log', 'status']\n  \n  At index 1 diff: 'status' != 'log'\n  Right contains one more item: 'status'\n  Use -v to get more diff)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[completed-low-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_mismatch_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f7dbf808b52f5eac9ddb6591a9b4974ce2ff54e4f88026a9fd0ff1bad86f4b27"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 129,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_fault_retry[completed-low-log2-dict]"
+      ]
+    },
+    {
+      "name": "mismatch_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "89e23bee020ea2c90415514076103988a1d9757c6aabf736e011fc6faf011cf5"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'pending' == 'failed'\n  \n  - failed\n  + pending)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[completed-low-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_mismatch_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "58af2ede655925bf0d58b06f551905f579dfdbf1d9fd5e19b25d08f3c6b9415f"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 131,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_terminal_amount_fault_retry[completed-low-status-dict]"
+      ]
+    },
+    {
+      "name": "failed_earlyreturn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cd1d21e713c04b3443160677fffa9336fda8162666fd8f40234965e067f7ea65"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and 'failed' == 'completed'\n  \n  - completed\n  + failed)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_webhook_terminal_amount::test_webhook_failed_and_terminal_amount[failed-paid-None-dict]"
+      ]
+    }
+  ]
+}
