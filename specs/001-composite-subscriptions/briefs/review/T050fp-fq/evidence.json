@@ -1,0 +1,600 @@
+{
+  "hashes": {
+    "blupal_payment.py": "193a324a443dc38ed19622a4bf02bc049eaf51ab965b2ffcb9caeb100c7a6332",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+    "tests/integration/test_composite_blupal_stock_alerts.py": "affe2279e004ce9d4879a9c43e48f2509245ceb9f215eca4363e9f047bb2581c",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_gateway_stock_guards.py": "ac13e25ef64931523941bf9b5e614b66e90a54f6dfa0a7599f017f4ba9ba9597"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [],
+      "cases": 84,
+      "failed_ids": []
+    },
+    {
+      "name": "guard_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "05652ea1b721ca5f5a8fbaa5bb62dfd3f95d4adf787a7f3b68e0c490d4a5e1a3",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 composite STOCK admission\nassert 'composite' in '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n +  where '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.' = <built-in method lower of str object at 0x765d5e50b3f0>()\n +    where <built-in method lower of str object at 0x765d5e50b3f0> = '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'.lower"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_composite_alert_refused[0-order-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "guard_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "0b81d839864eb5e181480db9bace4217ec14003794b5b05743c1a6add6f56f71",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 composite STOCK admission\nassert 'composite' in '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n +  where '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.' = <built-in method lower of str object at 0x7ae4b79ef3f0>()\n +    where <built-in method lower of str object at 0x7ae4b79ef3f0> = '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'.lower"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_composite_alert_refused[0-product-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "36475436c663107de12e24ab71957563d630b8ffac3815fe303e501f59c4d344",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 composite STOCK admission\nassert 'composite' in 'unavailable'\n +  where 'unavailable' = <built-in method lower of str object at 0x75d7f02f9eb0>()\n +    where <built-in method lower of str object at 0x75d7f02f9eb0> = 'Unavailable'.lower"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_composite_alert_refused[0-order-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "early_claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bb4d671a9110c002f233e10ed036d97b657e5bb740093da375e5690695821d61",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...min\\');', ...] == ['BEGIN TRANS...min\\');', ...]\n  \n  At index 36 diff: 'INSERT INTO \"orders\" VALUES(1,5101,1,\\'processing\\',NULL,\\'photo\\',NULL,NULL,NULL,1000,100,NULL,0,900,\\'2026-11-14 10:10:15\\',\\'2026-11-14T10:10:15.933725\\',2,NULL,0,NULL,NULL,NULL,0,0,0,NULL,NULL,NULL,0,0,NULL,NULL);' != 'INSERT INTO \"orders\" VALUES(1,5101,1,\\'pending\\',NULL,\\'photo\\',NULL,NULL,NULL,1000,100,NULL,0,900,\\'2026-11-14 10:10:15\\',NULL,2,NULL,0,NULL,NULL,NULL,0,0,0,NULL,NULL,NULL,0,0,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_composite_alert_refused[0-order-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "9092390cc824b28335811e2ab145c356fb38fbac3948e6dfc0cbf9ca3666b7b8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'Unsupported ...k fulfillment' == '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc...\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n  \n  - \u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.\n  + Unsupported composite legacy stock fulfillment"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "a17e53b430fb334c7022a25c6e018bd86b76a40cc81fe181e4a0bb4f49e58e40",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('\\u2705 \\u062...\\u0633\\u062a.' == '\\u2705 \\u062...\\u0633\\u062a.'\n  \n  Skipping 34 identical leading characters in diff, use -v to show\n    \u062f\u0647 \u0634\u062f\u0647 \u0627\u0633\u062a. and ['BEGIN TRANS...min\\');', ...] == ['BEGIN TRANS...min\\');', ...]\n  \n  Use -v to get more diff and not [] and not [('claim_order', (1,), {})])\n +  where [] = namespace(db=<database.Database object at 0x75b9c6d612b0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x75b9c6...s.setup.<locals>.Bot object at 0x75b9c6d61070>, notify=<function setup.<locals>.notify at 0x75b9c4c59080>, messages=[]).messages\n +  and   [('claim_order', (1,), {})] = namespace(db=<database.Database object at 0x75b9c6d612b0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x75b9c6...s.setup.<locals>.Bot object at 0x75b9c6d61070>, notify=<function setup.<locals>.notify at 0x75b9c4c59080>, messages=[]).trace"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "2047c1e56451d905b2daa9911b0875574ea73afc1d71c57bd97d677a80699006",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert (None, None) == (5101, 1)\n  \n  At index 0 diff: None != 5101\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "9e2caa3f00f850f01a66f9bd618aee3e42cc99aef99f41cb44bbe90807604ba4",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert (9001, 1) == (5101, 1)\n  \n  At index 0 diff: 9001 != 5101\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "approval",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "6dd96d71c2603938b21bead0ed501718dd73ff9b29ae6626a6c2f27f23ad679b",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert None == 1"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "6ea4dc7327c987bc42a89a5fc5c4be9727900bfdd2f72e1c026bcee858012813",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (117 == 130)\n +  where 117 = get_wallet_credit(6201)\n +    where get_wallet_credit = <database.Database object at 0x791fc59bd160>.get_wallet_credit\n +      where <database.Database object at 0x791fc59bd160> = namespace(db=<database.Database object at 0x791fc59bd160>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x791fc5..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 117 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]).db"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "price",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "f8503eccf9308215ab170438a9eaf7731c3f18435b0463fe1c5a909e26f9ecf2",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('delivery',..., 'approved')] == [('delivery',..., 'approved')]\n  \n  At index 0 diff: ('delivery', 5101, 'Stock', ['https://subscription.example.invalid/stock-0', 'https://subscription.example.invalid/stock-1'], {'final_price': 0, 'order_id': 1, 'db': <database.Database object at 0x70b3e3a271d0>}, 'approved') != ('delivery', 5101, 'Stock', ['https://subscription.example.invalid/stock-0', 'https://subscription.example.invalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x70b3e3a271d0>}, 'approved')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "boundary",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "54d62f7d4f3ab56a228d8123d2755ad11604484eec7edf63f0f1103ad316036b",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[1-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "dedup",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "7672fde74ac3af2c4baa57a7f72493dea391f87cf80f720d9624cf8bf6b50cc9",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (3 == (0 + 1))\n +  where 3 = len([(81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 ...), (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')])\n +    where [(81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 ...), (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] = namespace(db=<database.Database object at 0x7ea133b63a40>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7ea133..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]).messages\n +  and   0 = len([])"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[1-1-1-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "save_latch",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "ea0b5ca1ddaaf36b7066c569e87c87f24cea1b4bbc8d8520d8fbbd3022bbd6ba",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (0 == 1)\n +  where 0 = latch(namespace(db=<database.Database object at 0x769ae823d940>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x769ae8..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "reset",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "c80edd3567903108a6dce6e736dfa70d722b2985797f39f6bb40495a4345bd66",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 0)\n +  where 1 = latch(namespace(db=<database.Database object at 0x7bac1ea46e70>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7bac1e...=[(6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[2-1-1-0-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "reset_boundary",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "afde36a9c78928e37a9478b6c273695562ad5d4217d81bfe66ba6d7099b1454e",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (0 == 1)\n +  where 0 = latch(namespace(db=<database.Database object at 0x78382e39db80>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x78382e...=[(6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[1-1-1-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "wrong_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "0dded3a833bdbc094a269ec2bd5b8a451df8f53ba53e5589bbb8cc8d129973ce",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (0 == 1)\n +  where 0 = latch(namespace(db=<database.Database object at 0x765ce375fd70>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x765ce3..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "count",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "53154b217ba09feb2ae33061014c29aef70d1558896513a676d30987932b4c9d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[1-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "fallback",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "54515bd33a8a102e0079d972535602e3a770dcef10f40b9812761c2e75def41d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[3--0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "threshold",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "e3b726df2ac3711b39cec0ca6f680f5500c2662c71e895412aedef86f79e1b00"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[3--0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "no_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "6bc97431d51a6f708957cf9b9eb348514df3a731fcb5fa028d09a0fa4c77d5e6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "name",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "59c82a9131c8d59eb77d1f647c966fc62b3585db270b1b3f4f41ae2c27114ac4"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abwrong\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "text",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "67435459b4d800273754e4a9f54e8fd2e6285ce01fe6f064ecd746a438fb3377"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 999).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "a7e0914db648192b325a943310c0bd79c91ce5cb02dae83fa65efd3df9703f2b"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(82000, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (82000, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "omit_send",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "f24673e7add049762cbbedd190bce967035f7b9d0bebc9b3f2896586c001114d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "isolation",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "195a70ee72f04abfe38055aa0224be49a9c79e41b399d0dc206377b97374a588"
+      },
+      "failure_messages": [
+        "AssertionError: alert isolation violated"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_alert_fault_isolation[send_first-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "return_after_failure",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "29eef73f5766e4aea1d2d9f38dae40ffb9bd454519474baf00a0876fd022659e"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_alert_fault_isolation[send_first-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "preflight_swallow",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "faa75fb8ea9fce3a43c3e007ca426d520aba6ae8b406fb703636e178e982ca48"
+      },
+      "failure_messages": [
+        "AssertionError: alert isolation violated"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_alert_fault_isolation[count-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "omit_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "3049abdf9e24335ee1b497bde97c44ae5459c64b48da45860954a5c5b8c45ad4",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "fifo",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "b0dd322c636278513160a79c88b3c5e58903a19ca80324fe174c24564f338014",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert 2 == 1"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "duration",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "1d6420586088702feadcd34129d074e073e1b5caf2f73c7e9165a14f7e5b59ea",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert 1 == 17\n +  where 1 = (datetime.datetime(2026, 11, 15, 10, 11, 49, 522718) - datetime.datetime(2026, 11, 14, 10, 11, 49, 522718)).days\n +    where datetime.datetime(2026, 11, 15, 10, 11, 49, 522718) = <built-in method fromisoformat of type object at 0xa50d20>('2026-11-15T10:11:49.522718')\n +      where <built-in method fromisoformat of type object at 0xa50d20> = <class 'datetime.datetime'>.fromisoformat\n +    and   datetime.datetime(2026, 11, 14, 10, 11, 49, 522718) = <built-in method fromisoformat of type object at 0xa50d20>('2026-11-14T10:11:49.522718')\n +      where <built-in method fromisoformat of type object at 0xa50d20> = <class 'datetime.datetime'>.fromisoformat"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "linkage",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "bd486764aef73ffe3ff3d0a7b828cd5172cc2305cbd62c84f5659d59d7b61ac5",
+        "database.py": "c6255bc36de5531952cdb31d4deda34f9e620514c94b898db9b64e6ba322c1a2",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert (5101, None) == (5101, 1)\n  \n  At index 1 diff: None != 1\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "omit_reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "5db91e7095c0ab93fe639213e64c274bfe1ae948d4bd769ea59879414eac5bf1",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert 0 == 1"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "wrong_alert_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "1baa73f6a7769d6b49903d03862e494bcee755fe385d3fe2fb290be00389965f",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00ab\u0646\u0627\u0645\u0634\u062e\u0635\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "omit_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "e2c115fab9a44994d46bcb680428254be4105cb2ae3b2e7907991a0726a899f9",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == [('delivery',..., 'approved')]\n  \n  Right contains one more item: ('delivery', 5101, 'Stock', ['https://subscription.example.invalid/stock-0', 'https://subscription.example.invalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a056af7a7e0>}, 'approved')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    },
+    {
+      "name": "alert_after_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "blupal_payment.py": "ea6936041b972e2ae249afc58f4ad882542c0f6d2512867bd3d23a44baf9da24",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['check_low_s...ase', 'admin'] == ['delivery', ...ase', 'admin']\n  \n  At index 0 diff: 'check_low_stock_alert_state' != 'delivery'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_blupal_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-blupal_payment]"
+      ]
+    }
+  ]
+}
