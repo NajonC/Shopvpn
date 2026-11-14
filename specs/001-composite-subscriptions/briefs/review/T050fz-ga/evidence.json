@@ -1,0 +1,381 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43",
+    "tests/integration/test_composite_sms_webhook_upstream.py": "5d9343b87711dd2441f8369b37db72e5cce84e225da0927aec6ab16ec94cbcb2",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "0cf8391e50cdfc9548fc1cc99f9e638add2f355294743e20ff8f4761b6fa403f",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [],
+      "cases": 59,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ce3740f1b42d6b3b57506192d1f5ffe92ea32e92f8a9041406a9ee8c2deb0562",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 SMS refusal before match/status/log\nassert (not ['expire', 'complete', 'log', 'helper'])\n +  where ['expire', 'complete', 'log', 'helper'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-xu87_38w/miniapp/server.py'>, main=<data...ody={'matched_amount': '\u06f1\u06f0\u066c\u06f2\u06f3\u06f0', 'sender': 'synthetic-bank', 'body': 'synthetic SMS', 'device_id': 'synthetic-device'}).trace"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_composite_before_matching[order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cbbcff98e69ebf550c3bbc64b624379e660d7c037f044b58a595999b2e869b4a",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit SMS refusal\nassert (HTTPException(status_code=403, detail='unsupported') is not None and 403 == 403 and 'composite' in 'unsupported')\n +  where 403 = HTTPException(status_code=403, detail='unsupported').status_code\n +  and   'unsupported' = <built-in method lower of str object at 0x718cddda31f0>()\n +    where <built-in method lower of str object at 0x718cddda31f0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_composite_before_matching[order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "aa212a0a9f0e7b98d7537ac0053d140a5779a637441e3e89d60c006c73eab3a7",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 SMS refusal before match/status/log\nassert (not ['expire', 'complete', 'log', 'helper'])\n +  where ['expire', 'complete', 'log', 'helper'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-xu87_38w/miniapp/server.py'>, main=<data...ody={'matched_amount': '\u06f1\u06f0\u066c\u06f2\u06f3\u06f0', 'sender': 'synthetic-bank', 'body': 'synthetic SMS', 'device_id': 'synthetic-device'}).trace"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_composite_before_matching[order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "232811aa21dc31491829adc422547fbc9fd464ad2f59526d8bc7db822a5cc00c",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 SMS refusal before match/status/log\nassert (not ['expire', 'complete', 'log', 'helper'])\n +  where ['expire', 'complete', 'log', 'helper'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-xu87_38w/miniapp/server.py'>, main=<data...ody={'matched_amount': '\u06f1\u06f0\u066c\u06f2\u06f3\u06f0', 'sender': 'synthetic-bank', 'body': 'synthetic SMS', 'device_id': 'synthetic-device'}).trace"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_composite_before_matching[product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d62e27c3ab70284a9bc67a78cd7cd1dbb2d72ff564a120bfa6fd08b91af9b34c",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-legacy-dict]"
+      ]
+    },
+    {
+      "name": "kind_scope",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d871209b24be4c1fa4196ca048a48569e634d4606c1bffc68220f24e02fd7b22",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_unrelated_composite_kind[wallet_topup]"
+      ]
+    },
+    {
+      "name": "skip_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0b741521402b7fbe9c0beb12eafa441b09d88ca5837600a1a7db4b77ba9e028a",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and ['expire', 'complete', 'log'] == ['expire', 'c...og', 'helper']\n  \n  Right contains one more item: 'helper'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "token_bypass",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "10df042604109d2d7a52b97de600fdc2b9825c4ea2670b3f24de3644465f2740",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE HTTPException"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_controls[bad_token]"
+      ]
+    },
+    {
+      "name": "unit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "942564ef992734e3268bb2113ed640a2655c625742e599e811ba48e7de978b9c",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ignored'} == {'status': 'ok'}\n  \n  Differing items:\n  {'status': 'ignored'} != {'status': 'ok'}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "metadata",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ff6c9aac9061b22226ab5e22dcf40e2abd50de5c15fa9fcc2eae524d8e26bc0d",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('completed',...hetic-device') == ('completed',...hetic-device')\n  \n  At index 1 diff: None != 'synthetic-bank'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "device",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6c19baf8a34183404a11cf9ec48f42157a72cce9199bcd981a5773177c7b1ee9",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('completed',...ic SMS', None) == ('completed',...hetic-device')\n  \n  At index 3 diff: None != 'synthetic-device'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_txn",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "46b19e5247dcab1782b9d2680f789d2f6f26964744eef88c7827fcd0f99ed792",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('card_to_card_sms' == 'card_to_card_sms'\n  \n    card_to_card_sms and 'wrong' == '1'\n  \n  - 1\n  + wrong)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_verified",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1f40d0223cca45041c02f4a8f3130dda8cea5083f52d8d30c5288d8fda4e544f",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('card_to_card_sms' == 'card_to_card_sms'\n  \n    card_to_card_sms and '1' == '1'\n  \n    1 and 'matched' == 'matched'\n  \n    matched and 0 == 1)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "537d07150f9ebaecc17e42be5c69be69808c29aeb802c2229ca6a8fa9cb5e294",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('card_to_card_sms' == 'card_to_card_sms'\n  \n    card_to_card_sms and '1' == '1'\n  \n    1 and 'no_match' == 'matched'\n  \n  - matched\n  + no_match)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6e69bfa0bffe09f2605ecf49da9b9e9866953f6898ebcf052bb27eaa0393eaa7",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 SMS refusal before match/status/log\nassert (not ['expire', 'complete', 'log', 'helper'])\n +  where ['expire', 'complete', 'log', 'helper'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-xu87_38w/miniapp/server.py'>, main=<data...ody={'matched_amount': '\u06f1\u06f0\u066c\u06f2\u06f3\u06f0', 'sender': 'synthetic-bank', 'body': 'synthetic SMS', 'device_id': 'synthetic-device'}).trace"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_composite_before_matching[order-dict]"
+      ]
+    },
+    {
+      "name": "swallow_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "eba4cdf67939e146ed47936f8fbaf8d826c3b1fc04cec2a233c75f298c4de1ce",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_fault_retry[helper-dict]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c849a4519b5e7e405a215f11f3991165e27576ada58b2d16ac3480de4e159edf",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and ['expire', 'c...te', 'helper'] == ['expire', 'c...og', 'helper']\n  \n  At index 2 diff: 'helper' != 'log'\n  Right contains one more item: 'helper'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "helper_before_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "edd04e1139dcc6dabfcc62d0f564ce00883566133d3742b99b3b685463a953ab",
+        "card_to_card_payment.py": "7070a8130eb1b679adf21ec0c4e1bdf86183efde033db940fef3bb06eb871f43"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and ['expire', 'c...elper', 'log'] == ['expire', 'c...og', 'helper']\n  \n  At index 2 diff: 'helper' != 'log'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_expiry",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0cf8391e50cdfc9548fc1cc99f9e638add2f355294743e20ff8f4761b6fa403f",
+        "card_to_card_payment.py": "a50559731c5e053b46a3aa9e89ee7e66ef98c5256dfc87e25b508dbe59fe099e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and ['complete', 'log', 'helper'] == ['expire', 'c...og', 'helper']\n  \n  At index 0 diff: 'complete' != 'expire'\n  Right contains one more item: 'helper'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0cf8391e50cdfc9548fc1cc99f9e638add2f355294743e20ff8f4761b6fa403f",
+        "card_to_card_payment.py": "0e18267d7efb841161c3b018fe9d2630c94cfe5d361510c87d44f1e9a6ad28c2"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ignored'} == {'status': 'ok'}\n  \n  Differing items:\n  {'status': 'ignored'} != {'status': 'ok'}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_complete",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0cf8391e50cdfc9548fc1cc99f9e638add2f355294743e20ff8f4761b6fa403f",
+        "card_to_card_payment.py": "0f40a1830e8c5d8e18e398b2985fbf60915214ba013ad905e51311edcab6e0de"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ok'}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and ['expire', 'log', 'helper'] == ['expire', 'c...og', 'helper']\n  \n  At index 1 diff: 'log' != 'complete'\n  Right contains one more item: 'helper'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_invoice",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0cf8391e50cdfc9548fc1cc99f9e638add2f355294743e20ff8f4761b6fa403f",
+        "card_to_card_payment.py": "f5825554a8334a3de956364a120733b5bdcbd22e50c4335fb82560a0d9db8d7b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('pending', None, None, None) == ('completed',...hetic-device')\n  \n  At index 0 diff: 'pending' != 'completed'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "stale_return",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0cf8391e50cdfc9548fc1cc99f9e638add2f355294743e20ff8f4761b6fa403f",
+        "card_to_card_payment.py": "a377f5a5fd0a9430f0de200af551640fd9e831f3c53ec7d0897a8eca1548f9b3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and (1, 5101, 1023, 'pending') == (1, 5101, 1023, 'completed')\n +  where 1 = len([{'id': 1, 'card_id': 1, 'kind': 'order', 'ref_id': 1, ...}])\n +    where [{'id': 1, 'card_id': 1, 'kind': 'order', 'ref_id': 1, ...}] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-xu87_38w/miniapp/server.py'>, main=<data...ody={'matched_amount': '\u06f1\u06f0\u066c\u06f2\u06f3\u06f0', 'sender': 'synthetic-bank', 'body': 'synthetic SMS', 'device_id': 'synthetic-device'}).calls\n  \n  At index 3 diff: 'pending' != 'completed'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_success_repeat[rial-\\u06f1\\u06f0\\u066c\\u06f2\\u06f3\\u06f0-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_complete",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0cf8391e50cdfc9548fc1cc99f9e638add2f355294743e20ff8f4761b6fa403f",
+        "card_to_card_payment.py": "c9516b4bed654fe37960297f4ea4e3679083da765de35e41ebaf56e47b86d994"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_sms_webhook_upstream::test_sms_fault_retry[complete-dict]"
+      ]
+    }
+  ]
+}
