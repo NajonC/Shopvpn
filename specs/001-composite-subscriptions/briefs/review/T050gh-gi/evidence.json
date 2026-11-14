@@ -1,0 +1,370 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "tests/integration/test_composite_custom_return_terminal.py": "ccac0eeef903fd933df1ee706589dac8b21e1d0888a3dacc08bc68a89a368122",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_custom_webhook_upstream.py": "498977810e8f2611fa56f72cdc00247cc15fe5faaab81932fd8011c73899786c"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "3b4652e62b0ff7b7e2e32074c579efe9b7287e7b0c319b565ac02a7fa13fe4ad"
+      },
+      "failure_messages": [],
+      "cases": 209,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e418ca5761b9a1905bcc7e125c62b2aba5a8b843a8547712d7d23069f7612c1f"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal return before compute/remote/status/wrapper\nassert (not ['compute', 'remote'])\n +  where ['compute', 'remote'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8t76_8i_/miniapp/server.py'>, main=<data...son', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})]).trace"
+      ],
+      "cases": 97,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_admission[paid-completed-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b99391e2752bb31bc60c1685bd263699e17084f43d7ae5217acbbc5016a19564"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit terminal return refusal\nassert (HTTPException(status_code=403, detail='unsupported') is not None and 403 == 403 and 'composite' in 'unsupported')\n +  where 403 = HTTPException(status_code=403, detail='unsupported').status_code\n +  and   'unsupported' = <built-in method lower of str object at 0x7a7411226c70>()\n +    where <built-in method lower of str object at 0x7a7411226c70> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail"
+      ],
+      "cases": 97,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_admission[paid-completed-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "784f1861ba0f3338dceb148e4bd7312f2bdfa03d52d6f464f1c2492caa6d7cfb"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal return before compute/remote/status/wrapper\nassert (not ['compute', 'remote'])\n +  where ['compute', 'remote'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8t76_8i_/miniapp/server.py'>, main=<data...son', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})]).trace"
+      ],
+      "cases": 97,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_admission[paid-completed-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a05f0ed3dc4fcf47155adba373d5154dd4cd5cfb84504181a9ef450915775054"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal return before compute/remote/status/wrapper\nassert (not ['compute', 'remote'])\n +  where ['compute', 'remote'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8t76_8i_/miniapp/server.py'>, main=<data...son', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})]).trace"
+      ],
+      "cases": 99,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_admission[paid-completed-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "61339a3a8f900547cc2d74cea0f60f518467ad99ad275a3a79773e0dcd6ab141"
+      },
+      "failure_messages": [
+        "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-completed-legacy-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6350a16767b66a4889ad40d12fab7fee18b5809cd07968c0a70d055061b8a606"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 terminal return before compute/remote/status/wrapper\nassert (not ['compute', 'remote'])\n +  where ['compute', 'remote'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-8t76_8i_/miniapp/server.py'>, main=<data...son', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})]).trace"
+      ],
+      "cases": 97,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_admission[paid-completed-order-dict]"
+      ]
+    },
+    {
+      "name": "amount_bypass",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f92dafb9ad4c1e885f8ce8fdfd8bbf3a3811bde025c7dba9189ec43e95b0a771"
+      },
+      "failure_messages": [
+        "assert (200 == 200 and ('\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f' in \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u2705</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\") == False)\n +  where 200 = <starlette.responses.HTMLResponse object at 0x78fe8c35e030>.status_code\n +  and   \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u2705</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\" = text(<starlette.responses.HTMLResponse object at 0x78fe8c35e030>)"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[low-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "ignore_success",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ae1b1bc7fdb9d470945d69143cf417765ee2aa5351cbf61b0ae3f831049f305a"
+      },
+      "failure_messages": [
+        "assert (200 == 200 and ('\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f' in \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u2705</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\") == False)\n +  where 200 = <starlette.responses.HTMLResponse object at 0x7fb612fad580>.status_code\n +  and   \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u2705</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\" = text(<starlette.responses.HTMLResponse object at 0x7fb612fad580>)"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[failed-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a328aaddd3ec8c9d139fcdef5cbc6c5078717d66279c357c0116b7121aede1c9"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'expired' == 'completed'\n  \n  - completed\n  + expired"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-expired-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_failed_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "94ea9b8cc9b98c1179f9cb94b885be5f89a866f86ecd51c8d56aaec8802774ad"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'pending' == 'failed'\n  \n  - failed\n  + pending"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[failed-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_amount_arg",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "32e46a60455d3381b72d23079530bcfb634ee5735a46bb3e3b567902174a0450"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('POST', 'ht...c-txn', ...})] == [('POST', 'ht...c-txn', ...})]\n  \n  At index 0 diff: ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '1', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'}) != ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1a7a0fcba3051137954fd806ad9ec2df06b1ab632d3d588cb5ad1bdeb2f5291c"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('POST', 'ht...c-txn', ...})] == [('POST', 'ht...c-txn', ...})]\n  \n  At index 0 diff: ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '18000', 'toman': '900', 'ref': 'wrong', 'txn': 'synthetic-txn', 'query': 'synthetic-code'}) != ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_order_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cf09d9bb746cae5a4f3fb206ea60b006be3211105ab0866542ff44ecefbc5a4c"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('POST', 'ht...wrong', ...})] == [('POST', 'ht...c-txn', ...})]\n  \n  At index 0 diff: ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'wrong', 'query': 'synthetic-code'}) != ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_tenant",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "dad3e5141e520171ae031f84181e157f6e7ca491a81f7c173442872a366567c6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('POST', 'ht...c-txn', ...})] == [('POST', 'ht...c-txn', ...})]\n  \n  At index 0 diff: ('POST', 'https://synthetic.invalid/wrong/verify', {}, 'json', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'}) != ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '18000', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_fallback",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b393025510a255f78af6650c64daed3d240b10b33a3b478245dfb79b11bb1f19"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('POST', 'ht...c-txn', ...})] == [('POST', 'ht...c-txn', ...})]\n  \n  At index 0 diff: ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '1', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'}) != ('POST', 'https://synthetic.invalid/main/verify', {}, 'json', {'amount': '900', 'toman': '900', 'ref': 'synthetic-ref', 'txn': 'synthetic-txn', 'query': 'synthetic-code'})\n  Use -v to get more diff"
+      ],
+      "cases": 65,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[fallback-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_engine",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3a40b9876ae3d53e913de209947c5d50f56361217995ad3c0602b8f893c1e870"
+      },
+      "failure_messages": [
+        "assert 'synthetic engine' in \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>wrong</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\"\n +  where \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>wrong</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\" = text(<starlette.responses.HTMLResponse object at 0x76b91aa3d880>)"
+      ],
+      "cases": 81,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[engine_error-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "strict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "771a2413ed7d50481af574c708844b4a58bf7cfea886d9d778a8e16bb971a9db"
+      },
+      "failure_messages": [
+        "assert (200 == 200 and ('\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f' in \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u0645\u0628\u0644\u063a \u067e\u0631\u062f\u0627\u062e\u062a\u06cc \u0628\u0627 \u0645\u0628\u0644\u063a \u0641\u0627\u06a9\u062a\u0648\u0631 \u0647...\u0633\u0627\u0628 \u0634\u0645\u0627 \u06a9\u0633\u0631 \u0634\u062f\u0647\u060c \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f)</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\") == True)\n +  where 200 = <starlette.responses.HTMLResponse object at 0x750fdd7cc770>.status_code\n +  and   \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u0645\u0628\u0644\u063a \u067e\u0631\u062f\u0627\u062e\u062a\u06cc \u0628\u0627 \u0645\u0628\u0644\u063a \u0641\u0627\u06a9\u062a\u0648\u0631 \u0647...\u0633\u0627\u0628 \u0634\u0645\u0627 \u06a9\u0633\u0631 \u0634\u062f\u0647\u060c \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f)</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\" = text(<starlette.responses.HTMLResponse object at 0x750fdd7cc770>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "loose",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "6aa64e19c2999f267baf58e7ae69e0f3769ffaceed5d2162b7ec1ff858f2f093"
+      },
+      "failure_messages": [
+        "assert (200 == 200 and ('\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f' in \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u2705</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\") == False)\n +  where 200 = <starlette.responses.HTMLResponse object at 0x78c37b7a4200>.status_code\n +  and   \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u2705</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\" = text(<starlette.responses.HTMLResponse object at 0x78c37b7a4200>)"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[low-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "254fbc56f0166d081dbdd83dfabb3908e5029c84f5a49a7b09a93469e594bb1a"
+      },
+      "failure_messages": [
+        "assert (200 == 200 and ('\u067e\u0631\u062f\u0627\u062e\u062a \u0634\u0645\u0627 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f' in \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u0645\u0628\u0644\u063a \u067e\u0631\u062f\u0627\u062e\u062a\u06cc \u0628\u0627 \u0645\u0628\u0644\u063a \u0641\u0627\u06a9\u062a\u0648\u0631 \u0647...\u0633\u0627\u0628 \u0634\u0645\u0627 \u06a9\u0633\u0631 \u0634\u062f\u0647\u060c \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f)</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\") == True)\n +  where 200 = <starlette.responses.HTMLResponse object at 0x70970e481a90>.status_code\n +  and   \"<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'><h2>\u0645\u0628\u0644\u063a \u067e\u0631\u062f\u0627\u062e\u062a\u06cc \u0628\u0627 \u0645\u0628\u0644\u063a \u0641\u0627\u06a9\u062a\u0648\u0631 \u0647...\u0633\u0627\u0628 \u0634\u0645\u0627 \u06a9\u0633\u0631 \u0634\u062f\u0647\u060c \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f)</h2><p>\u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0631\u0627 \u0645\u06cc\\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u0628\u0647 \u0628\u0627\u062a \u0628\u0631\u06af\u0631\u062f\u06cc\u062f.</p></body></html>\" = text(<starlette.responses.HTMLResponse object at 0x70970e481a90>)"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[missing-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "wrapper_repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "03ff31089fc2a723d97c913c0f9367ae0c38d0a0a80aa7a7c15428ac2e3947a6"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['compute', '...us', 'helper'] == ['compute', 'remote']\n  \n  Left contains 2 more items, first extra item: 'status'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "94f443f5ec60ca83b03a9db612bf6a1c8aeca61a0fac1c42611c169cd2cd8f18"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'expired' == 'completed'\n  \n  - completed\n  + expired"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_outcomes[paid-expired-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_compute",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "61c88b4bbf328450a9c5946995670213fc86a197510d73577b940206490c649c"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 145,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_fault_retry[completed-compute-paid-dict]"
+      ]
+    },
+    {
+      "name": "swallow_remote",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e8361f685f0ca9c429eb504473e8580629dd2992efdcaf4b374d32aaa559f1d1"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 147,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_fault_retry[completed-remote-paid-dict]"
+      ]
+    },
+    {
+      "name": "swallow_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0df51131a179c2bba1d6562b72afcfb3cd2e3a5a9ca7aa827e03f8453d13d883"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'expired' == 'completed'\n  \n  - completed\n  + expired"
+      ],
+      "cases": 161,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_fault_retry[expired-status-paid-dict]"
+      ]
+    },
+    {
+      "name": "swallow_helper",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "356f61a290a46eecf48697d798c46aa383f168426facf68cc134efa1e3e54f2c"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE RuntimeError"
+      ],
+      "cases": 163,
+      "failed_ids": [
+        "tests.integration.test_composite_custom_return_terminal::test_terminal_return_fault_retry[expired-helper-paid-dict]"
+      ]
+    }
+  ]
+}
