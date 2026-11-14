@@ -1,0 +1,432 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3",
+    "tests/integration/test_composite_miniapp_plisio_direct.py": "22bd7d8c1918a63c030fbeab859f0bb702c04fb6f48bdc95923d6dbeea1f4d02",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_plisio_custom_renewal.py": "979a260e8a8d2a5ad8a02388ed02b635bbf80474a32414d1493a5faec9445a80",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_plisio_inline_stock.py": "4f7c23d302395d66f9cbf69ba08e20d5d4957032ff143eb9a234713fc4c7b951",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_plisio_pool_renewal.py": "06d2d0e3f65865dde5e2acef22b60b2e09777db6042f51eef3801d19fbe99951"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [],
+      "cases": 85,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4905896eaab0ea13013ebced43d3f98bbfc388cf388d584e6cca4eb3517ba938",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio DIRECT admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...chosen_2'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d1efcc31a3d28b380b78e9af7aad3f90d6680ef722b5a7d8a6fa4ad90b038def",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit DIRECT refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...nts=[], sid=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...nts=[], sid=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x7bc4d7d43930>()\n +    where <built-in method lower of str object at 0x7bc4d7d43930> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...nts=[], sid=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3bf221e49820b56e4f2c1639aed0643949072c01b0f9850fb9ae2e3697f5baa7",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio DIRECT admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...chosen_2'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "04ec1f1c4ecaecacbdf09319825e5cdbba68bde115b12dd227849bb49c90c3a6",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio DIRECT admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'factory', 'create', 'create', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...chosen_2'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_composite_direct_before_log_and_provider[False-product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "559b62d7ed88aa23fe0421697a1ead740c60b9c78d2bca327997466b201915b1",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...d=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-legacy-dict]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "820a399af30a3e7fd2d60a309e01ef4d3130f85387dbf1131fa59e2a7636e8b6",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_completed'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_completed'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "late",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c8be5b1d89588e89214d3023105a444f591c3553bffb63705722731e677da08e",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio DIRECT admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...d=1, remote={}, calls=[], args=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_composite_direct_before_log_and_provider[False-order-dict]"
+      ]
+    },
+    {
+      "name": "claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4b192c8ad988b789cc9125199e5e590ed822e962c9e2f2c66633a9cd55e38868",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...er_auto', ...] == ['log_webhook..._config', ...]\n  \n  At index 2 diff: 'factory' != 'claim_order'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "227ff6d3a6cc52bfd7f808f9167e52c119f98ff2eeb720c8223020fdb0a0ab03",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._config', ...] == ['log_webhook...'create', ...]\n  \n  At index 5 diff: 'add_custom_config' != 'create'\n  Right contains 2 more items, first extra item: 'approve_order_auto'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[2-17-10-None-dict]"
+      ]
+    },
+    {
+      "name": "approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "989ea8bc4edbdd80e8dcc70d2e6f0303cc00c22bc49e1b0b10cc4ca98904e0b6",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._config', ...] == ['log_webhook..._config', ...]\n  \n  At index 6 diff: 'reward_referrer_if_first_purchase' != 'approve_order_auto'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "fb1565930df5f9b61a62ec8a47f1d8835cf56e6d84f5c604ca74156269c428ff",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._config', ...] == ['log_webhook..._config', ...]\n  \n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "reward_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8b0eeaacc9a45b109770e017c10d99483b4135ad33708f33814bc0479aa05d0e",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (777 == 777 and 0 == 23400)\n +  where 777 = get_wallet_credit(5101)\n +    where get_wallet_credit = <database.Database object at 0x77d9fb1fd4c0>.get_wallet_credit\n +      where <database.Database object at 0x77d9fb1fd4c0> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).db\n +  and   0 = get_wallet_credit(5102)\n +    where get_wallet_credit = <database.Database object at 0x77d9fb1fd4c0>.get_wallet_credit\n +      where <database.Database object at 0x77d9fb1fd4c0> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).db"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "74c16f01793c42e953171d406cb4429733e54d04d20c2c4de8a79b65550b432c",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...Mini Stock'})] == [('https://ap...Mini Stock'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u06a9\u0631\u06cc\u067e\u062a\u0648 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u06a9\u0631\u06cc\u067e\u062a\u0648 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Mini Stock'})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8e62a52449b2324f3bdfb29d597e14c6e682d2602b588cdfbe7631b2a0841e5e",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and False)\n +  where 1 = len([('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x018\\x00\\x00\\x018\\x0...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')])\n +    where [('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x018\\x00\\x00\\x018\\x0...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]).photos\n +  and   False = all(<generator object test_direct_effects_and_repeat.<locals>.<genexpr> at 0x7de5d7c94240>)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f24ed511194664edb32a7a0f4468edf97f28eae380aa2d7f7b6938b1c0fcdc2a",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646' == '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...180,000 \u062a\u0648\u0645\u0627\u0646'\n  \n  - \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 180,000 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^^^^^^^\n  + \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "20c67b7807ef983cbf4c4b74fdfdce8d9c85170e87ada6b1b8c898d45aab929c",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'list_admins'] == ['log_webhook...'list_admins']\n  \n  At index 3 diff: 'list_admins' != 'release_order_claim'\n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "adbcb39c5e823e0160613d5f6bc761257941ef1f3a8156b4ea1c17e04ff39a20",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._order_claim'] == ['log_webhook...'list_admins']\n  \n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "typed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2c27d59f174894c24ec51441760794497ac39058128d3a0950a9cc66a232cca7",
+        "direct_panel_provision.py": "50214cabd6217a7d59053fe9fe1775cf3229f01a243b63c8d4fc2087ec62cbf3"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "inactive",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "ac63d523a3a8ed842eee69886c92f34b5346107a9eb261289ffe93c086152c07"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'create', ...] == ['log_webhook...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 5 more items, first extra item: 'create'\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_fault_persistence_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "b9d15134b5367365e9eba5c189c5160cbbd5b7e7e7693e16fe30d866cb532273"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'chosen', 1, 0)] == [('create', 'chosen', 0, 0)]\n  \n  At index 0 diff: ('create', 'chosen', 1, 0) != ('create', 'chosen', 0, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "duration",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "f92d54b182498fe09335e2e226844bf22333ada1f80def915d56ea83842a0e96"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'chosen', 0, 30)] == [('create', 'chosen', 0, 0)]\n  \n  At index 0 diff: ('create', 'chosen', 0, 30) != ('create', 'chosen', 0, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "names",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "54a8f2d448ca7a7b7b85ad747f0298fde005fdec2cd02d9cded59edbb010f707"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('create', 'wrong', 0, 0)] == [('create', 'chosen', 0, 0)]\n  \n  At index 0 diff: ('create', 'wrong', 0, 0) != ('create', 'chosen', 0, 0)\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "rollback",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "fefa747f77ac14978989befa87929acf44b884ed456ce8bef4a550c23a568f33"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...'create', ...] == ['log_webhook...'create', ...]\n  \n  At index 6 diff: 'release_order_claim' != 'delete'\n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_fault_persistence_fresh_retry[second-dict]"
+      ]
+    },
+    {
+      "name": "persist",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "32c34469d38251619814256eee42c17b4b5cdcef71e916d50cb5f91a79d901a1"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...er_auto', ...] == ['log_webhook..._config', ...]\n  \n  At index 5 diff: 'approve_order_auto' != 'add_custom_config'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "ba53ce21bcdd624940909616e17ec94b604667aeff6e2931551d80c79de791ba"
+      },
+      "failure_messages": [
+        "AssertionError: assert 0 == 1\n +  where 0 = len([])\n +    where [] = rows(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-ujkpj32_/miniapp/server.py'>, main=<data...t/chosen'), {'order_id': 1, 'source': 'direct_product'}), ('approve_order_auto', (1,), {})], error=None, background=[]))"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "linkage",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "80df9aa5a4f7c337665b3b797f2c863184f33dbc2f4ee9a294b14b1fb76620d3"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'username': ...d': None, ...} == {'username': ...r_id': 1, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'order_id': None} != {'order_id': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_effects_and_repeat[0-0-0-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "direct_panel_provision.py": "450bcfe0fd994821e37331ad939847fb2370d475b916ba7015e97d3b6b536cf2"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_direct::test_direct_fault_persistence_fresh_retry[add_custom_config-dict]"
+      ]
+    }
+  ]
+}
