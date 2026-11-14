@@ -1,0 +1,384 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b",
+    "tests/integration/test_composite_miniapp_plisio_upstream.py": "453c8932c2cbee9193d4fae7a167a227d4ac5d48a55e9bdccc155fd41ace03fc",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_plisio_inline_stock.py": "4f7c23d302395d66f9cbf69ba08e20d5d4957032ff143eb9a234713fc4c7b951"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [],
+      "cases": 185,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4905896eaab0ea13013ebced43d3f98bbfc388cf388d584e6cca4eb3517ba938",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Plisio upstream status admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...'verify_hash': 'f8d65451a8a232a815ddcaf97222e441ada08bad'}, parser='json', reads=['lookup'], initial='new', error=None).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_composite_upstream_status_before_log[pending-new-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d1efcc31a3d28b380b78e9af7aad3f90d6680ef722b5a7d8a6fa4ad90b038def",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit upstream refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...ada08bad'}, parser='json', reads=['lookup'], initial='new', error=HTTPException(status_code=403, detail='unsupported')).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...ada08bad'}, parser='json', reads=['lookup'], initial='new', error=HTTPException(status_code=403, detail='unsupported')).error\n +  and   'unsupported' = <built-in method lower of str object at 0x792ac4232eb0>()\n +    where <built-in method lower of str object at 0x792ac4232eb0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...ada08bad'}, parser='json', reads=['lookup'], initial='new', error=HTTPException(status_code=403, detail='unsupported')).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_composite_upstream_status_before_log[pending-new-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3bf221e49820b56e4f2c1639aed0643949072c01b0f9850fb9ae2e3697f5baa7",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Plisio upstream status admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...sh': 'f8d65451a8a232a815ddcaf97222e441ada08bad'}, parser='json', reads=['lookup', 'lookup'], initial='new', error=None).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_composite_upstream_status_before_log[pending-new-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "04ec1f1c4ecaecacbdf09319825e5cdbba68bde115b12dd227849bb49c90c3a6",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Plisio upstream status admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...sh': 'f8d65451a8a232a815ddcaf97222e441ada08bad'}, parser='json', reads=['lookup', 'lookup'], initial='new', error=None).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_composite_upstream_status_before_log[pending-new-product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "559b62d7ed88aa23fe0421697a1ead740c60b9c78d2bca327997466b201915b1",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data..., parser='json', reads=['lookup'], initial='new', error=HTTPException(status_code=403, detail='composite_unsupported')))"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_legacy_upstream_status_currency_repeat[new-new-legacy-dict]"
+      ]
+    },
+    {
+      "name": "terminal",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "820a399af30a3e7fd2d60a309e01ef4d3130f85387dbf1131fa59e2a7636e8b6",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_completed'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_completed'}\n  Use -v to get more diff)"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_legacy_upstream_status_currency_repeat[new-completed-None-dict]"
+      ]
+    },
+    {
+      "name": "pending_normalization",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d3172e3e90af097fcb901e07ac082b5a30ca650693a06b881b0520f5a895a97c",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('new', 'USDT_TRX') == ('pending', 'USDT_TRX')\n  \n  At index 0 diff: 'new' != 'pending'\n  Use -v to get more diff"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_legacy_upstream_status_currency_repeat[new-new-None-dict]"
+      ]
+    },
+    {
+      "name": "unknown_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "598858e9e4172197acbfe1fec6054a37a13d6357e354024b1f29f89f9774b8c8",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('pending', 'USDT_TRX') == ('expired', 'USDT_TRX')\n  \n  At index 0 diff: 'pending' != 'expired'\n  Use -v to get more diff"
+      ],
+      "cases": 73,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_legacy_upstream_status_currency_repeat[expired-new-None-dict]"
+      ]
+    },
+    {
+      "name": "auth_bypass",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "13b398c35dfeac8d42ee9b50d906a56e7b4987ea2d2a6ba0d33f249e812a8e88",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} is None)"
+      ],
+      "cases": 121,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[bad_hash-dict]"
+      ]
+    },
+    {
+      "name": "wrong_key",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2c14439f68b302520a20df1b067351e88f9e4efae2f00ebe6f5d64f3103bee58",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Plisio upstream status admission\nassert (not ['log_webhook_event'])\n +  where ['log_webhook_event'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data... parser='json', reads=[], initial='new', error=HTTPException(status_code=401, detail='\u0627\u0645\u0636\u0627\u06cc \u06a9\u0627\u0644\\u200c\u0628\u06a9 \u0646\u0627\u0645\u0639\u062a\u0628\u0631 \u0627\u0633\u062a.')).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_composite_upstream_status_before_log[pending-new-order-dict]"
+      ]
+    },
+    {
+      "name": "required_fields",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "64bdaebb0f1c3d8796399c8233c5085403d74fe6d3e8d70d99156e1b6e973fa5",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ignored'} is None)"
+      ],
+      "cases": 129,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[missing_txn-dict]"
+      ]
+    },
+    {
+      "name": "unknown_invoice",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "644ea9d803ba05b26b6f73a93e434dd9ca17bfd9f3eefa5f3b8435c5db462def",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'ignored'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'ignored'}\n  Use -v to get more diff)"
+      ],
+      "cases": 133,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[unknown_txn-dict]"
+      ]
+    },
+    {
+      "name": "parser_fallback",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "70dbc67039038ae9b2de8ee1f2bc38f845b6bf065f86b9c0ce254da50b7176e9",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})"
+      ],
+      "cases": 135,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[form-dict]"
+      ]
+    },
+    {
+      "name": "valid_log_verified",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "79fc78d1ad279ce39e69a045f35ece7e5decaac9624c590243bba0ebe5e93366",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('plisio', 's...ne', 'new', 0) == ('plisio', 's...ne', 'new', 1)\n  \n  At index 3 diff: 0 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_legacy_upstream_status_currency_repeat[new-new-None-dict]"
+      ]
+    },
+    {
+      "name": "invalid_log_verified",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f27a14afdc0d048829b582a5c3b8cfd02850de890cf552f2827166d855808b14",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('plisio', 's... 'pending', 1) == ('plisio', 's... 'pending', 0)\n  \n  At index 3 diff: 1 != 0\n  Use -v to get more diff"
+      ],
+      "cases": 121,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[bad_hash-dict]"
+      ]
+    },
+    {
+      "name": "missing_error",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b7e54d896b9f1d7dd7e0fec7b83d6b31fca0bc44674c11bd37b9564a39e56cad",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == '\u062f\u0627\u062f\u0647\\u200c\u06cc \u06a9\u0627\u0644\\u200c\u0628\u06a9 \u0646\u0627\u0642\u0635 \u0627\u0633\u062a (txn_id/status \u062e\u0627\u0644\u06cc).'"
+      ],
+      "cases": 129,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[missing_txn-dict]"
+      ]
+    },
+    {
+      "name": "currency",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7faf1881ed40dff675655b899f29e47b52f534373396cc0d91506a0ef8bf329f",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('pending', 'BTC') == ('pending', 'USDT_TRX')\n  \n  At index 1 diff: 'BTC' != 'USDT_TRX'\n  Use -v to get more diff"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_legacy_upstream_status_currency_repeat[new-new-None-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "565c9642a4fe3ccdb6be5f74f7ac524a8aad57de8afee25b8c8aa7f04cde98eb",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Plisio upstream status admission\nassert (not ['log_webhook_event'])\n +  where ['log_webhook_event'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...json', reads=['lookup', 'lookup'], initial='new', error=HTTPException(status_code=403, detail='composite_unsupported')).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_composite_upstream_status_before_log[pending-new-order-dict]"
+      ]
+    },
+    {
+      "name": "unicode_signature",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "plisio_client.py": "72bf3537289493e5a5f5840d7c153946b5000f127136beb15356ca30bb4e4f34"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 Plisio upstream status admission\nassert (not ['log_webhook_event'])\n +  where ['log_webhook_event'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data... parser='json', reads=[], initial='new', error=HTTPException(status_code=401, detail='\u0627\u0645\u0636\u0627\u06cc \u06a9\u0627\u0644\\u200c\u0628\u06a9 \u0646\u0627\u0645\u0639\u062a\u0628\u0631 \u0627\u0633\u062a.')).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_composite_upstream_status_before_log[pending-new-order-dict]"
+      ]
+    },
+    {
+      "name": "unsigned_accept",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "plisio_client.py": "2bcb1b16f7b3070e3c9c29b8f1392cf8f79f6b8801c275330dde5bdcc1342c27"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} is None)"
+      ],
+      "cases": 123,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[missing_hash-dict]"
+      ]
+    },
+    {
+      "name": "signature_compare",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8776503889f0a14d6c8dadb74bce59bbc8fa81433956110921bdc786ce2a611a",
+        "plisio_client.py": "c3229ee26bd6a7aa532490eba36664709b9683cf6e9f4c9897d640df2fae32ba"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} is None)"
+      ],
+      "cases": 121,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[bad_hash-dict]"
+      ]
+    },
+    {
+      "name": "swallow_lookup",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7003d457e6262793b7be79cf87aeda53f517780ce349462d662812861a3b25cd",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} is None)\n +  where {'status': 'ok'} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...sh': 'f8d65451a8a232a815ddcaf97222e441ada08bad'}, parser='json', reads=['lookup', 'lookup'], initial='new', error=None))"
+      ],
+      "cases": 141,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_upstream_fault_persistence_fresh_retry[pending-lookup-dict]"
+      ]
+    },
+    {
+      "name": "swallow_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ffff11dd0a493f81ba111ef560a4e4d44674d77208fd63610699744e4414aa55",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} is None)\n +  where {'status': 'ok'} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...'verify_hash': 'f8d65451a8a232a815ddcaf97222e441ada08bad'}, parser='json', reads=['lookup'], initial='new', error=None))"
+      ],
+      "cases": 139,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_upstream_fault_persistence_fresh_retry[pending-log_webhook_event-dict]"
+      ]
+    },
+    {
+      "name": "swallow_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f538c0f6a1a57de452497d14e49b00b3718da1189dd5a4633698dea406e2816e",
+        "plisio_client.py": "1541bfce5527a7012a9fd7acbf261b38dab44de27a7b0ce71c4a6dbe882b621b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} is None)\n +  where {'status': 'ok'} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-7tpwkgrk/miniapp/server.py'>, main=<data...sh': 'f8d65451a8a232a815ddcaf97222e441ada08bad'}, parser='json', reads=['lookup', 'lookup'], initial='new', error=None))"
+      ],
+      "cases": 143,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_upstream_fault_persistence_fresh_retry[pending-update_crypto_invoice_status-dict]"
+      ]
+    }
+  ]
+}
