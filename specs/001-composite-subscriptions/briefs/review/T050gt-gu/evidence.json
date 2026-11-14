@@ -1,0 +1,395 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_plisio_pool_renewal.py": "06d2d0e3f65865dde5e2acef22b60b2e09777db6042f51eef3801d19fbe99951",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_plisio_inline_stock.py": "4f7c23d302395d66f9cbf69ba08e20d5d4957032ff143eb9a234713fc4c7b951",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "646ef739fda471d48a7bb9d964d6504455ee0d314ce834f49560620fc297a987",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 83,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4905896eaab0ea13013ebced43d3f98bbfc388cf388d584e6cca4eb3517ba938",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio pool renewal admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...rgs=[('extend_pool_config_expiry', (1, 5101, 10), {}), ('approve_renewal_order', (2,), {})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_composite_pool_before_log_and_effects[False-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ce3e6431865ffe46c24a9c92a2e473807144665fecf2b56ef9194375eb090e1c",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit pool renewal refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...e5946acfc20>>, events=[], target=1, args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...e5946acfc20>>, events=[], target=1, args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x7e5947e0f9b0>()\n +    where <built-in method lower of str object at 0x7e5947e0f9b0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...e5946acfc20>>, events=[], target=1, args=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_composite_pool_before_log_and_effects[False-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "bda1d95d57c3c75d5953f21eaf937811abd41334a3f938ffdf99e495ce0826f6",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio pool renewal admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...rgs=[('extend_pool_config_expiry', (1, 5101, 10), {}), ('approve_renewal_order', (2,), {})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_composite_pool_before_log_and_effects[False-order-dict]"
+      ]
+    },
+    {
+      "name": "target",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "905b74089b8aabaeaa96a03e1d3fc9a4c8ec83fb54fa804c5392253b266efbbc",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio pool renewal admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...rgs=[('extend_pool_config_expiry', (1, 5101, 10), {}), ('approve_renewal_order', (2,), {})], error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_composite_pool_before_log_and_effects[False-target-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f1001c6a2384d3d1e338226bffbe2badba4fa9c776c6ec95a194f9ecf9612833",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio pool renewal admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status', 'claim_order', 'extend_pool_config_expiry', 'approve_renewal_order'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...rgs=[('extend_pool_config_expiry', (1, 5101, 10), {}), ('approve_renewal_order', (2,), {})], error=None, background=[]).events"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_composite_pool_before_log_and_effects[False-product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "da4abd68989038c0e4f192fa90c502a433e99686e7d3232bce52cfc5b2493f70",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...0>>, events=[], target=1, args=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-legacy-dict]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "119c9a9c54741edb035aaa0093d2333aace0aff12d2c880373906e84bccb1bef",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_completed'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_completed'}\n  Use -v to get more diff)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "late",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1d6bfbbcaebd93b81e3415ef035db7a3e008803a9fc4677f988666778f22f481",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Plisio pool renewal admission\nassert (not ['log_webhook_event', 'update_crypto_invoice_status'])\n +  where ['log_webhook_event', 'update_crypto_invoice_status'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-k83fw1gs/miniapp/server.py'>, main=<data...voice_status'], target=1, args=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_composite_pool_before_log_and_effects[False-order-dict]"
+      ]
+    },
+    {
+      "name": "claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4dedd4cef91776dda2463f944ce1868fae4b5b2bc3c9f5e05f75117b3cb22e63",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...enewal_order'] == ['log_webhook...enewal_order']\n  \n  At index 2 diff: 'extend_pool_config_expiry' != 'claim_order'\n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cc273517cb97efc3e13537eb0eff9e77b1821f08f555db70189d4cc7ce9db6dc",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...onfig_expiry'] == ['log_webhook...enewal_order']\n  \n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a180e9f9d5aa186da29d0c51f9fdc9d46042c27275619754e5a8ef88a63d1cd4",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...onfig_expiry'] == ['log_webhook..._order_claim']\n  \n  Right contains one more item: 'release_order_claim'\n  Use -v to get more diff"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_fault_persistence_and_fresh_retry[extend_pool_config_expiry-dict]"
+      ]
+    },
+    {
+      "name": "admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cb358e552c27f5543f9ca32c3bd117cac68503dfa1655eb556e6fd6fed3d11b8",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert [] == [9001, 9002]\n  \n  Right contains 2 more items, first extra item: 9001\n  Use -v to get more diff"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_fault_persistence_and_fresh_retry[extend_pool_config_expiry-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a460bd8eb7823258101cf90c90ba6a7308bd84016e5e8836d76b226f9a259e82",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})] == [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4b7f6007b2ad2868c671f0f7d7202652289ef05ae29a35ef1b0bacd6ea894814",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...t': 'wrong'})] == [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': 'wrong'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_engine",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c5e66611a0efc868c793efbaa1d9eb77fd212f8fdeb6020784e8379124941209",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook...enewal_order'] == ['log_webhook...enewal_order']\n  \n  At index 3 diff: 'approve_renewal_order' != 'extend_pool_config_expiry'\n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "unexpected",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2167c0eadce8464a2a65996f740197d8afc8a503996bf64dbd8dde27dda15033",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_fault_persistence_and_fresh_retry[extend_pool_config_expiry-dict]"
+      ]
+    },
+    {
+      "name": "typed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f9dfd678653f8f43f68abeb0be0415272552e446bc7d509506268328ebbe40a4",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = all(<generator object test_pool_fault_persistence_and_fresh_retry.<locals>.<genexpr> at 0x7f8c78d851c0>)"
+      ],
+      "cases": 45,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_fault_persistence_and_fresh_retry[foreign-dict]"
+      ]
+    },
+    {
+      "name": "days",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "646ef739fda471d48a7bb9d964d6504455ee0d314ce834f49560620fc297a987",
+        "renewal_engine.py": "d6e50c83c4e4fdb514dcd4609066184c90f62ad6bb2c06d6d3dffa77391da22e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('extend_poo...r', (2,), {})] == [('extend_poo...r', (2,), {})]\n  \n  At index 0 diff: ('extend_pool_config_expiry', (1, 5101, 0), {}) != ('extend_pool_config_expiry', (1, 5101, 10), {})\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "646ef739fda471d48a7bb9d964d6504455ee0d314ce834f49560620fc297a987",
+        "renewal_engine.py": "a2ce8f215ffc8af8299d711d59360c4005daa4316a9487156010573e2041209f",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['log_webhook..._order_claim'] == ['log_webhook...enewal_order']\n  \n  At index 4 diff: 'release_order_claim' != 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "missing",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "646ef739fda471d48a7bb9d964d6504455ee0d314ce834f49560620fc297a987",
+        "renewal_engine.py": "a29ba0367dada6235f8d192f456e4cfdc38895a140742cd5dbd2ca35f0e9f8bc",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == None"
+      ],
+      "cases": 43,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_fault_persistence_and_fresh_retry[release_order_claim-dict]"
+      ]
+    },
+    {
+      "name": "sql_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "646ef739fda471d48a7bb9d964d6504455ee0d314ce834f49560620fc297a987",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "29d8bc7d881438e1bff41f99fdbaab4f7398fd7301d7a212a914f0af5111e4fb"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == None"
+      ],
+      "cases": 43,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_fault_persistence_and_fresh_retry[release_order_claim-dict]"
+      ]
+    },
+    {
+      "name": "expiry_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "646ef739fda471d48a7bb9d964d6504455ee0d314ce834f49560620fc297a987",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "622c92084b0d19b9f2f799d00f79a911bcbb98ad42169175290980e006ea1b39"
+      },
+      "failure_messages": [
+        "AssertionError: assert [{'id': 1, 'p...sed': 0, ...}] == [{'id': 1, 'p...sed': 0, ...}]\n  \n  At index 0 diff: {'id': 1, 'product_id': 1, 'link': 'vless://mini-0', 'is_used': 1, 'assigned_user_id': 5101, 'assigned_at': None, 'expires_at': '2026-11-18T12:00:00', 'renewal_reminder_sent': 1, 'volume_reminder_sent': 0, 'order_id': None, 'is_disabled': 0, 'connect_alert_sent': 0, 'no_connect_alert_sent': 0} != {'id': 1, 'product_id': 1, 'link': 'vless://mini-0', 'is_used': 1, 'assigned_user_id': 5101, 'assigned_at': None, 'expires_at': '2030-01-11T00:00:00', 'renewal_reminder_sent': 1, 'volume_reminder_sent': 0, 'order_id': None, 'is_disabled': 0, 'connect_alert_sent': 0, 'no_connect_alert_sent': 0}\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    },
+    {
+      "name": "expiry_days",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "646ef739fda471d48a7bb9d964d6504455ee0d314ce834f49560620fc297a987",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "e998798f22abf499fb454156bab9928861332d1c395b28c342ad38ff87256478"
+      },
+      "failure_messages": [
+        "AssertionError: assert [{'id': 1, 'p...sed': 0, ...}] == [{'id': 1, 'p...sed': 0, ...}]\n  \n  At index 0 diff: {'id': 1, 'product_id': 1, 'link': 'vless://mini-0', 'is_used': 1, 'assigned_user_id': 5101, 'assigned_at': None, 'expires_at': '2030-01-02T00:00:00', 'renewal_reminder_sent': 1, 'volume_reminder_sent': 0, 'order_id': None, 'is_disabled': 0, 'connect_alert_sent': 0, 'no_connect_alert_sent': 0} != {'id': 1, 'product_id': 1, 'link': 'vless://mini-0', 'is_used': 1, 'assigned_user_id': 5101, 'assigned_at': None, 'expires_at': '2030-01-11T00:00:00', 'renewal_reminder_sent': 1, 'volume_reminder_sent': 0, 'order_id': None, 'is_disabled': 0, 'connect_alert_sent': 0, 'no_connect_alert_sent': 0}\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_plisio_pool_renewal::test_pool_effects_and_repeat[False-time-None-dict]"
+      ]
+    }
+  ]
+}
