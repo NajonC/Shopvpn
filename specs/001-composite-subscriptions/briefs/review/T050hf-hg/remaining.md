@@ -1,0 +1,13 @@
+# T050 remaining — batch47 first pair hf/hg accepted
+
+T050_REMAINING. hf/hg accepted independent BluPal DIRECT selected admission/effects+faultretry.54new=46productionpasses+8missingT053;85referencepasses incl31characterization;27validindependentkills.Offline13304pass+4128exactdeclared/17432.Campaignba040479e5424ac99a2bd78d283f291c/offlinea0b27321895947639313d9e61faa5926 reviewed+acknowledged,source_changed=false.Alltestedpinsstable;deadline1800+15.
+
+Exact new bounds:8order/product composite independently×dict/sqlite×pending/priorapproved repeated403 beforeverifier/log/status/fullDBmutation.12absent/legacy×dict/sqlite×quantity0/unlimited0GB0days,2units10GB17days,NULLduration30 exactnames/terms/localowner/server/order/source/product_idNULL/history/referral23400/wallet777/actualbuyer5101/price180000despiteinvoice9999/7/freshrepeat.34faultcasesinactive/factory/create/second/rollback/unexpected/localsave/approval/reward/notify/delivery/lostclaim/prior/release/adminlookup/adminfirst/adminall×dict/sqlite exactevents/exceptions/remote+localretention/fanout/freshretry. Actual independent api_blupal_webhook/provision/factory/SQL/history/referral/scheduledQR+linkdelivery. Syntheticpaidverifierhandoff withactualBluPalinvoicestatusSQL; noactualverification/auth/HTTPtenantauthorityclaim.Resolvedmaintenant supplied;provider/Telegramtransportsynthetic.
+
+## Authoritative inheritance
+Read [batch46 hd/he](../T050hd-he/remaining.md) → ALL recursivelylinked exactbounds, pinned inventory-pins.json. Those exact bounds take precedence over summaries; only selected BluPal DIRECT now narrowed. Historical NEXT hf recommendations and selected BluPal DIRECT OPEN superseded; independent BluPal AUTO remains OPEN. Sharedhelper/wrapper never closes independent upstream/inlinecaller/directeffects. ALL inherited remaining obligations and concerns preserved, including arbitrarymetadata/quantity/discount/NULLproducts/globalNULL/tenant/auth/HTTPauthority/faultcrossproducts/concurrency; no genericdurability/compensation/reconciliation closure orlive/G-Pgatelift. Preserve ordinarymanual FR005/NG01exceptions. No productionedits/T051/worktree/push.
+
+Concerns: verifiercompletesbeforeclaim/provision blocks freshcallbackrecovery;factory/unexpected leaveprocessing;unexpectedsecondcreate/rollbackdeletefailure retainremote;localsave swallowed whiledelivery/rewardcontinue;approval/reward retainremote+local. Every inherited concern remains authoritative.
+
+## Next recommendation
+T050hh/hi independent BluPal AUTO owner-credit/mirror/actualeffects plus compatiblefault/retry, sourceaudit first. Final TWO of FOUR assigned batch47 families. T050unchecked; no fifthfamily.
