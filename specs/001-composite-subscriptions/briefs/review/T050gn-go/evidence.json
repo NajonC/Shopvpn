@@ -1,0 +1,357 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "7a99cbeb579915b30a88aa81056fade02c861348f746697123d2ac59113e541e"
+      },
+      "failure_messages": [],
+      "cases": 69,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "77dbae375c265c4062dee7e870167f514c520e8457eb6721aeaa430dfb0f84b5"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent blupal inline STOCK admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "901300294500a8757e7578909478a11361a217ae3b06c581a8d350e962291056"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit inline STOCK refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...abase object at 0x7c5aea28d730>>, events=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...abase object at 0x7c5aea28d730>>, events=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x7c5aeae44c30>()\n +    where <built-in method lower of str object at 0x7c5aeae44c30> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...abase object at 0x7c5aea28d730>>, events=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cc9a87b999688094a90b8cf66da0ba02413d2f4eaae40fd181d761673577a2a9"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent blupal inline STOCK admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    },
+    {
+      "name": "product",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9dc1c9e7fe4e7fdba61241e033b4170bfef2d74bcce9b1f50ca5195ef3ff2286"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent blupal inline STOCK admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'], error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_composite_before_verification_log_claim[1-product-dict]"
+      ]
+    },
+    {
+      "name": "guard_overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "24aa4a1a89591f2300d1b4cec1cc81dd9cbd5d340add4a3a8ca0945047c200eb"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...ct at 0x71927ed1e3c0>>, events=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-legacy-dict]"
+      ]
+    },
+    {
+      "name": "repeat_gate",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "61a61ad45724c69d0168ed760ff2eac500b18b0974d042ef80a6cb50e19f2512"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "log_verified",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a72225dd382d87a725134a2a8950cc2adb4f5d7cdb44dbbe4bb8c0af26ad1ce0"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 'blupal' == 'blupal'\n +  where 1 = len([{'id': 1, 'gateway': 'blupal', 'txn_id': 'synthetic-inline', 'verified': 0, ...}])\n  \n    blupal and 'synthetic-inline' == 'synthetic-inline'\n  \n    synthetic-inline and 0 == 1)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "log_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9f9819a249440617d5c468ab82c8082b964fa48a5ff38164c3dc88d5f34cf602"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and 'blupal' == 'blupal'\n +  where 1 = len([{'id': 1, 'gateway': 'blupal', 'txn_id': 'synthetic-inline', 'verified': 1, ...}])\n  \n    blupal and 'synthetic-inline' == 'synthetic-inline'\n  \n    synthetic-inline and 1 == 1 and 'wrong' == 'verified_now'\n  \n  - verified_now\n  + wrong)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "late_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a76202ca3659462cdc8915b2d61aea6161ab85a6d49ec628608e29e7257a7a83"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent blupal inline STOCK admission\nassert (not ['verify'])\n +  where ['verify'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...770a5cb56060>>, events=['verify'], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_composite_before_verification_log_claim[1-order-dict]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a76cb4dbbf874408dc8fbadd130dd798cfd03da7374980f7717e15d377b33ea5"
+      },
+      "failure_messages": [
+        "assert [(1, 5101, 1)] == [(1, 5101, 1), (1, 5101, 1)]\n  \n  Right contains one more item: (1, 5101, 1)\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[2-3-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "628bb65f7f1fdecf6d07385b863be83e13c4617a128c6429aa743fe407f37a7b"
+      },
+      "failure_messages": [
+        "assert [(1, 9999, 1)] == [(1, 5101, 1)]\n  \n  At index 0 diff: (1, 9999, 1) != (1, 5101, 1)\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "652f5d899f5454e245b03281e9b296509a4c82c2d62ba49fe847922c18a7eb25"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...rst_purchase'] == ['verify', 'l...rst_purchase']\n  \n  At index 4 diff: 'reward_referrer_if_first_purchase' != 'approve_order'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "607ed8f5831b8dd80eb7ddb37db55489ab1488e718c1b5927c76180a3ea2e88f"
+      },
+      "failure_messages": [
+        "assert [(1, 5101, No... (1, 5101, 1)] == [(1, 5101, 1), (1, 5101, 1)]\n  \n  At index 0 diff: (1, 5101, None) != (1, 5101, 1)\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[2-3-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "20d3f9ddbeda053a711da162011cd5a7ebd5caa320d198f6aff820eb2912c33e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...pprove_order'] == ['verify', 'l...rst_purchase']\n  \n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "reward_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "fdd51090cca69cf9534597dd279fd39ccaf27dddbf97d71fada1f60b3bef7a12"
+      },
+      "failure_messages": [
+        "AssertionError: assert (777 == 777 and 0 == 23400)\n +  where 777 = get_wallet_credit(5101)\n +    where get_wallet_credit = <database.Database object at 0x7042406f6180>.get_wallet_credit\n +      where <database.Database object at 0x7042406f6180> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase'], error=None, background=[]).db\n +  and   0 = get_wallet_credit(5102)\n +    where get_wallet_credit = <database.Database object at 0x7042406f6180>.get_wallet_credit\n +      where <database.Database object at 0x7042406f6180> = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase'], error=None, background=[]).db"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "72c50d450bb77b82894c40a0311940f6ad8900d46e0f8e26fa1b7a12d8a1fd02"
+      },
+      "failure_messages": [
+        "AssertionError: assert '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646' == '\ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631...180,000 \u062a\u0648\u0645\u0627\u0646'\n  \n  - \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 180,000 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^^^^^^^\n  + \ud83d\udcb0 \u0645\u0628\u0644\u063a \u06a9\u0644 \u067e\u0631\u062f\u0627\u062e\u062a\u200c\u0634\u062f\u0647: 7 \u062a\u0648\u0645\u0627\u0646\n  ?                       ^"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "40cc1493bb0d93b50a9fc3dc55bff9837bfc4014c9eba66dc941d80eccfa3182"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 1 and False)\n +  where 1 = len([('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\xd8\\x00\\x00\\x00\\...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')])\n +    where [('123456:characterization-not-a-real-token', 9999, b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\xd8\\x00\\x00\\x00\\...\u062e\u0634 \u00ab\u0627\u0631\u062a\u0628\u0627\u0637 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u00bb \u0628\u0627 \u0645\u0627 \u062f\u0631 \u062a\u0645\u0627\u0633 \u0628\u0627\u0634\u06cc\u062f.\\n\\n\ud83d\ude4f \u0627\u0632 \u0627\u0639\u062a\u0645\u0627\u062f \u0634\u0645\u0627 \u0633\u067e\u0627\u0633\u06af\u0632\u0627\u0631\u06cc\u0645 \u0648 \u0627\u0645\u06cc\u062f\u0648\u0627\u0631\u06cc\u0645 \u0627\u0632 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0645\u0627\u0646 \u0631\u0627\u0636\u06cc \u0628\u0627\u0634\u06cc\u062f.')] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase'], error=None, background=[]).photos\n +  and   False = all(<generator object test_inline_stock_effects_and_fresh_repeat.<locals>.<genexpr> at 0x77fb54123c40>)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "17fa37b2e2c20a97a3a1282421447a0173c8602bde920402831d02caf8d500cd"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...used_configs'] == ['verify', 'l..._order_claim']\n  \n  Right contains one more item: 'release_order_claim'\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[2-1-None-dict]"
+      ]
+    },
+    {
+      "name": "no_shortage_admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "44cb593083db325679bc33f39b1c60cc4f90bdb5369763e1410811fdba9837aa"
+      },
+      "failure_messages": [
+        "assert ([] == [9001, 9002]\n  \n  Right contains 2 more items, first extra item: 9001\n  Use -v to get more diff)"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[2-1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "54a6bf01c92e08a80e726e86bd6cddd9389cbcd826b42a4e22a38f93885884ba"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...rst_purchase'] == ['verify', 'l...rst_purchase']\n  \n  At index 2 diff: 'take_unused_configs' != 'claim_order'\n  Right contains one more item: 'reward_referrer_if_first_purchase'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_stock_effects_and_fresh_repeat[0-3-None-dict]"
+      ]
+    },
+    {
+      "name": "swallow_allocation",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e045c8cfe8e6e0a7a5ce7088c8195f01b9771608acaba612815fe8e7e0172c10"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == None\n +  where {'status': 'ok'} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...6cc33a7bb60>>, events=['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs'], error=None, background=[]))"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_fault_persistence_and_fresh_retry[take_unused_configs-dict]"
+      ]
+    },
+    {
+      "name": "swallow_approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "97786364a6a5d2f15cf92a37ce710ad6c1b6b7bb2ce95d8cd6e93f1c645061cf"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == None\n +  where {'status': 'ok'} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...ents=['verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'approve_order'], error=None, background=[]))"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_fault_persistence_and_fresh_retry[approve_order-dict]"
+      ]
+    },
+    {
+      "name": "swallow_reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ece077ae54db97cc4af4c038efc97716b03bbccf9263ea53214d1871622e6d68"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == None\n +  where {'status': 'ok'} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'claim_order', 'take_unused_configs', 'approve_order', 'reward_referrer_if_first_purchase'], error=None, background=[]))"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_fault_persistence_and_fresh_retry[reward_referrer_if_first_purchase-dict]"
+      ]
+    },
+    {
+      "name": "swallow_release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "74db96e2517a21638a894186b76d6048022ca0fc3baaa976b462b4d3e90e5315"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'status': 'ok'} == None\n +  where {'status': 'ok'} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-r7xuzbj_/miniapp/server.py'>, main=<data...'verify', 'log_webhook_event', 'claim_order', 'take_unused_configs', 'release_order_claim'], error=None, background=[]))"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_inline_stock::test_inline_fault_persistence_and_fresh_retry[release_order_claim-dict]"
+      ]
+    }
+  ]
+}
