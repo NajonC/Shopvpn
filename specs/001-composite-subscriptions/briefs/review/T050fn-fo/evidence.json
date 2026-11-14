@@ -1,0 +1,488 @@
+{
+  "hashes": {
+    "abangateway_payment.py": "e27de10b5d7c0bc681aad2addb4f04354ef798c2de9be9317e4b127faedbd7e2",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85",
+    "tests/integration/test_composite_aban_stock_alerts.py": "fc30beec104d8f82edb9bd1002aeeecb5576660ba232beed0c3c500d95e9029b",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_gateway_stock_guards.py": "ac13e25ef64931523941bf9b5e614b66e90a54f6dfa0a7599f017f4ba9ba9597"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [],
+      "cases": 84,
+      "failed_ids": []
+    },
+    {
+      "name": "guard_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "7914c7f228772a5ae660701d9488c2de0dbcc644057c8c4eda6a2916c0c8ceda",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 composite STOCK admission\nassert 'composite' in '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n +  where '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.' = <built-in method lower of str object at 0x7756cc18aa60>()\n +    where <built-in method lower of str object at 0x7756cc18aa60> = '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'.lower"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_composite_alert_refused[0-order-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "guard_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "8c602672a1b713a414d903393d99f5dd07a4f03199ee7a62afe652223649bf26",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 composite STOCK admission\nassert 'composite' in '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n +  where '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.' = <built-in method lower of str object at 0x7a14d729aa60>()\n +    where <built-in method lower of str object at 0x7a14d729aa60> = '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'.lower"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_composite_alert_refused[0-product-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "4c5d25c835e087bd9b9371d7b45c264d6a65393eb32b9072eb11c0fda3a7acf9",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: missing T052 composite STOCK admission\nassert 'composite' in 'unavailable'\n +  where 'unavailable' = <built-in method lower of str object at 0x7ab85ba72a70>()\n +    where <built-in method lower of str object at 0x7ab85ba72a70> = 'Unavailable'.lower"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_composite_alert_refused[0-order-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "early_claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "882ca52641eea49edf1a9b40127d012261bae54821227bba0f953b1629a25e2d",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...min\\');', ...] == ['BEGIN TRANS...min\\');', ...]\n  \n  At index 36 diff: 'INSERT INTO \"orders\" VALUES(1,5101,1,\\'processing\\',NULL,\\'photo\\',NULL,NULL,NULL,1000,100,NULL,0,900,\\'2026-11-14 09:42:48\\',\\'2026-11-14T09:42:48.174918\\',2,NULL,0,NULL,NULL,NULL,0,0,0,NULL,NULL,NULL,0,0,NULL,NULL);' != 'INSERT INTO \"orders\" VALUES(1,5101,1,\\'pending\\',NULL,\\'photo\\',NULL,NULL,NULL,1000,100,NULL,0,900,\\'2026-11-14 09:42:48\\',NULL,2,NULL,0,NULL,NULL,NULL,0,0,0,NULL,NULL,NULL,0,0,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_composite_alert_refused[0-order-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "e7fe5bb64fe26352c5e0382a48923872a8c58c2dc2bebfe31accb140aa452e64",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'Unsupported ...k fulfillment' == '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc...\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n  \n  - \u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.\n  + Unsupported composite legacy stock fulfillment"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "repeat",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "63cd04ab1992028f1c26d733d2831715956ab6642749575f7e5e4d86f538b9a9",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('\\u2705 \\u062...\\u0633\\u062a.' == '\\u2705 \\u062...\\u0633\\u062a.'\n  \n  Skipping 34 identical leading characters in diff, use -v to show\n    \u062f\u0647 \u0634\u062f\u0647 \u0627\u0633\u062a. and ['BEGIN TRANS...min\\');', ...] == ['BEGIN TRANS...min\\');', ...]\n  \n  Use -v to get more diff and not [] and not [('claim_order', (1,), {})])\n +  where [] = namespace(db=<database.Database object at 0x79b405655040>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x79b408...s.setup.<locals>.Bot object at 0x79b405654bf0>, notify=<function setup.<locals>.notify at 0x79b40352c7c0>, messages=[]).messages\n +  and   [('claim_order', (1,), {})] = namespace(db=<database.Database object at 0x79b405655040>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x79b408...s.setup.<locals>.Bot object at 0x79b405654bf0>, notify=<function setup.<locals>.notify at 0x79b40352c7c0>, messages=[]).trace"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "767d6cc4132e9b9ecd6a1bb7554d0e128ac92c11f65b71eb733d7a549fae3a1b",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert (None, None) == (5101, 1)\n  \n  At index 0 diff: None != 5101\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "aa507b96bbb90026b5fd6dbd8e6e03ecf79e5a8b6bb20f95386c226f3d3a790b",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert (9001, 1) == (5101, 1)\n  \n  At index 0 diff: 9001 != 5101\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "approval",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "ab5abed8003aee88cc08cf7e945c1d4c8f8288d26f9bda5a5617152e4e1420cb",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "assert None == 1"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "2d8407e93e292fb6ccdfc11001d6ea9fce803d13e2a1fd3bc5855ba8df8dec2a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (117 == 130)\n +  where 117 = get_wallet_credit(6201)\n +    where get_wallet_credit = <database.Database object at 0x77b5bb641eb0>.get_wallet_credit\n +      where <database.Database object at 0x77b5bb641eb0> = namespace(db=<database.Database object at 0x77b5bb641eb0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x77b5bb..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 117 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]).db"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "price",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "ca7abee46b4a3f4b3fb66f553fe124d051e6ed05ca9dea25f23cfb1dff1770d6",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('delivery',..., 'approved')] == [('delivery',..., 'approved')]\n  \n  At index 0 diff: ('delivery', 5101, 'Stock', ['https://subscription.example.invalid/stock-0', 'https://subscription.example.invalid/stock-1'], {'final_price': 0, 'order_id': 1, 'db': <database.Database object at 0x7883f019ad50>}, 'approved') != ('delivery', 5101, 'Stock', ['https://subscription.example.invalid/stock-0', 'https://subscription.example.invalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7883f019ad50>}, 'approved')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "boundary",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "54d62f7d4f3ab56a228d8123d2755ad11604484eec7edf63f0f1103ad316036b",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[1-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "dedup",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "7672fde74ac3af2c4baa57a7f72493dea391f87cf80f720d9624cf8bf6b50cc9",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (3 == (0 + 1))\n +  where 3 = len([(81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 ...), (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')])\n +    where [(81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 ...), (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] = namespace(db=<database.Database object at 0x7e3cc8b50fe0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x7e3cc8..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]).messages\n +  and   0 = len([])"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[1-1-1-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "save_latch",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "ea0b5ca1ddaaf36b7066c569e87c87f24cea1b4bbc8d8520d8fbbd3022bbd6ba",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (0 == 1)\n +  where 0 = latch(namespace(db=<database.Database object at 0x7078142327b0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x707814..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "reset",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "c80edd3567903108a6dce6e736dfa70d722b2985797f39f6bb40495a4345bd66",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1 == 0)\n +  where 1 = latch(namespace(db=<database.Database object at 0x725cb7d27a70>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x725cb7...=[(6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[2-1-1-0-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "reset_boundary",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "afde36a9c78928e37a9478b6c273695562ad5d4217d81bfe66ba6d7099b1454e",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (0 == 1)\n +  where 0 = latch(namespace(db=<database.Database object at 0x70c82e651b20>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x70c82e...=[(6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[1-1-1-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "wrong_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "0dded3a833bdbc094a269ec2bd5b8a451df8f53ba53e5589bbb8cc8d129973ce",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert (0 == 1)\n +  where 0 = latch(namespace(db=<database.Database object at 0x70d3a26501d0>, s1=1, s2=2, alpha_id=1, beta_id=2, router=<Router '0x70d3a2..., (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')]))"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "count",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "53154b217ba09feb2ae33061014c29aef70d1558896513a676d30987932b4c9d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[1-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "fallback",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "54515bd33a8a102e0079d972535602e3a770dcef10f40b9812761c2e75def41d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[3--0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "threshold",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "e3b726df2ac3711b39cec0ca6f680f5500c2662c71e895412aedef86f79e1b00"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 3 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 3).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[3--0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "no_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "6bc97431d51a6f708957cf9b9eb348514df3a731fcb5fa028d09a0fa4c77d5e6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "name",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "59c82a9131c8d59eb77d1f647c966fc62b3585db270b1b3f4f41ae2c27114ac4"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abwrong\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "text",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "67435459b4d800273754e4a9f54e8fd2e6285ce01fe6f064ecd746a438fb3377"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 999).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "a7e0914db648192b325a943310c0bd79c91ce5cb02dae83fa65efd3df9703f2b"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(82000, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (82000, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "omit_send",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "f24673e7add049762cbbedd190bce967035f7b9d0bebc9b3f2896586c001114d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "isolation",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "195a70ee72f04abfe38055aa0224be49a9c79e41b399d0dc206377b97374a588"
+      },
+      "failure_messages": [
+        "AssertionError: alert isolation violated"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_alert_fault_isolation[send_first-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "return_after_failure",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "29eef73f5766e4aea1d2d9f38dae40ffb9bd454519474baf00a0876fd022659e"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 1 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_alert_fault_isolation[send_first-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "preflight_swallow",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "a49e25657e64a0048ab163df7df02763d1adb44ef6d5b43d17e1d0ceb1f1dfed",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "faa75fb8ea9fce3a43c3e007ca426d520aba6ae8b406fb703636e178e982ca48"
+      },
+      "failure_messages": [
+        "AssertionError: alert isolation violated"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_alert_fault_isolation[count-dict-abangateway_payment]"
+      ]
+    },
+    {
+      "name": "omit_alert",
+      "disposition": "killed",
+      "source_sha256": {
+        "abangateway_payment.py": "f6ba701ac95c132dc984bd8eeacc1f86d63af4846c196399571e50ac1a4a4f32",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+        "stock_alerts.py": "fe0541106a094fc984f06b08cebb31264b8e5bec2dc1ae4c4a0cf6ed26440e85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(6201, '\ud83e\udd1d \u062a\u0628...\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.')] == [(81001, '\u26a0\ufe0f ...\u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: (6201, '\ud83e\udd1d \u062a\u0628\u0631\u06cc\u06a9! \u06cc\u06a9\u06cc \u0627\u0632 \u0632\u06cc\u0631\u0645\u062c\u0645\u0648\u0639\u0647\\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u0627\u0648\u0644\u06cc\u0646 \u062e\u0631\u06cc\u062f \u062e\u0648\u062f \u0631\u0627 \u0627\u0646\u062c\u0627\u0645 \u062f\u0627\u062f.\\n\ud83d\udcb0 130 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.') != (81001, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Right contains one more item: (81002, '\u26a0\ufe0f \u0647\u0634\u062f\u0627\u0631 \u0627\u062a\u0645\u0627\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc\\n\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644 \u00abStock\u00bb \u0641\u0642\u0637 0 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0622\u0632\u0627\u062f \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 (\u0622\u0633\u062a\u0627\u0646\u0647\\u200c\u06cc \u0647\u0634\u062f\u0627\u0631: 1).\\n\u0644\u0637\u0641\u0627\u064b \u0647\u0631\u0686\u0647 \u0632\u0648\u062f\u062a\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062c\u062f\u06cc\u062f \u0628\u0647 \u0627\u0646\u0628\u0627\u0631 \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_aban_stock_alerts::test_stock_threshold_and_repeat[0-1-0-1-None-dict-abangateway_payment]"
+      ]
+    }
+  ]
+}
