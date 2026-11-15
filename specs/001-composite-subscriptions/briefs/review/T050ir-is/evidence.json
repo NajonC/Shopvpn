@@ -1,0 +1,186 @@
+{
+  "hashes": {
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_direct_reject_topup.py": "5097303160061c730c586e062bfd0b4b78a52592d88c750f3a83d66f5910569f",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_direct_topup.py": "1f8d424f3ef86df418cacbdaac4e1d83378eeea8bb200987aa0e53f08b18cdfd",
+    "tests/integration/test_composite_miniapp_plisio_topup.py": "04c6f905289f8dd0fbb0c414bdc087346b7f1d52917f4378bcc03f3e6727349a",
+    "tests/integration/test_composite_direct_reseller.py": "00c42c71e7819ad5487ca282fa7167b18380733ea4dd98ff7cf2f78596497ed7",
+    "tests/integration/test_composite_miniapp_plisio_reseller.py": "3d8c491f79efe5fa90f04d9d88caed57064549b605573a69afa4f0f23105bfcc",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1",
+    "tests/_harness/legacy_web.py": "d5beaffcb97a2406d7e8957988b717b59c26323e4a1f4c12718014670c8a65a9",
+    "specs/001-composite-subscriptions/briefs/review/T050ir-is/variants.py": "fc8664ff0e2d4033163a0b0aebc81ff6ff06d9dfb826f35530249d0f097109eb",
+    "specs/001-composite-subscriptions/briefs/review/T050in-io/variants.py": "06ae958bf75eb38e88cab4e4739be312e7275b50ac14d6213c64fbaa0ae84c53"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 51,
+      "failed_ids": []
+    },
+    {
+      "name": "status_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "e6f6a3551747c73e77cdc3156e704e2c2516290a3f48bd69642dfbad7326fea1"
+      },
+      "failure_messages": [
+        "assert True is False\n +  where True = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ir-is-review-b4giz56j/miniapp/server.py'>, main=<database.Dat...ted', updated_at=? WHERE id=? \", ('2026-11-15T22:18:14.253004', 1)), ('reject_commit',)], interleaved=True, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_fault_retry[lost_claim]"
+      ]
+    },
+    {
+      "name": "lost_claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "7f3e1a18e7e73d3fcfc68b5f01c103a13ddcc123a98e079a7b00e5007cbe4bb0"
+      },
+      "failure_messages": [
+        "assert True is False\n +  where True = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ir-is-review-b4giz56j/miniapp/server.py'>, main=<database.Dat...HERE id=? AND status='pending'\", ('2026-11-15T22:18:17.097375', 1)), ('reject_commit',)], interleaved=True, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_fault_retry[lost_claim]"
+      ]
+    },
+    {
+      "name": "false_success",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "a8b1e9c99bc330d27a22e5f1ebdeaf4cf440215f70dcc365d16c5555fd28c653"
+      },
+      "failure_messages": [
+        "assert (False is True)\n +  where False = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ir-is-review-b4giz56j/miniapp/server.py'>, main=<database.Dat...ERE id=? AND status='pending'\", ('2026-11-15T22:18:20.000487', 1)), ('reject_commit',)], interleaved=False, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "d18b23e27e37df3abb3d2a795aa1670e6795e96b1d23384368824c46b5701cc9"
+      },
+      "failure_messages": [
+        "assert (False is True)\n +  where False = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ir-is-review-b4giz56j/miniapp/server.py'>, main=<database.Dat...WHERE id=? AND status='never'\", ('2026-11-15T22:18:22.797794', 1)), ('reject_commit',)], interleaved=False, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    },
+    {
+      "name": "wrong_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "55ba0f3a12dcf5ba45300cb26eb0ace68c25c46c05f9439c8507466af7118855"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'us...pproved', ...} == {'id': 1, 'us...ejected', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'status': 'approved'} != {'status': 'rejected'}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    },
+    {
+      "name": "wrong_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "00a143b115f3a4a1def94d5a9964f689196b5943275b4840d9f2eadcdaac12b9"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'us...pending', ...} == {'id': 1, 'us...ejected', ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'updated_at': 'old-updated'} != {'updated_at': '2026-11-15T22:18:28.430182'}\n  {'status': 'pending'} != {'status': 'rejected'}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    },
+    {
+      "name": "wrong_timestamp",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "c7a54093f222fcacb89daf71cef7a4ae17baa5ef75ca918769429eb7fe316c1e"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'old-updated' != 'old-updated'"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    },
+    {
+      "name": "erase_receipt",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "f070a778f778fd5ffff1043b97e91343d8dc751585ffae6dd4afe33f55c5e34b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'us...ejected', ...} == {'id': 1, 'us...ejected', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-receipt'}\n  Use -v to get more diff)"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[synthetic-receipt-1-None]"
+      ]
+    },
+    {
+      "name": "wrong_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "a1daceb23c63005e06662bdeae5163702a96c40b44ba8e516efc8b6e9ee47074"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'us...ejected', ...} == {'id': 1, 'us...ejected', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'amount': 7} != {'amount': 1}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "e61d8e6672ca6ff0ff0f70a74743f4291281e7ccf666e5db55bcc01f3ba64e64"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'us...ejected', ...} == {'id': 1, 'us...ejected', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'user_id': 5102} != {'user_id': 5101}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    },
+    {
+      "name": "wallet_credit",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "340bcf71e335ac3ba3b0a47ae95414540e312430a835e1e20193997af80ec0dc"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'users': [(1...e, ...)], ...} == {'users': [(1...e, ...)], ...}\n  \n  Omitting 7 identical items, use -vv to show\n  Differing items:\n  {'users': [(1, 5101, 'buyer', 'Buyer', 0, 0, ...), (2, 5102, 'ref', 'Ref', 0, 0, ...)]} != {'users': [(1, 5101, 'buyer', 'Buyer', 0, 0, ...), (2, 5102, 'ref', 'Ref', 0, 0, ...)]}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_reject_topup::test_direct_reject_success_isolation_repeat[None-1-None]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050ir-is-review-b4giz56j"
+}
