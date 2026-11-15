@@ -1907,3 +1907,5 @@ T050 batch46 firstpair hb/hc accepted: independent Aban DIRECT admission/effects
 T050 batch46 finalpair hd/he accepted: independent Aban AUTO admission/credit/mirror/effects/faults, 90new/121reference/35validkills; offline13258pass+4120exactdeclared; see briefs/T050hd-he.md and briefs/review/T050hd-he/remaining.md. FOUR assignedfamilies complete as TWO packets; T050 remains unchecked.
 
 T050 batch47 firstpair hf/hg accepted: independent BluPal DIRECT admission/effects/faults,54new/85reference/27validkills;offline13304pass+4128exactdeclared. See briefs/T050hf-hg.md and briefs/review/T050hf-hg/remaining.md. T050 remains unchecked; hh/hi pending.
+
+T050 batch47 finalpair hh/hi accepted: independent BluPal AUTO admission/credit/mirror/effects/faults,90new/121reference/35validkills;offline13386pass+4136exactdeclared. FOUR assignedfamilies hf+hg/hh+hi complete as TWO packets,144newcases/206reference/62validkills/exactlyTWOoffline suites. T050 unchecked/unfinished. Exactremaininginventory briefs/review/T050hh-hi/remaining.md;nextT050hj independentAbanrenewal sourceaudit.
