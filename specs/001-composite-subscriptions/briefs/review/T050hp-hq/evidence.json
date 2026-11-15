@@ -1,0 +1,508 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_blupal_custom_renewal.py": "5104ce6c999c7dac0c8debb0f0e9a1d9401d7a025fe16c283f8be65b043f7458",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 97,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "77dbae375c265c4062dee7e870167f514c520e8457eb6721aeaa430dfb0f84b5",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent BluPal custom renewal admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3aedb73640a32401d73edf45621d159f9dcf4f56c31b272ab2a9323cc900b932",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit custom renewal refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...get=1, sibling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...get=1, sibling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x7703f43cc1f0>()\n +    where <built-in method lower of str object at 0x7703f43cc1f0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...get=1, sibling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "39a42d1d32cc4486eba0b9e445c655ab9fbcfc7ffcd77b24076f324532e4fe60",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent BluPal custom renewal admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "target",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d0b6a83895693792d6c8d2222feb04424daf4150fa08c59c1cd3cc69f17c5d8d",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent BluPal custom renewal admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})], error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_composite_custom_before_log_and_remote[False-target-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "256e6cd399ce8fc23fb237174f16cd00b88a62a92168910263da8a197e852791",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...ling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-legacy-dict]"
+      ]
+    },
+    {
+      "name": "repeat_gate",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3244b22a79745204fcde74183adac3072fe1005bae8a0e38c025d67e312aa193",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "late",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "20f7127638413ca778c679e4a2b77f66d79234f99a04edf7577a78ed26fe177e",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent BluPal custom renewal admission\nassert (not ['verify'])\n +  where ['verify'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-32zylczh/miniapp/server.py'>, main=<data...ling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9939f4e5acc4996ab04e8b9b20f846733f815350d0cfea9b1fcc43bb105a4fb7",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...renewal', ...] == ['verify', 'l... 'usage', ...]\n  \n  At index 2 diff: 'factory' != 'claim_order'\n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "171656dfe68958b4edd595d07adf530d6f1232fe8ef8cc7e5abddea3d26ee47f",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l... 'usage', ...]\n  \n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cbd179e69785968729eb05900e27677b621e8da132de125e0437f09459be14a9",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...'list_admins'] == ['verify', 'l...'list_admins']\n  \n  At index 4 diff: 'list_admins' != 'release_order_claim'\n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_failure_persistence_and_fresh_retry[factory-dict]"
+      ]
+    },
+    {
+      "name": "admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "8234ac2a72853c3f552c09abded755011ad2cae3d63e0faf185eceef5cf35fc2",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l..._order_claim'] == ['verify', 'l...'list_admins']\n  \n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_failure_persistence_and_fresh_retry[factory-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "868a52c30e01b03fac83b8eae5c0edb0d3da5f47f3b80ba9ed020dc0ccf6d978",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})] == [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0a91aada5a96a72db4392497ef05f76a117d14487e1c2409a96347d92f9a5f8d",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...t': 'wrong'})] == [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': 'wrong'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_engine",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "53f391f17021f0cbefc348d21318ed95e905c94e2096ffd14f30485de97b7969",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...enewal_order'] == ['verify', 'l... 'usage', ...]\n  \n  At index 3 diff: 'approve_renewal_order' != 'factory'\n  Right contains 5 more items, first extra item: 'update'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "unexpected",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "debd4923508d6e87a8f2db59231c620df793b41946e5f1b0835740da7a8c0e82",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_failure_persistence_and_fresh_retry[unexpected-dict]"
+      ]
+    },
+    {
+      "name": "typed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cb7dbcb936ede29cdfda6d21f3d92e5c0cb3d76c72c1c9a66963034edf424831",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = all(<generator object test_custom_failure_persistence_and_fresh_retry.<locals>.<genexpr> at 0x7d9a65b10660>)"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_failure_persistence_and_fresh_retry[factory-dict]"
+      ]
+    },
+    {
+      "name": "days",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "d6e50c83c4e4fdb514dcd4609066184c90f62ad6bb2c06d6d3dffa77391da22e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ning': True})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'blupal_renew', {'add_volume_gb': 20, 'add_days': 0, 'reset_usage': True, 'preserve_remaining': True}) != ('update', 'blupal_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "d89a92d7c1d8dbdb0382d5c179c1e60f2d70a4344211fa28b2395ef986f96f17",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ning': True})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'blupal_renew', {'add_volume_gb': 1, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True}) != ('update', 'blupal_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "3f96b6033048c248304a5184ffa162df347baca9f3f0f1ad36409f4498b2824a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...'list_admins'] == ['verify', 'l... 'usage', ...]\n  \n  At index 3 diff: 'release_order_claim' != 'factory'\n  Right contains 4 more items, first extra item: 'usage'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "inactive",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "24c0e79a4d4416d0c90a7c9c1b6ac2deaa7ac59628ace1913fbdd34ccc098b46",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 4 more items, first extra item: 'usage'\n  Use -v to get more diff"
+      ],
+      "cases": 53,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_failure_persistence_and_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "reset",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "31481652ac3391137cb7a24adca8c2d53aaa7be499e19c7834ee943b5615045f",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ning': True})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'blupal_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': False, 'preserve_remaining': True}) != ('update', 'blupal_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "preserve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "1cd60c9d3c552802b4bf64ae3338528f6ece1e3713ef5c97980bbce8837a1d71",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ing': False})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'blupal_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': False}) != ('update', 'blupal_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "readback",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "50765fe16fddc6f3f1065a86b4caf6ffc07452ca966d75c35901d51502ceaa81",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', (...ume_gb': 20})] == [('update', (...ume_gb': 26})]\n  \n  At index 1 diff: ('apply_custom_config_renewal', (1, 20, 30), {'full_reset': True, 'set_volume_gb': 20}) != ('apply_custom_config_renewal', (1, 20, 30), {'full_reset': True, 'set_volume_gb': 26})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "readback_partial",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "f2e15ef8de39235d13466529fdb74c74e0fe7a2264bd75ffea04473de7fe874e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l...renewal', ...]\n  \n  At index 5 diff: 'usage' != 'apply_custom_config_renewal'\n  Left contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-volume-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_local",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "43f45764f1798ef884c6f81675f229b2cb1f4738c05c1bcba43f342b429635a8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l... 'usage', ...]\n  \n  At index 6 diff: 'approve_renewal_order' != 'apply_custom_config_renewal'\n  Right contains 2 more items, first extra item: 'add_custom_config_history'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "local_expiry",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "1edde94a6a06060fe9758b79f1fe827233effaf63b9b3ab1ae54bb1c793a0b42"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'or...r_id': 1, ...} == {'id': 1, 'or...r_id': 1, ...}\n  \n  Omitting 20 identical items, use -vv to show\n  Differing items:\n  {'expires_at': '2026-12-08T12:00:00'} != {'expires_at': '2030-01-31T00:00:00'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "local_volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "89ca14b4b474aa5c302744302fbe564bc2cf847ffad2b314b1553a0090de3a06"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'or...r_id': 1, ...} == {'id': 1, 'or...r_id': 1, ...}\n  \n  Omitting 20 identical items, use -vv to show\n  Differing items:\n  {'volume_gb': 20} != {'volume_gb': 26}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "local_duration",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "6b9a7760fbba105caa4713a0d914b71069f55dd853a5797b2f22be1880a966d1"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'or...r_id': 1, ...} == {'id': 1, 'or...r_id': 1, ...}\n  \n  Omitting 20 identical items, use -vv to show\n  Differing items:\n  {'duration_days': 30} != {'duration_days': 60}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "history",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "393dc9440f9410f5ae8401aec2ee3a22ba5ec617a72f638ccd97845a89dfc3a4"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l... 'usage', ...]\n  \n  At index 7 diff: 'approve_renewal_order' != 'add_custom_config_history'\n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "sql_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ae47747e2927663833b58494bf1470ebd19d958e388265b002a289308be0e1b",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "6626792556c8f9367a9b25536eb58d2c0813c214c5cd870f264deef532de45e7"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 4 more items, first extra item: 'usage'\n  Use -v to get more diff"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_custom_renewal::test_custom_failure_persistence_and_fresh_retry[foreign-dict]"
+      ]
+    }
+  ]
+}
