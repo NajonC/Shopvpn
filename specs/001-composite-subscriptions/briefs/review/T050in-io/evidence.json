@@ -1,0 +1,240 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_direct_topup.py": "1f8d424f3ef86df418cacbdaac4e1d83378eeea8bb200987aa0e53f08b18cdfd",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_plisio_topup.py": "04c6f905289f8dd0fbb0c414bdc087346b7f1d52917f4378bcc03f3e6727349a",
+    "tests/integration/test_composite_direct_reseller.py": "00c42c71e7819ad5487ca282fa7167b18380733ea4dd98ff7cf2f78596497ed7",
+    "tests/integration/test_composite_miniapp_plisio_reseller.py": "3d8c491f79efe5fa90f04d9d88caed57064549b605573a69afa4f0f23105bfcc",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 67,
+      "failed_ids": []
+    },
+    {
+      "name": "skip_credit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "4e7cf5827706d05c9007c8f622135670309805cc7783bd8fe02c92460c04c114"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['approve_topup', 'get_topup'] == ['approve_top...allet_credit']\n  \n  Right contains one more item: 'add_wallet_credit'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "faf7ce148bc87ca68c0e578ad63727ff5bc831a93307d68098ad40b60e3d6732"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('approve_to...9999, 1), {})] == [('approve_to...5101, 1), {})]\n  \n  At index 2 diff: ('add_wallet_credit', (9999, 1), {}) != ('add_wallet_credit', (5101, 1), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "8eb9bf5641d9913fea8ae091416ae8e215752f9aff04f4fe8e285b2f12ddf6dc"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('approve_to...5101, 7), {})] == [('approve_to...5101, 1), {})]\n  \n  At index 2 diff: ('add_wallet_credit', (5101, 7), {}) != ('add_wallet_credit', (5101, 1), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "duplicate_credit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "6e6c4715f1a9111b89bb1f45ba2d78312f38597cacf8d8fa3e075b31ff32803f"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('approve_to...5101, 2), {})] == [('approve_to...5101, 1), {})]\n  \n  At index 2 diff: ('add_wallet_credit', (5101, 2), {}) != ('add_wallet_credit', (5101, 1), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "status_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "2a10bb471598334d991ea8c997d42a3d05e8f8cf0b62460bc1d7e6b3b7a4686e"
+      },
+      "failure_messages": [
+        "AssertionError: assert True is False\n +  where True = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...2026-11-15T21:11:17.008350', 1)), ('approval_commit', ()), ('wallet_sql', (1234, 5101))], interleaved=True, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_faults_sql_lost_claim_retry[lost_claim-dict]"
+      ]
+    },
+    {
+      "name": "lost_claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "1f4cd79841dac7a1c86d8fcfe468bbdbf4f630a226e75c375bf1f760ab4156bd"
+      },
+      "failure_messages": [
+        "assert None is False\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...mmit', ())], interleaved=True, error=AssertionError(\"assert 'rejected' == 'approved'\\n  \\n  - approved\\n  + rejected\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_faults_sql_lost_claim_retry[lost_claim-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "6dbc9046bd483e42c918c15a0ed34c06a612bdfcb20a3709bfdaa8e45b2df5df"
+      },
+      "failure_messages": [
+        "AssertionError: assert (False is True)\n +  where False = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...onn of <database.Database object at 0x7281f38873e0>>, sql_events=[('lookup_sql', (1,))], interleaved=False, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "c935fff361b653afc51f02bad140f945b00d20bd9055878aa1e424e74f6bdcbf"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['lookup_sql'...roval_commit'] == ['lookup_sql']\n  \n  Left contains 2 more items, first extra item: 'approval_sql'\n  Use -v to get more diff"
+      ],
+      "cases": 19,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_faults_sql_lost_claim_retry[missing-dict]"
+      ]
+    },
+    {
+      "name": "skip_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "162f9e974870a86d465c62467f80a2444beb65b04d299280c0061b91d565d8dd"
+      },
+      "failure_messages": [
+        "assert (None is True)\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...ommit', ())], interleaved=False, error=AssertionError(\"assert 'pending' == 'approved'\\n  \\n  - approved\\n  + pending\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "946d3cb0b26cfea965c81161ef2bf91aba2b7261c2e2c21634cb1c7f309e0405"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('approve_to...02, 555), {})] == [('approve_to...5101, 1), {})]\n  \n  At index 1 diff: ('get_topup', (2,), {}) != ('get_topup', (1,), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_update_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "b9a69f4ab60d78e76d20450d08cd4e9a6777f54c01c329a11a9200b9665a2a46"
+      },
+      "failure_messages": [
+        "assert (None is True)\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...ommit', ())], interleaved=False, error=AssertionError(\"assert 'pending' == 'approved'\\n  \\n  - approved\\n  + pending\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "false_on_success",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "c09983c77e8cfaae013ff1f9d2fba084744b765f7d437cbc911e369c08822e54"
+      },
+      "failure_messages": [
+        "AssertionError: assert (False is True)\n +  where False = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...('2026-11-15T21:11:37.503439', 1)), ('approval_commit', ()), ('wallet_sql', (1, 5101))], interleaved=False, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "true_on_no_claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "f7656bf4a8b19c63007ec5dfaa3a1b8cda4dc1f5d8bb72da43fcfc94ea1ee59a"
+      },
+      "failure_messages": [
+        "AssertionError: assert (True is False)\n +  where True = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...', (1,)), ('approval_sql', ('2026-11-15T21:11:40.347663', 1)), ('approval_commit', ())], interleaved=False, error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "credit_before_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "c6c155415d5578f9303035914f5325908f2cbd809a222ec8b422b05a8adf034f"
+      },
+      "failure_messages": [
+        "assert (None is True)\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050in-io-review-rcrad264/miniapp/server.py'>, main=<database.Dat...sql', (1,))], interleaved=False, error=AssertionError(\"assert 'pending' == 'approved'\\n  \\n  - approved\\n  + pending\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_direct_topup::test_direct_topup_admission_credit_isolation_repeat[1-None-dict]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050in-io-review-rcrad264"
+}
