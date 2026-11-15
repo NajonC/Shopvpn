@@ -1,0 +1,374 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_generic_reseller.py": "8b47b5d582f29333529b53eb2d379834bd90e944386a1cc6dc4bf0f0dfcb64c3",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_direct_reseller.py": "00c42c71e7819ad5487ca282fa7167b18380733ea4dd98ff7cf2f78596497ed7",
+    "tests/integration/test_composite_miniapp_plisio_reseller.py": "3d8c491f79efe5fa90f04d9d88caed57064549b605573a69afa4f0f23105bfcc",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 97,
+      "failed_ids": []
+    },
+    {
+      "name": "omit_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite generic reseller must refuse before business effects"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_composite_refusal_before_effects[success-product-dict]"
+      ]
+    },
+    {
+      "name": "request_alias",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d472e3a8dbac087249ef13371ad25bd09b675071730f61d03fc4927d369441af",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite generic reseller must refuse before business effects"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_composite_refusal_before_effects[success-request-dict]"
+      ]
+    },
+    {
+      "name": "product_alias",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "76f2bb7fa8d4b2660f1049f4a3fe065761cb269f8eedef6a81219931a681e490",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite generic reseller must refuse before business effects"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_composite_refusal_before_effects[success-product-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "20c132a7d47dde033b7fbf5199df27316eb85ab72aa39cd1ca8884132ea53d2c",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'composite' in 'unsupported'\n +  where 'unsupported' = <built-in method lower of str object at 0x7585d3124d70>()\n +    where <built-in method lower of str object at 0x7585d3124d70> = 'unsupported'.lower\n +      where 'unsupported' = str(ValueError('unsupported'))\n +        where ValueError('unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050if-ig-review-rj6k2y7k/miniapp/server.py'>, main=<database.Dat...>>, rid=1, sibling=2, other_invoice=1, iid=2, outcome='completed', events=[], args=[], error=ValueError('unsupported')).error"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_composite_refusal_before_effects[success-product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "bcef94e33fa8a8b294afe7a5639f894f88fbe3ce3ebe0bb26f37847dca0c6944",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050if-ig-review-rj6k2y7k/miniapp/server.py'>, main=<database.Dat... sibling=2, other_invoice=1, iid=2, outcome='completed', events=[], args=[], error=ValueError('composite_unsupported')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_dispatch",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3ae04cc5c84c81d60fd52663e15285cf17a8cbd64467c2dda81f39d17dfa6928",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == ['reseller_he...request', ...]\n  \n  Right contains 9 more items, first extra item: 'reseller_helper'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "wrong_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4b7486d6f2fd41e890e2916112ae7187b8d1a06a5f57e47f6466ee79553e5760",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['reseller_he...eway_payment'] == ['reseller_he...request', ...]\n  \n  Right contains 7 more items, first extra item: 'switch_agent_tier'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "wrong_result",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d50106d525ffa581b4e9075189fc723874f2cfc7f02cad1b673fa41f11674ee1",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050if-ig-review-rj6k2y7k/miniapp/server.py'>, main=<database.Dat..., (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ('get_reseller_tier', ('bronze',), {})], error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "wrong_kind",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4d251b676bd1fa498c08689f1b95db84de85fd965dd54f36e3639d076ab9d5ef",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050if-ig-review-rj6k2y7k/miniapp/server.py'>, main=<database.Dat...id=2, outcome='completed', events=['session', 'notify', 'session', 'notify', 'session', 'notify'], args=[], error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "ignore_false",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2d03b827c224b25a1a626d019e8a28e915944ba482f28b035a7c148364c8b7f6",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['reseller_he...on', 'notify'] == ['reseller_he...eway_payment']\n  \n  Left contains 4 more items, first extra item: 'get_reseller_request'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "093555acef6cc17f6afbf65824f67355894cba2d81435135a0014dfabc66bf5c",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['reseller_he...request', ...] == ['reseller_he...request', ...]\n  \n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4ab144da1d3d80a3b3877883ff6f0ecd8d1b4e840ae8568ba87b8e39c0711eec",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})] == [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "token",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "70590baf62fed7d8ddee6d019d3920092e0b9f5700ecb795befe8d1c64ed8c6e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})] == [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})]\n  \n  At index 0 diff: ('https://api.telegram.org/botwrong-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "text",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "47bb3016f606997fb7db7dc626d6a37c65546769aabb5c67d629a6be5c3eda0c",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})] == [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "markup",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c7567c18c3b09f73e66b09a2a828d175773ddd8fb4a23fafbc6ce1ef2af018b4",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... [[{...}]]}})] == [('https://ap... [[{...}]]}})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd47 \u0637\u0644\u0627\u06cc\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\\n\u062d\u0627\u0644\u0627 \u062a\u0648\u06a9\u0646 \u0628\u0627\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u062e\u0648\u062f\u062a\u0627\u0646 \u0631\u0627 \u0627\u0632 @BotFather \u0627\u0631\u0633\u0627\u0644 \u06a9\u0646\u06cc\u062f \u062a\u0627 \u0641\u0639\u0627\u0644\\u200c\u0633\u0627\u0632\u06cc \u0627\u062f\u0627\u0645\u0647 \u067e\u06cc\u062f\u0627 \u06a9\u0646\u062f:', 'reply_markup': {'inline_keyboard': [[{'text': '\ud83d\ude80 \u0627\u062f\u0627\u0645\u0647 \u0641\u0639\u0627\u0644\\u200c\u0633\u0627\u0632\u06cc \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc', 'callback_data': 'wrong:1'}]]}}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd47 \u0637\u0644\u0627\u06cc\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\\n\u062d\u0627\u0644\u0627 \u062a\u0648\u06a9\u0646 \u0628\u0627\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u062e\u0648\u062f\u062a\u0627\u0646 \u0631\u0627 \u0627\u0632 @BotFather \u0627\u0631\u0633\u0627...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-gold-dict]"
+      ]
+    },
+    {
+      "name": "propagate_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "35c5e2603ec545c0e5fbc9111c70bb8f43df121cc01f67a98cfb0f085431e657",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050if-ig-review-rj6k2y7k/miniapp/server.py'>, main=<database.Dat...et_reseller_request', (1,), {}), ('get_reseller_tier', ('gold',), {})], error=RuntimeError('synthetic reseller fault')))"
+      ],
+      "cases": 63,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_fault_and_retry[session-dict]"
+      ]
+    },
+    {
+      "name": "status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "67ceeafe1bccc61206f7bf4bb297d13870a3f329de33da4ce1d4817f545e07e0"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'awaiting_bot_info' == 'completed'\n  \n  - completed\n  + awaiting_bot_info"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "769694280415cb2a394808410984e89281e84a3f405a05a9e10b1de9221f27dd"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('switch_agent_tier', (5101, 'bronze'), {}) in [('reseller_helper', (<database.Database object at 0x754e31edb3e0>, namespace(bot_token='123456:characterization-not-a...ler', (5101, 17), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...]\n +  where [('reseller_helper', (<database.Database object at 0x754e31edb3e0>, namespace(bot_token='123456:characterization-not-a...ler', (5101, 17), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050if-ig-review-rj6k2y7k/miniapp/server.py'>, main=<database.Dat..., (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ('get_reseller_tier', ('bronze',), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "commission",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "085259f753ea67c2b370bec2ad06970a37f504162c9736c680063f4aaf823f1a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('enable_inline_reseller', (5101, 17), {}) in [('reseller_helper', (<database.Database object at 0x77621febc860>, namespace(bot_token='123456:characterization-not-a...ler', (5101, 99), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...]\n +  where [('reseller_helper', (<database.Database object at 0x77621febc860>, namespace(bot_token='123456:characterization-not-a...ler', (5101, 99), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050if-ig-review-rj6k2y7k/miniapp/server.py'>, main=<database.Dat..., (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ('get_reseller_tier', ('bronze',), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_enable",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "0f24e69c7dc70307426fc56c27905100fc63d568ba0f70b8099a9bc0f4c19ceb"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['reseller_he...er_tier', ...] == ['reseller_he...request', ...]\n  \n  At index 3 diff: 'set_user_reseller_tier' != 'enable_inline_reseller'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_tier",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "8be8de210834346d0ed3cd3a289c02e6f815c3ee9101212415727c88d585eb2a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['reseller_he...er_tier', ...] == ['reseller_he...request', ...]\n  \n  At index 4 diff: 'get_reseller_request' != 'set_user_reseller_tier'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "early_return",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "a106f8b0e0a18c165ac1b0167f323767d1a8755839cfea5eb0505ae06934a597"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['reseller_he...eway_payment'] == ['reseller_he...request', ...]\n  \n  Right contains 7 more items, first extra item: 'switch_agent_tier'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "status_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "493632e6f4ee80c139a62a31571aa1fd1c51df22dadf1a16af1c7bc038923b21",
+        "database.py": "010ed45c02c195aec49ca46310345d1b4457e77bfc41eff6f325058037db2bba"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['reseller_he...request', ...] == ['reseller_he...eway_payment']\n  \n  Left contains 7 more items, first extra item: 'switch_agent_tier'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_generic_reseller::test_generic_reseller_success_delivery_repeat[None-bronze-dict]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050if-ig-review-rj6k2y7k"
+}
