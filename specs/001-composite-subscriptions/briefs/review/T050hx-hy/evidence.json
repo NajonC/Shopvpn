@@ -1,0 +1,356 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_blupal_reseller.py": "e4a07b2b8ee21ac188d81b90c25f985207ddd9340a0c1f1143398d82f1ff5ce8",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 111,
+      "failed_ids": []
+    },
+    {
+      "name": "omit_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite reseller settlement must refuse before business effects"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_composite_reseller_refused_before_settlement[success-product-dict]"
+      ]
+    },
+    {
+      "name": "request_alias",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a8d7192a025b2ca5ebf57482d6fa60579b1e557d40af5f4e44da065e58096d96",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite reseller settlement must refuse before business effects"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_composite_reseller_refused_before_settlement[success-request-dict]"
+      ]
+    },
+    {
+      "name": "product_alias",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "674c3d64f668695d9ad8ed3fb335f492a7fa4cbca830bfb4cf5551eca8d643ac",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite reseller settlement must refuse before business effects"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_composite_reseller_refused_before_settlement[success-product-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ef61317f7bfbf4c5b5ec51933186b7bea87e484e947fad756d319e2b38f43780",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert 'composite' in 'unsupported'\n +  where 'unsupported' = <built-in method lower of str object at 0x7f64ee71b570>()\n +    where <built-in method lower of str object at 0x7f64ee71b570> = 'unsupported'.lower\n +      where 'unsupported' = str(ValueError('unsupported'))\n +        where ValueError('unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050hx-hy-review-c3h_pm_v/miniapp/server.py'>, main=<database.Dat...True, 'status': 'verified_now', 'raw_body': '{\"invoice_id\": \"synthetic-reseller\"}'})], error=ValueError('unsupported')).error"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_composite_reseller_refused_before_settlement[success-product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0734706d6268ab483cb0f1673209c626e4062a115dc53bb1940a30ff181fbb2b",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050hx-hy-review-c3h_pm_v/miniapp/server.py'>, main=<database.Dat...tus': 'verified_now', 'raw_body': '{\"invoice_id\": \"synthetic-reseller\"}'})], error=ValueError('composite_unsupported')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_settle",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "e3598acf4ce3908cfa4b01feb96f560278ae152bc76e77933c27340200e25a4b",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...ebhook_event'] == ['verify', 'l...er_tier', ...]\n  \n  Right contains 8 more items, first extra item: 'complete_reseller_request_gateway_payment'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "wrong_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "bf78a0ccab86d56dfdfe9270de47f1991b48ce147ab87af80930cfb10a43a291",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...eway_payment'] == ['verify', 'l...er_tier', ...]\n  \n  Right contains 7 more items, first extra item: 'switch_agent_tier'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "verified_gate",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a78baecb10bfa5f4c8b99893268d783a408ec5ff20351c2a2d50dd566d8407ac",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "5623c839319cffbb743f89bdf21e648edb9a13219c2f0f5b9f3e53298c5c083a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'c...request', ...] == ['verify', 'l...er_tier', ...]\n  \n  At index 1 diff: 'complete_reseller_request_gateway_payment' != 'log_webhook_event'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "a5893dbb8f1b35b50f53fcbbf7a9a7a9a43802884a6961a9c647d32b4f9d47e8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...er_tier', ...] == ['verify', 'l...er_tier', ...]\n  \n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "3b23d3bc7c3233bc1b92e62fdd5c1568af321e33d99cc15539948af97a6f8551",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})] == [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "token",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0e5a25677b1a4a773fb0b265cb544ecd6afdd33a540f4997065a9e6b9c945dbd",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})] == [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})]\n  \n  At index 0 diff: ('https://api.telegram.org/botwrong-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "text",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9a51de549a6e2224690d16c5302275f68faf4ed107a6d6278810f92807dc528b",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})] == [('https://ap...\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd49 \u0628\u0631\u0646\u0632\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f.\\n\ud83d\udcc8 \u062f\u0631\u0635\u062f \u06a9\u0645\u06cc\u0633\u06cc\u0648\u0646: 17\u066a'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "markup",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "da7815210dc2102cc95ca57a122f453c1fac085364eb10076ff1af128ab410cb",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... [[{...}]]}})] == [('https://ap... [[{...}]]}})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd47 \u0637\u0644\u0627\u06cc\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\\n\u062d\u0627\u0644\u0627 \u062a\u0648\u06a9\u0646 \u0628\u0627\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u062e\u0648\u062f\u062a\u0627\u0646 \u0631\u0627 \u0627\u0632 @BotFather \u0627\u0631\u0633\u0627\u0644 \u06a9\u0646\u06cc\u062f \u062a\u0627 \u0641\u0639\u0627\u0644\\u200c\u0633\u0627\u0632\u06cc \u0627\u062f\u0627\u0645\u0647 \u067e\u06cc\u062f\u0627 \u06a9\u0646\u062f:', 'reply_markup': {'inline_keyboard': [[{'text': '\ud83d\ude80 \u0627\u062f\u0627\u0645\u0647 \u0641\u0639\u0627\u0644\\u200c\u0633\u0627\u0632\u06cc \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc', 'callback_data': 'wrong:1'}]]}}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u0647\u0632\u06cc\u0646\u0647 \ud83e\udd47 \u0637\u0644\u0627\u06cc\u06cc \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f!\\n\\n\u062d\u0627\u0644\u0627 \u062a\u0648\u06a9\u0646 \u0628\u0627\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u062e\u0648\u062f\u062a\u0627\u0646 \u0631\u0627 \u0627\u0632 @BotFather \u0627\u0631\u0633\u0627...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-gold-dict]"
+      ]
+    },
+    {
+      "name": "propagate_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "ea2b2c79971b66dd3bd5463edeaf8248b2ae43bb851c7ca02cb0d5e50899b509",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050hx-hy-review-c3h_pm_v/miniapp/server.py'>, main=<database.Dat...et_reseller_request', (1,), {}), ('get_reseller_tier', ('gold',), {})], error=RuntimeError('synthetic reseller fault')))"
+      ],
+      "cases": 65,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_faults_fresh_retry[session-dict]"
+      ]
+    },
+    {
+      "name": "status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "67ceeafe1bccc61206f7bf4bb297d13870a3f329de33da4ce1d4817f545e07e0"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'awaiting_bot_info' == 'completed'\n  \n  - completed\n  + awaiting_bot_info"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "769694280415cb2a394808410984e89281e84a3f405a05a9e10b1de9221f27dd"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('switch_agent_tier', (5101, 'bronze'), {}) in [('log_webhook_event', (), {'gateway': 'blupal', 'txn_id': 'synthetic-reseller', 'verified': True, 'status': 'verified...ler', (5101, 17), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...]\n +  where [('log_webhook_event', (), {'gateway': 'blupal', 'txn_id': 'synthetic-reseller', 'verified': True, 'status': 'verified...ler', (5101, 17), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050hx-hy-review-c3h_pm_v/miniapp/server.py'>, main=<database.Dat..., (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ('get_reseller_tier', ('bronze',), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "commission",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "085259f753ea67c2b370bec2ad06970a37f504162c9736c680063f4aaf823f1a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('enable_inline_reseller', (5101, 17), {}) in [('log_webhook_event', (), {'gateway': 'blupal', 'txn_id': 'synthetic-reseller', 'verified': True, 'status': 'verified...ler', (5101, 99), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...]\n +  where [('log_webhook_event', (), {'gateway': 'blupal', 'txn_id': 'synthetic-reseller', 'verified': True, 'status': 'verified...ler', (5101, 99), {}), ('set_user_reseller_tier', (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050hx-hy-review-c3h_pm_v/miniapp/server.py'>, main=<database.Dat..., (5101, 'bronze', None), {}), ('get_reseller_request', (1,), {}), ('get_reseller_tier', ('bronze',), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_enable",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "0f24e69c7dc70307426fc56c27905100fc63d568ba0f70b8099a9bc0f4c19ceb"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...request', ...] == ['verify', 'l...er_tier', ...]\n  \n  At index 4 diff: 'set_user_reseller_tier' != 'enable_inline_reseller'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "skip_tier",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "8be8de210834346d0ed3cd3a289c02e6f815c3ee9101212415727c88d585eb2a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...request', ...] == ['verify', 'l...er_tier', ...]\n  \n  At index 5 diff: 'get_reseller_request' != 'set_user_reseller_tier'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "early_return",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "a106f8b0e0a18c165ac1b0167f323767d1a8755839cfea5eb0505ae06934a597"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...eway_payment'] == ['verify', 'l...er_tier', ...]\n  \n  Right contains 7 more items, first extra item: 'switch_agent_tier'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_settlement_delivery_repeat[None-bronze-dict]"
+      ]
+    },
+    {
+      "name": "status_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7be0f7f6cdcc3aa1e8a85214a774e0c4c027dc27b1dacdf1245c551f5c301e74",
+        "database.py": "010ed45c02c195aec49ca46310345d1b4457e77bfc41eff6f325058037db2bba"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...er_tier', ...] == ['verify', 'l...eway_payment']\n  \n  Left contains 5 more items, first extra item: 'switch_agent_tier'\n  Use -v to get more diff"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_blupal_reseller::test_reseller_faults_fresh_retry[completed-dict]"
+      ]
+    }
+  ]
+}
