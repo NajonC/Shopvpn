@@ -1,0 +1,311 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_aban_topup.py": "bc122c11fb59fa5c92e40046ad731ea1c482d3046c2454d5a68290644bac1c7f",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 77,
+      "failed_ids": []
+    },
+    {
+      "name": "repeat_gate",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d942e08389130e9fb2c84d2178d15639a4ea40da8e592b6a939fb7de838a2823",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "970ed7872cc56e3c66d0a9829a5639112abbf9d43c684b7a7ce457f1f50ae1eb",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'a...on', 'notify'] == ['verify', 'l...session', ...]\n  \n  At index 1 diff: 'approve_topup' != 'log_webhook_event'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "fdac36f8474268657c721fa529dd05f9c1dd3818c883e02dd30adc8f8b56b417",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...on', 'notify'] == ['verify', 'l...session', ...]\n  \n  At index 2 diff: 'session' != 'approve_topup'\n  Right contains 3 more items, first extra item: 'add_wallet_credit'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c97f468203e14feeaf569f23c0139ade8e9f5f53f083e3abadd19737f7fd8d54",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (('approve_topup', (1,), {}) in [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (2,), {}), ('get_topup', (2,), {}), ('add_wallet_credit', (5102, 555), {})])\n +  where [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (2,), {}), ('get_topup', (2,), {}), ('add_wallet_credit', (5102, 555), {})] = namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...-topup\"}'}), ('approve_topup', (2,), {}), ('get_topup', (2,), {}), ('add_wallet_credit', (5102, 555), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "458e90ded31948a88e353817e05e7129bfea74e04bdf5f01359215f2052fa0ef",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})] == [('https://ap... \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 7 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 7 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "amount_text",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "cef59ef37f0d824c1fad445aec6d3ed26da073162e4cbaadae2f4456cefb4815",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})] == [('https://ap... \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 999 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 7 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "token",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9b6143041479f064780e924777ebcc9eca61f2b7be013e3f6e455eeab6042870",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})] == [('https://ap... \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/botwrong-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 7 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 7 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "propagate_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f287adea5da4ceb6639f3c4e2275f24ada05b59c01b7a0a31a34640efc408bad",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_fault_boundaries_and_fresh_retry[session-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "2682bb27c6b7a245f3144138a89b44a7ae4f124a0113d264e14a95e0f46171d8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...{\"invoice_id\": \"synthetic-topup\"}'})], error=HTTPException(status_code=403, detail='unrelated composite topup banned')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_credit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "4e7cf5827706d05c9007c8f622135670309805cc7783bd8fe02c92460c04c114"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...on', 'notify'] == ['verify', 'l...session', ...]\n  \n  At index 4 diff: 'session' != 'add_wallet_credit'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "faf7ce148bc87ca68c0e578ad63727ff5bc831a93307d68098ad40b60e3d6732"
+      },
+      "failure_messages": [
+        "assert (('approve_topup', (1,), {}) in [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (9999, 1), {})] and ('add_wallet_credit', (5101, 1), {}) in [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (9999, 1), {})])\n +  where [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (9999, 1), {})] = namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...ic-topup\"}'}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (9999, 1), {})], error=None).args\n +  and   [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (9999, 1), {})] = namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...ic-topup\"}'}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (9999, 1), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "8eb9bf5641d9913fea8ae091416ae8e215752f9aff04f4fe8e285b2f12ddf6dc"
+      },
+      "failure_messages": [
+        "assert (('approve_topup', (1,), {}) in [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 7), {})] and ('add_wallet_credit', (5101, 1), {}) in [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 7), {})])\n +  where [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 7), {})] = namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...ic-topup\"}'}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 7), {})], error=None).args\n +  and   [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 7), {})] = namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...ic-topup\"}'}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 7), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "duplicate_credit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "6e6c4715f1a9111b89bb1f45ba2d78312f38597cacf8d8fa3e075b31ff32803f"
+      },
+      "failure_messages": [
+        "assert (('approve_topup', (1,), {}) in [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 2), {})] and ('add_wallet_credit', (5101, 1), {}) in [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 2), {})])\n +  where [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 2), {})] = namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...ic-topup\"}'}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 2), {})], error=None).args\n +  and   [('log_webhook_event', (), {'gateway': 'abangateway', 'txn_id': 'synthetic-topup', 'verified': True, 'status': 'verified_now', ...}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 2), {})] = namespace(server=<module 'miniapp.server' from '/tmp/T050hr-hs-review-o2o3mv4d/miniapp/server.py'>, main=<database.Dat...ic-topup\"}'}), ('approve_topup', (1,), {}), ('get_topup', (1,), {}), ('add_wallet_credit', (5101, 2), {})], error=None).args"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "status_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "2a10bb471598334d991ea8c997d42a3d05e8f8cf0b62460bc1d7e6b3b7a4686e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...session', ...] == ['verify', 'l...on', 'notify']\n  \n  At index 4 diff: 'add_wallet_credit' != 'session'\n  Left contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_fault_boundaries_and_fresh_retry[approved-dict]"
+      ]
+    },
+    {
+      "name": "lost_claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "1f4cd79841dac7a1c86d8fcfe468bbdbf4f630a226e75c375bf1f760ab4156bd"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...session', ...] == ['verify', 'l...on', 'notify']\n  \n  At index 4 diff: 'add_wallet_credit' != 'session'\n  Left contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_fault_boundaries_and_fresh_retry[approved-dict]"
+      ]
+    },
+    {
+      "name": "missing_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "6dbc9046bd483e42c918c15a0ed34c06a612bdfcb20a3709bfdaa8e45b2df5df"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...on', 'notify'] == ['verify', 'l...session', ...]\n  \n  At index 4 diff: 'session' != 'add_wallet_credit'\n  Right contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "162f9e974870a86d465c62467f80a2444beb65b04d299280c0061b91d565d8dd"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('pending' == 'approved'\n  \n  - approved\n  + pending)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "credit_before_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+        "database.py": "c6c155415d5578f9303035914f5325908f2cbd809a222ec8b422b05a8adf034f"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...session', ...] == ['verify', 'l...on', 'notify']\n  \n  At index 4 diff: 'add_wallet_credit' != 'session'\n  Left contains one more item: 'notify'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_fault_boundaries_and_fresh_retry[approved-dict]"
+      ]
+    },
+    {
+      "name": "notice_before_approval",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "1832df5535f9c8aa13a229fc872b5b33289312b8e8f0f2117e9bfe792d33a580",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...t_topup', ...] == ['verify', 'l...session', ...]\n  \n  At index 2 diff: 'session' != 'approve_topup'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_topup::test_topup_credit_invoice_message_isolation_repeat[1-None-dict]"
+      ]
+    }
+  ]
+}
