@@ -1,0 +1,508 @@
+{
+  "hashes": {
+    "miniapp/server.py": "63b15cf1f0ae0940dfc2085544b096b3e73ae778c94102488a8e485f7aa99cbc",
+    "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_miniapp_aban_custom_renewal.py": "34ad07efd55df17200bcd10d53dad38e39ed18d2c0372c267515e21d7af9f995",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_aban_inline_stock.py": "9195e0bee9c422ee7e041ba2fd7081331b9b894244156696ae0730f4ca024583",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_aban_pool_renewal.py": "28760b623c1781a13eac207d48dffa55f2b8d96481bfa3d776f589a00ff2cb33"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 97,
+      "failed_ids": []
+    },
+    {
+      "name": "omit",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "374da1d7e31322ab2ef80be9892ca911273dcf23114d2896cecf43ae89f81854",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban custom renewal admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "0237da18cd3efa80eec18c59cd09a6ede277d72086796cc47e7453c587a483e9",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 explicit custom renewal refusal\nassert (True and 403 == 403 and 'composite' in 'unsupported')\n +  where True = isinstance(HTTPException(status_code=403, detail='unsupported'), HTTPException)\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...get=1, sibling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   403 = HTTPException(status_code=403, detail='unsupported').status_code\n +    where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...get=1, sibling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error\n +  and   'unsupported' = <built-in method lower of str object at 0x76e2acf83bf0>()\n +    where <built-in method lower of str object at 0x76e2acf83bf0> = 'unsupported'.lower\n +      where 'unsupported' = HTTPException(status_code=403, detail='unsupported').detail\n +        where HTTPException(status_code=403, detail='unsupported') = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...get=1, sibling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='unsupported'), background=[]).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "order",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "06294bd8940dedfd09a6d977ad325d63c494b31aac9c7962a80bb0adc0ee8ef7",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban custom renewal admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})], error=None, background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "target",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "532d7095f0d48b4f95ef80f0d619bc5e51adb5ecc8edb6208f917c7e600fb463",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban custom renewal admission\nassert (not ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...])\n +  where ['verify', 'log_webhook_event', 'claim_order', 'factory', 'update', 'usage', ...] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})], error=None, background=[]).events"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_composite_custom_before_log_and_remote[False-target-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "4926ba0b13d20231e3917dd40f5df240b33ce3a42df6f248ac2faab5d59b11a5",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'status': 'ok'})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...ling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]))"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-legacy-dict]"
+      ]
+    },
+    {
+      "name": "repeat_gate",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "b73fac7c875b58b1a0b8ea92de441adb56e878614068cf549cce430fe90f0109",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'status': 'ok'} == {'status': 'a...dy_delivered'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_delivered'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "late",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "34d429f0512e0299f11631c81f2caf5c7e7baffca36784dc8a44e3a3a0046f4f",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: missing T053 independent Aban custom renewal admission\nassert (not ['verify'])\n +  where ['verify'] = namespace(server=<module 'miniapp.server' from '/tmp/T050-inline-stock-review-y041lvy9/miniapp/server.py'>, main=<data...ling_target=2, args=[], remote=[], error=HTTPException(status_code=403, detail='composite_unsupported'), background=[]).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_composite_custom_before_log_and_remote[False-order-dict]"
+      ]
+    },
+    {
+      "name": "claim",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "98816626211abe41bf67dc831bf6cde0904f12abf351c605b9f44be1259ff7ea",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...renewal', ...] == ['verify', 'l... 'usage', ...]\n  \n  At index 2 diff: 'factory' != 'claim_order'\n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "9cd9f22aec3c0b5c38b5956ad8ff6ef939592af50a9b318b873398b02df3513f",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l... 'usage', ...]\n  \n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "release",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "320c0729012273273f740ab347d3f4fdef9eeafa6f4219f7528b345b56937217",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...'list_admins'] == ['verify', 'l...'list_admins']\n  \n  At index 4 diff: 'list_admins' != 'release_order_claim'\n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_failure_persistence_and_fresh_retry[factory-dict]"
+      ]
+    },
+    {
+      "name": "admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f1ff2cd9f372572c2902b88db175a6f07e83d145b67cfc45f1565127db90c551",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l..._order_claim'] == ['verify', 'l...'list_admins']\n  \n  Right contains one more item: 'list_admins'\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_failure_persistence_and_fresh_retry[factory-dict]"
+      ]
+    },
+    {
+      "name": "recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "f05a33d0ffaaa94e4a527d5a5bc67c14406b3b636b3a64ee7712692495676cb1",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})] == [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 9999, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "d921f05d19f36e074e209652f2b143f398febe14db491e02724d35bb9c1ad890",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('https://ap...t': 'wrong'})] == [('https://ap... \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})]\n  \n  At index 0 diff: ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': 'wrong'}) != ('https://api.telegram.org/bot123456:characterization-not-a-real-token/sendMessage', {'chat_id': 5101, 'text': '\u2705 \u0633\u0631\u0648\u06cc\u0633 \u0634\u0645\u0627 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u062a\u0645\u062f\u06cc\u062f \u0634\u062f.'})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_engine",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "fc1965c36d20ccea7ff8f90cacfebc9a2f86bc649b5c6e292f850c69cc10e380",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...enewal_order'] == ['verify', 'l... 'usage', ...]\n  \n  At index 3 diff: 'approve_renewal_order' != 'factory'\n  Right contains 5 more items, first extra item: 'update'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "unexpected",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "c3684ddaa2620500d0b1e97d5c338872c99544c9f361f1722d0a4f2e568e371a",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'status': 'ok'}"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_failure_persistence_and_fresh_retry[unexpected-dict]"
+      ]
+    },
+    {
+      "name": "typed",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "7414683470f4ed311bf9d821d3392a43479a21e3a370f73749e2a5bbb1195e83",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = all(<generator object test_custom_failure_persistence_and_fresh_retry.<locals>.<genexpr> at 0x748c07e35ee0>)"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_failure_persistence_and_fresh_retry[factory-dict]"
+      ]
+    },
+    {
+      "name": "days",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "d6e50c83c4e4fdb514dcd4609066184c90f62ad6bb2c06d6d3dffa77391da22e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ning': True})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'aban_renew', {'add_volume_gb': 20, 'add_days': 0, 'reset_usage': True, 'preserve_remaining': True}) != ('update', 'aban_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "d89a92d7c1d8dbdb0382d5c179c1e60f2d70a4344211fa28b2395ef986f96f17",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ning': True})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'aban_renew', {'add_volume_gb': 1, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True}) != ('update', 'aban_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "3f96b6033048c248304a5184ffa162df347baca9f3f0f1ad36409f4498b2824a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l...'list_admins'] == ['verify', 'l... 'usage', ...]\n  \n  At index 3 diff: 'release_order_claim' != 'factory'\n  Right contains 4 more items, first extra item: 'usage'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "inactive",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "24c0e79a4d4416d0c90a7c9c1b6ac2deaa7ac59628ace1913fbdd34ccc098b46",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 4 more items, first extra item: 'usage'\n  Use -v to get more diff"
+      ],
+      "cases": 53,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_failure_persistence_and_fresh_retry[inactive-dict]"
+      ]
+    },
+    {
+      "name": "reset",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "31481652ac3391137cb7a24adca8c2d53aaa7be499e19c7834ee943b5615045f",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ning': True})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'aban_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': False, 'preserve_remaining': True}) != ('update', 'aban_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "preserve",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "1cd60c9d3c552802b4bf64ae3338528f6ece1e3713ef5c97980bbce8837a1d71",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', '...ing': False})] == [('update', '...ning': True})]\n  \n  At index 0 diff: ('update', 'aban_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': False}) != ('update', 'aban_renew', {'add_volume_gb': 20, 'add_days': 30, 'reset_usage': True, 'preserve_remaining': True})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "readback",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "50765fe16fddc6f3f1065a86b4caf6ffc07452ca966d75c35901d51502ceaa81",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('update', (...ume_gb': 20})] == [('update', (...ume_gb': 26})]\n  \n  At index 1 diff: ('apply_custom_config_renewal', (1, 20, 30), {'full_reset': True, 'set_volume_gb': 20}) != ('apply_custom_config_renewal', (1, 20, 30), {'full_reset': True, 'set_volume_gb': 26})\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "readback_partial",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "f2e15ef8de39235d13466529fdb74c74e0fe7a2264bd75ffea04473de7fe874e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l...renewal', ...]\n  \n  At index 5 diff: 'usage' != 'apply_custom_config_renewal'\n  Left contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-volume-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_local",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "43f45764f1798ef884c6f81675f229b2cb1f4738c05c1bcba43f342b429635a8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l... 'usage', ...]\n  \n  At index 6 diff: 'approve_renewal_order' != 'apply_custom_config_renewal'\n  Right contains 2 more items, first extra item: 'add_custom_config_history'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "local_expiry",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "1edde94a6a06060fe9758b79f1fe827233effaf63b9b3ab1ae54bb1c793a0b42"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'or...r_id': 1, ...} == {'id': 1, 'or...r_id': 1, ...}\n  \n  Omitting 20 identical items, use -vv to show\n  Differing items:\n  {'expires_at': '2026-12-08T12:00:00'} != {'expires_at': '2030-01-31T00:00:00'}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "local_volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "89ca14b4b474aa5c302744302fbe564bc2cf847ffad2b314b1553a0090de3a06"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'or...r_id': 1, ...} == {'id': 1, 'or...r_id': 1, ...}\n  \n  Omitting 20 identical items, use -vv to show\n  Differing items:\n  {'volume_gb': 20} != {'volume_gb': 26}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "local_duration",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "6b9a7760fbba105caa4713a0d914b71069f55dd853a5797b2f22be1880a966d1"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'id': 1, 'or...r_id': 1, ...} == {'id': 1, 'or...r_id': 1, ...}\n  \n  Omitting 20 identical items, use -vv to show\n  Differing items:\n  {'duration_days': 30} != {'duration_days': 60}\n  Use -v to get more diff)"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "history",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "393dc9440f9410f5ae8401aec2ee3a22ba5ec617a72f638ccd97845a89dfc3a4"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l... 'usage', ...]\n  \n  At index 7 diff: 'approve_renewal_order' != 'add_custom_config_history'\n  Right contains one more item: 'approve_renewal_order'\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_effects_history_delivery_repeat[False-full-None-dict]"
+      ]
+    },
+    {
+      "name": "sql_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "miniapp/server.py": "696e18b8f7d2f71928a41e59b70307f89df707a78ca2f356026101dbb38ab5fa",
+        "renewal_engine.py": "a664dabf8310e7b2fed69f127658e81cf2d36c18956e26ce33773256bbbd467a",
+        "database.py": "6626792556c8f9367a9b25536eb58d2c0813c214c5cd870f264deef532de45e7"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['verify', 'l... 'usage', ...] == ['verify', 'l...'list_admins']\n  \n  At index 3 diff: 'factory' != 'release_order_claim'\n  Left contains 4 more items, first extra item: 'usage'\n  Use -v to get more diff"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_aban_custom_renewal::test_custom_failure_persistence_and_fresh_retry[foreign-dict]"
+      ]
+    }
+  ]
+}
