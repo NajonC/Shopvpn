@@ -1,0 +1,424 @@
+{
+  "hashes": {
+    "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_admin_topup.py": "d0b2a2ae16481d1e5bbb391bfbea86ef4bb2739af31b4900d01205930c0e0616",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_direct_topup.py": "1f8d424f3ef86df418cacbdaac4e1d83378eeea8bb200987aa0e53f08b18cdfd",
+    "tests/integration/test_composite_miniapp_plisio_topup.py": "04c6f905289f8dd0fbb0c414bdc087346b7f1d52917f4378bcc03f3e6727349a",
+    "tests/integration/test_composite_direct_reseller.py": "00c42c71e7819ad5487ca282fa7167b18380733ea4dd98ff7cf2f78596497ed7",
+    "tests/integration/test_composite_miniapp_plisio_reseller.py": "3d8c491f79efe5fa90f04d9d88caed57064549b605573a69afa4f0f23105bfcc",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1",
+    "tests/_harness/legacy_web.py": "d5beaffcb97a2406d7e8957988b717b59c26323e4a1f4c12718014670c8a65a9",
+    "specs/001-composite-subscriptions/briefs/review/T050ip-iq/variants.py": "bfd6da2265b8a5a68087722ee7b3e0c49785d53a698e1540c9d499e2e804d6b4",
+    "specs/001-composite-subscriptions/briefs/review/T050in-io/variants.py": "06ae958bf75eb38e88cab4e4739be312e7275b50ac14d6213c64fbaa0ae84c53"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 73,
+      "failed_ids": []
+    },
+    {
+      "name": "missing",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "9a219dc8069354ee516850309d5fc981f371cf09c11370a21a584a3904a02106",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (<class 'fastapi.exceptions.HTTPException'> is HTTPException and 400 == 404)\n +  where <class 'fastapi.exceptions.HTTPException'> = type(HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.'))\n +    where HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.') = namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...nel/server.py'>, admin_messages=[], admin_args=[], error=HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.')).error\n +  and   400 = HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.').status_code\n +    where HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.') = namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...nel/server.py'>, admin_messages=[], admin_args=[], error=HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.')).error"
+      ],
+      "cases": 19,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_fault_retry[missing-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "b5f054fbda83173368e6c35b485cbd886723f70452f699f2fb49c4ae5f3d2774",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...58/admin_panel/server.py'>, admin_messages=[], admin_args=[], error=HTTPException(status_code=404, detail='\u06cc\u0627\u0641\u062a \u0646\u0634\u062f.')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "approval_result",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "4a2a6e80a9859ee2f5d617934745e8cac2f5f04e25e40781a26aa35564fb79cc",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_topup',...oken', 'send'] == ['get_topup',... 'token', ...]\n  \n  At index 1 diff: 'log_admin_action' != 'approve_topup'\n  Right contains 3 more items, first extra item: 'log_admin_action'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "lookup_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "fd1b50c6884bef519e0f46bbf6fb964c53b5d3c783dff53b8ae0ee884f040601",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('get_topup'...5101, 1), {})] == [('get_topup'...5101, 1), {})]\n  \n  At index 0 diff: ('get_topup', (2,), {}) != ('get_topup', (1,), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "approval_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "1ec18ae0124477e0616c6c003606bb03a70cd56c20c99438297067bc2e3c0cd1",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...dmin_messages=[], admin_args=[], error=AssertionError(\"assert 'pending' == 'approved'\\n  \\n  - approved\\n  + pending\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "log_actor",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "c022aeca053af5077da93b285845091c637cc76b5f3e25c0d92d4127880a6a23",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(123, 'topup...'topup', '1')] == [(9001, 'topu...'topup', '1')]\n  \n  At index 0 diff: (123, 'topup_approve', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1') != (9001, 'topup_approve', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "log_action",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "4947c298a865dcfcd43d6ec24f3b5f0d4d13f9246ca22df2b25dd5aad0359540",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(9001, 'wron...'topup', '1')] == [(9001, 'topu...'topup', '1')]\n  \n  At index 0 diff: (9001, 'wrong', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1') != (9001, 'topup_approve', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "log_record",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "5af59e994e6c89114026a62ab0804191c16380bd21b2ca040cc313f867e3396e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(9001, 'topu...'topup', '2')] == [(9001, 'topu...'topup', '1')]\n  \n  At index 0 diff: (9001, 'topup_approve', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '2') != (9001, 'topup_approve', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "notify_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "7d207c1efcd52eaab93fb45a7ca40659a31b6867b7327a2f84c62c222ba06983",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('synthetic-...\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.')] == [('synthetic-...\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.')]\n  \n  At index 0 diff: ('synthetic-admin-token', 9999, '\u2705 \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0647 \u0645\u0628\u0644\u063a 1 \u062a\u0648\u0645\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.') != ('synthetic-admin-token', 5101, '\u2705 \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0647 \u0645\u0628\u0644\u063a 1 \u062a\u0648\u0645\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "notify_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "5dd14e55f10f1ce3359194ae01d9b8cd3f41b71ecda3a959ee6e891a731c79c0",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('synthetic-...\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.')] == [('synthetic-...\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.')]\n  \n  At index 0 diff: ('synthetic-admin-token', 5101, '\u2705 \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0647 \u0645\u0628\u0644\u063a 7 \u062a\u0648\u0645\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.') != ('synthetic-admin-token', 5101, '\u2705 \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0647 \u0645\u0628\u0644\u063a 1 \u062a\u0648\u0645\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "result",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "778cf701dcdacd7197a18669c4533be6c6da2af93e395eff19f35c0a34e23d1c",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'ok': False} == {'ok': True}\n  \n  Differing items:\n  {'ok': False} != {'ok': True}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "9fd1f293ee63bccb7b437ad641f3f99d32e09e5c43376261bbfa9b9dd3ec02d4",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_topup',...oken', 'send'] == ['get_topup',... 'token', ...]\n  \n  At index 4 diff: 'token' != 'log_admin_action'\n  Right contains one more item: 'send'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_notify",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "b698aaf807e3ca5e338ff968a45e9b5ac1dc7ed8b3501312b144d9c4bb16d1c7",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_topup',...admin_action'] == ['get_topup',... 'token', ...]\n  \n  Right contains 2 more items, first extra item: 'token'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_credit_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "4e7cf5827706d05c9007c8f622135670309805cc7783bd8fe02c92460c04c114"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_topup',...oken', 'send'] == ['get_topup',... 'token', ...]\n  \n  At index 3 diff: 'log_admin_action' != 'add_wallet_credit'\n  Right contains one more item: 'send'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_owner_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "faf7ce148bc87ca68c0e578ad63727ff5bc831a93307d68098ad40b60e3d6732"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('get_topup'...9999, 1), {})] == [('get_topup'...5101, 1), {})]\n  \n  At index 3 diff: ('add_wallet_credit', (9999, 1), {}) != ('add_wallet_credit', (5101, 1), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_amount_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "8eb9bf5641d9913fea8ae091416ae8e215752f9aff04f4fe8e285b2f12ddf6dc"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('get_topup'...5101, 7), {})] == [('get_topup'...5101, 1), {})]\n  \n  At index 3 diff: ('add_wallet_credit', (5101, 7), {}) != ('add_wallet_credit', (5101, 1), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "duplicate_credit_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "6e6c4715f1a9111b89bb1f45ba2d78312f38597cacf8d8fa3e075b31ff32803f"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('get_topup'...5101, 2), {})] == [('get_topup'...5101, 1), {})]\n  \n  At index 3 diff: ('add_wallet_credit', (5101, 2), {}) != ('add_wallet_credit', (5101, 1), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "status_guard_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "2a10bb471598334d991ea8c997d42a3d05e8f8cf0b62460bc1d7e6b3b7a4686e"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'ok': True} is None\n +  where {'ok': True} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...\u06cc\u062f \u0634\u062f.')], admin_args=[(9001, 'topup_approve', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', 1)], error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_fault_retry[lost_claim-dict]"
+      ]
+    },
+    {
+      "name": "lost_claim_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "1f4cd79841dac7a1c86d8fcfe468bbdbf4f630a226e75c375bf1f760ab4156bd"
+      },
+      "failure_messages": [
+        "assert (<class 'AssertionError'> is HTTPException)\n +  where <class 'AssertionError'> = type(AssertionError(\"assert 'rejected' == 'approved'\\n  \\n  - approved\\n  + rejected\"))\n +    where AssertionError(\"assert 'rejected' == 'approved'\\n  \\n  - approved\\n  + rejected\") = namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...in_messages=[], admin_args=[], error=AssertionError(\"assert 'rejected' == 'approved'\\n  \\n  - approved\\n  + rejected\")).error"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_fault_retry[lost_claim-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "6dbc9046bd483e42c918c15a0ed34c06a612bdfcb20a3709bfdaa8e45b2df5df"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...nel/server.py'>, admin_messages=[], admin_args=[], error=HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_status_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "162f9e974870a86d465c62467f80a2444beb65b04d299280c0061b91d565d8dd"
+      },
+      "failure_messages": [
+        "assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...dmin_messages=[], admin_args=[], error=AssertionError(\"assert 'pending' == 'approved'\\n  \\n  - approved\\n  + pending\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_reference_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "946d3cb0b26cfea965c81161ef2bf91aba2b7261c2e2c21634cb1c7f309e0405"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('get_topup'...02, 555), {})] == [('get_topup'...5101, 1), {})]\n  \n  At index 2 diff: ('get_topup', (2,), {}) != ('get_topup', (1,), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_update_reference_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "b9a69f4ab60d78e76d20450d08cd4e9a6777f54c01c329a11a9200b9665a2a46"
+      },
+      "failure_messages": [
+        "assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...dmin_messages=[], admin_args=[], error=AssertionError(\"assert 'pending' == 'approved'\\n  \\n  - approved\\n  + pending\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "false_on_success_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "c09983c77e8cfaae013ff1f9d2fba084744b765f7d437cbc911e369c08822e54"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...nel/server.py'>, admin_messages=[], admin_args=[], error=HTTPException(status_code=400, detail='\u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647 \u0627\u0633\u062a.')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "true_on_no_claim_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "f7656bf4a8b19c63007ec5dfaa3a1b8cda4dc1f5d8bb72da43fcfc94ea1ee59a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'ok': True} is None)\n +  where {'ok': True} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...-owner)', 'topup', 1), (9001, 'topup_approve', '\u0634\u0627\u0631\u0698 #1 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', 1)], error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    },
+    {
+      "name": "credit_before_status_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "c6c155415d5578f9303035914f5325908f2cbd809a222ec8b422b05a8adf034f"
+      },
+      "failure_messages": [
+        "assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050ip-iq-review-zn2djh58/miniapp/server.py'>, main=<database.Dat...dmin_messages=[], admin_args=[], error=AssertionError(\"assert 'pending' == 'approved'\\n  \\n  - approved\\n  + pending\")))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_topup::test_admin_topup_success_repeat[1-None-dict]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050ip-iq-review-zn2djh58"
+}
