@@ -1,0 +1,367 @@
+{
+  "hashes": {
+    "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+    "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996",
+    "tests/integration/test_composite_admin_notification_transport.py": "8eaf18824640583277f8c9d0eae621d58738fbca8d5866501e2f89ab0edbcd40",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_admin_topup.py": "d0b2a2ae16481d1e5bbb391bfbea86ef4bb2739af31b4900d01205930c0e0616",
+    "tests/integration/test_composite_admin_reject_topup.py": "7e8924a781c87481cde1b696864a0daa7e493e62549479070063fdaf7ba0befc",
+    "tests/integration/test_composite_direct_reject_topup.py": "5097303160061c730c586e062bfd0b4b78a52592d88c750f3a83d66f5910569f",
+    "tests/integration/test_composite_direct_topup.py": "1f8d424f3ef86df418cacbdaac4e1d83378eeea8bb200987aa0e53f08b18cdfd",
+    "tests/integration/test_composite_miniapp_plisio_topup.py": "04c6f905289f8dd0fbb0c414bdc087346b7f1d52917f4378bcc03f3e6727349a",
+    "tests/integration/test_composite_direct_reseller.py": "00c42c71e7819ad5487ca282fa7167b18380733ea4dd98ff7cf2f78596497ed7",
+    "tests/integration/test_composite_miniapp_plisio_reseller.py": "3d8c491f79efe5fa90f04d9d88caed57064549b605573a69afa4f0f23105bfcc",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1",
+    "tests/_harness/legacy_web.py": "d5beaffcb97a2406d7e8957988b717b59c26323e4a1f4c12718014670c8a65a9",
+    "specs/001-composite-subscriptions/briefs/review/T050iv-iw/variants.py": "c8cc3c5452a79be9d7cfd6cce2535f5b116e7179874c3b471a02b3d646fe1580",
+    "specs/001-composite-subscriptions/briefs/review/T050in-io/variants.py": "06ae958bf75eb38e88cab4e4739be312e7275b50ac14d6213c64fbaa0ae84c53"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996"
+      },
+      "failure_messages": [],
+      "cases": 98,
+      "failed_ids": []
+    },
+    {
+      "name": "skip_token_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "47610e309c98fc5edf23efa0601df4553f816a12943c769de323fb2cb85b9607"
+      },
+      "failure_messages": [
+        "assert True is False\n +  where False = bool(None)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-None]"
+      ]
+    },
+    {
+      "name": "overstrict_token",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "71b5f0071e9abb675323aa31977c5c43f089e608355c5c01c60451cd13167453"
+      },
+      "failure_messages": [
+        "AssertionError: assert False is True\n +  where True = bool('synthetic-admin-token')"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "wrong_url",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "51e6e3a20bfaaa8660f6efb248aeb5877b3fe5abe6013821c150d1b1c99140ef"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'https://api....n-token/wrong' == 'https://api....n/sendMessage'\n  \n  Skipping 40 identical leading characters in diff, use -v to show\n  - min-token/sendMessage\n  + min-token/wrong"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "wrong_chat",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "a20c6a475e4b489e512cdc1856fb144563c6eb251dc56ea4d233dc201e08913e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'chat_id': 9...'\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'} == {'chat_id': 5...'\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'chat_id': 9999} != {'chat_id': 5101}\n  Use -v to get more diff)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "wrong_text",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "5fab9a8ce366ee91c77082e2be2e8ee08207cf48646c8cd1886eb6e4c05cb441"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'chat_id': 5...ext': 'wrong'} == {'chat_id': 5...'\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'text': 'wrong'} != {'text': '\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'}\n  Use -v to get more diff)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "skip_parse",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "b3adc946e523f27af8f0658213b3df5cbe58c786db6f86270df25ff5402139e7"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'chat_id': 5...'\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'} == {'chat_id': 5...mode': 'HTML'}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {'parse_mode': 'HTML'}\n  Use -v to get more diff)"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-HTML-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "skip_markup",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "a97d8424e4fefe58c9bd2acd53075a12c2298d90f8092417ca91158b72948584"
+      },
+      "failure_messages": [
+        "assert ({'chat_id': 5...'\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'} == {'chat_id': 5...nthetic\"}]]}'}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {'reply_markup': '{\"inline_keyboard\": [[{\"text\": \"\u0645\u0635\u0646\u0648\u0639\u06cc\", \"callback_data\": '\n                   '\"synthetic\"}]]}'}\n  Use -v to get more diff)"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[markup2-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "ascii_markup",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "92fe622de52d6483af6a8b6587337db2065637ed810feb54c9ff713b38133900"
+      },
+      "failure_messages": [
+        "assert ({'chat_id': 5...nthetic\"}]]}'} == {'chat_id': 5...nthetic\"}]]}'}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'reply_markup': '{\"inline_keyboard\": [[{\"text\": \"\\\\u0645\\\\u0635\\\\u0646\\\\u0648\\\\u0639\\\\u06cc\", \"callback_data\": \"synthetic\"}]]}'} != {'reply_markup': '{\"inline_keyboard\": [[{\"text\": \"\u0645\u0635\u0646\u0648\u0639\u06cc\", \"callback_data\": \"synthetic\"}]]}'}\n  Use -v to get more diff)"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[markup2-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "timeout",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "309ad0d9c5f97f81725326161cf8f3162c95a59557a63cc22c9fafdca673d59c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'chat_id': 5...'\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'} == {'chat_id': 5...'\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc'}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and {'json', 'timeout'} == {'json', 'timeout'}\n  \n  Use -v to get more diff and 20 == 10)\n +  where 20 = ClientTimeout(total=20, connect=None, sock_read=None, sock_connect=None, ceil_threshold=5).total"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "status_overbroad",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "4c7859d6c260931dbe08b5bf418ad23ee68de558fefca5e1c731caea100acc59"
+      },
+      "failure_messages": [
+        "AssertionError: assert True is (201 == 200)\n +  where True = <function run at 0x7aa916e4d620>(<coroutine object send_message at 0x7aa912014760>)\n +    where <function run at 0x7aa916e4d620> = asyncio.run\n +    and   <coroutine object send_message at 0x7aa912014760> = <function send_message at 0x7aa914d39e40>('synthetic-admin-token', 5101, '\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc')\n +      where <function send_message at 0x7aa914d39e40> = transport.send_message"
+      ],
+      "cases": 20,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_exact_http_status_without_body[201]"
+      ]
+    },
+    {
+      "name": "status_always_true",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "2d3ca993356bc066210090b6a7ecf76935f9d473b15c7cbb9e7878c6aeee3662"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['session_cto...session_exit'] == ['session_cto...se_exit', ...]\n  \n  At index 4 diff: 'response_exit' != 'status'\n  Right contains one more item: 'session_exit'\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "status_always_false",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "79587e110ab7878b990b8999962a6d343872419cb1011d0b9083387ab877d626"
+      },
+      "failure_messages": [
+        "AssertionError: assert False is True\n +  where True = bool('synthetic-admin-token')"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "read_json",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "30084f1c0b67767fec222e122e6425cbf489c0ef0fe2316058b7366a1b0cfc59"
+      },
+      "failure_messages": [
+        "AssertionError: assert False is True\n +  where True = bool('synthetic-admin-token')"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_payload_token_and_repeated_calls[None-None-synthetic-admin-token]"
+      ]
+    },
+    {
+      "name": "exception_true",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "9ff3380e8d6c9a94db28f40279f26e453cad01ed7d7c050ca6af2a1fcdd12873"
+      },
+      "failure_messages": [
+        "AssertionError: assert True is False\n +  where True = <function run at 0x7a582437d620>(<coroutine object send_message at 0x7a581f50c760>)\n +    where <function run at 0x7a582437d620> = asyncio.run\n +    and   <coroutine object send_message at 0x7a581f50c760> = <function send_message at 0x7a582255df80>('synthetic-admin-token', 5101, '\u067e\u06cc\u0627\u0645 \u0645\u0635\u0646\u0648\u0639\u06cc')\n +      where <function send_message at 0x7a582255df80> = transport.send_message"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_fault_false_and_explicit_retry[session_ctor]"
+      ]
+    },
+    {
+      "name": "cancel_swallowed",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "59ce0de63b9ca5d9fe654c7c38dc08a7cc8fe0ceb178bf79b39f5d1b8ed82f8e"
+      },
+      "failure_messages": [
+        "AssertionError: assert <class 'bool'> is <class 'asyncio.exceptions.CancelledError'>\n +  where <class 'bool'> = type(False)\n +  and   <class 'asyncio.exceptions.CancelledError'> = asyncio.CancelledError"
+      ],
+      "cases": 62,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_manual_topup_background_transport_and_nonrecovery[cancel-None-approve]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "admin_panel/telegram_notify.py": "27390eb50227a8fa4468920cf0736b9c1963ca988345d05f65e84d9663da7ccc"
+      },
+      "failure_messages": [
+        "assert (0 == 1)\n +  where 0 = len([])"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_transport_fault_false_and_explicit_retry[session_ctor]"
+      ]
+    },
+    {
+      "name": "await_instead_of_schedule",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "81ff699cb167a2d9d9b9bef2aecf771ee8f6fac07af20b80cf851c78b6682370",
+        "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'ok': True} == {'ok': True}\n  \n  Omitting 1 identical items, use -vv to show\n  Use -v to get more diff and ['session_cto...se_exit', ...] == []\n  \n  Left contains 7 more items, first extra item: 'session_ctor'\n  Use -v to get more diff)"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_manual_topup_background_transport_and_nonrecovery[ok-None-approve]"
+      ]
+    },
+    {
+      "name": "skip_schedule",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "75843a08982826b22c7bf0513c0250fe31655b4edc7a9564738504a899d2d261",
+        "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996"
+      },
+      "failure_messages": [
+        "assert (0 == 1)\n +  where 0 = len([])"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_manual_topup_background_transport_and_nonrecovery[ok-None-approve]"
+      ]
+    },
+    {
+      "name": "duplicate_schedule",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "e8b2f5187703e57a4ea457b24a9f534a9ed440561136340e38eb3ef0484de4f5",
+        "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996"
+      },
+      "failure_messages": [
+        "AssertionError: assert (2 == 1)\n +  where 2 = len([<Task pending name='Task-116' coro=<send_message() running at /tmp/T050iv-iw-review-a2uzlcem/admin_panel/telegram_not...ing name='Task-117' coro=<send_message() running at /tmp/T050iv-iw-review-a2uzlcem/admin_panel/telegram_notify.py:32>>])"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_manual_topup_background_transport_and_nonrecovery[ok-None-approve]"
+      ]
+    },
+    {
+      "name": "schedule_wrong_token",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "8b56c28d961a19cbc24539db6de370ed88ff83b37f1eaa5cc32185da8964fb40",
+        "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'https://api....g/sendMessage' == 'https://api....n/sendMessage'\n  \n  - https://api.telegram.org/botsynthetic-admin-token/sendMessage\n  ?                             ^^ ^^^^^^^^^^^^^^^^^^\n  + https://api.telegram.org/botwrong/sendMessage\n  ?                             ^^^ ^"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_manual_topup_background_transport_and_nonrecovery[ok-None-approve]"
+      ]
+    },
+    {
+      "name": "schedule_wrong_chat",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "3de6a8119b7277734454b2a0f2fa2f3769fdda54fa8ee439f8050e569e515651",
+        "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'chat_id': 9...\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.'} == {'chat_id': 5...\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.'}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'chat_id': 9999} != {'chat_id': 5101}\n  Use -v to get more diff)"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_manual_topup_background_transport_and_nonrecovery[ok-None-approve]"
+      ]
+    },
+    {
+      "name": "schedule_wrong_text",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ce983cb05348880a2eb7147fa964600515c5ea104633efda18280c5267be4f5a",
+        "admin_panel/telegram_notify.py": "a58680438dd9c0dae09dfa17f7b201b3788a450755aff71da12a63b1c49c1996"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'chat_id': 5...ext': 'wrong'} == {'chat_id': 5...\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.'}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'text': 'wrong'} != {'text': '\u2705 \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0647 \u0645\u0628\u0644\u063a 1,234 \u062a\u0648\u0645\u0627\u0646 \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f.'}\n  Use -v to get more diff)"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_notification_transport::test_manual_topup_background_transport_and_nonrecovery[ok-None-approve]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050iv-iw-review-a2uzlcem"
+}
