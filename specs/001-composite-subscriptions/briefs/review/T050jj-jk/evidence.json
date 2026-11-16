@@ -1,0 +1,274 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_catalog_coupon_continuations.py": "6db64e34cae119b8944f19b1d9cc2adf9793d72d9278c72c92e5ca657e549e33",
+    "tests/characterization/test_buy_start.py": "d199331dc49248a6fe63550970db5d6d8527ca7189ad1d58f08b775b9b25d696",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/verify.py": "348f398736a09a8d40936e565aed8c4f7630fce68827f9bc6c75eb0947393835"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "2462b5df6c7e3fdd8022ea4fc3f3a722ad7fdd8714c792cee06c39a4262023ae"
+      },
+      "failure_messages": [],
+      "cases": 67,
+      "failed_ids": []
+    },
+    {
+      "name": "missing__open_product_from_deeplink",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "84c94e7982ef7ccd2cbd03f7b9edc2b2b9a16e8398953224434155a05f1a7448"
+      },
+      "failure_messages": [
+        "AssertionError: composite entered legacy pricing/coupon reads\nassert ['count_avail...allet_credit'] == []\n  \n  Left contains 2 more items, first extra item: 'count_available_configs'\n  Use -v to get more diff"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[composite-dict-deeplink]"
+      ]
+    },
+    {
+      "name": "overstrict__open_product_from_deeplink",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c39de941a3803783e97019071c0c2188d059e389950726332ed3002d52d77916"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[legacy-dict-deeplink]"
+      ]
+    },
+    {
+      "name": "missing_cb_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0a254fbc74d5029a52b56e9f24d17928359a960cabea066e347bee5ce4dc3c4f"
+      },
+      "failure_messages": [
+        "AssertionError: composite entered legacy pricing/coupon reads\nassert ['count_avail...allet_credit'] == []\n  \n  Left contains 2 more items, first extra item: 'count_available_configs'\n  Use -v to get more diff"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[composite-dict-product]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c9c8aac33a0b0cadcbf398eb18b3c32f8645a50aa2dce8249fa72e13f1acaa24"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 16,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[legacy-dict-product]"
+      ]
+    },
+    {
+      "name": "missing__cb_qty_change",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "edb263cc3e645352fb8b82898d5d2722b04f4f94949746dcd1fcbdc29ae860ed"
+      },
+      "failure_messages": [
+        "AssertionError: composite entered legacy pricing/coupon reads\nassert ['count_avail...allet_credit'] == []\n  \n  Left contains 2 more items, first extra item: 'count_available_configs'\n  Use -v to get more diff"
+      ],
+      "cases": 31,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[composite-dict-increment]"
+      ]
+    },
+    {
+      "name": "overstrict__cb_qty_change",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "af78772ff8a778490b335368f8791a0170b30ebce77003a7baae386b53edd1f6"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[legacy-dict-increment]"
+      ]
+    },
+    {
+      "name": "missing_cb_enter_code",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "230097589540512395b4f7152d4e25c1be7c5f1b44a09ca0141d6edb71d4b9ab"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[composite-dict-enter]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_enter_code",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "01168872e04cf9b7dd79a0a566635a5294de5c336757183801f31f1c3f863734"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 19,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[legacy-dict-enter]"
+      ]
+    },
+    {
+      "name": "missing_process_discount_code",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "781cc931d833e10215a3beef9ec997772176a9138677cb8be2314e98d28116dc"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 34,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[composite-dict-submit]"
+      ]
+    },
+    {
+      "name": "overstrict_process_discount_code",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4e61eeeb990dd744d7affd6369632db218b0097a29568310c3038a60f8630114"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 20,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[legacy-dict-submit]"
+      ]
+    },
+    {
+      "name": "missing__apply_pending_discount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "84383ca02278bf79e93053ff184328caa01a02a6d5692afa4b7ebdbebfb8910d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 35,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[composite-dict-pending]"
+      ]
+    },
+    {
+      "name": "overstrict__apply_pending_discount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "992afabf6bdc574920ddb3b526d6cd5b93979c962c289cb383293db9fc47641f"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[legacy-dict-deeplink]"
+      ]
+    },
+    {
+      "name": "quantity_direction",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "939be6bd01c4865bc148665d8dab2e7e4e5686c05df4ff1f07955d5f5490d913"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_catalog_coupon_admission.<locals>.scenario.<locals>.<genexpr> at 0x7b65cec756c0>)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[None-dict-increment]"
+      ]
+    },
+    {
+      "name": "pending_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2bd91c783cc396f6d43498ea14e8b591ae2e23eca079f6ab225b4e4a8911c52f"
+      },
+      "failure_messages": [
+        "assert 30001 == 30000"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[None-dict-deeplink]"
+      ]
+    },
+    {
+      "name": "manual_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "502293a0863fae35021a1d9eea664e57a9c3c46201b81feccba4d49058f0c006"
+      },
+      "failure_messages": [
+        "assert 30001 == 30000"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[None-dict-submit]"
+      ]
+    },
+    {
+      "name": "manual_retains_pending",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7f1b82d5d95bfb0941582f664458e7510b310f3ad28ed47133d54467a9fd8098"
+      },
+      "failure_messages": [
+        "assert 123 is None"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[None-dict-submit]"
+      ]
+    },
+    {
+      "name": "manual_state",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "74c86d2d250903f7b1ce5772d3aa5666684556284639cfa537fcb77523b70f09"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'wrong' is None"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[None-dict-submit]"
+      ]
+    },
+    {
+      "name": "entry_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a27785e8db6f1ee0ddcedd6cd68b2c55c0acaac9301a94563959ee9d772dd3e4"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'pending_dis..._quantity': 2} == {'pending_dis..._quantity': 2}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {'discount_product_id': 2} != {'discount_product_id': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_catalog_coupon_continuations::test_catalog_coupon_admission[None-dict-enter]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jj-jk-review-m9yhs0ga"
+}
