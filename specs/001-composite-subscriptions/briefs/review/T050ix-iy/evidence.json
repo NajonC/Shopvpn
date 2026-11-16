@@ -1,0 +1,246 @@
+{
+  "hashes": {
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_pending_topup_receipt.py": "9dc93ab52ef95708f7bab074f67cfd7895293f69cabba548f0d2d2bb1c65bf22",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050ix-iy/variants.py": "c96d50625e8301079fa7f0c7f321d74238c9e8274266414a695850bf87a3e0d9",
+    "specs/001-composite-subscriptions/briefs/review/T050ix-iy/verify.py": "8293d937f18e169c8049be04150452db9ea8a93cedfae47d133592a9272a1929"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 71,
+      "failed_ids": []
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "981d999671551e4f23213dd0fb366b420f71bae5ae256593b52d3c6ce7d963af"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n  {'amount': 1234} != {'amount': 1}\n  {'user_id': 5102} != {'user_id': 5101}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  {'id': 3} != {'id': 2}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "missing_pending",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "a496003320d2d45be8c48eac496ffad092fe3ec4659bcb690a6f5a499658ca51"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pproved', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'id': 3} != {'id': 2}\n  {'amount': 1234} != {'amount': 1}\n  {'status': 'approved'} != {'status': 'pending'}\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-approved]"
+      ]
+    },
+    {
+      "name": "receipt_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "4f50a13a838da2ea4520136ef5a3f82cb00c01fdced6d2cabfeb98ab22e355d5"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': 'synthetic-file'} != {'receipt_file_id': None}\n  {'id': 3} != {'id': 2}\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  {'amount': 1234} != {'amount': 1}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  Use -v to get more diff"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-receipt]"
+      ]
+    },
+    {
+      "name": "empty_receipt_allowed",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "ba453feb974cfbdd9d2d56ed8cbb4da7f1acf5f9bec2c61a4560beb0dbc33b47"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  {'id': 3} != {'id': 2}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'amount': 1234} != {'amount': 1}\n  {'receipt_file_id': ''} != {'receipt_file_id': None}\n  Use -v to get more diff"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-empty_receipt]"
+      ]
+    },
+    {
+      "name": "crypto_allowed",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "9384f089ddd7971b397a6da9a3a029f5b5e16dbeeb182ea9cd8b646a8ca9a3d3"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'id': 2, 'user_id': 5101, 'amount': 1, 'status': 'pending', ...}"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "invoice_kind",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "7e789045ff3231f3dd2e6ebafda6e448e53b65ae7be2bacdee8d7e0e07cbd3a9"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'amount': 1234} != {'amount': 1}\n  {'id': 3} != {'id': 2}\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "invoice_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2ae371c1775792f18da6172215f2a60319bcb953a8aef856f1e229c0bcc76a71"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'amount': 1234} != {'amount': 1}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'id': 3} != {'id': 2}\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "invoice_owner_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "300c5d4d46a4d871b7c55a245e7b1bab8b30dc163fad24d423ccab861aa945e7"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  {'amount': 1234} != {'amount': 1}\n  {'id': 3} != {'id': 2}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "invoice_status_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2d85e8d0fa5a0cb1f47208034ad453cb73b669d5ebe3fb9b9e16adee5334680d"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'id': 3} != {'id': 2}\n  {'updated_at': 'newest'} != {'updated_at': 'oldest'}\n  {'amount': 1234} != {'amount': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "oldest",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "badcedda5dd32b073c134cbe90be6237804ec1613e58e5d5baa2c19ae08a0681"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'amount': 1234} != {'amount': 1}\n  {'created_at': '2000'} != {'created_at': '1900'}\n  {'updated_at': 'old'} != {'updated_at': 'oldest'}\n  {'id': 1} != {'id': 2}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "creation_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "0d4c0569706f18872ee2ffcafb1ff8a8f3079e3be7d3dae1c6f9fffae1c153bc"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'amount': 1234} != {'amount': 1}\n  {'updated_at': 'old'} != {'updated_at': 'oldest'}\n  {'id': 1} != {'id': 2}\n  {'created_at': '2000'} != {'created_at': '1900'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "e4155b8ed1e05f5e8d7c733e4f272b490a2854aeee89e389de4823bd14f68e92"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'amount': 1234} != {'amount': 1}\n  {'created_at': '2000'} != {'created_at': '1900'}\n  {'id': 1} != {'id': 2}\n  {'updated_at': 'old'} != {'updated_at': 'oldest'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "return_none",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "677c6140d68c5abb8605c01a6951fe1047eec4d81d2c67fc24aa95b11a7d8990"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'id': 2, 'user_id': 5101, 'amount': 1, 'status': 'pending', ...}"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "return_dict",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "135c17b1f2045a3ce40feba0a4a0842e61326c356c3fbee78328da8231bd505c"
+      },
+      "failure_messages": [
+        "AssertionError: assert {} == {'id': 2, 'us...pending', ...}\n  \n  Right contains 10 more items:\n  {'admin_chat_id': None,\n   'admin_message_id': None,\n   'amount': 1,\n   'created_at': '1900',\n   'id': 2,...\n  \n  ...Full output truncated (6 lines hidden), use '-vv' to show"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "unexpected_write",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "e2fee467fbb0514ff155c5a9355593c510282cec944dbadb1731b0c87124836b"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 244 diff: 'INSERT INTO \"users\" VALUES(1,5101,\\'buyer\\',\\'Buyer\\',0,0,NULL,0,0,0,0,NULL,0,NULL,NULL,\\'volume_credit\\',NULL,\\'2026-11-16 10:06:21\\',NULL,0,0,NULL,NULL,0,NULL);' != 'INSERT INTO \"users\" VALUES(1,5101,\\'buyer\\',\\'Buyer\\',0,0,NULL,777,0,0,0,NULL,0,NULL,NULL,\\'volume_credit\\',NULL,\\'2026-11-16 10:06:21\\',NULL,0,0,NULL,NULL,0,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "swallowed_sql_fault",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "5929241e06635f48cbdd0a6a3b5a1ccce94e6bec455ded1ee2fa06fdd062e6a4"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE OperationalError"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_topup_receipt::test_sql_fault_propagates_exactly_readonly_and_retry[enter]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050ix-iy-review-w45g_phj"
+}
