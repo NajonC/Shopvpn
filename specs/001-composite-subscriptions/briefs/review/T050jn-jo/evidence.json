@@ -1,0 +1,275 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_order_card_crypto_entry.py": "0414f3a14df354b227da6d0fa83802067bf269a3b755717f7cd6099e595db175",
+    "tests/characterization/test_buy_start.py": "d199331dc49248a6fe63550970db5d6d8527ca7189ad1d58f08b775b9b25d696",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jn-jo/variants.py": "8e77170b3acc381b9b983896199e0ea5d9da782348cdf18576bffa96dafd54ba",
+    "specs/001-composite-subscriptions/briefs/review/T050jn-jo/verify.py": "1acb8de3e5eb00c029f9ad46871f0e9efde3e878301c07d55c11837a0ac0ade8"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "519f559727d4c551fbbdfad988a2169d8706bacabb98448c2155c418d761014e"
+      },
+      "failure_messages": [],
+      "cases": 61,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_cb_pay_card_auto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "eff010677a9b2e5ace6fe390c391a4c8bd0a3dd467cf2471f75f2860b7772b66"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-order-card_auto]"
+      ]
+    },
+    {
+      "name": "order_only_cb_pay_card_auto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "97001602a5db431230d53f697c9c388b906aa42c6c01f5e4edff2145bfd34e51"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-product-card_auto]"
+      ]
+    },
+    {
+      "name": "product_only_cb_pay_card_auto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "191170e9bfdf7822d3e6705f501124cc8df62bcf19435b49f56958d2060b1c70"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-order-card_auto]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_card_auto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "96a4d08fab5bd7be70a695a8492e135ca477d831d7572375a9183a0689d256c0"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[legacy-dict-order-card_auto]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_card_auto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "36a2f40697a1a97086c46ef87ae8ed0d8b116cb863be7f949a2b44de04c64c7f"
+      },
+      "failure_messages": [
+        "AssertionError: invoice or publication before admission\nassert (not [] and not [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x76f165bc3140>.events"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-order-card_auto]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_crypto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "29a4e0893b18a41bca01efd0e9b42a675118f6564533730502e08a265e9bd271"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-order-crypto]"
+      ]
+    },
+    {
+      "name": "order_only_cb_pay_crypto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bdaefb481e9a32b6b78b919284a5b70709febdd6e130fbe57157d4055850e8f1"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-product-crypto]"
+      ]
+    },
+    {
+      "name": "product_only_cb_pay_crypto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9b51db2534cc6ead409942d560e2662af132056a53642b7409d982970fa01a96"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-order-crypto]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_crypto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e9c6431a0d14164ea86a4537bf8a8066ee8113dcc53f90c6d60274a297c45da5"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[legacy-dict-order-crypto]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_crypto_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "06838e7f2571ee2d46bae831330285bba36a761c03b2c1f890710a836ebcf645"
+      },
+      "failure_messages": [
+        "AssertionError: invoice or publication before admission\nassert (not [] and not [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x734fd6b8f6e0>.events"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-order-crypto]"
+      ]
+    },
+    {
+      "name": "overstrict_manual",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "41cdc2abf3f728ba5379e0e398965fac036772b55d204d48faa92b06618dab98"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[composite-dict-order-card2card]"
+      ]
+    },
+    {
+      "name": "auto_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "29d579901b15e43242e7c93a8100de2c60f404a443d78aafe9c2ec89e9b7544f"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('ord... 160001), {})] == [(True, ('ord... 160000), {})]\n  \n  At index 0 diff: (True, ('order', 1, 1001, 160001), {}) != (True, ('order', 1, 1001, 160000), {})\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[None-dict-order-card_auto]"
+      ]
+    },
+    {
+      "name": "crypto_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7e00f265863fde7756abb7af55810d51b74fb65515577badf2e6a580464a40eb"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1001, 'order', 1, 160001), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[None-dict-order-crypto]"
+      ]
+    },
+    {
+      "name": "crypto_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b02d07399d56116f9373d7bea476316a5a35b8854c5f4ff8e512bf07d927cfaa"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1002, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[None-dict-order-crypto]"
+      ]
+    },
+    {
+      "name": "manual_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fce8161975c0662ad32d97d0dcf377047f30c9e9a0acbf90af2ce821b8867414"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('`160000`' in '\\n\ud83d\udd22 \u062a\u0639\u062f\u0627\u062f: 2 \u0639\u062f\u062f\\n\ud83c\udf9f \u062a\u062e\u0641\u06cc\u0641 \u06a9\u062f: 10,000 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udc5b \u0627\u0633\u062a\u0641\u0627\u062f\u0647 \u0627\u0632 \u06a9\u06cc\u0641 \u067e\u0648\u0644: 30,000 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb3 \u0634\u0645\u0627\u0631\u0647 \u06a9\u0627\u0631\u062a: `SYNTHETIC-CARD`\\n\ud83d\udc64 \u0628\u0647 ...\u0644): `1600010` (1,600,010 \u0631\u06cc\u0627\u0644)\\n\\n\u0644\u0637\u0641\u0627\u064b \u0639\u062f\u062f \u0628\u0627\u0644\u0627 \u0631\u0648 \u0644\u0645\u0633 \u06a9\u0646 \u062a\u0627 \u06a9\u067e\u06cc \u0628\u0634\u0647\u060c \u0645\u0628\u0644\u063a \u0631\u0648 \u0648\u0627\u0631\u06cc\u0632 \u06a9\u0646 \u0648 \u0639\u06a9\u0633 \u0631\u0633\u06cc\u062f \u0631\u0648 \u0647\u0645\u06cc\u0646\u062c\u0627 \u0627\u0631\u0633\u0627\u0644 \u06a9\u0646.')"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[None-dict-order-card2card]"
+      ]
+    },
+    {
+      "name": "manual_quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2ad087d27ada80dab56ac23b8d4598fcd7aa87d562d2e806dfa11b2c4cf6c73b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('\ud83d\udd22 \u062a\u0639\u062f\u0627\u062f: 2' in '\\n\ud83d\udd22 \u062a\u0639\u062f\u0627\u062f: 1 \u0639\u062f\u062f\\n\ud83c\udf9f \u062a\u062e\u0641\u06cc\u0641 \u06a9\u062f: 10,000 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udc5b \u0627\u0633\u062a\u0641\u0627\u062f\u0647 \u0627\u0632 \u06a9\u06cc\u0641 \u067e\u0648\u0644: 30,000 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb3 \u0634\u0645\u0627\u0631\u0647 \u06a9\u0627\u0631\u062a: `SYNTHETIC-CARD`\\n\ud83d\udc64 \u0628\u0647 ...\u0644): `1600000` (1,600,000 \u0631\u06cc\u0627\u0644)\\n\\n\u0644\u0637\u0641\u0627\u064b \u0639\u062f\u062f \u0628\u0627\u0644\u0627 \u0631\u0648 \u0644\u0645\u0633 \u06a9\u0646 \u062a\u0627 \u06a9\u067e\u06cc \u0628\u0634\u0647\u060c \u0645\u0628\u0644\u063a \u0631\u0648 \u0648\u0627\u0631\u06cc\u0632 \u06a9\u0646 \u0648 \u0639\u06a9\u0633 \u0631\u0633\u06cc\u062f \u0631\u0648 \u0647\u0645\u06cc\u0646\u062c\u0627 \u0627\u0631\u0633\u0627\u0644 \u06a9\u0646.')"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[None-dict-order-card2card]"
+      ]
+    },
+    {
+      "name": "crypto_url",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "10420c46b19875dcc345c0928e3ff7c0b28740eeaed19a8bc911ea5482610a2a"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_order_card_crypto_entry.<locals>.scenario.<locals>.<genexpr> at 0x718f7029c220>)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[None-dict-order-crypto]"
+      ]
+    },
+    {
+      "name": "auto_status",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7a642a0bb891abd4fbdad84d732c1fbd1d393012223101aed7549f0174e54b1e"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_order_card_crypto_entry.<locals>.scenario.<locals>.<genexpr> at 0x74677af8d030>)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_order_card_crypto_entry::test_order_card_crypto_entry[None-dict-order-card_auto]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jn-jo-review-zc1ryl_o"
+}
