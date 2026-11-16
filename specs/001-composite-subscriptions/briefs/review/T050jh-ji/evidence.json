@@ -1,0 +1,38 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_order_receipt_fsm.py": "8754dd489b13bc04352c346fac34bc9087be42a8565a5ec5243316c39ad0a161",
+    "tests/characterization/test_receipt_linkage.py": "5282debcc60522ccd5ad4ea793a13ce2c9d481bb8dd79e088592f0e636feda42",
+    "tests/integration/test_composite_pending_order_receipt.py": "494e2060846e0221f61ca68704c644e0495d415b10121e89217075a4abd8a979",
+    "tests/integration/test_composite_order_receipt_fallback.py": "a50f543c2d9b43025957f897b7fa18ceabb14d10a90f38f0a3ad3bf97520edff",
+    "specs/001-composite-subscriptions/briefs/review/T050jh-ji/variants.py": "8cb44897244fa5b1763ddaca9f1ce66b458f1d1a0dee6227c9fb48e4a3e902c3",
+    "specs/001-composite-subscriptions/briefs/review/T050jh-ji/verify.py": "318e5fdd8999eeb7c6811856ee51a9cebb2ecdb8990ea0de0f3f6600d069a2aa"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "7dc9684e94135f97d8e1aa7092c3b66d60aa0ae654a0419f7eba49aacf70f50a"
+      },
+      "failure_messages": [],
+      "cases": 71,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_association_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 52,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fsm::test_fsm_composite_requires_explicit_link_before_effects[None]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jh-ji-review-53aj99kw"
+}
