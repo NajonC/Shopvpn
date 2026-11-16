@@ -1,0 +1,51 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_topup_receipt_fallback.py": "5d2712dc0520fc5d6152e30a271f29cc72059a7549957a61ca9af3736283b416",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_pending_topup_receipt.py": "9dc93ab52ef95708f7bab074f67cfd7895293f69cabba548f0d2d2bb1c65bf22",
+    "specs/001-composite-subscriptions/briefs/review/T050iz-ja/variants_ordering_corrected.py": "4bdb525cba1d937dbd584cfc7b4e7d45ea14cfc4f8010f021ffd71c9579923b4",
+    "specs/001-composite-subscriptions/briefs/review/T050iz-ja/verify-ordering-corrected.py": "3e1d4ba4d29cb17defc702923bd8ea16bfd815aa764d1e145af190e12e4b3d08"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90"
+      },
+      "failure_messages": [],
+      "cases": 75,
+      "failed_ids": []
+    },
+    {
+      "name": "receipt_after_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9acece7cd63f697e11427c5e42c704c9ce53452ab3cdf16f5c2fbdeaf6c70dfc"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['state', 'ge..._admins', ...] == ['state', 'ge...et_user', ...]\n  \n  At index 4 diff: 'get_user' != 'set_topup_receipt'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "undo_receipt_on_downstream_failure",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0952daa57547143037a49e3fbbf4f924faf2fafd3b590310e5fbd301210a24da"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 34,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_fault_persistence_and_fresh_retry[get_user-photo]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050iz-ja-review-aj5z6xew"
+}

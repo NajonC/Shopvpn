@@ -1,0 +1,359 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_topup_receipt_fallback.py": "5d2712dc0520fc5d6152e30a271f29cc72059a7549957a61ca9af3736283b416",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_pending_topup_receipt.py": "9dc93ab52ef95708f7bab074f67cfd7895293f69cabba548f0d2d2bb1c65bf22",
+    "specs/001-composite-subscriptions/briefs/review/T050iz-ja/variants.py": "17701bc3496f1d2fa34e6a6595023fa5d509130d3ca71498c4dc935865779133",
+    "specs/001-composite-subscriptions/briefs/review/T050iz-ja/verify.py": "8d37aa8856dcc568019803fce2a8e1167282893714b031f6a49ddeab257761dd"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90"
+      },
+      "failure_messages": [],
+      "cases": 75,
+      "failed_ids": []
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "67a78a9c34fab82806d1dbcd8a04202ee2674f8fe139735ddabb8df292b1cd4b"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "skip_receipt",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b1931442fe12041d8b2b58eb3bd156a1747ddfcc3700b3920fe71ff6b2280613"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_topup",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "78eabbc04b12d647abd55ef8934e93d0d55f1203fcee2cd75bd214033504f1c2"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_file",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4514876e14d1ae1597cbac35823da718d738ff7f02ff55eb336dbfcb779b7def"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': 'wrong-file'} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_type",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5812a0bb927ec50a16319d319eb742f84107ea9346858a93096c8bf6765f4f63"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_type': 'wrong-type'} != {'receipt_type': 'photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "skip_admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "281da5ca6d029cd583f3c0e5c904db3a4a3dc82f31c6c774bcfa624a1f883f6f"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['state', 'ge...et_user', ...] == ['state', 'ge...et_user', ...]\n  \n  At index 6 diff: 'menu' != 'list_admins'\n  Right contains one more item: 'answer'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_admin",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "300e9f9e8db173330b81ba5cc4429c3f333477f45952dc09a534a1536f88620b"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'admin_message_id': 9102} != {'admin_message_id': 9101}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_caption",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bc6fe35ca9971d467f6059ca067f67f450b9283546dae5cc4bcc811c232a3b7c"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('photo', 90...aa69714630>})] == [('photo', 90...aa69714630>})]\n  \n  At index 0 diff: ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 2 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x7caa69714630>}) != ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x7caa69714630>})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_caption_user",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7c824a813268748518adff19b77924ab71502a36c72c042758c5ed2be9385722"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('photo', 90...8f9a6b4630>})] == [('photo', 90...8f9a6b4630>})]\n  \n  At index 0 diff: ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x778f9a6b4630>}) != ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x778f9a6b4630>})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "skip_admin_message",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "114622dcc1963c9ba9ca9f81caaa4a094eee6dabc14fde41f95e7beea35ddc36"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'admin_message_id': None} != {'admin_message_id': 9101}\n  {'admin_chat_id': None} != {'admin_chat_id': 9001}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_saved_admin",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6958eead944c750cccc7fc10c2be6674a27d1449c3ab53a6e423983023cdc5cd"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'admin_chat_id': 9002} != {'admin_chat_id': 9001}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_saved_message",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1a1c1cbd1513cbdaf2b5507eae42232dc2c567d26f48aab02f7ceca67537491d"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'admin_message_id': 9102} != {'admin_message_id': 9101}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "stop_after_first_admin",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b1bf2033790731186ac8cf07d0a2fe1f5db34752ac07777eadbb3ba784a0201c"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'admin_message_id': None} != {'admin_message_id': 9101}\n  {'admin_chat_id': None} != {'admin_chat_id': 9001}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_error",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "266b50bcef6f6805dea8d5e55f47df0ea966a4f0b319622f4c458af2f916cc74"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('wrong-error', {})] == [('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a ...\u0628\u06af\u06cc\u0631\u06cc\u062f.', {})]\n  \n  At index 0 diff: ('wrong-error', {}) != ('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a \u0631\u0633\u06cc\u062f \u0634\u0645\u0627 \u062e\u0637\u0627\u06cc\u06cc \u0631\u062e \u062f\u0627\u062f. \u0644\u0637\u0641\u0627\u064b \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f.', {})\n  Use -v to get more diff"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_fault_persistence_and_fresh_retry[set_topup_receipt-photo]"
+      ]
+    },
+    {
+      "name": "wrong_success",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3c308c88ee4ba9943953b2f78b5e43bd73fbd7e170ed0149ff5b4f423d788994"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('wrong-succ...3e12078630>})] == [('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a ...3e12078630>})]\n  \n  At index 0 diff: ('wrong-success', {'reply_markup': <object object at 0x753e120786a0>}) != ('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0631\u0627\u06cc \u0628\u0631\u0631\u0633\u06cc \u0627\u0631\u0633\u0627\u0644 \u0634\u062f. \u067e\u0633 \u0627\u0632 \u062a\u0627\u06cc\u06cc\u062f \u0627\u062f\u0645\u06cc\u0646\u060c \u0645\u0628\u0644\u063a \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0645\u06cc\\u200c\u0634\u0648\u062f.', {'reply_markup': <object object at 0x753e120786a0>})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "missing_inline",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b1e3bf3f26b164e6c031662fd80f7bd7d6da7337a9c1b2ada8a93a18b5f8d702"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a ...e297e186a0>})] == [('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a ...e297e18630>})]\n  \n  Right contains one more item: ('\ud83d\udccb \u0645\u0646\u0648:', {'reply_markup': <object object at 0x7de297e18630>})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "lookup_fault_escapes",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fa12c120f03404353488b9da501ffc3a33edce16448bdeffdedc34ab8bad7620"
+      },
+      "failure_messages": [
+        "RuntimeError: synthetic fallback fault"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_fault_persistence_and_fresh_retry[get_latest_pending_topup_awaiting_receipt-photo]"
+      ]
+    },
+    {
+      "name": "persist_fault_swallowed",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ded9b51d83e79210e8aafe0305c44b8addf673186905609a0ea88c1db4e718b3"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == [('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a ...\u0628\u06af\u06cc\u0631\u06cc\u062f.', {})]\n  \n  Right contains one more item: ('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a \u0631\u0633\u06cc\u062f \u0634\u0645\u0627 \u062e\u0637\u0627\u06cc\u06cc \u0631\u062e \u062f\u0627\u062f. \u0644\u0637\u0641\u0627\u064b \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f.', {})\n  Use -v to get more diff"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_fault_persistence_and_fresh_retry[set_topup_receipt-photo]"
+      ]
+    },
+    {
+      "name": "credit_before_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "911f3b934fa43691022c1c562686b0370ae33a71fc1d789c9cb04fc6c31100ad"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'abangateway...ins': [], ...} == {'abangateway...ins': [], ...}\n  \n  Omitting 48 identical items, use -vv to show\n  Differing items:\n  {'users': [(1, 5101, 'buyer', 'Buyer', 0, 0, ...), (2, 5102, 'other', 'Other', 0, 0, ...)]} != {'users': [(1, 5101, 'buyer', 'Buyer', 0, 0, ...), (2, 5102, 'other', 'Other', 0, 0, ...)]}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "fsm_bypass",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "942f001d5e27ec801ae0c93ae25b687897c1a25e7f64b418f39539dbc17a68e3"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'abangateway...admin')], ...} == {'abangateway...admin')], ...}\n  \n  Omitting 49 identical items, use -vv to show\n  Differing items:\n  {'wallet_topups': [(1, 5101, 1234, 'pending', 'synthetic-photo', 'photo', ...), (2, 5102, 1234, 'pending', None, 'photo', ...)]} != {'wallet_topups': [(1, 5101, 1234, 'pending', None, 'photo', ...), (2, 5102, 1234, 'pending', None, 'photo', ...)]}\n  Use -v to get more diff)"
+      ],
+      "cases": 19,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_admission_no_effects[fsm]"
+      ]
+    },
+    {
+      "name": "order_lookup_skipped",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d61d80d0fdfc7bdbdcbb38c602e7881f88982e98500b3f7c531cba4fe13c24e3"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "smaller_photo",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d92ef9a1146f91befc4116a205f717b1d56a7f136ec6264ec46e4e56e95bb918"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': 'small'} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "document_as_photo",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b764270be71363795ee0b7b9085ed9263494241b62eaa425dadcdf194e07edac"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'receipt_type': 'photo'} != {'receipt_type': 'document'}\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-document]"
+      ]
+    },
+    {
+      "name": "missing_media_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d1f6fbc2f8efb85b96bd47a712f54cb8c80a82b2a3869240c1eb3a8f2e661ace"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'abangateway...admin')], ...} == {'abangateway...admin')], ...}\n  \n  Omitting 49 identical items, use -vv to show\n  Differing items:\n  {'wallet_topups': [(1, 5101, 1234, 'pending', None, None, ...), (2, 5102, 1234, 'pending', None, 'photo', ...)]} != {'wallet_topups': [(1, 5101, 1234, 'pending', None, 'photo', ...), (2, 5102, 1234, 'pending', None, 'photo', ...)]}\n  Use -v to get more diff)"
+      ],
+      "cases": 20,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_admission_no_effects[no_media]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050iz-ja-review-aycdo4av"
+}

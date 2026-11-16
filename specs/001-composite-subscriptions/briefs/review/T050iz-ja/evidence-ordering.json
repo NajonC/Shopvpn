@@ -1,0 +1,37 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_topup_receipt_fallback.py": "5d2712dc0520fc5d6152e30a271f29cc72059a7549957a61ca9af3736283b416",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_pending_topup_receipt.py": "9dc93ab52ef95708f7bab074f67cfd7895293f69cabba548f0d2d2bb1c65bf22",
+    "specs/001-composite-subscriptions/briefs/review/T050iz-ja/variants_ordering.py": "0aebc2fdbd43fd69036b90dc93288f71f068888f0b8f3d9cca1b17b2fc596fff",
+    "specs/001-composite-subscriptions/briefs/review/T050iz-ja/verify-ordering.py": "400ee2c1671c45c3e42a6a9ccae1264fe863d678b66acbc94cb08ce778c8443b"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90"
+      },
+      "failure_messages": [],
+      "cases": 75,
+      "failed_ids": []
+    },
+    {
+      "name": "receipt_after_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9acece7cd63f697e11427c5e42c704c9ce53452ab3cdf16f5c2fbdeaf6c70dfc"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['state', 'ge..._admins', ...] == ['state', 'ge...et_user', ...]\n  \n  At index 4 diff: 'get_user' != 'set_topup_receipt'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fallback::test_actual_fallback_persists_then_notifies_without_credit_repeat[1-0-photo]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050iz-ja-review-hdal_val"
+}
