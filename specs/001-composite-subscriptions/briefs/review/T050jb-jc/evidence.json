@@ -1,0 +1,260 @@
+{
+  "hashes": {
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_pending_order_receipt.py": "494e2060846e0221f61ca68704c644e0495d415b10121e89217075a4abd8a979",
+    "tests/characterization/test_receipt_linkage.py": "5282debcc60522ccd5ad4ea793a13ce2c9d481bb8dd79e088592f0e636feda42",
+    "specs/001-composite-subscriptions/briefs/review/T050jb-jc/variants.py": "2d1935cf1abfd5b18692459ada4281200c45be71e9bddfad18a3a88fd5163c1f",
+    "specs/001-composite-subscriptions/briefs/review/T050jb-jc/verify.py": "0c5248dffa3d47d2f1ecf7a1416f38f7bdee08fc71dbdb92ebd51313ce675de4"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "database.py": "43185b71a8500e951a398c676b5e7b38df2a5b3981370391a7abb3145856dde6"
+      },
+      "failure_messages": [],
+      "cases": 64,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_association_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "fd41b76792f5d6562c425fc7693dd6e337a06345951a78b77b4c0bc61af4fe66"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 41,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_composite_latest_requires_explicit_association_before_selection[None]"
+      ]
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "83ce41f1eafde4ddd5ec720c31fc62ecad4e5ad5838edc1095a0fd8779faaea2"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 29 identical items, use -vv to show\n  Differing items:\n  {'final_price': 1234} != {'final_price': 1}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'user_id': 5102} != {'user_id': 5101}\n  {'base_price': 1234} != {'base_price': 1}\n  {'id': 3} != {'id': 2}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "missing_pending",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "ce09bfeca21924a24b3b931f77b2e97e345143f854bb311c220f1a5cc4ff88a5"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pproved', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 29 identical items, use -vv to show\n  Differing items:\n  {'final_price': 1234} != {'final_price': 1}\n  {'id': 3} != {'id': 2}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'base_price': 1234} != {'base_price': 1}\n  {'status': 'approved'} != {'status': 'pending'}\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-approved]"
+      ]
+    },
+    {
+      "name": "receipt_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2ff7de418eb15c7d2facb08f6cf58e15e7b53b89dca5c619de048ece6932ab0b"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 29 identical items, use -vv to show\n  Differing items:\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'receipt_file_id': 'synthetic-file'} != {'receipt_file_id': None}\n  {'id': 3} != {'id': 2}\n  {'base_price': 1234} != {'base_price': 1}\n  {'final_price': 1234} != {'final_price': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-receipt]"
+      ]
+    },
+    {
+      "name": "empty_receipt_allowed",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "7a7d4fbfd842ebcbdfe722f115ddcc32d74242d85d18b2fb0e54b11a3a8fb492"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 29 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': ''} != {'receipt_file_id': None}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'id': 3} != {'id': 2}\n  {'base_price': 1234} != {'base_price': 1}\n  {'final_price': 1234} != {'final_price': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-empty_receipt]"
+      ]
+    },
+    {
+      "name": "crypto_allowed",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "6386c4dcab4a543ac9d30cc864aa8d25b12e0c7c27b77f1c9d7f14034f86793d"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'id': 2, 'user_id': 5101, 'product_id': 1, 'status': 'pending', ...}"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "invoice_kind",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "d6270b16c8d560ac284d95d4afd86c899c62c78455ac768bae7adcdab3dc2a84"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 30 identical items, use -vv to show\n  Differing items:\n  {'base_price': 1234} != {'base_price': 1}\n  {'id': 3} != {'id': 2}\n  {'final_price': 1234} != {'final_price': 1}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "invoice_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2ff28dc46149cb839a68d70992aeb8de2046832c42c6a1de8015b4288774d97d"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 30 identical items, use -vv to show\n  Differing items:\n  {'id': 3} != {'id': 2}\n  {'base_price': 1234} != {'base_price': 1}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'final_price': 1234} != {'final_price': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "invoice_owner_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "5779779ac7a0e6d00eee23e94981399527b9e044d7caa440bc05de1e55938e0a"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 30 identical items, use -vv to show\n  Differing items:\n  {'base_price': 1234} != {'base_price': 1}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  {'id': 3} != {'id': 2}\n  {'final_price': 1234} != {'final_price': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "invoice_status_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "bd907c4333210677b5ca579aa64f0ec6fbaa293ca763e5fbac60e661b94117f9"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 3, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 30 identical items, use -vv to show\n  Differing items:\n  {'final_price': 1234} != {'final_price': 1}\n  {'id': 3} != {'id': 2}\n  {'base_price': 1234} != {'base_price': 1}\n  {'created_at': '2099'} != {'created_at': '1900'}\n  Use -v to get more diff"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-crypto]"
+      ]
+    },
+    {
+      "name": "oldest",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "2aa4d436881ac2095d33536a757a9e27325f34f7dd507e03cefc81194a1409ad"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 30 identical items, use -vv to show\n  Differing items:\n  {'created_at': '2000'} != {'created_at': '1900'}\n  {'final_price': 1234} != {'final_price': 1}\n  {'id': 1} != {'id': 2}\n  {'base_price': 1234} != {'base_price': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "creation_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "e05d3581869ad15193c42127343d0fdb6c140a4dc092c12b79ecac309e99337b"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 30 identical items, use -vv to show\n  Differing items:\n  {'base_price': 1234} != {'base_price': 1}\n  {'final_price': 1234} != {'final_price': 1}\n  {'created_at': '2000'} != {'created_at': '1900'}\n  {'id': 1} != {'id': 2}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "0b5bb16d6be88f0b544a9b7721c378a1250a763ea431fdb435ca4d90eff78dc1"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 2, 'us...pending', ...}\n  \n  Omitting 30 identical items, use -vv to show\n  Differing items:\n  {'final_price': 1234} != {'final_price': 1}\n  {'base_price': 1234} != {'base_price': 1}\n  {'id': 1} != {'id': 2}\n  {'created_at': '2000'} != {'created_at': '1900'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "return_none",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "76f446a80180be0570d3a683a89340780ecef577213ead7b024f3ba4bd5df17a"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == {'id': 2, 'user_id': 5101, 'product_id': 1, 'status': 'pending', ...}"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "return_dict",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "8b1d1f58cdf7d9c33d53a23ee7a6905223342f551f430b0138a0b92d0e742c02"
+      },
+      "failure_messages": [
+        "AssertionError: assert {} == {'id': 2, 'us...pending', ...}\n  \n  Right contains 34 more items:\n  {'admin_chat_id': None,\n   'admin_message_id': None,\n   'base_price': 1,\n   'composite_checkout_id': None,\n   'config_id': None,...\n  \n  ...Full output truncated (30 lines hidden), use '-vv' to show"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "unexpected_write",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "b592c5a07cddcbe59c8597e763a75b3e7c7a9516c421ff90a0ff5b1320bc0b69"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 249 diff: 'INSERT INTO \"users\" VALUES(1,5101,\\'buyer\\',\\'Buyer\\',0,0,NULL,0,0,0,0,NULL,0,NULL,NULL,\\'volume_credit\\',NULL,\\'2026-11-16 11:15:38\\',NULL,0,0,NULL,NULL,0,NULL);' != 'INSERT INTO \"users\" VALUES(1,5101,\\'buyer\\',\\'Buyer\\',0,0,NULL,777,0,0,0,NULL,0,NULL,NULL,\\'volume_credit\\',NULL,\\'2026-11-16 11:15:38\\',NULL,0,0,NULL,NULL,0,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_selection_filters_latest_and_readonly[1-foreign]"
+      ]
+    },
+    {
+      "name": "swallowed_sql_fault",
+      "disposition": "killed",
+      "source_sha256": {
+        "database.py": "719a8177a31b3cba848ba2a611aeabca4157706d3c3073900d166d840be8748d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE OperationalError"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_pending_order_receipt::test_sql_fault_propagates_exactly_readonly_and_retry[enter]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jb-jc-review-etg7y8w2"
+}
