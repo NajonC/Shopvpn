@@ -1,0 +1,412 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "handlers_admin.py": "73d8781de295b74025735702b21df2548f28e54f83c89e8e0d87210068b63648",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_gift_admin_issuance.py": "80cb41b654e39ed8f68c2866ee09324916d435a8533097f346b4dcb7bcf37f8a",
+    "tests/characterization/test_referral_and_block.py": "2ec4da9d36169503b62eb7950d66f633ed1166413ec481d1326faee2ef3680e9",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jt-ju/variants.py": "04085b1c7fbfadf62ad7e936f87821cfeec25fc75081f0e801cf1c446c0089e8",
+    "specs/001-composite-subscriptions/briefs/review/T050jt-ju/verify.py": "19e7d8bde3a03db659fa0d206897fef25afe490b1449abbbc7f5d3de6f6bfa20"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [],
+      "cases": 59,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_gift",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: composite gift provisioned\nassert not [(True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, ...}, 1, 1002)]"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[composite-dict-True-start]"
+      ]
+    },
+    {
+      "name": "overstrict_gift",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "962907160bc0b11ddd0962a971ee3f0b1c971686316da0f13d68e54f27487a9d",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [] == [(True, {'id'.....}, 1, 1002)]\n  \n  Right contains one more item: (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, ...}, 1, 1002)\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[legacy-dict-True-start]"
+      ]
+    },
+    {
+      "name": "missing_bookkeeping",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "403e08d3bf2d40018a76b873c6d8dfc60abdf466edd13b9f6733332d4e1cc941"
+      },
+      "failure_messages": [
+        "AssertionError: inappropriate gift bookkeeping\nassert 1 == 0"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[composite-dict-True-start]"
+      ]
+    },
+    {
+      "name": "overstrict_bookkeeping",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "353ad7963c877de6a9bb30edfc20ae2c0d5e57ffb3b9e3922227cceae5d79de5"
+      },
+      "failure_messages": [
+        "AssertionError: inappropriate gift bookkeeping\nassert 0 == 1"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[legacy-dict-True-start]"
+      ]
+    },
+    {
+      "name": "missing_selection",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "4a624dd7e77d629bc94956fa56d8970afd1b9a45be5c09ece599dd129d2d3298",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: unrelated composite issuance exposed\nassert 'adm_randomcfg_prod:2' not in ['adm_randomcfg_prod:1', 'adm_randomcfg_prod:2', 'adm_randomcfg_prod:3', 'adm_cat:products']"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[None-dict-selection]"
+      ]
+    },
+    {
+      "name": "overstrict_selection",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "96966d1fd533f41b209809ce6995b56aa83d8334795d1d5cd3e586c952fb2629",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: composite off-catalog selection exposed\nassert ('adm_randomcfg_prod:1' in []) == (None != 'composite')"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[None-dict-selection]"
+      ]
+    },
+    {
+      "name": "missing_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "b23749a59190e09584d615ad857ce13453303c11181e1205085e9bfebce9458f",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 38,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[composite-dict-stock]"
+      ]
+    },
+    {
+      "name": "overstrict_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "200acf1a7d0c961a18a326a3af24a927ab0670ea8c31df2d161abbb672268fbb",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 32,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[legacy-dict-stock]"
+      ]
+    },
+    {
+      "name": "late_gift_provision",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9e7d1ecaf11b33aa995617e6e869d4c86c87d77dee00f5c021e6026c3cf91f57",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: composite gift provisioned\nassert not [(True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, ...}, 1, 1002)]"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[composite-dict-True-start]"
+      ]
+    },
+    {
+      "name": "late_admin_direct",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "a7fe3dbe6c993e74880229dd92d1d398e8e10a0ca1392a04c76e268df3ec9470",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  Use -v to get more diff and not [(True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, ...}, 1, 9001)])"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[composite-dict-direct]"
+      ]
+    },
+    {
+      "name": "late_admin_stock",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "179ed9ff8f558e9d89eb72ab452f0fdeddd09bf7308407ca01f09c7be1639eae",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 15 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,9001,\\'2026-11-16T22:45:20.730269\\',\\'2026-12-16T22:45:20.730269\\',0,0,NULL,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Use -v to get more diff)"
+      ],
+      "cases": 38,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[composite-dict-stock]"
+      ]
+    },
+    {
+      "name": "gift_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f7776aac03f281e3950f9f1964964d18867f66c67d98e429421721ccb68ef46f",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, {'id'.....}, 1, 1001)] == [(True, {'id'.....}, 1, 1002)]\n  \n  At index 0 diff: (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 1, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 1, 1001) != (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 1, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 1, 1002)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[None-dict-True-start]"
+      ]
+    },
+    {
+      "name": "gift_quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d26004f56b3d3661b837c29937d35cbcd48ece8dc21dcd583cd0015da238beb7",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, {'id'.....}, 2, 1002)] == [(True, {'id'.....}, 1, 1002)]\n  \n  At index 0 diff: (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 1, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 2, 1002) != (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 1, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 1, 1002)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[None-dict-True-start]"
+      ]
+    },
+    {
+      "name": "gift_link",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d32d43e106bc804f5521851e8585ea0aec1375dd8e10d23e517e77fcc5e7ce63",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_referral_gift.<locals>.scenario.<locals>.<genexpr> at 0x76df3ad2fac0>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[None-dict-True-start]"
+      ]
+    },
+    {
+      "name": "admin_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "72f537a88c171cc985be2798bfb2308993d45ec85bacf98c68a2e5f26d107106",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, {'id'.....}, 1, 1001)] == [(True, {'id'.....}, 1, 9001)]\n  \n  At index 0 diff: (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 0, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 1, 1001) != (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 0, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 1, 9001)\n  Use -v to get more diff"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[None-dict-direct]"
+      ]
+    },
+    {
+      "name": "admin_quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "d0c81ceec61849ebc8268015bcec73ac1dbbf3756b1c576c4d7ef30b6e4f54cc",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, {'id'.....}, 2, 9001)] == [(True, {'id'.....}, 1, 9001)]\n  \n  At index 0 diff: (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 0, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 2, 9001) != (True, {'id': 1, 'category_id': 1, 'name': 'Stock 30d', 'price': 100000, 'description': '', 'is_active': 1, 'payment_methods': None, 'duration_days': 30, 'low_stock_alert_sent': 0, 'is_auto_provision': 0, 'auto_provision_volume_gb': None, 'provision_server_id': 42}, 1, 9001)\n  Use -v to get more diff"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[None-dict-direct]"
+      ]
+    },
+    {
+      "name": "admin_link",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "e256880ccc9a6013bc533f6d35b097902c248778e37212898ea45cab56abeff5",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('https://admin.example.invalid/selected' in '\ud83c\udfb2 \u06cc\u06a9 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0627\u0632 \u067e\u0646\u0644 \u0645\u062a\u0635\u0644 \u0628\u0647 \u00abStock 30d\u00bb \u0633\u0627\u062e\u062a\u0647 \u0634\u062f:\\n\\n`https://wrong.example.invalid`\\n\\n\ud83d\udce6 \u062d\u062c\u0645: 7 \u06af\u06cc\u06af | \u23f3 \u0645\u062f\u062a: 11 \u0631\u0648\u0632\\n\u06a9\u0627\u0646\u0641\u06cc\u06af \u062f\u0631\u06cc\u0627\u0641\u062a \u0634\u062f \u2705')"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[None-dict-direct]"
+      ]
+    },
+    {
+      "name": "stock_wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "cd1b39bdd891c907a4acbd934db0a3755a0fedb2d6be56dd2bb60717c211704d",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "assert ((1, 1001) == (1, 9001)\n  \n  At index 1 diff: 1001 != 9001\n  Use -v to get more diff)"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[None-dict-stock]"
+      ]
+    },
+    {
+      "name": "stock_not_consumed",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "b8de7730760b1bd70a1883015f96c1cc292f0c1f78aa264ec07fd623887b8285"
+      },
+      "failure_messages": [
+        "assert ((0, 9001) == (1, 9001)\n  \n  At index 0 diff: 0 != 1\n  Use -v to get more diff)"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_admin_random_issuance[None-dict-stock]"
+      ]
+    },
+    {
+      "name": "invite_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "1fb2775dd2408d81e6bee92623442491c8d13b166226d62f42fb426faf027f2c"
+      },
+      "failure_messages": [
+        "assert 5001 == 5000\n +  where 5001 = get_wallet_credit(1002)\n +    where get_wallet_credit = <database.Database object at 0x7f0003e39a30>.get_wallet_credit"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[None-dict-True-start]"
+      ]
+    },
+    {
+      "name": "invite_blocked",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "7a514dbd3c3be294f99513af0fba58fbf76852f8ba5f3ce2b5f900c2a9f487ad"
+      },
+      "failure_messages": [
+        "AssertionError: invite-only bonus notification suppressed\nassert False\n +  where False = any(<generator object test_referral_gift.<locals>.scenario.<locals>.<genexpr> at 0x7a7d1c433ac0>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[None-dict-True-start]"
+      ]
+    },
+    {
+      "name": "gift_flag_not_set",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "704906740f3199168802e05762045acd8df2de9ac7a04186488d81366ec8e205"
+      },
+      "failure_messages": [
+        "AssertionError: inappropriate gift bookkeeping\nassert 0 == 1"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[None-dict-True-start]"
+      ]
+    },
+    {
+      "name": "late_gift_bookkeeping",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1edc9d754bd0679e362673f358d499914cf5880297c6e9ececf85616ec2762ab",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "6454d09a75a6d93e3cd4cf9cdc1c6562f0f6e73680ac0b3f76fcd46ad2164934"
+      },
+      "failure_messages": [
+        "AssertionError: inappropriate gift bookkeeping\nassert 1 == 0"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[composite-dict-True-start]"
+      ]
+    },
+    {
+      "name": "suppress_invite_notice",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "509cef72dcf9cde209d2848751ee427294e44f039b8ea72ec42342c5e9f531c9",
+        "handlers_admin.py": "8f34c9625503da784f24d183801c1c20377005ce5be0cfbaf6dfab0ebded0ff6",
+        "database.py": "484f6b98e2b83d43299b65ed7f602faac8da98cb6bd8bfdc0ea5fb07d4496c4d"
+      },
+      "failure_messages": [
+        "AssertionError: invite-only bonus notification suppressed\nassert False\n +  where False = any(<generator object test_referral_gift.<locals>.scenario.<locals>.<genexpr> at 0x759ab1183510>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_gift_admin_issuance::test_referral_gift[None-dict-True-start]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jt-ju-review-ipuf3t4c"
+}
