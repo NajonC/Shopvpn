@@ -1,0 +1,337 @@
+{
+  "hashes": {
+    "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_admin_reject_topup.py": "7e8924a781c87481cde1b696864a0daa7e493e62549479070063fdaf7ba0befc",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_admin_topup.py": "d0b2a2ae16481d1e5bbb391bfbea86ef4bb2739af31b4900d01205930c0e0616",
+    "tests/integration/test_composite_direct_reject_topup.py": "5097303160061c730c586e062bfd0b4b78a52592d88c750f3a83d66f5910569f",
+    "tests/integration/test_composite_direct_topup.py": "1f8d424f3ef86df418cacbdaac4e1d83378eeea8bb200987aa0e53f08b18cdfd",
+    "tests/integration/test_composite_miniapp_plisio_topup.py": "04c6f905289f8dd0fbb0c414bdc087346b7f1d52917f4378bcc03f3e6727349a",
+    "tests/integration/test_composite_direct_reseller.py": "00c42c71e7819ad5487ca282fa7167b18380733ea4dd98ff7cf2f78596497ed7",
+    "tests/integration/test_composite_miniapp_plisio_reseller.py": "3d8c491f79efe5fa90f04d9d88caed57064549b605573a69afa4f0f23105bfcc",
+    "tests/integration/test_composite_miniapp_paid_stock_alerts.py": "92b5709f90906a3c4f40c900a3a96e6c08b668551acb7ca0d7c5e3635fd6c9c8",
+    "tests/integration/test_composite_miniapp_wallet_stock_alerts.py": "d301627fdc5403ead61083919dac604e2b74fa553ce371b0e21396b09de24d8a",
+    "tests/integration/test_composite_miniapp_blupal_inline_stock.py": "735778d8d9c2fa90919ac9ff7fe704afe60af0f4880187d83f753e2debf429a5",
+    "tests/integration/test_composite_gateway_pool_renewal_guards.py": "9fba787a58d7f387d55a16c54d828019b278fbd5fce1a2d154d69da0189bb15f",
+    "tests/integration/test_composite_miniapp_blupal_pool_renewal.py": "d727b2d6949004073f19c55eb6d1ccb336803322ab977fbe48933cc8ef0c22c1",
+    "tests/_harness/legacy_web.py": "d5beaffcb97a2406d7e8957988b717b59c26323e4a1f4c12718014670c8a65a9",
+    "specs/001-composite-subscriptions/briefs/review/T050it-iu/variants.py": "142718ce5e9ad7fceda89f14240d590cd67cc2eb1b35ce4043725c0a6319bee3",
+    "specs/001-composite-subscriptions/briefs/review/T050in-io/variants.py": "06ae958bf75eb38e88cab4e4739be312e7275b50ac14d6213c64fbaa0ae84c53",
+    "specs/001-composite-subscriptions/briefs/review/T050ir-is/variants.py": "fc8664ff0e2d4033163a0b0aebc81ff6ff06d9dfb826f35530249d0f097109eb"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 81,
+      "failed_ids": []
+    },
+    {
+      "name": "admission",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "3cd116a848ca5ed715f47ba6887a857c8cb0ec648b8aed7c42fc0ebe0b3a06b5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['get_topup', 'reject_topup'] == ['get_topup']\n  \n  Left contains one more item: 'reject_topup'\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "overstrict",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "600b8a3381a60a201c4f6ecd8afa40e1c1d59daa20febc29429818ca4a436352",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050it-iu-review-fwfck04o/miniapp/server.py'>, main=<database.Dat...er.py'>, admin_args=[], admin_messages=[], error=HTTPException(status_code=400, detail='\u06cc\u0627\u0641\u062a \u0646\u0634\u062f \u06cc\u0627 \u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647.')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "reject_result",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "5fe15a87d0def64f81179ae784fccfbd27acec037999612181ec72b9eeaeaed8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_topup',...oken', 'send'] == ['get_topup',...oken', 'send']\n  \n  At index 1 diff: 'log_admin_action' != 'reject_topup'\n  Right contains one more item: 'send'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "lookup_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "593800949efff4dc17bce4e7dc5d33191bb2b5be357eb183fe07324082c6d958",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('get_topup'...p', (1,), {})] == [('get_topup'...p', (1,), {})]\n  \n  At index 0 diff: ('get_topup', (2,), {}) != ('get_topup', (1,), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "reject_reference",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "4c790cade6d9b0a21716dbe528eb1f07416814e4fdbe00f3f320737b4415e742",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('get_topup'...p', (2,), {})] == [('get_topup'...p', (1,), {})]\n  \n  At index 1 diff: ('reject_topup', (2,), {}) != ('reject_topup', (1,), {})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "log_actor",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "96dfe4cfe661549db3c808f689f0ce895457c6f668ccfb4898847637d0bba3fc",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(123, 'topup...'topup', '1')] == [(9001, 'topu...'topup', '1')]\n  \n  At index 0 diff: (123, 'topup_reject', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1') != (9001, 'topup_reject', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "log_action",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "a1dffb36927094b9b8ad205af0ac6f5cf13bb21838abcfda0058c0f3178abb65",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(9001, 'wron...'topup', '1')] == [(9001, 'topu...'topup', '1')]\n  \n  At index 0 diff: (9001, 'wrong', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1') != (9001, 'topup_reject', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "log_details",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "8f62df4e06aca41736b13c3ca7770693536635c35262a712ec36c939cfa34025",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(9001, 'topu...'topup', '1')] == [(9001, 'topu...'topup', '1')]\n  \n  At index 0 diff: (9001, 'topup_reject', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - wrong)', 'topup', '1') != (9001, 'topup_reject', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "log_record",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "59dec87e4eeb94f90b26970d639a5a38f70af7215d14c1d113e5318627bb0024",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(9001, 'topu...'topup', '2')] == [(9001, 'topu...'topup', '1')]\n  \n  At index 0 diff: (9001, 'topup_reject', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '2') != (9001, 'topup_reject', '\u0634\u0627\u0631\u0698 #1 \u0631\u062f \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - synthetic-owner)', 'topup', '1')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "notify_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "342fa7ec39904b50cfe210825a47d696253f00caed73dbd9fb3c848336c1266e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('synthetic-... \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')] == [('synthetic-... \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')]\n  \n  At index 0 diff: ('synthetic-admin-token', 9999, '\u26d4\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.') != ('synthetic-admin-token', 5101, '\u26d4\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "notify_text",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "b6a50c85c3f0ad0adc1dd4af6aa9da2a867e8324fcdd7337db143b4dcc939389",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('synthetic-...101, 'wrong')] == [('synthetic-... \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')]\n  \n  At index 0 diff: ('synthetic-admin-token', 5101, 'wrong') != ('synthetic-admin-token', 5101, '\u26d4\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "result",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "9a55578dd74d51200343a56f2e5ac6f8b2c8e8c005b0045b2accfbcaf7964353",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'ok': False} == {'ok': True}\n  \n  Differing items:\n  {'ok': False} != {'ok': True}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "accfa41dc2cf88eb6bcf4e793c512972d6b5f911b79d6cbaf14715e5c6e7a57f",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_topup',...oken', 'send'] == ['get_topup',...oken', 'send']\n  \n  At index 2 diff: 'token' != 'log_admin_action'\n  Right contains one more item: 'send'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "skip_notify",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "9aaea6d34993caa872f936589dc17b0f4b0c07d4264f2fefe450799f97c466b7",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['get_topup',...admin_action'] == ['get_topup',...oken', 'send']\n  \n  Right contains 2 more items, first extra item: 'token'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "status_guard_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "e6f6a3551747c73e77cdc3156e704e2c2516290a3f48bd69642dfbad7326fea1"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'ok': True} is None\n +  where {'ok': True} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050it-iu-review-fwfck04o/miniapp/server.py'>, main=<database.Dat...er)', 'topup', 1)], admin_messages=[('synthetic-admin-token', 5101, '\u26d4\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')], error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_fault_retry[lost_claim-dict]"
+      ]
+    },
+    {
+      "name": "lost_claim_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "7f3e1a18e7e73d3fcfc68b5f01c103a13ddcc123a98e079a7b00e5007cbe4bb0"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'ok': True} is None\n +  where {'ok': True} = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050it-iu-review-fwfck04o/miniapp/server.py'>, main=<database.Dat...er)', 'topup', 1)], admin_messages=[('synthetic-admin-token', 5101, '\u26d4\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')], error=None))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_fault_retry[lost_claim-dict]"
+      ]
+    },
+    {
+      "name": "false_success_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "a8b1e9c99bc330d27a22e5f1ebdeaf4cf440215f70dcc365d16c5555fd28c653"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050it-iu-review-fwfck04o/miniapp/server.py'>, main=<database.Dat...er.py'>, admin_args=[], admin_messages=[], error=HTTPException(status_code=400, detail='\u06cc\u0627\u0641\u062a \u0646\u0634\u062f \u06cc\u0627 \u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647.')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "d18b23e27e37df3abb3d2a795aa1670e6795e96b1d23384368824c46b5701cc9"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == {'ok': True})\n +  where None = invoke(namespace(server=<module 'miniapp.server' from '/tmp/T050it-iu-review-fwfck04o/miniapp/server.py'>, main=<database.Dat...er.py'>, admin_args=[], admin_messages=[], error=HTTPException(status_code=400, detail='\u06cc\u0627\u0641\u062a \u0646\u0634\u062f \u06cc\u0627 \u0642\u0628\u0644\u0627\u064b \u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647.')))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_status_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "55ba0f3a12dcf5ba45300cb26eb0ace68c25c46c05f9439c8507466af7118855"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pproved', ...} == {'id': 1, 'us...ejected', ...}\n  \n  Omitting 9 identical items, use -vv to show\n  Differing items:\n  {'status': 'approved'} != {'status': 'rejected'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_reference_sql",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "00a143b115f3a4a1def94d5a9964f689196b5943275b4840d9f2eadcdaac12b9"
+      },
+      "failure_messages": [
+        "AssertionError: assert ((1,) == (1,)\n  \n  Use -v to get more diff and 2 == 1)\n +  where 1 = namespace(server=<module 'miniapp.server' from '/tmp/T050it-iu-review-fwfck04o/miniapp/server.py'>, main=<database.Dat...er)', 'topup', 1)], admin_messages=[('synthetic-admin-token', 5101, '\u26d4\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0631\u062f \u0634\u062f.')], error=None).tid"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_reject_topup::test_admin_reject_success_repeat[None-1-None-dict]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050it-iu-review-fwfck04o"
+}
