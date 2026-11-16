@@ -1,0 +1,376 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_topup_receipt_fsm.py": "8ed2a2ec570ea32a790212a8d81b7ea6d0cf96e78ac3dbe792dcb441a3c9cd63",
+    "tests/characterization/test_receipt_linkage.py": "5282debcc60522ccd5ad4ea793a13ce2c9d481bb8dd79e088592f0e636feda42",
+    "tests/integration/test_composite_pending_order_receipt.py": "494e2060846e0221f61ca68704c644e0495d415b10121e89217075a4abd8a979",
+    "tests/integration/test_composite_order_receipt_fallback.py": "a50f543c2d9b43025957f897b7fa18ceabb14d10a90f38f0a3ad3bf97520edff",
+    "specs/001-composite-subscriptions/briefs/review/T050jf-jg/variants.py": "88cc15cf7c3c0353582a0103abe19d80d9166b55a9e6cd1ef67f78bbb697fbc0",
+    "specs/001-composite-subscriptions/briefs/review/T050jf-jg/verify.py": "d193495886d31ea6bb86d1d3d45dfff2de7ccb7e3178174dda56b5d93d87ca62",
+    "specs/001-composite-subscriptions/briefs/review/T050jf-jg/variants_final.py": "f9b05d2ca2860dad9b076b91ede66a87052d898551a1aedbde811276711990bd",
+    "specs/001-composite-subscriptions/briefs/review/T050jf-jg/verify_final.py": "d955e9d9f50256b47a9c61177eb432b54ec2a50a9079d9ff9d57bb7a80e4df89"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90"
+      },
+      "failure_messages": [],
+      "cases": 66,
+      "failed_ids": []
+    },
+    {
+      "name": "amount_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "71f4de9eda2b4974b459b19d1fdc380443f77226e15e0b2a94bdcb8d61ae1d5e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'abangateway...admin')], ...} == {'abangateway...admin')], ...}\n  \n  Omitting 49 identical items, use -vv to show\n  Differing items:\n  {'wallet_topups': [(1, 5102, 7, 'pending', None, 'photo', ...), (2, 5101, 0, 'pending', 'synthetic-photo', 'photo', ...)]} != {'wallet_topups': [(1, 5102, 7, 'pending', None, 'photo', ...)]}\n  Use -v to get more diff)"
+      ],
+      "cases": 20,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_missing_amount_clears_without_effects[0]"
+      ]
+    },
+    {
+      "name": "owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "83da3bc44fd8425d28ffc59ea128080a791c613e3fa6ca0f99d0995f7635cb4c"
+      },
+      "failure_messages": [
+        "assert 0 == 1\n +  where 0 = len([])"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2945a04c9eccc721d19409f55b9e0daa89ffb1e7c7af10378b1567f578c0a986"
+      },
+      "failure_messages": [
+        "assert (5101 == 5101 and 2 == 1)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "media_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "011eb007550ce0ac0afff6b0e9c51d969de61bdd63807f649247f5096291153a"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['data', 'cre...'review', ...] == ['data', 'answer']\n  \n  At index 1 diff: 'create_topup' != 'answer'\n  Left contains 14 more items, first extra item: 'set_topup_receipt'\n  Use -v to get more diff)"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_no_media_preserves_state_and_rows"
+      ]
+    },
+    {
+      "name": "receipt_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4e7ac8e16e23b1a3816c5f26c980cb913b95eec3b85a7a030eda468cf1edb3e3"
+      },
+      "failure_messages": [
+        "AssertionError: assert (None == ('synthetic-' + 'photo'))"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "receipt_file",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "51ca58281b7951fff6b8bd1addfc87e017ac28e26cd0e72fbe877092c54bfe60"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('wrong' == 'synthetic-photo'\n  \n  - synthetic-photo\n  + wrong)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "receipt_type",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f69890f36b663daa37abd8200de0abaf63506cc7c90c199d8425c7e97c106d8e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('synthetic-document' == 'synthetic-document'\n  \n    synthetic-document and 'photo' == 'document'\n  \n  - document\n  + photo)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-document]"
+      ]
+    },
+    {
+      "name": "caption_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c2a32feec311c73bb16e8863faeb482a5fc275bdb96daf61469cc5af31688671"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('photo', 90...da151c99b0>})] == [('photo', 90...da151c99b0>})]\n  \n  At index 0 diff: ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 2 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x79da151c99b0>}) != ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x79da151c99b0>})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-1-photo]"
+      ]
+    },
+    {
+      "name": "caption_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2f4f6278230848adde06a8c92414e5425678f3bf18c46f2afa2a30d30686d8a6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('photo', 90...61163a19b0>})] == [('photo', 90...61163a19b0>})]\n  \n  At index 0 diff: ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x7261163a19b0>}) != ('photo', 9001, 'synthetic-photo', {'caption': '\ud83d\udc5b \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x7261163a19b0>})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-1-photo]"
+      ]
+    },
+    {
+      "name": "fanout",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "790f31475c8d28ac2fa9ee4252841a21a933215f372ae74c67680fcd9df15fe8"
+      },
+      "failure_messages": [
+        "assert (9001, 9101) == (9002, 9102)\n  \n  At index 0 diff: 9001 != 9002\n  Use -v to get more diff"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-2-photo]"
+      ]
+    },
+    {
+      "name": "send_recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ecc7a204728a983faa199f82d3e17e8ccaf29aca9a7f6bc57622351d87aeb4fb"
+      },
+      "failure_messages": [
+        "assert (9001, 9103) == (9001, 9101)\n  \n  At index 1 diff: 9103 != 9101\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-1-photo]"
+      ]
+    },
+    {
+      "name": "send_file",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c8e848fd04b419e7fdad05f562c4f08791d34b171a087905cda04db2d08c6687"
+      },
+      "failure_messages": [
+        "assert (None, None) == (9001, 9101)\n  \n  At index 0 diff: None != 9001\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-1-photo]"
+      ]
+    },
+    {
+      "name": "admin_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2c2142329479b3bee0209191910ef4a29d983824d24512d03047c305266cb447"
+      },
+      "failure_messages": [
+        "assert (None, None) == (9001, 9101)\n  \n  At index 0 diff: None != 9001\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-1-photo]"
+      ]
+    },
+    {
+      "name": "admin_recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "afa8cfe7f2324b125899bdb554d547203629306118f8590596112c1e42e98181"
+      },
+      "failure_messages": [
+        "assert (9003, 9101) == (9001, 9101)\n  \n  At index 0 diff: 9003 != 9001\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-1-photo]"
+      ]
+    },
+    {
+      "name": "admin_message",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d3deb99805b62534c084500211f68ec7f44ba28823385284eabbd6a9112bcd53"
+      },
+      "failure_messages": [
+        "assert (9001, 9102) == (9001, 9101)\n  \n  At index 1 diff: 9102 != 9101\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-1-photo]"
+      ]
+    },
+    {
+      "name": "success_text",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4e493ed58eccfe1cf57da42001e72f5c77c02512f24a3988a5325f587cf152eb"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('WRONG \u067e\u0633 \u0627...5da3380ea0>})] == [('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a ...5da3380ea0>})]\n  \n  At index 0 diff: ('WRONG \u067e\u0633 \u0627\u0632 \u062a\u0627\u06cc\u06cc\u062f \u0627\u062f\u0645\u06cc\u0646\u060c \u0645\u0628\u0644\u063a \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0645\u06cc\\u200c\u0634\u0648\u062f.', {'reply_markup': <object object at 0x795da3380fb0>}) != ('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0628\u0631\u0627\u06cc \u0628\u0631\u0631\u0633\u06cc \u0627\u0631\u0633\u0627\u0644 \u0634\u062f. \u067e\u0633 \u0627\u0632 \u062a\u0627\u06cc\u06cc\u062f \u0627\u062f\u0645\u06cc\u0646\u060c \u0645\u0628\u0644\u063a \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u0634\u0645\u0627 \u0627\u0636\u0627\u0641\u0647 \u0645\u06cc\\u200c\u0634\u0648\u062f.', {'reply_markup': <object object at 0x795da3380fb0>})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "state_clear",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e23c56526943685b4c2896ab72bb01c715df174b0a873f0740e0aa9c1d1da00f"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('2026-11-16 12:22:07' and False)\n +  where False = namespace(db=<database.Database object at 0x78da61368fb0>, raw=<bound method Database._get_conn of <database.Database ....Bot object at 0x78da6136b080>, handler=<function create_user_router.<locals>.receive_topup_receipt at 0x78da600eb6a0>).cleared"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "clear_early",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "734a44e7bfcf1e693030da0ca46a4a39b007c0a154c9abfed488975ceaf27be0"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['data', 'cle..._admins', ...] == ['data', 'cre..., 'menu', ...]\n  \n  At index 1 diff: 'clear' != 'create_topup'\n  Left contains one more item: 'clear'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "skip_inline",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5dd529043575024458265f6d5e0ac814833560ddf45b9292593e3b9f6b7140be"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a ...09f76acfb0>})] == [('\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a ...09f76acea0>})]\n  \n  Right contains one more item: ('\ud83d\udccb \u0645\u0646\u0648:', {'reply_markup': <object object at 0x7a09f76acea0>})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "photo_precedence",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d92ef9a1146f91befc4116a205f717b1d56a7f136ec6264ec46e4e56e95bb918"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('small' == 'synthetic-photo'\n  \n  - synthetic-photo\n  + small)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "document_type",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b764270be71363795ee0b7b9085ed9263494241b62eaa425dadcdf194e07edac"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('synthetic-document' == 'synthetic-document'\n  \n    synthetic-document and 'photo' == 'document'\n  \n  - document\n  + photo)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-document]"
+      ]
+    },
+    {
+      "name": "notify_before_persist",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9e29d42b748bceb55f37e398e9f105c70ef5d6dc936a09b52e06bbe37d572f9c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['data', 'cre..., 'menu', ...] == ['data', 'cre..., 'menu', ...]\n  \n  At index 2 diff: 'get_user' != 'set_topup_receipt'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "rollback_insert_on_receipt_fault",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bff793a865803f8fa50be312882aa61f60d2cb3b78c4d6e691624c2321e1306a"
+      },
+      "failure_messages": [
+        "assert 0 == 1\n +  where 0 = len([])\n +  and   1 = int(True)"
+      ],
+      "cases": 28,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fault_retention_and_fresh_retry[set_topup_receipt-photo]"
+      ]
+    },
+    {
+      "name": "duplicate_create",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7d9de1cbd3227efc1990045469f8e064135342c1a0f1a9b7a81ac04ca746c964"
+      },
+      "failure_messages": [
+        "AssertionError: assert 2 == 1\n +  where 2 = len([{'id': 2, 'user_id': 5101, 'amount': 1, 'status': 'pending', ...}, {'id': 3, 'user_id': 5101, 'amount': 1, 'status': 'pending', ...}])"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fsm_effects[1-0-photo]"
+      ]
+    },
+    {
+      "name": "undo_receipt_on_user_fault",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fc7cc222142f529f6f474064e796845893d8f2d933b1ca6eaf420964fa39f14f"
+      },
+      "failure_messages": [
+        "AssertionError: assert None == 'synthetic-photo'"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_topup_receipt_fsm::test_topup_fault_retention_and_fresh_retry[get_user-photo]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jf-jg-review-v4919a0q"
+}
