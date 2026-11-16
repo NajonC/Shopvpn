@@ -1,0 +1,625 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_order_gateway_phone_entry.py": "f72e5fd3ddb6373b3fdfa7513ed2b49f0561bc76fef87adb93f08578635f29be",
+    "tests/characterization/test_buy_start.py": "d199331dc49248a6fe63550970db5d6d8527ca7189ad1d58f08b775b9b25d696",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jp-jq/variants.py": "a1f21a3ece6c6aca304802a31dc92c4809dc363e93b8faba470cecad777818a4",
+    "specs/001-composite-subscriptions/briefs/review/T050jp-jq/verify.py": "84cf764b8f31ad4bd25678ffac3a814d60d0698d4636353939030306cbea502e"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "5e8a6317afd8ffaec83e7b2bff4df27283c59a0386317d4f10803002a647750e"
+      },
+      "failure_messages": [],
+      "cases": 97,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "30d190e6b87cbf6542ffcbb26fb509b1e33dd6e0b1b8bd950474a5ac4ff82840"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-abangateway]"
+      ]
+    },
+    {
+      "name": "order_only_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7daf11e993ffc470c7c025beae843c02c687b22cc9228fe5e2bada71aa284f2d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 55,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-product-abangateway]"
+      ]
+    },
+    {
+      "name": "product_only_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8ea2d7d79424b8cd82ee612d443da402cb027fe989f4201209b1274c89339a17"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-abangateway]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7da9bb74ce06c3ca487b1cefb4637d3bdaf21cac3578339e0684225bf44c02fc"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[legacy-dict-order-abangateway]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f649f9c0e512ee0b4e41666543d1cfc3b03bfda23faa958499c6f94556474893"
+      },
+      "failure_messages": [
+        "AssertionError: invoice/publication/FSM before admission\nassert (not [] and not [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x7358256d5cd0>.events"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-abangateway]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "11ac8c7e1453a8d8fc495a1915fa80b0f333350c488279d2780b42b50f9e94c0"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 50,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-blupal]"
+      ]
+    },
+    {
+      "name": "order_only_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "38ed096fe6d7d3a52f35461b02002ec86c18b61e16e321f36d73c682ce6c0a5e"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 56,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-product-blupal]"
+      ]
+    },
+    {
+      "name": "product_only_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d684b60735ab9033e18dfadfb6257ede199fef91495757cc0719a089e4c769fe"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 50,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-blupal]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "df424f3b12266e0b032795c2c8890901d16e50bde171f4b7f79fa34f76b76c04"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[legacy-dict-order-blupal]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1c124cc6f81d34e739fb5d6ac2ed34ef82c7d1341bffc354008e72345c3b9734"
+      },
+      "failure_messages": [
+        "AssertionError: invoice/publication/FSM before admission\nassert (not [] and not [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x77947d5410a0>.events"
+      ],
+      "cases": 50,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-blupal]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ff53a3ad51ed1349aad69089906adab5fe26c9a3c43aa4e3d855a641338e5c8c"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 51,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-noapay]"
+      ]
+    },
+    {
+      "name": "order_only_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e79743491da9e8cb6d95b25462454251c54fead965ed331bc317490d8807b925"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 57,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-product-noapay]"
+      ]
+    },
+    {
+      "name": "product_only_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0de6d9c9bab50db75e1b9649ade05d169fdd621145771966943c2d61c9a0f161"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 51,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-noapay]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9dd0fcf190969d90c1bd3825fee8a3164334b6b502db152abbb75d87261ad493"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[legacy-dict-order-noapay]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "967f6e5f2a79421313283a5da9386f1f4ed6433c90e6c6e529a7510f105f9e3c"
+      },
+      "failure_messages": [
+        "AssertionError: invoice/publication/FSM before admission\nassert (not [] and not [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='\u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x7aeeb0345e80>.events"
+      ],
+      "cases": 51,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-noapay]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_customgw_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9b822d9dc3e0b4ef8c2513cf68997f05cc873a46965be90ac77591fbacc87a43"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 52,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-custom_direct]"
+      ]
+    },
+    {
+      "name": "order_only_cb_pay_customgw_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2ba8babf4a90dd6620562c2de0622185bcdc6b2c6ca190773598cfbd057e9886"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 58,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-product-custom_direct]"
+      ]
+    },
+    {
+      "name": "product_only_cb_pay_customgw_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a44b4a8935b44b5fc27ea8b15391e92ec99aba3f76575867ecee3646321fa300"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 52,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-custom_direct]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_customgw_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b68b0f02a1baf3fe8696de7064da99c457d213778f9722ef28c0e81d94c12bf7"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 28,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[legacy-dict-order-custom_direct]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_customgw_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b3f86ef71ed736849a90bf8d10a7dc7452eb85471f6b597deced6c3817520760"
+      },
+      "failure_messages": [
+        "AssertionError: invoice/publication/FSM before admission\nassert (not [] and not [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x7b08430381d0>.events"
+      ],
+      "cases": 52,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-custom_direct]"
+      ]
+    },
+    {
+      "name": "missing_receive_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "83420e3cdfda116291274674280beaf5ee3e3416379e2c7a67deb957c6b1042b"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 54,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "order_only_receive_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "eef6099bb6b935db2225b4b1a4b7ca4240215a28839d4ec01c3e5e1e35654315"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 60,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-product-custom_resume]"
+      ]
+    },
+    {
+      "name": "product_only_receive_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "77d67861ec158cbb79115b911ecdf61340c54c02d3bf474771b2e2eed8ebe247"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 54,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "overstrict_receive_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3236c0521da26ad3ae987ecdeb741ed6320fff84277bc450213e3cb060457917"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[legacy-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "late_receive_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fca9f87072e1c479804794fa1cd5d864053c97a929d21d58adde9aeb83afec2a"
+      },
+      "failure_messages": [
+        "AssertionError: invoice/publication/FSM before admission\nassert (not [] and not [] and not ['BuyFlow:waiting_receipt'])\n +  where [] = <tests._harness.legacy_bot.TelegramLog object at 0x7d072af05ee0>.events"
+      ],
+      "cases": 54,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[composite-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "054259d4e5e0c9bfdea3cf46251a6cb64afe0938e294bd9d95f1a7d7ec91b054"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1001, 'order', 1, 160001), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-abangateway]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1b5e0da11acd1ce2b90711547b79475ab1c9379fbdb50befc4e3cb9ba5a68c60"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1002, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-abangateway]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c27adfa2a899bb6a986eb6655f10c79a2767b1a43231ec00575821f506845ea5"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1001, 'order', 1, 160001), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-blupal]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2b7cb53d12474cc9927fd8d242d3bcdbf325d782658aaf41d9d83edd3e3bcbb6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1002, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-blupal]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "17256d708d34195edd78fecc3acb13a30d0b1d5dae73fa8aedd8b9f8d70a4875"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1001, 'order', 1, 160001), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-noapay]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "532a2d0e539dcad94efebcaaa1509c59d7cfcee41f8508189a04e751e2255530"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn... Stock 30d'})] == [(True, ('syn... Stock 30d'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1002, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'}) != (True, ('synthetic-main', 1001, 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d'})\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-noapay]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_customgw_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ab9a58f3442617357ef266e0bb1d28d4c0e66822b8076c218b15973b19dcb117"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...hone': None})] == [(True, ('syn...hone': None})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160001), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': None}) != (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': None})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_direct]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_customgw_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "22f612a5af9a60b2718f4ca20966ca2fe73840b72e06bd67030cbbb69f4659b6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...hone': None})] == [(True, ('syn...hone': None})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1002, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': None}) != (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': None})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_direct]"
+      ]
+    },
+    {
+      "name": "amount_receive_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "536153799cd4928954715891820b46fb76c9a7fef1a8860b723c80bd63c49e1b"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...5550000001'})] == [(True, ('syn...5550000001'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160001), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': '+15550000001'}) != (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': '+15550000001'})\n  Use -v to get more diff"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "owner_receive_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ff85a01e4ea5517821e1ac62630536eea8135e3b8fe721b106198c545684e3a5"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...5550000001'})] == [(True, ('syn...5550000001'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1002, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': '+15550000001'}) != (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': '+15550000001'})\n  Use -v to get more diff"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "status_cb_pay_abangateway_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "979eb085b9acb6b8e05711021318f1b9f5965cdd04ff495045aab5bdd494244f"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_order_gateway_phone_entry.<locals>.scenario.<locals>.<genexpr> at 0x7e4f5aec8f40>)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-abangateway]"
+      ]
+    },
+    {
+      "name": "status_cb_pay_blupal_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "29cc327a56d660dfbd50e8d50f8c87b0a5afa2834e4246da4d53d38ba8786eb9"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_order_gateway_phone_entry.<locals>.scenario.<locals>.<genexpr> at 0x70e49b820220>)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-blupal]"
+      ]
+    },
+    {
+      "name": "status_cb_pay_noapay_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b7d700976d12200b8c898583230e8b85249a46b700e51d6994f77fb73f4d4096"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_order_gateway_phone_entry.<locals>.scenario.<locals>.<genexpr> at 0x7bad909a89a0>)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-noapay]"
+      ]
+    },
+    {
+      "name": "skip_phone_prompt",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ad96a79dbd289abccef55df9da3bd63f73efbf021b6317b48386fe4791af368a"
+      },
+      "failure_messages": [
+        "AssertionError: assert (not [(True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': None})])"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_prompt]"
+      ]
+    },
+    {
+      "name": "wrong_phone",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d67b85f5ac8ea119533f4fccd72cc42a643fe38b91415881a6e49f1bf8c67e80"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...hone': None})] == [(True, ('syn...5550000001'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': None}) != (True, ('synthetic-main', 1001, 'synthetic', 'order', 1, 160000), {'order_name': '\u0633\u0641\u0627\u0631\u0634 #1 - Stock 30d', 'customer_phone': '+15550000001'})\n  Use -v to get more diff"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "wrong_resume_state",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7bc1377a529eecdd614669c3fb5e2f395513ebe652166ff0d7591b2a3ffd1bfc"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'order_id': ...ateway_id': 1} == {'order_id': ...ateway_id': 1}\n  \n  Omitting 3 identical items, use -vv to show\n  Use -v to get more diff and 'wrong' == 'BuyFlow:waiting_receipt'\n  \n  - BuyFlow:waiting_receipt\n  + wrong)"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_resume]"
+      ]
+    },
+    {
+      "name": "wrong_prompt_state",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1d44416b15b7226d96a3bb67e5a88c0f35683e43ce054d92d55e6a55fc350b66"
+      },
+      "failure_messages": [
+        "AssertionError: assert (not [] and ['wrong'] == ['BuyFlow:wai...stomgw_phone']\n  \n  At index 0 diff: 'wrong' != 'BuyFlow:waiting_customgw_phone'\n  Use -v to get more diff)"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_prompt]"
+      ]
+    },
+    {
+      "name": "wrong_prompt_gateway",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8efc793ba9666b2679e89788fa9e1f2799a2e21160eadc63c4c76b8126eb32a7"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'order_id': ...eway_id': 999} == {'order_id': ...ateway_id': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'customgw_gateway_id': 999} != {'customgw_gateway_id': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_order_gateway_phone_entry::test_order_gateway_phone_entry[None-dict-order-custom_prompt]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jp-jq-review-ugmow_oe"
+}
