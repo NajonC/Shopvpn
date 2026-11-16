@@ -1,0 +1,521 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_cancel_trial_entry.py": "a362b38c3fffe00e2a4d3615420c23d785b0e4b42e052ce31e532d7d6311c4b0",
+    "tests/characterization/test_buy_start.py": "d199331dc49248a6fe63550970db5d6d8527ca7189ad1d58f08b775b9b25d696",
+    "tests/characterization/test_free_test_flow.py": "3e6b88540f7c55aba7805cc28dadcb5eee608a4b9b35bc7288c88f461385138f",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/verify.py": "c10690ce44f239cb8179025988f63b1768fb353839e4e932ee26fdad10338592"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "31193c799fe9394a7769f7c523f0867a457633ad570a0459890119ca450c5f10",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 135,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_cb_cancel_flow",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b1730cfbd1c018784059e22b884bd9bc0cd45d1a470b507637590d9e2d83f8c1",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_cancel_flow",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "417e54ca7152b9d49685af0a842efc5e708de59e21f31e12de7c537db37bbd8a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[legacy-dict-order-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "order_only_cb_cancel_flow",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "85f63de8af6fe0baa1ea1e1a3e947fea25f53a36faa5ce423781e35aedb0b178",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 28,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-product-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "product_only_cb_cancel_flow",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bd24fcb8774e491a5227b71d338adf30043108b1d0723d4bfe52efb771a2adaf",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "late_cb_cancel_flow",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6972f98df1dba1cca4bf203b926ac4bd8d221ae4ef9fc5eb40143abd65ee8520",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 26 diff: 'INSERT INTO \"discount_codes\" VALUES(1,\\'SAVE\\',NULL,10000,0,0,1,\\'2026-11-16 21:48:11\\',NULL,\\'admin\\',NULL,NULL,NULL,NULL);' != 'INSERT INTO \"discount_codes\" VALUES(1,\\'SAVE\\',NULL,10000,0,1,1,\\'2026-11-16 21:48:11\\',NULL,\\'admin\\',NULL,NULL,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "skip_refund_cb_cancel_flow",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bb98696bff7dbfddc3f68be026e43d32c164c64d8740cfd0271e04fffbe04e87",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'pending' == 'rejected'\n  \n  - rejected\n  + pending"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[None-dict-order-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "missing_cancel_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6c0c3f4ff866c7d19e5dd9e7be8121de00a5b60d97663afd5b678e5788befd2e",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cancel_customgw_phone_order]"
+      ]
+    },
+    {
+      "name": "overstrict_cancel_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b770bba8d37ccadd8c57959cd7a7e6db654c6ced94c8a9df14d404398e51bb80",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[legacy-dict-order-cancel_customgw_phone_order]"
+      ]
+    },
+    {
+      "name": "order_only_cancel_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "136d7986b985d669dc2540c17ff77f20fac03d735c541b31b7a3f394baa930b6",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-product-cancel_customgw_phone_order]"
+      ]
+    },
+    {
+      "name": "product_only_cancel_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "92efe9ae26477b15f99ae1a7c140f07e27cec380cc9e161d6a91a563732d5fbe",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cancel_customgw_phone_order]"
+      ]
+    },
+    {
+      "name": "late_cancel_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fe3c3bccf344e0dc12d81ce68e7fc1abbfde16f199ec9bcad3aa7922e1baacc9",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 26 diff: 'INSERT INTO \"discount_codes\" VALUES(1,\\'SAVE\\',NULL,10000,0,0,1,\\'2026-11-16 21:48:35\\',NULL,\\'admin\\',NULL,NULL,NULL,NULL);' != 'INSERT INTO \"discount_codes\" VALUES(1,\\'SAVE\\',NULL,10000,0,1,1,\\'2026-11-16 21:48:35\\',NULL,\\'admin\\',NULL,NULL,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cancel_customgw_phone_order]"
+      ]
+    },
+    {
+      "name": "skip_refund_cancel_customgw_phone_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "507f2402c5ec89af861cd5ff083e4806cfb5dcde455a2330116dd5567ebe901c",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'pending' == 'rejected'\n  \n  - rejected\n  + pending"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[None-dict-order-cancel_customgw_phone_order]"
+      ]
+    },
+    {
+      "name": "missing_cancel_customgw_phone_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "186f53f6ce2ec840ed097b2a29819aeb2051d9bd80c8326f1d9956b837549d58",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cancel_customgw_phone_renewal]"
+      ]
+    },
+    {
+      "name": "overstrict_cancel_customgw_phone_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6a2eb2493796d57aeb54f98fb3c8408880f1f457fce944bd4fe425a1247f3e85",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[legacy-dict-order-cancel_customgw_phone_renewal]"
+      ]
+    },
+    {
+      "name": "order_only_cancel_customgw_phone_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "776ae53ddc9939f3863e200912d955aa9e09bf4ddcf2a09aa797a29257551803",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-product-cancel_customgw_phone_renewal]"
+      ]
+    },
+    {
+      "name": "product_only_cancel_customgw_phone_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1ab6887f6a5bc1a0cacd4b487679405cd1a6716e41d6c7efb85c56997a0a6fb5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cancel_customgw_phone_renewal]"
+      ]
+    },
+    {
+      "name": "late_cancel_customgw_phone_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5454b7672d8681acc0ae73f21ae358dc670e9bb10dc608cc266e6a4ed1c79495",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 26 diff: 'INSERT INTO \"discount_codes\" VALUES(1,\\'SAVE\\',NULL,10000,0,0,1,\\'2026-11-16 21:48:57\\',NULL,\\'admin\\',NULL,NULL,NULL,NULL);' != 'INSERT INTO \"discount_codes\" VALUES(1,\\'SAVE\\',NULL,10000,0,1,1,\\'2026-11-16 21:48:57\\',NULL,\\'admin\\',NULL,NULL,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[composite-dict-order-cancel_customgw_phone_renewal]"
+      ]
+    },
+    {
+      "name": "skip_refund_cancel_customgw_phone_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7844f09bd20d94eb6bfa18649085ac1d979c35e0d139ce1d4f361ff647c06165",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'pending' == 'rejected'\n  \n  - rejected\n  + pending"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[None-dict-order-cancel_customgw_phone_renewal]"
+      ]
+    },
+    {
+      "name": "missing__deliver_test_plan",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f9f0bc74a64e55f6c56ae59c6a4a0b9fc944d380e44844b556f778ef968e67a8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 71,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[composite-dict-True-direct]"
+      ]
+    },
+    {
+      "name": "overstrict__deliver_test_plan",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "eb4f0a83cfb33b12c0d1c00bb747583f1458aadd0b5451bf5ead6093af46ff6f",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 53,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[legacy-dict-True-one]"
+      ]
+    },
+    {
+      "name": "missing_cb_user_test_plan_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a806ad68f5d41714255c2c43a0ecd54416b2ba6b145c316cda7b33026a88c33d",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  Use -v to get more diff and not [] and not [] and not [TelegramEvent(kind='message_delete', chat_id=1001, message_id=1, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [] = namespace(calls=[], errors=[]).calls\n +  and   [TelegramEvent(kind='message_delete', chat_id=1001, message_id=1, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x7af71e9dee70>.events"
+      ],
+      "cases": 70,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[composite-dict-True-pick]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_user_test_plan_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "62f7ff6c4ace4c9658cd3ca92171aefe07b4fef172a318a50e2c9a8c6be294d1",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 54,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[legacy-dict-True-pick]"
+      ]
+    },
+    {
+      "name": "late_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "770a8e0526f27f9698b5dd3c854994670330a60b81099c8627c7e57fef0cee79",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  Use -v to get more diff and not [] and not [] and not [TelegramEvent(kind='message_delete', chat_id=1001, message_id=1, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])\n +  where [] = namespace(calls=[], errors=[]).calls\n +  and   [TelegramEvent(kind='message_delete', chat_id=1001, message_id=1, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x7b59c845f230>.events"
+      ],
+      "cases": 70,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[composite-dict-True-pick]"
+      ]
+    },
+    {
+      "name": "missing_get_test_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5775486d55e702ad81d9475e6a4b0d0472bd311937b1cdc20b97f0efc5367481",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite trial legacy action exposed\nassert 'user_test_plan:1' not in ['user_test_plan:1', 'user_test_plan:2']"
+      ],
+      "cases": 72,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[composite-dict-True-menu]"
+      ]
+    },
+    {
+      "name": "overstrict_get_test_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "00da8df806b213cd188482780c38660c86078c8a7b19ddd2bde60ae5f7b1aae4",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 53,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[legacy-dict-True-one]"
+      ]
+    },
+    {
+      "name": "late_reservation",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2c839ba2a95acda69c0868c327c29956928a70273da46facac6eadf3309f8ceb",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 248 diff: 'INSERT INTO \"users\" VALUES(1,1001,\\'ali\\',\\'Ali\\',0,1,NULL,0,0,0,0,NULL,0,NULL,NULL,\\'volume_credit\\',NULL,\\'2026-11-16 21:49:47\\',NULL,0,0,NULL,NULL,0,NULL);' != 'INSERT INTO \"users\" VALUES(1,1001,\\'ali\\',\\'Ali\\',0,0,NULL,0,0,0,0,NULL,0,NULL,NULL,\\'volume_credit\\',NULL,\\'2026-11-16 21:49:47\\',NULL,0,0,NULL,NULL,0,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 71,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[composite-dict-True-direct]"
+      ]
+    },
+    {
+      "name": "skip_reservation",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f8a791e36fb096c314c54687259046c8aae03a2f746c44b31843e4ba2ad3bb03",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert 0 == 1\n +  where 0 = used(namespace(db=<database.Database object at 0x725dad1a9100>, db_path='/tmp/T050jr-js-review-ziqybpom/pytest-state/test_trial_entry_None_dict_Tru0/main.db', router=<Router '0x725dad518bf0'>, server_id=1), 1001)"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[None-dict-True-one]"
+      ]
+    },
+    {
+      "name": "wrong_limited_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2d466c8387a5d2e4b9e94318306212918e07ffe84249fcff9377cac41b5bb00a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert ([(True, 1, 1002, 0)] == [(True, 1, 1001, 1)]\n  \n  At index 0 diff: (True, 1, 1002, 0) != (True, 1, 1001, 1)\n  Use -v to get more diff)"
+      ],
+      "cases": 41,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[None-dict-False-one]"
+      ]
+    },
+    {
+      "name": "wrong_main_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8dd036699e0b361a773eff31e7c36ced39b92a3731b104393e27bbab9fcaeb9a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1002, 1, 'te...valid/test-1') == (1001, 1, 'te...valid/test-1')\n  \n  At index 0 diff: 1002 != 1001\n  Use -v to get more diff"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[None-dict-True-one]"
+      ]
+    },
+    {
+      "name": "wrong_delivery",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5710ec7bc94f731a3411ddc1b2f1f4b412fef575bf8942b7f711ad34c7ba2bb8",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert False\n +  where False = any(<generator object test_trial_entry.<locals>.scenario.<locals>.<genexpr> at 0x714b63407300>)"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_trial_entry[None-dict-True-one]"
+      ]
+    },
+    {
+      "name": "no_wallet_refund",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "31193c799fe9394a7769f7c523f0867a457633ad570a0459890119ca450c5f10",
+        "database.py": "2f61b79de9fe33ad44f7a08c56721d4e0f281f8279f7a31aaf144220429e34f4"
+      },
+      "failure_messages": [
+        "assert 0 == (0 + 30000)\n +  where 0 = get_wallet_credit(1001)\n +    where get_wallet_credit = <database.Database object at 0x7bbbcf55b3e0>.get_wallet_credit"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[None-dict-order-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "no_coupon_release",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "31193c799fe9394a7769f7c523f0867a457633ad570a0459890119ca450c5f10",
+        "database.py": "a64e3eed3e7d7a96fd31ff2a05e620641c48de6fd055c9ac4683c515f1807622"
+      },
+      "failure_messages": [
+        "assert 1 == 0"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[None-dict-order-cb_cancel_flow]"
+      ]
+    },
+    {
+      "name": "wrong_refund",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "31193c799fe9394a7769f7c523f0867a457633ad570a0459890119ca450c5f10",
+        "database.py": "93acbff16ed8de44caa2cce48e44768a6da0ad706b611b28993a620bf78f7b9a"
+      },
+      "failure_messages": [
+        "assert 30001 == (0 + 30000)\n +  where 30001 = get_wallet_credit(1001)\n +    where get_wallet_credit = <database.Database object at 0x7c0874aa7ce0>.get_wallet_credit"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_cancel_trial_entry::test_cancellation[None-dict-order-cb_cancel_flow]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jr-js-review-ziqybpom"
+}
