@@ -1,0 +1,71 @@
+# Batch61 FINAL — finite T050 remaining-scope inventory
+BATCH_COMPLETE; T050_REMAINING. Batch61 ONLY complete. No fifth family or batch62 started/authorized. T050 stays unchecked/unfinished; T051–T053 production remains UNIMPLEMENTED. Accepted test-first failures do not establish a passing implementation. ROOT branch001-composite-subscriptions-impl; initiale88a33f91a578ca0161f1ca027f2533cac785dab and ALL unpublished history preserved; no worktree/push/productionfix. Actual/recommended/requested codex/gpt-6.1-sol/high verified via capabilities and own thread metadata. Worker owns all source/code/test review, reference/mutation verification, acceptance and commits. All sensitive tests owner-written; no genuine nonsensitive remainder or delegate fabricated.
+
+## Original Astra ledger disposition and pairing
+| Original # | Family | Disposition / packet |
+| --- | --- | --- |
+| 1 | Deeplink/product/quantity | Completed, combined T050jj with #2 |
+| 2 | Coupon entry/submission/pending | Completed, combined T050jk with #1 |
+| 3 | Ordinary purchase | Completed, combined T050jl with #4 |
+| 4 | Random/manual naming continuations | Completed, combined T050jm with #3 |
+No selected family was discharged as already covered, replaced, deferred, blocked or split. Two compatible packets, four normal families; not admission-plus-fault doubling. PairA shares product/catalog/coupon state. PairB shares ordinary checkout/name effects. Source review kept #3 within one normal unit; no forecast size split needed. Existing T013 legacy checkout/naming and T050fd/fe STOCK effects reused; no duplicate STOCK alert/fault matrix. Added positive STOCK caller coupon/quantity control supports this new caller admission. T028 literal checks and AI STOCK refusal are not ordinary-caller admission evidence. Historical custom-notifier NEXT superseded by Astra; T050an accepted custom receipt/notifier bounds not repeated.
+
+## Accepted evidence and exact finite bounds
+PacketA T050jj/jk (#1+#2), commit871f9ff608be46ad4f2c9c49583e8000d00593bc. 42new=28productionpass+14exactmissingT052/T053 admissionfailures.67reference executions including25T013;18validindependentmutationkills. Campaignd4eebbfbf2d64751ab96d5cc67bde41b; offlinecd9f2d0514e14d0bbc35f2f3a6807f78=14699pass+4247exactdeclared/18946total,1736.206seconds. Exact contract ../../T050jj-jk.md, parent ../T050jj-jk/remaining.md.
+Seven paths: actual _open_product_from_deeplink from cmd_start closure, cb_product, registered qty_inc and qty_dec→_cb_qty_change, cb_enter_code, process_discount_code, direct _apply_pending_discount from product closure. Missing/legacy/composite markers ×dict/sqlite; stock5/price100000/wallet20000/coupon30000/quantity2. Composite explicit refusal before inventory/wallet/coupon reads/messages/FSM; DB unchanged. Legacy with unrelated composite sibling allowed; exact coupon amount/code/manual pending clear/state reset, quantity3/1 actionable callbacks, pending helper result. Real SQL/to_thread retained; synthetic Telegram/state and additive discriminator projection only. No positive composite catalog/rendering/checkout or real dispatch/filter/HTTP authority claim. Reference guards at six implementations; qty_inc/dec invoke shared actual quantity helper. Independent removal/overstrict guard variants plus quantity/amount/pending/state/product mutations killed at intended assertions.
+
+PacketB T050jl/jm (#3+#4), commit containing this inventory.60new=40productionpass+20exactmissingT052/T053 admissionfailures.85reference executions including25T013;23validindependentmutationkills. Campaigne241e61a62234bbdb757d8bc234fa976; offline71169d9320634189983e5d1bfde4c0b7=14739pass+4267exactdeclared/19006total,1574.599seconds. Exact contract ../../T050jl-jm.md.
+Actual registered cb_buy_start→_buy_start:STOCK/DIRECT/AUTO×partial/full wallet. Actual random/manual naming: DIRECT×partial/full. All10scenarios×missing/legacy/composite×dict/sqlite. Price100000/quantity2/coupon10000/wallet30000or250000;partialused30000/remainder160000;fullused190000;legacyreferral10percentbase200000→20000. Manualname shop-valid_name/randomNone. DIRECT buy prompts naming before money; random/manual direct continue through actual checkout. Actual SQL wallet/coupon/order/approval/reward/allocation and actual notification/delivery helpers retained. Only remote provisioning/Telegram/state synthetic; exact provision branch/dbidentity/product/quantity/owner/order asserted. Composite explicit refusal before stock/naming/financial/message/state effects; whole DB/state unchanged. Unrelated composite sibling unique links untouched. Independent manual guard required before prefix/username reads; random has no pre-helper business effect, so _buy_start guard sufficient, actual random caller invoked. Mutations detect missing guards/overstrict legacy, debit and coupon consumption/order, wallet split/order fields/owner/name/quantity, pending/name state/full clear/approval/referral base, remote branch/callback arguments and debit-before-coupon order. No blanket main-store composite ban or positive composite dispatch implementation claimed.
+
+TOTAL102distinctnew=68productionpass+34exactmissingT052/T053 failures.152acceptedreference executions including50T013.41validindependentmutationkills. ExactlyTWOacceptedfull offline suites. Both588characterization+53providerfactorypass; exact failure IDs/stable reasons independently matched; no unexplained errors/skips/regressions.
+
+## Verification provenance and exclusions
+FOURrunnerrecords all accepted/reviewed/acknowledged; allsource_changed=false. No excluded/superseded/incomplete/invalid/timeout campaigns. Initial fixture development failures and mutation-anchor preflight errors corrected before accepted campaigns; never counted as accepted failures/references/kills. Exact records/absolute run directories/commands/revisions/diff/artifacthashes/deadlines/logpaths/results/dispositions in each pair run-inputs.json. Unique source-only scratches deleted; all synthetic DBs and pytesttemp under actual scratch/pytest-state. Both campaigns baseline all newcases+25T013 passed; every generated source/test/tool/dependency identity reconstructed; all115ancestor inventorypins verified. closing_audit.py retained per pair. Only review/brief/tasks acceptance artifacts changed after checks; tested source/tests/tools unchanged. All4deadlines1800seconds+15killgrace; own literal workingthread mcp:launch:2b6728e0e2cdf5be59172fa06577eb8b9d977ee9fabef643162f980c139d1cef mandatory CLIpreflight confirmed. Reviewed quiet wrapper exec exact /home/nojan/.local/bin/t3 --log-level none preserves routing/baseargs/targetvalidation. Never routed verification to supervisor. No children launched, no pending requests/backgroundchecks/responsibilities after final acceptance/report.
+
+## Exact required T050 remaining ledger (32 families)
+Astra second complete report is planning baseline; original36 minus4accepted here=32. These are required remaining families, not arbitrary unlisted combinations. Original numbers retained:
+| # | Independent callers / remaining obligation |
+| --- | --- |
+| 5 | cb_pay_card2card_order,cb_pay_card_auto_order: separate manual dispatch/details vs automatic invoice reservation |
+| 6 | cb_pay_crypto_order: invoice creation/payment-link admission |
+| 7 | cb_pay_abangateway_order,cb_pay_blupal_order,cb_pay_noapay_order: each independent invoice interface |
+| 8 | cb_pay_customgw_order,receive_customgw_phone_order: initial/resumed FSM/invoice admission |
+| 9 | cb_cancel_flow,cancel_customgw_phone_order,cancel_customgw_phone_renewal: reject/refund/coupon restoration isolation |
+| 10 | get_test_config,cb_user_test_plan_pick,_deliver_test_plan→provision_test_plan: one-plan/pick/main/limited-reseller dispatch before reservation/provision/record/delivery |
+| 11 | start/referral→_handle_referral_invite_rewards: composite free-product gift refusal before provision/delivery/gift bookkeeping; invite-only wallet/relationships allowed |
+| 12 | cb_admin_random_cfg,cb_admin_random_cfg_pick: selection/fulfillment before off-catalog provision/admin_take_random_config |
+| 13 | reseller_panel_open,cb_reseller_fixed_product: fixed-supply selection/FSM admission |
+| 14 | cb_reseller_fixed_random_username,reseller_fixed_product_username: credit/provision/record/delivery isolation and actual compensation ordering |
+| 15 | _resreq_ask_supply_product,reseller_request_supply_product,reseller_request_supply_qty→_resreq_finalize: fresh/persisted selection before request/FSM/notification |
+| 16 | reseller_request_choose_payment,reseller_request_payment_phone,reseller branch reseller_request_receipt_catch: method/status/invoice/receipt/review effects; legacy volume-credit/commission requests retained |
+| 17 | my_orders/account/back→_show_my_orders_list,cb_my_orders_view,cb_my_orders_refresh: legacy action-controls/remote-read isolation |
+| 18 | cb_service_inquiry,cb_my_orders_links,cb_service_qr,cb_service_history: each provider/link/QR/history boundary |
+| 19 | cb_my_orders_delete_ask,cb_my_orders_delete_confirm: confirmation/provider/SQL delete isolation |
+| 20 | cb_service_cut_ask,cb_service_cut_confirm: confirmation/credential revocation/URL/history isolation |
+| 21 | cb_service_toggle: single-panel enable-disable/history dispatch |
+| 22 | cb_service_renew_start: full renewal vs unsupported volume/time addon menu/FSM isolation |
+| 23 | receive_renewal_amount,cb_service_renew_pick→_process_renewal_order: independent target/product and partial/full wallet/order admission |
+| 24 | cb_pay_card2card_renewal,cb_pay_card_auto_renewal: manual/automatic distinction/details/reservation |
+| 25 | cb_pay_crypto_renewal: renewal invoice admission |
+| 26 | cb_pay_abangateway_renewal,cb_pay_blupal_renewal,cb_pay_noapay_renewal: each renewal invoice entry |
+| 27 | cb_pay_customgw_renewal,receive_customgw_phone_renewal: initial/resumed renewal FSM/invoice; cancellation #9 |
+| 28 | receive_renewal_receipt→renewal notifier: receipt/admin/menu/state admission; reuse T014/T050an, no blanket notifier repeat |
+| 29 | ai_chat_receive product action,_ai_finalize_wallet_purchase residual DIRECT/AUTO/insufficient-wallet/action-card branches; accepted STOCK matrices reused |
+| 30 | _ai_finalize_wallet_renewal through ai_chat_receive: wallet/order before _process_renewal_order; reuse #23 shared implementation evidence |
+| 31 | _ai_toggle_auto_renew,_ai_toggle_service_enabled,_ai_rename_service through actual action dispatch: flags/history/provider mutation |
+| 32 | _ai_send_service_qr,_ai_send_individual_configs: actual QR/remote fetch/link disclosure |
+| 33 | _ai_regenerate_service_access,_ai_transfer_service,_ai_delete_service: actionable confirmation publication only; these helpers do not perform destructive mutations |
+| 34 | admin_panel.server api_user_config_delete,api_delete_config: independent SQLdelete/audit routes; actual association/discriminator/numeric-ID separation, no fabricated legacy child storage |
+| 35 | admin_panel.server api_admin_custom_config_delete: provider/localdelete/audit; legacy best-effort remote-error behavior |
+| 36 | admin_panel.server api_admin_custom_config_transfer: ownership/history/audit/notification; valid legacy recipient |
+
+Next recommended only #5+#6 and #7+#8 as two compatible payment-entry packets, source/evidence reconciliation first. Nothing in these families begun. Batch62 not authorized.
+
+## Estimate and later-task boundaries
+Original forecast FROM END BATCH60:9lower/10likely/11upper additional four-family batches, separate final closure audit/verification. AFTER BATCH61:8lower/9likely/10upper batches plus separate final audit/required verification.32remaining/4=8lower. #3completed unsplit, so remaining likely size risks #14/#16/#23 give35units→ceil35/4=9; upper additional #10/#29/#30/#35 give39units→ceil39/4=10. Moderate confidence static forecast still reasonable, not automatic authorization or guarantee. No invented admission/fault split and no extra family charged for packaging.
+T050 can close only after all remaining ledger entries accepted/justifiably discharged and final independent caller-ledger audit/required verification. T051–T053 implementation remains separate. Positive owned-composite receipt/payment-attempt linkage belongs T211–T214, not required here. Infrastructure destructive safeguards T192; broader web controls and later release/live/G-P obligations remain their allocated scope. Free-form reseller GB-credit path has no selected composite record and is not invented prohibition. Approved ordinary composite manual-payment routes FR005/NG01 and invite-only rewards retained. Unrelated topups allowed. Existing accepted aliases/equivalences retained. New family requires exact independent caller/requirement/distinct predicate-or-order/missing observation and explanation existing/later tasks do not cover it; arbitrary input combinations are insufficient.
+
+## Inherited bounds and concerns
+All115pins in inventory-pins.json authoritative, parent ../T050jj-jk/remaining.md→../T050jh-ji/remaining.md→all113earlier pins. Every precise accepted boundary and concern retained; historical NEXTs superseded by finite ledger. Shared helper/query/engine/SQL/wrapper acceptance never substitutes for independent caller/direct-effect admission. Finite missing/legacy/composite marker projections do not establish every marker/value/tenant/owner/transport/fault/concurrency/authority combination. Those historical disclaimers are characterization limits, not automatic required families. No duplicate accepted custom-notifier family.
+No new production bugs fixed. Existing T013 separate debit/coupon/order commits, unvalidated stored coupon and postapproval delivery/referral concerns remain characterized. Composite guards absent in both packets (34newdeclaredfailures). Existing receipt commit-before-notification/state-clear and fresh-retry/resend/duplicate-topup/swallowed-send limitations, plus all inherited unsafe legacy behavior remain documented in pinned ancestors; no durability/compensation/reconciliation/concurrency/authority closure. No blocker or unresolved owner/product decision.
+All checks, delegated work (none), requests and assigned responsibilities settled at final report. Stop after batch61 notification; no batch62/fifth family.

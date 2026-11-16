@@ -1,0 +1,345 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_purchase_naming_continuations.py": "d4268ac6d3b29dacc953bf3abf24d51eb1f148203478394ba565fdf2b8c90a42",
+    "tests/characterization/test_buy_start.py": "d199331dc49248a6fe63550970db5d6d8527ca7189ad1d58f08b775b9b25d696",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jl-jm/variants.py": "3a5da0b127e244767610dcc491515762e56412135fb11c18f71de298fad6c301",
+    "specs/001-composite-subscriptions/briefs/review/T050jl-jm/verify.py": "5d3aede36a94e845b6ef76fadd04881bb31e3daf20e763bc434b8e39ef0e70d0"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "f8af014f5febfcfe3bc831dc3d2aeb74b725de0269f7959f21b4dd548620e17b"
+      },
+      "failure_messages": [],
+      "cases": 85,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_buy_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "753c5748b07c75015f09935056c2b9da9178321ee92f53dce0dba1980ef40608"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 41,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[composite-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "missing_manual_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9859c89ea686ea635055c233f19ed581a219cb7b4c12f972f3be2a3f65780d26"
+      },
+      "failure_messages": [
+        "AssertionError: legacy naming/checkout effect before composite admission\nassert ([('get_custom...ame_2',), {})] == []\n  \n  Left contains 3 more items, first extra item: ('get_custom_config_prefix', (), {})\n  Use -v to get more diff)"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[composite-dict-manual-direct-partial]"
+      ]
+    },
+    {
+      "name": "overstrict_buy",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "881dc1f7e7e25efa3fdbf1789bf784c0b512d05e4d2a556b3bb34b3734356936"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[legacy-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "overstrict_manual",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "afbae42a8e8ea726bb6bdff14e824adac556fc4a6b1e204fad28558444ca6aff"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[legacy-dict-manual-direct-partial]"
+      ]
+    },
+    {
+      "name": "wrong_debit",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b3f6d77bb970f37fd3bca1369a2afc0905f05ff5686986e1932c62fb1c703a88"
+      },
+      "failure_messages": [
+        "AssertionError: assert 1 == (30000 - 30000)\n +  where 1 = get_wallet_credit(1001)\n +    where get_wallet_credit = <database.Database object at 0x746f04f76e70>.get_wallet_credit\n +      where <database.Database object at 0x746f04f76e70> = namespace(db=<database.Database object at 0x746f04f76e70>, db_path='/tmp/T050jl-jm-review-ws1sv85d/pytest-state/test_purchase_naming_admission0/main.db', router=<Router '0x746f04f7b3b0'>, category_id=1).db"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "skip_coupon",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a688362b3440b7c120a4942dc539a8e7a046e7c71a16da87692e2aefa0aa955e"
+      },
+      "failure_messages": [
+        "assert [(0,)] == [(1,)]\n  \n  At index 0 diff: (0,) != (1,)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "order_quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "52315a9bd4d8993dcbccd5ff8d57c087005b79584ada772ee41a5f369380e021"
+      },
+      "failure_messages": [
+        "assert (1001, 1, 1, ...0, 10000, ...) == (1001, 1, 2, ...0, 10000, ...)\n  \n  At index 2 diff: 1 != 2\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "order_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1d25abb710355059eb38c54ae91f9fe17cfa2c654f6e362472b11b56555413cf"
+      },
+      "failure_messages": [
+        "assert (1001, 1, 2, ...0, 10000, ...) == (1001, 1, 2, ...0, 10000, ...)\n  \n  At index 3 diff: 200001 != 200000\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "order_wallet",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d93f4ce1a79c257a9b4bc9b3a36ba5ab90b81f7511e9b24e96fc6c4ebf832b05"
+      },
+      "failure_messages": [
+        "assert (1001, 1, 2, ...1, 10000, ...) == (1001, 1, 2, ...0, 10000, ...)\n  \n  At index 4 diff: 30001 != 30000\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "order_discount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3054e1baef9ee909e5f621c279b198ab61604ffc8887c5b7ac243c89334ccbe0"
+      },
+      "failure_messages": [
+        "assert (1001, 1, 2, ...0, 10001, ...) == (1001, 1, 2, ...0, 10000, ...)\n  \n  At index 5 diff: 10001 != 10000\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "order_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e66bcaa51c092f28e963eceff509014ed30d2d0920de67c62185db1fa8159535"
+      },
+      "failure_messages": [
+        "assert (1002, 1, 2, ...0, 10000, ...) == (1001, 1, 2, ...0, 10000, ...)\n  \n  At index 0 diff: 1002 != 1001\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "order_name",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e30bf2999b0b6452ff6fc4c70a887d13e2259122e2f97233e03f25a35472dbd6"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'wrong' == None"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "wallet_fraction",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7df1d5d069b130dd6b5772736cc6f3d51e157d71b18e90ad5bb3fcff7390c3b3"
+      },
+      "failure_messages": [
+        "assert (1001, 1, 2, ...0, 10000, ...) == (1001, 1, 2, ...0, 10000, ...)\n  \n  At index 4 diff: 15000 != 30000\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "pending_state",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "de5279454e6c817061a31c66cc267f0b7ef5b909a211596a9bb522f337077a4e"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'wrong' == 'BuyFlow:waiting_receipt'\n  \n  - BuyFlow:waiting_receipt\n  + wrong"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "skip_clear",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "816fd33f9961b20b2d985c2ad5aa60338a2f3401fb253e6e6d174b4ed5237b4e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('approved' == 'approved'\n  \n    approved and {'discount_co...r_id': 1, ...} == {}\n  \n  Left contains 6 more items:\n  {'discount_amount': 0,\n   'discount_code_id': None,\n   'discount_product_id': None,\n   'order_id': 1,\n   'pending_discount_code_id': None,\n   'pending_discount_code_label': None}\n  Use -v to get more diff)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-full]"
+      ]
+    },
+    {
+      "name": "skip_approval",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "897f6ca99f928445263038c3ff86c073c4d33e3a368064d0374d83641eccfd2e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('pending' == 'approved'\n  \n  - approved\n  + pending)"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-auto-full]"
+      ]
+    },
+    {
+      "name": "wrong_reward_base",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "88fc0559db5a3117ef1638d5c206a618eab7d4d9a6295f01db88d4922891775f"
+      },
+      "failure_messages": [
+        "AssertionError: assert 19999 == 20000\n +  where 19999 = get_wallet_credit(1002)\n +    where get_wallet_credit = <database.Database object at 0x7349fe87fef0>.get_wallet_credit\n +      where <database.Database object at 0x7349fe87fef0> = namespace(db=<database.Database object at 0x7349fe87fef0>, db_path='/tmp/T050jl-jm-review-ws1sv85d/pytest-state/test_purchase_naming_admission1/main.db', router=<Router '0x7349fe7c9700'>, category_id=1).db"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-full]"
+      ]
+    },
+    {
+      "name": "wrong_provision_branch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "15afdca04d6b97a5712db25ebc339ee4eed1abb6c164217fdc67feb121828324"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('direct', T..., 2, 1001, 1)] == [('auto', Tru..., 2, 1001, 1)]\n  \n  At index 0 diff: ('direct', True, 1, 2, 1001, 1) != ('auto', True, 1, 2, 1001, 1)\n  Use -v to get more diff"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-auto-full]"
+      ]
+    },
+    {
+      "name": "wrong_buy_quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1214d2b6ed770cf95cc28c6070b27393531030ed054e351a8eb3c7d5b250cdfb"
+      },
+      "failure_messages": [
+        "assert (1001, 1, 1, ...0, 10000, ...) == (1001, 1, 2, ...0, 10000, ...)\n  \n  At index 2 diff: 1 != 2\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    },
+    {
+      "name": "wrong_random_name",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fccf6fb5470e3dbf36c7962a520d87e99a7429dd864679df3a29e586d87b0440"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'wrong' == None"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-random-direct-partial]"
+      ]
+    },
+    {
+      "name": "wrong_manual_name",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b76875ade89808d9e8561631b31c7093e960f25d406b835e19219a8ad842a3a7"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'valid_name' == 'shop-valid_name'\n  \n  - shop-valid_name\n  ? -----\n  + valid_name"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-manual-direct-partial]"
+      ]
+    },
+    {
+      "name": "wrong_name_state",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a38ab3cef1a15ae8a96402dee36ebf3f3211123ab7602bcd2c8119da11ee0f4e"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'wrong' == 'BuyFlow:waiting_config_name'\n  \n  - BuyFlow:waiting_config_name\n  + wrong"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-direct-partial]"
+      ]
+    },
+    {
+      "name": "coupon_before_debit",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7568aa51ea33ba5637fdeefb09855a790fb334477d2059bafd47f776ff57f6d8"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['increment_d...create_order'] == ['add_wallet_...create_order']\n  \n  At index 0 diff: 'increment_discount_usage' != 'add_wallet_credit'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_purchase_naming_continuations::test_purchase_naming_admission[None-dict-buy-stock-partial]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jl-jm-review-ws1sv85d"
+}
