@@ -1,0 +1,373 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_order_receipt_fallback.py": "a50f543c2d9b43025957f897b7fa18ceabb14d10a90f38f0a3ad3bf97520edff",
+    "tests/characterization/test_receipt_linkage.py": "5282debcc60522ccd5ad4ea793a13ce2c9d481bb8dd79e088592f0e636feda42",
+    "tests/integration/test_composite_pending_order_receipt.py": "494e2060846e0221f61ca68704c644e0495d415b10121e89217075a4abd8a979",
+    "specs/001-composite-subscriptions/briefs/review/T050jd-je/variants.py": "10809142b0250754a42fa68510d526e7edffdcebf6a752d41a3241bbba2fc3fe",
+    "specs/001-composite-subscriptions/briefs/review/T050jd-je/verify_corrected.py": "11b561caa2fdd04b4fd0c9121bbf957cef96ef32f10fd6f76121e75da4ed2c57"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "29ed0761efe9be97a3c785c72bc2f8a4077c3caef55f86d4cfd3e25898e5867e"
+      },
+      "failure_messages": [],
+      "cases": 66,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_caller_association_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_inline_composite_order_requires_explicit_link_before_effects[None]"
+      ]
+    },
+    {
+      "name": "skip_receipt",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "035e75f0f6341bdde0a12885c0949011617bbb3f59c50a5c762cc38043b9cacc"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "32c4532197d3aca839552efdce4ffbcb1d46cfab9357e37a4796f4ffab55712c"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_file",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "aa30762317a9042550b07cc717652539537c95e8dcb87be0a349e2cc3304a3ce"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': 'wrong-file'} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_type",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6b03c41fca8f6ef7924786f02b02e93050e5021a77a61666605cab99d330def8"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_type': 'wrong-type'} != {'receipt_type': 'photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "notify_wrong_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9ca0baffb99aa4f087d47708513eaf04ddcb30d4290bea23efcee874c1810475"
+      },
+      "failure_messages": [
+        "AssertionError: assert (('get_order', (1,), {}) in [('state',), ('get_open_reseller_request', (5101,), {}), ('get_latest_pending_order_awaiting_receipt', (5101,), {}), ('set_order_receipt', (1, 'synthetic-photo', 'photo'), {}), ('get_order', (2,), {}), ('get_product', (1,), {}), ...])\n +  where [('state',), ('get_open_reseller_request', (5101,), {}), ('get_latest_pending_order_awaiting_receipt', (5101,), {}), ('set_order_receipt', (1, 'synthetic-photo', 'photo'), {}), ('get_order', (2,), {}), ('get_product', (1,), {}), ...] = namespace(db=<database.Database object at 0x7b6845972810>, raw=<bound method Database._get_conn of <database.Database ...ct at 0x7b6845974680>, handler=<function create_user_router.<locals>.reseller_request_receipt_catch at 0x7b68454cb060>).events"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "notify_wrong_file",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8762be0a58fb11a44cbd1779d464358094b7d6acee9c670c1c0bfeb65d10edee"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('photo', 90...69c2c546f0>})] == [('photo', 90...69c2c546f0>})]\n  \n  At index 0 diff: ('photo', 9001, 'wrong-file', {'caption': '\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Synthetic\\n\ud83d\udcb0 \u0642\u06cc\u0645\u062a \u067e\u0627\u06cc\u0647: 1 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0628\u0644\u063a \u0642\u0627\u0628\u0644 \u067e\u0631\u062f\u0627\u062e\u062a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x7b69c2c546f0>}) != ('photo', 9001, 'synthetic-photo', {'caption': '\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Synthetic\\n\ud83d\udcb0 \u0642\u06cc\u0645\u062a \u067e\u0627\u06cc\u0647: 1 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0628\u0644\u063a \u0642\u0627\u0628\u0644 \u067e\u0631\u062f\u0627\u062e\u062a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x7b69c2c546f0>})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_success",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5b7117f93d3f216388eaf2fcb7e1d1d4115cefb873a6017fd960af40e032182b"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('wrong-succ...ead101c870>})] == [('\u2705 \u0631\u0633\u06cc\u062f \u0634\u0645\u0627...ead101c870>})]\n  \n  At index 0 diff: ('wrong-success', {'reply_markup': <object object at 0x70ead101c860>}) != ('\u2705 \u0631\u0633\u06cc\u062f \u0634\u0645\u0627 \u0628\u0631\u0627\u06cc \u0628\u0631\u0631\u0633\u06cc \u0627\u0631\u0633\u0627\u0644 \u0634\u062f. \u067e\u0633 \u0627\u0632 \u062a\u0627\u06cc\u06cc\u062f \u0627\u062f\u0645\u06cc\u0646\u060c \u06a9\u0627\u0646\u0641\u06cc\u06af \u0628\u0631\u0627\u06cc \u0634\u0645\u0627 \u0627\u0631\u0633\u0627\u0644 \u062e\u0648\u0627\u0647\u062f \u0634\u062f.', {'reply_markup': <object object at 0x70ead101c860>})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_error",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c7dbe3d90b626a4a6a8cd1774d277871b4250dc04cab8d871483f969e1f412a3"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('wrong-error', {})] == [('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a ...\u0628\u06af\u06cc\u0631\u06cc\u062f.', {})]\n  \n  At index 0 diff: ('wrong-error', {}) != ('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a \u0631\u0633\u06cc\u062f \u0634\u0645\u0627 \u062e\u0637\u0627\u06cc\u06cc \u0631\u062e \u062f\u0627\u062f. \u0644\u0637\u0641\u0627\u064b \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f.', {})\n  Use -v to get more diff"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_order_fallback_fault_persistence_fresh_retry[set_order_receipt-photo]"
+      ]
+    },
+    {
+      "name": "skip_inline",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0f57271f38316c2a378bbb5ff46ae724fb95a787c208d71205b1a99f6af69c6d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('\u2705 \u0631\u0633\u06cc\u062f \u0634\u0645\u0627...0fe2e7c860>})] == [('\u2705 \u0631\u0633\u06cc\u062f \u0634\u0645\u0627...0fe2e7c870>})]\n  \n  Right contains one more item: ('\ud83d\udccb \u0645\u0646\u0648:', {'reply_markup': <object object at 0x7f0fe2e7c870>})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c56caca733408d4c1923032fc4e5cd2ba47f26b3e70b57359a67b881e1c6c159"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': None} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "fsm_bypass",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6d0629bc308a363438c72703cc445533b60362a801086952745609d5b5082207"
+      },
+      "failure_messages": [
+        "AssertionError: assert ({'abangateway...admin')], ...} == {'abangateway...admin')], ...}\n  \n  Omitting 49 identical items, use -vv to show\n  Differing items:\n  {'orders': [(1, 5101, 1, 'pending', 'synthetic-photo', 'photo', ...), (2, 5102, 1, 'pending', None, 'photo', ...)]} != {'orders': [(1, 5101, 1, 'pending', None, 'photo', ...), (2, 5102, 1, 'pending', None, 'photo', ...)]}\n  Use -v to get more diff)"
+      ],
+      "cases": 19,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_order_fallback_admission_no_effects[fsm]"
+      ]
+    },
+    {
+      "name": "lookup_error_escapes",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ce8a8da20a4d34c9adf7274c4d0ed26af0da78ca8df7678a1c9dc33c139e9786"
+      },
+      "failure_messages": [
+        "RuntimeError: synthetic fallback fault"
+      ],
+      "cases": 28,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_order_fallback_fault_persistence_fresh_retry[get_latest_pending_order_awaiting_receipt-photo]"
+      ]
+    },
+    {
+      "name": "notify_before_persist",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1c05ffd2b8dc823ee72338892a68e869a93462e73471f25729a03fda4e4eb1e4"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['state', 'ge...et_user', ...] == ['state', 'ge...product', ...]\n  \n  At index 3 diff: 'get_order' != 'set_order_receipt'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "undo_stored_receipt_on_failure",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "89be25902da88e793eb4e6eb318f7d24684fbb4cf1c9dd404d135ff7c7adbd4a"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_type': None} != {'receipt_type': 'photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 30,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_order_fallback_fault_persistence_fresh_retry[set_order_receipt-photo]"
+      ]
+    },
+    {
+      "name": "skip_admins",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c9d74e52ba33648c1eb326293bbb912e917c20c7695404f1503f359f4c0aa94c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['state', 'ge...product', ...] == ['state', 'ge...product', ...]\n  \n  At index 8 diff: 'menu' != 'list_admins'\n  Right contains one more item: 'answer'\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "wrong_admin",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e172b121d7db00718b1ef4a0889941369822479cf0c1620aef21bed1a7e3ea24"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'admin_message_id': 9102} != {'admin_message_id': 9101}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_caption_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b0a4904292e83e813ae0e70efa9e1a1a8382e12bb75a8da960875f841462bc92"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('photo', 90...9e5e33c6f0>})] == [('photo', 90...9e5e33c6f0>})]\n  \n  At index 0 diff: ('photo', 9001, 'synthetic-photo', {'caption': '\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Synthetic\\n\ud83d\udcb0 \u0642\u06cc\u0645\u062a \u067e\u0627\u06cc\u0647: 2 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0628\u0644\u063a \u0642\u0627\u0628\u0644 \u067e\u0631\u062f\u0627\u062e\u062a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x749e5e33c6f0>}) != ('photo', 9001, 'synthetic-photo', {'caption': '\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634 #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: Buyer (@buyer)\\n\ud83c\udd94 \u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc: 5101\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Synthetic\\n\ud83d\udcb0 \u0642\u06cc\u0645\u062a \u067e\u0627\u06cc\u0647: 1 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0628\u0644\u063a \u0642\u0627\u0628\u0644 \u067e\u0631\u062f\u0627\u062e\u062a: 1 \u062a\u0648\u0645\u0627\u0646', 'reply_markup': <object object at 0x749e5e33c6f0>})\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "66201bb34e9dc16ee10943421924dc06d4f046756d341286a34ef70101bbff6e"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a ...\u0628\u06af\u06cc\u0631\u06cc\u062f.', {})] == [('\u2705 \u0631\u0633\u06cc\u062f \u0634\u0645\u0627...9e5d634870>})]\n  \n  At index 0 diff: ('\u26a0\ufe0f \u062f\u0631 \u062b\u0628\u062a \u0631\u0633\u06cc\u062f \u0634\u0645\u0627 \u062e\u0637\u0627\u06cc\u06cc \u0631\u062e \u062f\u0627\u062f. \u0644\u0637\u0641\u0627\u064b \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0628\u0627 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f.', {}) != ('\u2705 \u0631\u0633\u06cc\u062f \u0634\u0645\u0627 \u0628\u0631\u0627\u06cc \u0628\u0631\u0631\u0633\u06cc \u0627\u0631\u0633\u0627\u0644 \u0634\u062f. \u067e\u0633 \u0627\u0632 \u062a\u0627\u06cc\u06cc\u062f \u0627\u062f\u0645\u06cc\u0646\u060c \u06a9\u0627\u0646\u0641\u06cc\u06af \u0628\u0631\u0627\u06cc \u0634\u0645\u0627 \u0627\u0631\u0633\u0627\u0644 \u062e\u0648\u0627\u0647\u062f \u0634\u062f.', {'reply_markup': <object object at 0x709e5d634860>})\n  Right contains one more item: ('\ud83d\udccb \u0645\u0646\u0648:', {'reply_markup': <object object at 0x709e5d634870>})\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "skip_admin_message",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e99427936832404a46bb4fe694b7183b9fab2da43d6993995b1b2663d4504677"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 32 identical items, use -vv to show\n  Differing items:\n  {'admin_chat_id': None} != {'admin_chat_id': 9001}\n  {'admin_message_id': None} != {'admin_message_id': 9101}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_saved_admin",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "de51636c1767785b35ed0fb994161e1aeaf2140a56353c586c14aefdaec22d7d"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'admin_chat_id': 9002} != {'admin_chat_id': 9001}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "wrong_saved_message",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "84263c99e51681d55427c804601796aa000f0ade25fb08b2ed2faad490e69e71"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'admin_message_id': 9102} != {'admin_message_id': 9101}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "stop_first_admin",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9c4557ab5d2b1a842e003aa7f3df0a260a01fb82fd3bf780281b8c204120b2d1"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 32 identical items, use -vv to show\n  Differing items:\n  {'admin_chat_id': None} != {'admin_chat_id': 9001}\n  {'admin_message_id': None} != {'admin_message_id': 9101}\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-1-photo]"
+      ]
+    },
+    {
+      "name": "smaller_photo",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "05ad197d67507ac6ec9356711a18e68e85fed2d8182b32379883ac8d2745a627"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_file_id': 'small'} != {'receipt_file_id': 'synthetic-photo'}\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-photo]"
+      ]
+    },
+    {
+      "name": "document_as_photo",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4e4240055795e8dbc4e34e8ee559b29b1a141d8e087f3a755da383b29ee29cde"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'id': 1, 'us...pending', ...} == {'id': 1, 'us...pending', ...}\n  \n  Omitting 33 identical items, use -vv to show\n  Differing items:\n  {'receipt_type': 'photo'} != {'receipt_type': 'document'}\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_order_receipt_fallback::test_actual_order_fallback_persists_then_notifies_repeat[1-0-document]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jd-je-review-0k1qy7t4"
+}
