@@ -1,0 +1,332 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_telegram_service_reads.py": "896c1d11519c9c03d9f765a5309b25fea6bccdba8c168cdbc720018a2a62c6ca",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jz-ka/variants.py": "2b1a51c798f7fa2f10e4728c748503c8c7496ef50710b67848c6c447249d9b7d",
+    "specs/001-composite-subscriptions/briefs/review/T050jz-ka/verify.py": "1dc2051df44dbeba2366e677dc746af8096e6eebe58f79038acb17f1296e026f"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "a867622409cc41dcee2debcd36e3686fd4947e4c26254ddf0319292e2deba296"
+      },
+      "failure_messages": [],
+      "cases": 136,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_cb_my_orders_view",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a7fea2a612e444bda9252a30b389f8bd195c3a4eaa763775de6b3d07a3c88284"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[view-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_my_orders_view",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "52f528cc306ac65c3632ca0e198cbb89788859840b0fa8dfe99d3660b4c24c8b"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 41,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[view-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_my_orders_refresh",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "374f2fecb73c322b04365d21431a60696de32a03b6539a17eb97784b62a523ef"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[refresh-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_my_orders_refresh",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8f83509509cb8d3036ab5d3a5b3e810320e00b89e81fed50b0956d535e39062d"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 53,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[refresh-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_inquiry",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8282b8dcc7b209a518d24d30f74931a76e4b0faa6df7bae052b5f3243736b40c"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[inquiry-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_inquiry",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "89e63cabd9d58445c8d3f408e7f17e736e0ee184dae4db03e4dde903550804da"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 65,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[inquiry-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_my_orders_links",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "66f5c3d185a8a65f7a1266dc7a186cec549ce8550eac296d6c212b0fc97d0a57"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[links-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_my_orders_links",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "73536e61761ab3f52d6473afa0364dabca1bd5f4ea17a0ee2488342be197d583"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 69,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[links-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_qr",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "85bf526c38b534d6860dd571bdf90763fec94115ac030639c0400e8a77b55245"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[qr-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_qr",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "68918974ab83868d896b700756399de550e842272c1c7d606aa7027cb37bfaa2"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 81,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[qr-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_history",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "459dc5587cc568cdd6c6330cdc9fd5e3a47efe4677983cbbcd68b42df993d2d5"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 27,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[history-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_history",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7f7d70172e6bcf7ae5365c11fe87f06adb0574afb86f6c0cfc5092f2170cb59b"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 93,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[history-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_list",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2355eccf1bd6e4b7c662a657befb387cccef48cf02ad2c0efaba490981f1a614"
+      },
+      "failure_messages": [
+        "AssertionError: composite selector published legacy action\nassert ('mo_v:' + 'x1') not in ['mo_v:c1', 'mo_v:x2', 'mo_v:x1', 'acct:hub']"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_list_filters_only_selected[account-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_list",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "12b2d8706637609329b60be07758398909a53d0ec60217972a409d6300d5e8ec"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('mo_v:x' + '2') in []\n +  where '2' = str(2)\n +    where 2 = namespace(db=<database.Database object at 0x75684b9c30e0>, server=1, custom=1, sibling=2, cid=1, oid=1, inject=<function services.<locals>.inject at 0x75684a127e20>, calls=[], router=<Router '0x75684b9ac500'>).sibling"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_list_filters_only_selected[account-custom-dict]"
+      ]
+    },
+    {
+      "name": "missing_predicate_custom",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2acc95f9c21545b85b75203f6eab85a4768c60f01df2cd90e243554b9d5b08e1"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[view-custom-dict]"
+      ]
+    },
+    {
+      "name": "missing_predicate_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "073a0510d6bddb5b4d753cb93e03302e494dc0b2cf7d8dc0a627f322a06bebbc"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[view-config-dict]"
+      ]
+    },
+    {
+      "name": "missing_predicate_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9d0930b540251f47319a504f8d387d4f00718faeacd2d5e4bbd6fbf9fbdd2967"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_composite_read_refuses_before_effects[view-order-dict]"
+      ]
+    },
+    {
+      "name": "wrong_detail_link",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7c3da85edb7d553a5807a32ea97bc35ce226468b80de1075831677e3febe2f0f"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...ple.invalid')] == [('provider',...alid/custom')]\n  \n  At index 2 diff: ('fetch', 'https://wrong.example.invalid') != ('fetch', 'https://sub.example.invalid/custom')\n  Use -v to get more diff"
+      ],
+      "cases": 41,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[view-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_inquiry_user",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "61fbc9ded8e3d5ec7c13fb079df5e0d0f5c08dea3612f3cd4dbffbc90bfbb219"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('provider',...alid/custom')] == [('provider',...alid/custom')]\n  \n  At index 1 diff: ('usage', 'beta') != ('usage', 'alpha')\n  Use -v to get more diff)"
+      ],
+      "cases": 65,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[inquiry-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_links_url",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e6ccd4a76b318b954a55cd7fa8c63ae4c195e598893e19070db1b52b45487922"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('links', 'h...ple.invalid')] == [('links', 'h...alid/custom')]\n  \n  At index 0 diff: ('links', 'https://wrong.example.invalid') != ('links', 'https://sub.example.invalid/custom')\n  Use -v to get more diff)"
+      ],
+      "cases": 69,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[links-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_qr_url",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0a5a85563d480ba12924783f720f45e64010f8bbd4b0709c9ccb481953e6558d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('qr', 'http...ple.invalid')] == [('qr', 'http...alid/custom')]\n  \n  At index 0 diff: ('qr', 'https://wrong.example.invalid') != ('qr', 'https://sub.example.invalid/custom')\n  Use -v to get more diff)"
+      ],
+      "cases": 81,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[qr-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_history_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ff9083350b77d4310b6329761719a0b468cead3f70755cbeb8757ae65f887ea4"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('history', 2)] == [('history', 1)]\n  \n  At index 0 diff: ('history', 2) != ('history', 1)\n  Use -v to get more diff)"
+      ],
+      "cases": 93,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_reads::test_legacy_read_exact_boundary[history-custom-None-dict]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jz-ka-review-u_7z4zmo"
+}
