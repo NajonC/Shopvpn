@@ -1,0 +1,278 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_telegram_service_destruction.py": "127aaf77b2abe3259e8c1674e3c26c2e2452db072299bb6e0da9c4880a64d94b",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_telegram_service_reads.py": "a83d45c3729727677583699ab1ebe017c1eb2b711e8d83588ed97a0fab8ce743",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jz-ka/variants.py": "e7830ca9adbb15cd7085e32c7154258517c9a08776fbb528e281bfd746e83f08",
+    "specs/001-composite-subscriptions/briefs/review/T050kb-kc/variants.py": "f9317bfd7e17bc2f2eef044b8cdd7ec85172cf82e6ce8766e0dfbe08b137af19",
+    "specs/001-composite-subscriptions/briefs/review/T050kb-kc/verify.py": "5f9fa38ecd121883a31883ecad25cea8470cd2bb614579b740ac3b3ecee2dbcb"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "ebd1fe563e3d33493f9fca5374b287aed81e272a15cee089df66b1e67e537e2a"
+      },
+      "failure_messages": [],
+      "cases": 92,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_cb_my_orders_delete_ask",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3958fd8e5f128ee1370035b0e81c4f7a680f0e3c909acd10fa19e683fedb6dde"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[delete_ask-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_my_orders_delete_ask",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "658d0f0b0c80ba421019ff6e3827af174a3771426ad0a64f0c6ddf0d822c6bec"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_legacy_destruction_exact[delete_ask-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_cb_my_orders_delete_ask",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0ab1c318cb0ca7071e013aeb2051e790b3512d4d1b10d7e103eac9adc5832a5b"
+      },
+      "failure_messages": [
+        "AssertionError: composite confirmation/publication before refusal\nassert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[delete_ask-custom-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_my_orders_delete_confirm",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ef81d3fd837aeac64725bd06e8a04019f625f3a2d880783c470036693e94b162"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[delete_confirm-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_my_orders_delete_confirm",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8f75a220d4bf084845725ad53e7bd62940e5069482e1da74d948f313d0b4d17e"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_legacy_destruction_exact[delete_confirm-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_cb_my_orders_delete_confirm",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "da0b3a876808180808e80a1e77b75c6145fc57df318c6bdebe7e3aabc421b999"
+      },
+      "failure_messages": [
+        "AssertionError: composite confirmation/publication before refusal\nassert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[delete_confirm-custom-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_cut_ask",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0d970d8e086b878923df285f2b74dc0291960f4fcaf4ad546b7a15350d5cec86"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[cut_ask-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_cut_ask",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "cb7c7f991796f0da3544a82ffd52b11388eb996d7f61d7f1e210ada453d821f8"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 41,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_legacy_destruction_exact[cut_ask-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_cb_service_cut_ask",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "05a4f9e9c3548f1e069bb92043ea679ff64a3d7aba39edd718b1d8c0f2d8da1f"
+      },
+      "failure_messages": [
+        "AssertionError: composite confirmation/publication before refusal\nassert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[cut_ask-custom-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_cut_confirm",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "04b8d09c940202915e513d693256bf952f99f75cd058fffd11d45c69b0d81433"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[cut_confirm-custom-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_cut_confirm",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "df91c8101e26427f09f9cae581a2ef1081fe903d3b74c50bbe8bc47df557d9f5"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 45,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_legacy_destruction_exact[cut_confirm-custom-None-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_cb_service_cut_confirm",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "78ab4f89af8a4390d15606aa144005553baf98fc590b52c44ef38ccf58eb4beb"
+      },
+      "failure_messages": [
+        "AssertionError: composite confirmation/publication before refusal\nassert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[cut_confirm-custom-dict]"
+      ]
+    },
+    {
+      "name": "missing_direct_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8878923610800b50ca4d517521bae07c1f3366530aee55a23faaf9b0e9b98d4d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[delete_confirm-config-dict]"
+      ]
+    },
+    {
+      "name": "missing_direct_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0a007bff435dcabad3015a6de71605f7b39644dd4bc1931a10f91775c4954499"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_composite_destruction_refused_before_effects[delete_confirm-order-dict]"
+      ]
+    },
+    {
+      "name": "wrong_delete_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6ead822b783958c0f6393d4cc94c117bee06ea6607eed188d3d4403a07d77a7f"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('delete_own...ig', 1, 5102)] == [('delete_own...ig', 1, 5101)]\n  \n  At index 0 diff: ('delete_owned_config', 1, 5102) != ('delete_owned_config', 1, 5101)\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_legacy_destruction_exact[delete_confirm-order-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_custom_delete_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4663f2b32f844fb3c9ed6b07ed4af19694dcb6d44f5ed6cd220e2f8dcc1c462b"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...ig', 1, 5102)] == [('provider',...ig', 1, 5101)]\n  \n  At index 2 diff: ('delete_owned_custom_config', 1, 5102) != ('delete_owned_custom_config', 1, 5101)\n  Use -v to get more diff"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_remote_failure_preserves_legacy_ordering[delete_confirm]"
+      ]
+    },
+    {
+      "name": "wrong_delete_user",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bc44704d0380759eba17b5a3053c8a2a32137039f52229620ad358a486b9dacf"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...ig', 1, 5101)] == [('provider',...ig', 1, 5101)]\n  \n  At index 1 diff: ('delete_remote', 'beta') != ('delete_remote', 'alpha')\n  Use -v to get more diff"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_remote_failure_preserves_legacy_ordering[delete_confirm]"
+      ]
+    },
+    {
+      "name": "no_local_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a471ddbf719593723e632e222d64a11839287b86b7f41a7ff6df7a5c3310ba92"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...te', 'alpha')] == [('provider',...ig', 1, 5101)]\n  \n  Right contains one more item: ('delete_owned_custom_config', 1, 5101)\n  Use -v to get more diff"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_destruction::test_remote_failure_preserves_legacy_ordering[delete_confirm]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kb-kc-review-kfd4nyit"
+}
