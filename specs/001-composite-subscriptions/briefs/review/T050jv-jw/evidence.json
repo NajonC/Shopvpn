@@ -1,0 +1,458 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_reseller_fixed_callers.py": "3c67bc835c3e889e87b90dc2db33547db4583c7e01df97f8819167e4fdab5584",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jv-jw/variants.py": "657a95f227fe2d8f3282062ca8ac887c6b82de808119063898430a016324aaa3",
+    "specs/001-composite-subscriptions/briefs/review/T050jv-jw/verify.py": "2d8bad6aa20468f75e70fea6a49e2f45a519857376b681f1bb018f3f32388678"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "f122665573b0270161c87e39aef80fd4639ced8f444ef17b3ba63273ea398afc"
+      },
+      "failure_messages": [],
+      "cases": 79,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_reseller_panel_open",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ce093be472b9b246e58d58cc9990476d7b5d067e3487bac4e6a013659f4b0b33"
+      },
+      "failure_messages": [
+        "AssertionError: unrelated composite fixed button exposed\nassert 'reseller_fixed:2' not in ['reseller_new_config', 'reseller_fixed:1', 'reseller_fixed:2', 'reseller_fixed:3']"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_selection[None-dict-panel]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_panel_open",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5c3950ffa7b1c80c7c9393da25de461c2040c4e9cc8f1627dac486771a024bc1"
+      },
+      "failure_messages": [
+        "AssertionError: selected composite fixed button exposed\nassert ('reseller_fixed:1' in ['reseller_new_config']) == (None != 'composite')"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_selection[None-dict-panel]"
+      ]
+    },
+    {
+      "name": "missing_cb_reseller_fixed_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5850cc6f15b4c3f7ef08b33836fb7c427eee03fb8d118d7031db92f23dffe9af"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 10,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_selection[composite-dict-pick]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_reseller_fixed_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "39dd4a31e177e810f2246e062e5b98c5aedfd530ab1cdc4616978eab6cc98efb"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_selection[legacy-dict-pick]"
+      ]
+    },
+    {
+      "name": "missing_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "aaf49a027e38b18cfb1e3bec946fd3330035ee62b9d1f3809a282c30aa862f99"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[composite-dict-success-random]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7bb2be2c0e338b1139ac38bad5bc6752b803dff156883983399c1f236b066c2f"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[legacy-dict-success-random]"
+      ]
+    },
+    {
+      "name": "missing_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fbdce7e0381db662161443ac968cd64731f0bdf09c1199979650dab3fca8365a"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 38,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[composite-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "891e4a49965f2f2224cc2dd15c4a8a6b7b1cdf81a9b1887ab18e29d98698c6cd"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 26,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[legacy-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "late_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0e0d516f615c93d409bf5a1d4b597f39527d309f05dc01d31b3bee87b7e06f7c"
+      },
+      "failure_messages": [
+        "AssertionError: assert (not [] and {'fixed_produ...server_id': 1} == {'keep': 7}\n +  where [] = <tests._harness.legacy_bot.TelegramLog object at 0x716b6ce2ddc0>.events\n  \n  Left contains 2 more items:\n  {'fixed_product_id': 1, 'panel_server_id': 1}\n  Right contains 1 more item:\n  {'keep': 7}\n  Use -v to get more diff)"
+      ],
+      "cases": 10,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_selection[composite-dict-pick]"
+      ]
+    },
+    {
+      "name": "late_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d9634eefaa8d5905c615f14d7ccc729154e60ca751221a31a0d062ccefe4f871"
+      },
+      "failure_messages": [
+        "AssertionError: composite reached provision/credit/record/compensation\nassert not [('provision', True, 1001, 1, 1, {'username_prefix': 'prefix', 'username': 'prefix-r46tvlerb'})]"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[composite-dict-success-random]"
+      ]
+    },
+    {
+      "name": "owner_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "84dc189605f56a82f4fe3dd53217a7e1dc84faf809d80fdafec83b6a586c4462"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('provision',...x-rn8lwi0yk'}) == ('provision',...x-rn8lwi0yk'})\n  \n  At index 2 diff: 1002 != 1001\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "quantity_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c81ed6c50d9a7413c818cdc492eaf15b105212b96d6ac9ec27c811c14dc32c8e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('provision',...x-r37eum5to'}) == ('provision',...x-r37eum5to'})\n  \n  At index 4 diff: 2 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "record_owner_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "002b905bd09386f6d142876c91b49d8c204d914431e8994447b97917b948216c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('record' == 'record'\n  \n    record and 1002 == 1001)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "volume_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c1c2a768e06e21da5a54653ebb8781e89236ff685c17945ced16a4a89da3e242"
+      },
+      "failure_messages": [
+        "AssertionError: assert (('prefix-rpor...lid/selected') == ('prefix-rpor...lid/selected')\n  \n  At index 1 diff: 8 != 7\n  Use -v to get more diff)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "duration_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a2542ee4be441053b79724a1c6772bbf592a1686034ad9a61e66c9de35e932dc"
+      },
+      "failure_messages": [
+        "AssertionError: assert (('prefix-rz6r...lid/selected') == ('prefix-rz6r...lid/selected')\n  \n  At index 2 diff: 12 != 11\n  Use -v to get more diff)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "link_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "763f261911f3bce7940bda24c971416555c859fc318ba2058a57eacc06407b03"
+      },
+      "failure_messages": [
+        "AssertionError: assert (('prefix-rpbo...mple.invalid') == ('prefix-rpbo...lid/selected')\n  \n  At index 3 diff: 'https://wrong.example.invalid' != 'https://fixed.example.invalid/selected'\n  Use -v to get more diff)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "no_refund_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4b0f97fd95d4a9ec36ffe416dac0ca33ea99071389041252440774ea01831af7"
+      },
+      "failure_messages": [
+        "assert 2 == 3\n +  where 2 = get_reseller_product_credit(1001, 1)\n +    where get_reseller_product_credit = <database.Database object at 0x74aa58b8ede0>.get_reseller_product_credit"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-record_error-random]"
+      ]
+    },
+    {
+      "name": "delivery_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "22c65667f5b7739c9ef0dbf6336a04dff5497b7eef51ec3274d232d642884338"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('https://fixed.example.invalid/selected' in '\u06a9\u0627\u0646\u0641\u06cc\u06af \u0633\u0627\u062e\u062a\u0647 \u0634\u062f.\\n\u2705 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0633\u0627\u062e\u062a\u0647 \u0634\u062f!\\n\\n\ud83d\udee0 \u0646\u0627\u0645 \u06a9\u0627\u0631\u0628\u0631\u06cc: prefix-r9qxwny8x\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Selected fixed\\n\ud83d\udcf6 \u062d\u062c\u0645: 7 \u06af\u06cc\u06af | \u23f3 \u0645\u062f\u062a: 11 \u0631\u0648\u0632\\n\\n`https://wrong.example.invalid`\\n\\n\ud83d\udce6 \u0645\u0648\u062c\u0648\u062f\u06cc \u0628\u0627\u0642\u06cc\\u200c\u0645\u0627\u0646\u062f\u0647: 2 \u0639\u062f\u062f')"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "no_delete_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f22c44e4e8ffd4207eb9b35b28abb84ff1bdfc31c4f2799f9fad922cde6d0d7f"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['provision',...rd', 'refund'] == ['provision',...te', 'refund']\n  \n  At index 3 diff: 'refund' != 'delete'\n  Right contains one more item: 'refund'\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-record_error-random]"
+      ]
+    },
+    {
+      "name": "no_clear_cb_reseller_fixed_random_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "69ef66f761aba0b958a22f60ca6e730c3ca71039b3ac77e6c4c7998a149b9624"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('ResellerFlow:waiting_fixed_product_username' is None)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-random]"
+      ]
+    },
+    {
+      "name": "late_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "844907d96e01ace25606e73887fcfb77d02ab6ae5aff30a4c37469c0edb4bef9"
+      },
+      "failure_messages": [
+        "AssertionError: composite reached provision/credit/record/compensation\nassert not [('provision', True, 1001, 1, 1, {'username_prefix': 'prefix', 'username': 'prefix-manual_name'})]"
+      ],
+      "cases": 10,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[composite-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "owner_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f5a99d447aa258cb0cd7fdc3f724539590843381ad17ca2526ed286187c135e8"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('provision',...manual_name'}) == ('provision',...manual_name'})\n  \n  At index 2 diff: 1002 != 1001\n  Use -v to get more diff"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "quantity_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "58a1b1f92d0ef1ea579df6a2c96249c9d7f8246dcb246eb6e5498e60dadb42dd"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('provision',...manual_name'}) == ('provision',...manual_name'})\n  \n  At index 4 diff: 2 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "record_owner_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9262fe87d5040008223032a12144cbe249f492aefb187c37fefcf5d9bf75c6cb"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('record' == 'record'\n  \n    record and 1002 == 1001)"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "volume_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "751d52ddd56070109ce2bc944c1b54c109a7f3fe36ea0168e342d1262e9b633a"
+      },
+      "failure_messages": [
+        "AssertionError: assert (('prefix-manu...lid/selected') == ('prefix-manu...lid/selected')\n  \n  At index 1 diff: 8 != 7\n  Use -v to get more diff)"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "duration_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1684ad818c2cfa33a26691a8515b40b34de46f4b844573a84f8411fd7b7af7b4"
+      },
+      "failure_messages": [
+        "AssertionError: assert (('prefix-manu...lid/selected') == ('prefix-manu...lid/selected')\n  \n  At index 2 diff: 12 != 11\n  Use -v to get more diff)"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "link_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6f447df6e2c8f74fe25cbf8e5202989a1065e052a83d181e2a98786da1c4f2bb"
+      },
+      "failure_messages": [
+        "AssertionError: assert (('prefix-manu...mple.invalid') == ('prefix-manu...lid/selected')\n  \n  At index 3 diff: 'https://wrong.example.invalid' != 'https://fixed.example.invalid/selected'\n  Use -v to get more diff)"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "no_refund_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "87ee9c467200350ef10aed21579815a57228a2b530395eea7b10c31959f95bb6"
+      },
+      "failure_messages": [
+        "assert 2 == 3\n +  where 2 = get_reseller_product_credit(1001, 1)\n +    where get_reseller_product_credit = <database.Database object at 0x7f4ba3269f10>.get_reseller_product_credit"
+      ],
+      "cases": 18,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-record_error-manual]"
+      ]
+    },
+    {
+      "name": "delivery_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b079dab9520e08dce6f28a4d7d732f93471fb2dbb5da736fc8cae150f941e535"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('https://fixed.example.invalid/selected' in '\u2705 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0645\u062d\u0635\u0648\u0644 \u0622\u0645\u0627\u062f\u0647 \u0633\u0627\u062e\u062a\u0647 \u0634\u062f!\\n\\n\ud83d\udee0 \u0646\u0627\u0645 \u06a9\u0627\u0631\u0628\u0631\u06cc: prefix-manual\\\\_name\\n\ud83d\udce6 \u0645\u062d\u0635\u0648\u0644: Selected fixed\\n\ud83d\udcf6 \u062d\u062c\u0645: 7 \u06af\u06cc\u06af | \u23f3 \u0645\u062f\u062a: 11 \u0631\u0648\u0632\\n\\n`https://wrong.example.invalid`\\n\\n\ud83d\udce6 \u0645\u0648\u062c\u0648\u062f\u06cc \u0628\u0627\u0642\u06cc\\u200c\u0645\u0627\u0646\u062f\u0647: 2 \u0639\u062f\u062f')"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    },
+    {
+      "name": "no_delete_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "84f35819072f1b868acb14d61b49ab4db833e3a4f9ddedab6c35c0d14bb6024a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['provision',...rd', 'refund'] == ['provision',...te', 'refund']\n  \n  At index 3 diff: 'refund' != 'delete'\n  Right contains one more item: 'refund'\n  Use -v to get more diff"
+      ],
+      "cases": 18,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-record_error-manual]"
+      ]
+    },
+    {
+      "name": "no_clear_reseller_fixed_product_username",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4ee4d079a885943628b7810e67d7185caa7eff9981791d668a230f893505e99c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('ResellerFlow:waiting_fixed_product_username' is None)"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_fixed_callers::test_fixed_fulfillment[None-dict-success-manual]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jv-jw-review-8pv2yu0l"
+}
