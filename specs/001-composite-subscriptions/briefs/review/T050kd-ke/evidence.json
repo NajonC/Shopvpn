@@ -1,0 +1,292 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_telegram_toggle_renew_entry.py": "190610a1efad99c32515c48a2b31792a2e0d39f7c9fea1b0e2719468877bd8ad",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_telegram_service_reads.py": "a83d45c3729727677583699ab1ebe017c1eb2b711e8d83588ed97a0fab8ce743",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jz-ka/variants.py": "e7830ca9adbb15cd7085e32c7154258517c9a08776fbb528e281bfd746e83f08",
+    "specs/001-composite-subscriptions/briefs/review/T050kd-ke/variants.py": "115fefead9dba9830b6d2e14ea7132d1464e5da2066b48bd4793382f334f9601",
+    "specs/001-composite-subscriptions/briefs/review/T050kd-ke/verify.py": "78db258baa87cb787d2f1a3f7d7caebb9ffbafe34e5854e02bc2687e6db75a84"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "ace7c228814c6074b7904b997303a3e0050535724fffee1cff28fa31d335895f"
+      },
+      "failure_messages": [],
+      "cases": 82,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_menu_product_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "523177b48ebe523105a4c8f09c5ec8a06b55f23d7635f8b69e351a6ec34459e4"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['svc_renew_p...3', 'mo_v:x1'] == ['svc_renew_p...2', 'mo_v:x1']\n  \n  At index 1 diff: 'svc_renew_pick:full:x1:3' != 'mo_v:x1'\n  Left contains one more item: 'mo_v:x1'\n  Use -v to get more diff"
+      ],
+      "cases": 50,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_renew_full_menu_filters_composite_product[dict]"
+      ]
+    },
+    {
+      "name": "overstrict_menu_product_filter",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "240c64a7b17cf61ebab3f8811e72baa91f0290830898e47fe4b37a9ed3e1680d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ((('svc_renew_pick:full:x' + '1') + ':') + '2') in []\n +  where '1' = str(1)\n +    where 1 = namespace(db=<database.Database object at 0x740f800d7530>, server=1, custom=1, sibling=2, cid=1, oid=1, pending=2, eve...'0x740f800dbad0'>, state=<aiogram.fsm.context.FSMContext object at 0x740f800e65d0>, effects=[('products',)], product=2).custom\n +  and   '2' = str(2)\n +    where 2 = namespace(db=<database.Database object at 0x740f800d7530>, server=1, custom=1, sibling=2, cid=1, oid=1, pending=2, eve...'0x740f800dbad0'>, state=<aiogram.fsm.context.FSMContext object at 0x740f800e65d0>, effects=[('products',)], product=2).product"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_renew_entry_exact_menu_or_state[full-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_panel_menu",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e7346d3ec00632ee36492feba7a8434924603afd53c8d07442fbf36c93db5717"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['svc_renew_p...4', 'mo_v:x1'] == ['svc_renew_p...2', 'mo_v:x1']\n  \n  At index 1 diff: 'svc_renew_pick:full:x1:4' != 'mo_v:x1'\n  Left contains one more item: 'mo_v:x1'\n  Use -v to get more diff"
+      ],
+      "cases": 50,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_renew_full_menu_filters_composite_product[dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_toggle",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "09cc3936dc2155d462fe59e27ebd5042d9b31e256415131887a8ac653cfcd281"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_composite_entry_before_any_effect[toggle-full-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_cb_service_toggle",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fe06f1c3db56a585f21ab764a17e93b01293776a70080286de6ea33bfb4095a5"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_composite_entry_before_any_effect[toggle-full-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_toggle",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7afbc8ab9a374d7c115059bcaf34fcccae24e5c7fe9fbbc793bd99ea91ce7929"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_toggle_exact_effects[0-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_renew_start",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "86f779a47faa859b8fdb399dab9f09a87da396045c1af4b12c61e016057f7bdc"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_composite_entry_before_any_effect[renew-full-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_cb_service_renew_start",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "16ff488addb521edef7a1e390833e4d1d4e3b677f141b244f0d4a2845be64e90"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_composite_entry_before_any_effect[renew-full-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_renew_start",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "804f3e6316496d13936913eb7fe26f22280cbe7e227f5890aece60d4b6f14f11"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_renew_entry_exact_menu_or_state[full-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_toggle_user",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "01fa99d3691b8551f24dce459ad0daf88ad4ac6958951b0b3a9b44960c983947"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 1 diff: ('remote', 'beta', True) != ('remote', 'alpha', True)\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_toggle_exact_effects[0-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_toggle_value",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d95cad526b6838845ba2f1065cf499d9bed6c3f4d6594293272c97856e8d16ae"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 1 diff: ('remote', 'alpha', False) != ('remote', 'alpha', True)\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_toggle_exact_effects[0-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_toggle_local",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "29110e5b08cde1a4675907926f0faf172b5704477348c225f70d887047c60d65"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 2 diff: ('local', 1, 5102, True) != ('local', 1, 5101, True)\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_toggle_exact_effects[0-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_toggle_history",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5f8d35b03c90ff66358971444f6fc5d3b910a5c0e09fa408070dc1e23182a68e"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...', '\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 3 diff: ('history', 2, 'toggle', '\u0641\u0639\u0627\u0644 \u0634\u062f') != ('history', 1, 'toggle', '\u0641\u0639\u0627\u0644 \u0634\u062f')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_toggle_exact_effects[0-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_renew_target",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f17cb32f3413378284734cc64e0290a826094d20425246480cc6093979502e88"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'renew_mode'...t_id': 2, ...} == {'renew_mode'...t_id': 1, ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'renew_target_id': 2} != {'renew_target_id': 1}\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_renew_entry_exact_menu_or_state[volume-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_renew_rate",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "dc3be4b91b13ea562b9a99d5e6e10e4580d3459209ecd31ff5013d93dedf4ad9"
+      },
+      "failure_messages": [
+        "AssertionError: assert {'renew_mode'...t_id': 1, ...} == {'renew_mode'...t_id': 1, ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'renew_rate': 101} != {'renew_rate': 100}\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_renew_entry_exact_menu_or_state[volume-None-dict]"
+      ]
+    },
+    {
+      "name": "wrong_plan_mode",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fe6e9c7893c582ccb0e339d4112fad298a68da2c6c7ea7238490ba45f0a81366"
+      },
+      "failure_messages": [
+        "AssertionError: assert ((('svc_renew_pick:full:x' + '1') + ':') + '2') in ['svc_renew_pick:time:x1:2', 'mo_v:x1']\n +  where '1' = str(1)\n +    where 1 = namespace(db=<database.Database object at 0x776b943e0800>, server=1, custom=1, sibling=2, cid=1, oid=1, pending=2, eve...'0x776b943f9940'>, state=<aiogram.fsm.context.FSMContext object at 0x776b943b5280>, effects=[('products',)], product=2).custom\n +  and   '2' = str(2)\n +    where 2 = namespace(db=<database.Database object at 0x776b943e0800>, server=1, custom=1, sibling=2, cid=1, oid=1, pending=2, eve...'0x776b943f9940'>, state=<aiogram.fsm.context.FSMContext object at 0x776b943b5280>, effects=[('products',)], product=2).product"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_legacy_renew_entry_exact_menu_or_state[full-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_predicate_custom",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ae61ae3f56c11a0ed94ea738463b7f0e9c485a32bcb50193e7485bfa918b8092"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_composite_entry_before_any_effect[toggle-full-dict]"
+      ]
+    },
+    {
+      "name": "missing_predicate_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a3e6af2cef4c3e70a174bf7a7647d39d3a55e89b2640e9577f99e097275f8080"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 42,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_composite_pool_time_entry[config-dict]"
+      ]
+    },
+    {
+      "name": "missing_predicate_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "da3db120193edcf1c13c1c8463edad4d204b6e09b83167f55749c14fb507c596"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 44,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_toggle_renew_entry::test_composite_pool_time_entry[order-dict]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kd-ke-review-_9hadvif"
+}
