@@ -1,0 +1,388 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_reseller_request_callers.py": "f6ed223a95531cd859ec280acc45905203ecd00d29a5c9e30c46e2b50b21b933",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jx-jy/variants.py": "10d8787e9188cdc11a76e85e9dd0eb1a28cd7bb1e068313c45f9b8a4f8034c5e",
+    "specs/001-composite-subscriptions/briefs/review/T050jx-jy/verify.py": "88022401b094fd091ecc0294cde8fc107273ea5021dbdd7c86a5ebc87a452ec2"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "9539732044082f33561d524444c77f758af8cb80125dc4e1f972f3a418b77280"
+      },
+      "failure_messages": [],
+      "cases": 169,
+      "failed_ids": []
+    },
+    {
+      "name": "missing__resreq_ask_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f64ae3356d5fb266eb43653a3ab783258ee1b3601e6fa5757b0e75db357408b1"
+      },
+      "failure_messages": [
+        "AssertionError: unrelated composite request button exposed\nassert 'resreq_supplyprod:2' not in ['resreq_supplyprod:1', 'resreq_supplyprod:2', 'resreq_supplyprod:3']"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[None-dict-ask]"
+      ]
+    },
+    {
+      "name": "overstrict__resreq_ask_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2d0db6904e6b7bf2efbd1891a2dc46f8fbe57475edb070ccf1478f7ee4ad5fcb"
+      },
+      "failure_messages": [
+        "AssertionError: selected supply button admission\nassert ('resreq_supplyprod:1' in []) == (None != 'composite')"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[None-dict-ask]"
+      ]
+    },
+    {
+      "name": "missing_reseller_request_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "559e3fe46fea7614978df3887e2e2d5d306f14212c1f9f9d66c7b85c2fc3cc50"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[composite-dict-product]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_request_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1a3924dfe89add7a03226c9afe420a6d0333e541e96faf73d4a24d0f52aedc1f"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[legacy-dict-product]"
+      ]
+    },
+    {
+      "name": "missing_reseller_request_supply_qty",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "75ed6ea24d1d33bb2637a475a96f7bc331c9ed611cef22da541275141a340296"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  Use -v to get more diff and not [] and {'resreq_supp..._qty': 3, ...} == {'resreq_supp..._qty': 2, ...}\n +  where [] = <tests._harness.legacy_bot.TelegramLog object at 0x7a40e513fb90>.events\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'resreq_supply_qty': 3} != {'resreq_supply_qty': 2}\n  Use -v to get more diff)"
+      ],
+      "cases": 24,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[composite-dict-qty]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_request_supply_qty",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "afce1e116a9f6bf6578a47cd663609c61ae865f9d18ab6da5782683e05c10bcb"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[legacy-dict-qty]"
+      ]
+    },
+    {
+      "name": "missing__resreq_finalize",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "16332ce70ddaeb2ecdc53fd0f94e71a3176075bab60c3a2b12931c31d75d1406"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[composite-dict-finalize]"
+      ]
+    },
+    {
+      "name": "overstrict__resreq_finalize",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "875edbdcfe234257629b87eb15b1b7ee93c7845f47b6344f29b8e61e4a1abd73"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[legacy-dict-finalize]"
+      ]
+    },
+    {
+      "name": "missing_reseller_request_choose_payment",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a63a0dff0bc02729976a5422ac7dc17c3029a888d8b1d08ccbeccd1e3b56eb3f"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 67,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_payment[composite_product-dict-card]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_request_choose_payment",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ad0687cc4192a3a9d95bbd6ebf84c1d77a238f8c68c23488ca1ef7b0303a2863"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_payment[legacy-dict-card]"
+      ]
+    },
+    {
+      "name": "missing_reseller_request_payment_phone",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "dbc81097d38638ce0bfad6aae691048df65e6ef4e3ce26aff068a5e14fda1229"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 107,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_phone[composite_product-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_request_payment_phone",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "72dba2bc902ceb9e52e6dde0daf7f695b64a3a93564d56b9962cabf10952aa84"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 105,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_phone[legacy-dict]"
+      ]
+    },
+    {
+      "name": "missing_reseller_request_receipt_catch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7dccb149467df4f5f25eeedb412bf730619913aae3cc81ca640804d132d209d6"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 119,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_receipt[composite_product-dict-photo]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_request_receipt_catch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "69a8a6edeec5fe3b870ecc98f0d897001158e8b230b5d341ec1259f3e340157e"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 115,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_receipt[legacy-dict-photo]"
+      ]
+    },
+    {
+      "name": "request_only_reseller_request_choose_payment",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "375557e742f77ba97f3fa4815ba7ef598f0fe19dffac88ddf018c39a5b5c4cda"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 67,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_payment[composite_product-dict-card]"
+      ]
+    },
+    {
+      "name": "product_only_reseller_request_choose_payment",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "89cbe150f77687ac07680de453b39730699834ee6ee0bdce9639df00e616d6ad"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 85,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_payment[composite_request-dict-card]"
+      ]
+    },
+    {
+      "name": "late_reseller_request_choose_payment",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c9f1ec48bb0f7b543ab216aea046e675abab2faf1f364b7a5ee14d56870e64a1"
+      },
+      "failure_messages": [
+        "AssertionError: composite request effects before refusal\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 41 diff: 'INSERT INTO \"reseller_requests\" VALUES(1,1001,0,\\'Synthetic request\\',\\'awaiting_payment\\',120000,NULL,NULL,\\'photo\\',NULL,NULL,NULL,NULL,NULL,0,\\'fixed_product\\',1,3,\\'none\\',0,0,\\'2026-11-17 09:13:17\\',\\'2026-11-17 09:13:17\\',NULL,\\'card_auto\\',NULL,NULL,NULL,NULL,NULL);' != 'INSERT INTO \"reseller_requests\" VALUES(1,1001,0,\\'Synthetic request\\',\\'awaiting_payment\\',120000,NULL,NULL,\\'photo\\',NULL,NULL,NULL,NULL,NULL,0,\\'fixed_product\\',1,3,\\'none\\',0,0,\\'2026-11-17 09:13:17\\',\\'2026-11-17 09:13:17\\',NULL,\\'card\\',NULL,NULL,NULL,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 68,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_payment[composite_product-dict-card_auto]"
+      ]
+    },
+    {
+      "name": "request_only_reseller_request_payment_phone",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bb57eed621c29c5151195c7c2ae7a6d19d87513948826e0cac57f6c6739c5f5d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 107,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_phone[composite_product-dict]"
+      ]
+    },
+    {
+      "name": "product_only_reseller_request_payment_phone",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f59cdf89bb152181c02f2850e8456bf0dd39f068e8e35d77a7847d801f262989"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 109,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_phone[composite_request-dict]"
+      ]
+    },
+    {
+      "name": "late_reseller_request_payment_phone",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ea49603eb2162f3fe58580aa9a29d57478fbb26a8c4a46fb6a96784ca0f667d3"
+      },
+      "failure_messages": [
+        "AssertionError: composite request effects before refusal\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  Use -v to get more diff and not [('custom_gateway', (<database.Database object at 0x7174f0a5d310>, 'synthetic-tenant', 1001, 'phone', 'reseller_request', 1, ...), {'customer_phone': '09123456789'})])"
+      ],
+      "cases": 107,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_phone[composite_product-dict]"
+      ]
+    },
+    {
+      "name": "request_only_reseller_request_receipt_catch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b8a571806d1f1a53a86b780a91ffda68b5df11409f10ed434699b3e96235bc3a"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 119,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_receipt[composite_product-dict-photo]"
+      ]
+    },
+    {
+      "name": "product_only_reseller_request_receipt_catch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f097f210b2fcbdadf10eef8548b4c26e333fa3f20d440b3dcd0f1d0bf54f2b6d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 123,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_receipt[composite_request-dict-photo]"
+      ]
+    },
+    {
+      "name": "late_reseller_request_receipt_catch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "49adc88e6a6079ed03b5d2e8feacd733376515619e4c7429073874ab44bc4f4f"
+      },
+      "failure_messages": [
+        "AssertionError: composite request effects before refusal\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 41 diff: 'INSERT INTO \"reseller_requests\" VALUES(1,1001,0,\\'Synthetic request\\',\\'awaiting_payment_review\\',120000,NULL,\\'synthetic-photo\\',\\'photo\\',NULL,NULL,NULL,NULL,NULL,0,\\'fixed_product\\',1,3,\\'none\\',0,0,\\'2026-11-17 09:14:05\\',\\'2026-11-17 09:14:05\\',NULL,\\'card\\',NULL,NULL,NULL,NULL,NULL);' != 'INSERT INTO \"reseller_requests\" VALUES(1,1001,0,\\'Synthetic request\\',\\'awaiting_payment\\',120000,NULL,NULL,\\'photo\\',NULL,NULL,NULL,NULL,NULL,0,\\'fixed_product\\',1,3,\\'none\\',0,0,\\'2026-11-17 09:14:05\\',\\'2026-11-17 09:14:05\\',NULL,\\'card\\',NULL,NULL,NULL,NULL,NULL);'\n  Use -v to get more diff)"
+      ],
+      "cases": 119,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_request_receipt[composite_product-dict-photo]"
+      ]
+    },
+    {
+      "name": "late__resreq_finalize",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b1b05fa280ed8e2e5d4008201164bd8f716627606e452454c2bce4e6a94eda2e"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  Use -v to get more diff and not [] and {} == {'resreq_supp..._qty': 3, ...}\n +  where [] = <tests._harness.legacy_bot.TelegramLog object at 0x750e31aef9b0>.events\n  \n  Right contains 7 more items:\n  {'resreq_bot_choice': 'none',\n   'resreq_supply_model': 'fixed_product',\n   'resreq_supply_product_id': 1,\n   'resreq_supply_product_name': 'Selected supply',\n   'resreq_supply_qty': 3,...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[composite-dict-finalize]"
+      ]
+    },
+    {
+      "name": "late_reseller_request_supply_qty",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7755536a4b11ed9860854133e58eafcaa76fad5026f84593b5c5f6262e277842"
+      },
+      "failure_messages": [
+        "AssertionError: assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  Use -v to get more diff and not [] and {'resreq_supp..._qty': 3, ...} == {'resreq_supp..._qty': 2, ...}\n +  where [] = <tests._harness.legacy_bot.TelegramLog object at 0x704729657980>.events\n  \n  Omitting 6 identical items, use -vv to show\n  Differing items:\n  {'resreq_supply_qty': 3} != {'resreq_supply_qty': 2}\n  Use -v to get more diff)"
+      ],
+      "cases": 24,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[composite-dict-qty]"
+      ]
+    },
+    {
+      "name": "wrong_quantity",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5ae55c436819f810511ea460346f60f841b8c4ec39b8f40aafdfed0e526c1104"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1001, 'fixed...request', ...) == (1001, 'fixed...request', ...)\n  \n  At index 3 diff: 4 != 3\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[None-dict-qty]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jx-jy-review-vi7h4dj1"
+}

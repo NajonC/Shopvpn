@@ -1,0 +1,80 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_reseller_request_callers.py": "6f1f416c8b76bb1a79758f0ca0d5aae6526bcc1f4b6b8da9026aa56f8fe79810",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jx-jy/variants.py": "10d8787e9188cdc11a76e85e9dd0eb1a28cd7bb1e068313c45f9b8a4f8034c5e",
+    "specs/001-composite-subscriptions/briefs/review/T050jx-jy/verify.py": "88022401b094fd091ecc0294cde8fc107273ea5021dbdd7c86a5ebc87a452ec2"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "9539732044082f33561d524444c77f758af8cb80125dc4e1f972f3a418b77280"
+      },
+      "failure_messages": [],
+      "cases": 169,
+      "failed_ids": []
+    },
+    {
+      "name": "missing__resreq_ask_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f64ae3356d5fb266eb43653a3ab783258ee1b3601e6fa5757b0e75db357408b1"
+      },
+      "failure_messages": [
+        "AssertionError: unrelated composite request button exposed\nassert 'resreq_supplyprod:2' not in ['resreq_supplyprod:1', 'resreq_supplyprod:2', 'resreq_supplyprod:3']"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[None-dict-ask]"
+      ]
+    },
+    {
+      "name": "overstrict__resreq_ask_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2d0db6904e6b7bf2efbd1891a2dc46f8fbe57475edb070ccf1478f7ee4ad5fcb"
+      },
+      "failure_messages": [
+        "AssertionError: selected supply button admission\nassert ('resreq_supplyprod:1' in []) == (None != 'composite')"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[None-dict-ask]"
+      ]
+    },
+    {
+      "name": "missing_reseller_request_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "559e3fe46fea7614978df3887e2e2d5d306f14212c1f9f9d66c7b85c2fc3cc50"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[composite-dict-product]"
+      ]
+    },
+    {
+      "name": "overstrict_reseller_request_supply_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1a3924dfe89add7a03226c9afe420a6d0333e541e96faf73d4a24d0f52aedc1f"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_request_callers::test_supply_request_selection[legacy-dict-product]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050jx-jy-review-m6juizpa"
+}
