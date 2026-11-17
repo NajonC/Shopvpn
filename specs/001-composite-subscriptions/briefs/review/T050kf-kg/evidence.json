@@ -1,0 +1,615 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_telegram_renewal_checkout.py": "bda276d9bb2f25205a72c96f52dc4b1f7790edef15834f8bc0d3c96c38ebbfaf",
+    "tests/integration/test_composite_telegram_renewal_cards.py": "2561fb54b18ac0e850f1f17b4c4002039a2fe94f1b0d7ba53ff51c296c721047",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "tests/integration/test_composite_telegram_service_reads.py": "a83d45c3729727677583699ab1ebe017c1eb2b711e8d83588ed97a0fab8ce743",
+    "specs/001-composite-subscriptions/briefs/review/T050jj-jk/variants.py": "c895f1c397a8317f4c85a221da55a7bf31324d6fb8750c5b7e28ccfb979c8a6a",
+    "specs/001-composite-subscriptions/briefs/review/T050jr-js/variants.py": "ae54c64f6bda8f0c37f40476ee5fc13ec3056079c0f29d22f88c47d5f96a1240",
+    "specs/001-composite-subscriptions/briefs/review/T050jz-ka/variants.py": "e7830ca9adbb15cd7085e32c7154258517c9a08776fbb528e281bfd746e83f08",
+    "specs/001-composite-subscriptions/briefs/review/T050kf-kg/variants.py": "89989455f7709abb65084e80231d834f222bcaef99e22adb8acf2db9aeaa47e2",
+    "specs/001-composite-subscriptions/briefs/review/T050kf-kg/verify.py": "0b904ee3ae31f8587643bcfbcb8e4f8ca1515e7051375a8f237e6db899c2e8e5"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "2c24440f1ef257c0c64585708fda14f41e831f380b9b3e5f93fb4b73eab6d53f"
+      },
+      "failure_messages": [],
+      "cases": 153,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_receive_renewal_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fd32290f2a10cea6c2541f816219c664b049d8b065704ea82dc62ec266db87e9"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_target_before_wallet_order[amount-custom-time-1000-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_receive_renewal_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a278543868e516bba932fb04e40c67635358029668288b2b0627bb434b217676"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='late', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_target_before_wallet_order[amount-custom-time-1000-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_receive_renewal_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "556cac0d7533b2787528cab961a07b15a44269a71cf038af02b439036fbea06a"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "missing_cb_service_renew_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "145e32e6a9b6b848f5eb504c9bb8a12d25d837d77c033b9192b62a9f8f883095"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_target_before_wallet_order[pick-custom-full-1000-dict]"
+      ]
+    },
+    {
+      "name": "late_publication_cb_service_renew_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "7db20313733eb99e91e3e260360def76dea2c1b2de1d412fae023f83364e999d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_target_before_wallet_order[pick-custom-full-1000-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_service_renew_pick",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "12f2c7e6dcf944f18f99e5ed8ef24e7792ccacf837d58d86df64ee5d16016f56"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-pick-custom-full]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_card2card_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bc02e4c4ae9b0c2369c238e8243f20458d45f832f4e071daa7669b4e9a89c55e"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 79,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_manual_composite_addon_before_details[renewal-volume-dict]"
+      ]
+    },
+    {
+      "name": "late_details_cb_pay_card2card_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "176b3a908d722da25837bc7a316d4c424a7440e113b55b14f71273d4ec9b9da7"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 79,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_manual_composite_addon_before_details[renewal-volume-dict]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_card_auto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ec4ae51cdf35ac9af48e5c85fbad6ff4b70ef7a95a5e6f494786991ee3610712"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 71,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[renewal-dict]"
+      ]
+    },
+    {
+      "name": "late_details_cb_pay_card_auto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "722407c8bfcd90a891567ff08a263de7e44366196db4c1c1a27bc9ea20473b15"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 71,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[renewal-dict]"
+      ]
+    },
+    {
+      "name": "missing_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d4f9a00109d82d47b8d8f9afa76d7f0e10739e8a8bc0324a33d3978c9e282725"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_selected_product_before_wallet[1000-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2779b5f21c6734dfdaf60f85e7162a0fe414b6f1653324050566eb3a796c6969"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-pick-custom-full]"
+      ]
+    },
+    {
+      "name": "wrong_stored_config_lookup",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "702b0055f1b5fd2912bfc47fd085e6bf2df29398c8b1cc6b14fd2b41e1bd5fd9"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 65,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_stored_config_target_before_wallet[1000-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_stored_mismatch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2e2ed6ad7cdd4a1d786baa881797cba96b605119aa1f1c95a8376dc29e3d5334"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 69,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_stored_target_difference_preserved[custom]"
+      ]
+    },
+    {
+      "name": "missing_stored_target",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "07c436d15c3eb924fae2b177a92fc43807fcf5f239a3c5e325705c622d697297"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 29,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_stored_amount_target_before_wallet[1000-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_manual_full",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "83d0d06c2d94f5014741a407efd40e3228125f2e1602dc27c9a004077595ce66"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 91,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_manual_full_renewal_details_allowed[composite-dict]"
+      ]
+    },
+    {
+      "name": "overstrict_auto_legacy",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6f9351f43e67fd2fb374f58d9a920e5cca56f40b7b7fe712f48db46bd29ad8c8"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 93,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_legacy_auto_exact_invoice_details_reentry[full-None-dict]"
+      ]
+    },
+    {
+      "name": "missing_renewal_order_cb_pay_card2card_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d8af9b408143cb5c2d607b2e65e59868ad5506fe019265fed7a50cc5ee524129"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 79,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_manual_composite_addon_before_details[renewal-volume-dict]"
+      ]
+    },
+    {
+      "name": "missing_renewal_target_cb_pay_card2card_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "50351a94bb7d55274cfdaf65de9f4fb7135430b06d18e00bc15a5ac2db89f000"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 83,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_manual_composite_addon_before_details[custom-volume-dict]"
+      ]
+    },
+    {
+      "name": "missing_renewal_order_cb_pay_card_auto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3bf1e7e60c237eea2496fc75361437bd8681a02d9dbf5c77076a6c70475f505d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 71,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[renewal-dict]"
+      ]
+    },
+    {
+      "name": "missing_renewal_target_cb_pay_card_auto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c39cad86de807e87d928ebd06d75d7ddc9e0b98f145748b3d48228ddfe1727b9"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 73,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[custom-dict]"
+      ]
+    },
+    {
+      "name": "missing_item_custom",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "056378984b325068d442157301c98e00003bdd26b4665c22f1031fc4c57c00bf"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_target_before_wallet_order[amount-custom-time-1000-dict]"
+      ]
+    },
+    {
+      "name": "missing_item_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2b47d70d5a055eb22095eb2a62cdb1b291c68d66e5e4e953739432ddfacc656d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_target_before_wallet_order[pick-config-time-1000-dict]"
+      ]
+    },
+    {
+      "name": "missing_item_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "346b82dbaba230b17561ef525d9a04c4dd9b5a0691cd1a6d58d32b682a42450f"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_composite_target_before_wallet_order[amount-order-time-1000-dict]"
+      ]
+    },
+    {
+      "name": "amount_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "de0217bc3f0e722fa0fa8e91ca5d2508cf837c3d662c47d89dbde21529847f9f"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...lume', 3, ...) == ('create_rene...lume', 3, ...)\n  \n  At index 7 diff: 3001 != 3000\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "amount_target",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "feed5320b9bc5c40ee54b7e01c2c9c2638185cd7791c09ba2e3636b80031829a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...lume', 3, ...) == ('create_rene...lume', 3, ...)\n  \n  At index 3 diff: 2 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "pick_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6c44bd98891580c810313ef1e074ed4564b721ffac5ea7a3603b69cdddf46301"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...ull', 17, ...) == ('create_rene...ull', 17, ...)\n  \n  At index 7 diff: 3001 != 3000\n  Use -v to get more diff"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-pick-custom-full]"
+      ]
+    },
+    {
+      "name": "pick_target",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6e5b7f6802474100beaa37b240461779163ba8fea535fb35f6ae197452e0e5df"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...ull', 17, ...) == ('create_rene...ull', 17, ...)\n  \n  At index 3 diff: 2 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-pick-custom-full]"
+      ]
+    },
+    {
+      "name": "wallet_overdebit",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "462cb93d78e4daa682b45821f30a536ab58e41db722115a20d58908d670e3118"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('add_wallet_..., 5101, -5000) == ('add_wallet_..., 5101, -3000)\n  \n  At index 2 diff: -5000 != -3000\n  Use -v to get more diff"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[5000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "wallet_wrong_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bdba3b42f014a4c31d21e8ffd947a0dfeb66a3c0964c93144cf18b43a9aadd7b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('add_wallet_..., 5102, -1000) == ('add_wallet_..., 5101, -1000)\n  \n  At index 1 diff: 5102 != 5101\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "wallet_wrong_sign",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0be13a20eeeeead619285b2c1a4fe2a9c3a3ba530dcc361c38ac5a2ef37cb21e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('add_wallet_...', 5101, 1000) == ('add_wallet_..., 5101, -1000)\n  \n  At index 2 diff: 1000 != -1000\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "order_target",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c75ae002bfc6a90d102c76f3c1fa199d7e4c6ca6a0bb915fb88e0ec9c166e630"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...lume', 3, ...) == ('create_rene...lume', 3, ...)\n  \n  At index 3 diff: 2 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "order_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4b8b97d97232cc249eceef4c6d73961f08e4229d515b257d995bfc6ca0e90f03"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...lume', 3, ...) == ('create_rene...lume', 3, ...)\n  \n  At index 7 diff: 3001 != 3000\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "order_volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "72f3c2fbec7879d032cfb0dd3574d57cdedf5d4eb5c637fc060fb22b75411c1b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...lume', 4, ...) == ('create_rene...lume', 3, ...)\n  \n  At index 5 diff: 4 != 3\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "order_days",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1fd7c7a62810b8c9c16f311cf91fcf841a589af68f0bccea463b4047d7a3d00d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...lume', 3, ...) == ('create_rene...lume', 3, ...)\n  \n  At index 6 diff: 1 != 0\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "order_wallet_used",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e3d0088cd42b5710666bb117aa6e49eb2e1bea40c6e2a33e7e5241d40de96aa2"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('create_rene...lume', 3, ...) == ('create_rene...lume', 3, ...)\n  \n  At index 8 diff: 0 != 1000\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "wrong_approval",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a0d72e3d378dc9bd803a2b109b50df22a2fd2a924777287b0f576d2537361a8a"
+      },
+      "failure_messages": [
+        "AssertionError: assert (3 == 3 and 'pending' == 'pending'\n  \n    pending and 'pending' == 'approved'\n  \n  - approved\n  + pending)"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_legacy_checkout_exact_wallet_order_state[5000-None-amount-custom-volume]"
+      ]
+    },
+    {
+      "name": "wrong_refund",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "08232e562e8af98d67418b1f562065c0d39a1b3c90b673bc8f968b69bc3fbb7a"
+      },
+      "failure_messages": [
+        "AssertionError: assert 2000 == 5000\n +  where 2000 = get_wallet_credit(5101)\n +    where get_wallet_credit = <database.Database object at 0x7aa77f6c5700>.get_wallet_credit\n +      where <database.Database object at 0x7aa77f6c5700> = namespace(db=<database.Database object at 0x7aa77f6c5700>, server=1, custom=1, sibling=2, cid=1, oid=1, pending=2, eve..., 'renew_mode': 'time', 'renew_cb_id': 'x1', 'renew_target_kind': 'custom', 'renew_target_id': 1, 'renew_rate': 1000})).db"
+      ],
+      "cases": 63,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_checkout::test_engine_failure_refunds_actual_wallet[amount]"
+      ]
+    },
+    {
+      "name": "manual_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "31ff6e17ab889a8f5ff35817a8ad0918c4255ec5743e68515e2926f071ad6909"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('\ud83d\udcb0 \u0645\u0628\u0644\u063a (\u062a\u0648\u0645\u0627\u0646): `2000` (2,000 \u062a\u0648\u0645\u0627\u0646)' in '\ud83d\udd04 \u062a\u0645\u062f\u06cc\u062f \u06a9\u0627\u0645\u0644 \u0633\u0631\u0648\u06cc\u0633\\n\ud83d\udc5b \u0627\u0633\u062a\u0641\u0627\u062f\u0647 \u0627\u0632 \u06a9\u06cc\u0641 \u067e\u0648\u0644: 1,000 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb3 \u0634\u0645\u0627\u0631\u0647 \u06a9\u0627\u0631\u062a: `FAKE-CARD-NUMBER`\\n\ud83d\udc64 \u0628\u0647 \u0646\u0627\u0645: Synthetic Holder\\n... (\u0631\u06cc\u0627\u0644): `20010` (20,010 \u0631\u06cc\u0627\u0644)\\n\\n\u0644\u0637\u0641\u0627\u064b \u0639\u062f\u062f \u0628\u0627\u0644\u0627 \u0631\u0648 \u0644\u0645\u0633 \u06a9\u0646 \u062a\u0627 \u06a9\u067e\u06cc \u0628\u0634\u0647\u060c \u0645\u0628\u0644\u063a \u0631\u0648 \u0648\u0627\u0631\u06cc\u0632 \u06a9\u0646 \u0648 \u0639\u06a9\u0633 \u0631\u0633\u06cc\u062f \u0631\u0648 \u0647\u0645\u06cc\u0646\u062c\u0627 \u0627\u0631\u0633\u0627\u0644 \u06a9\u0646.')"
+      ],
+      "cases": 87,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_manual_full_renewal_details_allowed[None-dict]"
+      ]
+    },
+    {
+      "name": "auto_amount",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "87c1c010985aec2cb2f55ebaa8a5cfb0bada7e0f1d48c9eca46da9be90aded09"
+      },
+      "failure_messages": [
+        "AssertionError: assert (5101, 2001, 'pending') == (5101, 2000, 'pending')\n  \n  At index 1 diff: 2001 != 2000\n  Use -v to get more diff"
+      ],
+      "cases": 93,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_legacy_auto_exact_invoice_details_reentry[full-None-dict]"
+      ]
+    },
+    {
+      "name": "auto_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e3ac5c15419970c04d2a0762508f22eff2e4a7c4ebb562d30fc0afc3b8f09404"
+      },
+      "failure_messages": [
+        "AssertionError: assert (5102, 2000, 'pending') == (5101, 2000, 'pending')\n  \n  At index 0 diff: 5102 != 5101\n  Use -v to get more diff"
+      ],
+      "cases": 93,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_legacy_auto_exact_invoice_details_reentry[full-None-dict]"
+      ]
+    },
+    {
+      "name": "auto_ref",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8e18fc53f3437b8f7fd22af19c4b3badd8dee2efda557bddf589fb3ac7558ec4"
+      },
+      "failure_messages": [
+        "assert None is not None"
+      ],
+      "cases": 93,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_cards::test_legacy_auto_exact_invoice_details_reentry[full-None-dict]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kf-kg-review-lrkikc2_"
+}
