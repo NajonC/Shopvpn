@@ -1,0 +1,568 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_telegram_renewal_invoices.py": "c175b328d75847f0d06ec37bb42898b863174ed72fa848d8c42e3b9e57237866",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050kh-ki/variants.py": "03ff31c4ff6d0871f9d3be3a1f2bb1c2883ea13acaf63192832267b551ffbe66",
+    "specs/001-composite-subscriptions/briefs/review/T050kh-ki/verify.py": "ef9f0c85d1bbc7f5c89769011746452a675e02020665a6bf4735d0d9a26af1e3"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "2750273e33c17727cefc4dc5d46abb77e7ce1e5247ee28b55452ea078e5f2556"
+      },
+      "failure_messages": [],
+      "cases": 95,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "aa1ba5a66544dafda3e36727b37d38ec97cb842e24b3dad04762418bbed8558d"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-crypto]"
+      ]
+    },
+    {
+      "name": "late_invoice_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ba99ada414636156a70483c2bd4f4dd7f9ec57a8852c1ef3afc800b8a9a14327"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == []\n  \n  Left contains one more item: (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-crypto]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "6a0b999ca43dadd870cd46844ee00c82047aefeacbb4b0f7da3bc7462aa0c140"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-crypto]"
+      ]
+    },
+    {
+      "name": "missing_row_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f7f0f64452bb399dcdf3b71ce044bed9a90f25d9de8fe5067c52222e9d104f46"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-crypto]"
+      ]
+    },
+    {
+      "name": "missing_target_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "985de0d95add75534e604e04c92d0465a338d817fc1b54ae8d76c2d1b376e166"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-custom-crypto]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "776d056e07c573b97028bd63e9798dcc1668f2ceab8526f586227df5003358ff"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-crypto]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "88cdd96eef213ac4d6b9f5cd79b5baf05d0fa380464861161f001349d2bc5d57"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 3, 2001), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-crypto]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "69ebc49335b5696fda2b2877d2cc1d59387252314dbd3d979bd2ffc45348d471"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5102, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-crypto]"
+      ]
+    },
+    {
+      "name": "ref_cb_pay_crypto_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "53152d302ad2e664ee02a52710fb500a97a6d78cd4e0d5bfd2bb1611100c26e4"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 4, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 33,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-crypto]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0ebfc4a561d513e6c2e31be077900e824ca33769356d359d7274cddc4d97b576"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-abangateway]"
+      ]
+    },
+    {
+      "name": "late_invoice_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3ad1f55739de92ea3ebea679592f6f63365759a6e342983b3017947de45e6438"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == []\n  \n  Left contains one more item: (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-abangateway]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bb30936b10ad73cf19bd645280cedc23820b59cf555897231787f02b1419bdec"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-abangateway]"
+      ]
+    },
+    {
+      "name": "missing_row_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "03a50b97e9ea9dd4cca2533ff2ce2fdbbb2a1439b221671be22b31f8c8d54dc5"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-abangateway]"
+      ]
+    },
+    {
+      "name": "missing_target_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "10ab3a9bd3688b79367c5dc46694dbadcf79f7257910ae292e9837262aa41fb5"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 6,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-custom-abangateway]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "75f09288cda5e8edb949bb7f79f0f525c12f9e6f1cac502bc5fe1b95de3e92e0"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 34,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-abangateway]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0bb0e04740adfb6eaeae40a2d26ce08692cb53ff0b847946ea1b2aa7d71b7ba2"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 3, 2001), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 34,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-abangateway]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5ba7b4a6f33fa7f70da667b86ed3f364d68f38358eeb92cd3e0c76507b2d5878"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5102, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 34,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-abangateway]"
+      ]
+    },
+    {
+      "name": "ref_cb_pay_abangateway_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9cf3d3f1d4fbf38b1b7ae012d15cf51a232f6b2e6c0bd02768081a68c9cebdd0"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 4, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 34,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-abangateway]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0e423c371e15d107be187cf2b98a87e85a1e7e13442be6a4f20555b3eec7a403"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-blupal]"
+      ]
+    },
+    {
+      "name": "late_invoice_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1d66e5f9d676c703fba83bfc6187b119c34b6938335ec709cc53bee194ed2026"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == []\n  \n  Left contains one more item: (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-blupal]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ba9b878c5b76dcfc471d7e7473451459d897af3a453f851d36d24caf0433e185"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-blupal]"
+      ]
+    },
+    {
+      "name": "missing_row_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "db48fd4cc08424a9ce387c3a7b073c3c7ff4eb1ee21c18f358ecf12881d389e4"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-blupal]"
+      ]
+    },
+    {
+      "name": "missing_target_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0a2924d2d12f9c675ce80ffaee097b3f877e0add1cb68313ea7f09bd2646dd9e"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-custom-blupal]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a63a54df0af873cb345cfcdbfa946c728d8ed2e0718f4c674d989a2814ab0b2b"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 35,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-blupal]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0975ccf62c9812fc9eae16c778dd1fbbaf912361f088e03de03140a0432639f7"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 3, 2001), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 35,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-blupal]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "216bfae30034eff884d57e87150967dc1fe6fa7c1cbde46865023e463f7d573d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5102, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 35,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-blupal]"
+      ]
+    },
+    {
+      "name": "ref_cb_pay_blupal_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9ab00ce0d61cce7a627ffa7fe8199841162d72bedca6e9d3ce211966fabec8e5"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 4, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 35,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-blupal]"
+      ]
+    },
+    {
+      "name": "missing_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d9950a7578e3acae8f288e18aedfcc794a4b9d06bc60e82b014bcf2cea64f615"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-noapay]"
+      ]
+    },
+    {
+      "name": "late_invoice_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "71ee6a0e45fa4d9a887231ea699d7a584e8a4abde48439995a553192ed9199a0"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == []\n  \n  Left contains one more item: (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff)"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-noapay]"
+      ]
+    },
+    {
+      "name": "late_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0e23e7af61253d28f08da26780b512c3e5cb2cfe441af551bd0543706954c7a6"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-noapay]"
+      ]
+    },
+    {
+      "name": "missing_row_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "46a2d8111622acf9e515cb659a6f46898a565f5d229e54b6ea3e085f00772e05"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-renewal-noapay]"
+      ]
+    },
+    {
+      "name": "missing_target_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4916d362aee4eebba3937a9ff4418572b9c2fcb667639a65dcf9101a3cf189c3"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 8,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-custom-noapay]"
+      ]
+    },
+    {
+      "name": "overstrict_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "fe0ac135848ca90751739a7b0d2f56db21c59f9b4087d708ddc738ead30dfdc0"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-noapay]"
+      ]
+    },
+    {
+      "name": "amount_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4c98320301b0f13785fa1a9e27d54befc081e59484b5ad991407950ea55ea186"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 3, 2001), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-noapay]"
+      ]
+    },
+    {
+      "name": "owner_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e9bded2479e32a97ead7863ef59f6d6002defa4bd52874d94b96c9078542e8ec"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5102, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-noapay]"
+      ]
+    },
+    {
+      "name": "ref_cb_pay_noapay_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b4c010347a5d73d2b9c468ab13197e64148a2b401ccd5e36f99ee299779bb9e2"
+      },
+      "failure_messages": [
+        "AssertionError: assert [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})] == [(True, ('syn...\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})]\n  \n  At index 0 diff: (True, ('synthetic-main', 5101, 'order', 4, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'}) != (True, ('synthetic-main', 5101, 'order', 3, 2000), {'order_name': '\u062a\u0645\u062f\u06cc\u062f \u0633\u0631\u0648\u06cc\u0633 #3'})\n  Use -v to get more diff"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_legacy_exact_invoice_and_result[custom-None-noapay]"
+      ]
+    },
+    {
+      "name": "missing_item_custom",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "95d819570a844c0be2826874e6da661cc54c3ac33eff485c31246121e433d1e0"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-custom-crypto]"
+      ]
+    },
+    {
+      "name": "missing_item_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b37efb58fe18d7f101b5ca780a56019d956ffcd7b18a675cc8253c2cf20d6043"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-config-crypto]"
+      ]
+    },
+    {
+      "name": "missing_item_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "43bc1b928ff9a1ef6b7b97695f7b0b875402e4e7f2dff047a1f72b93d333dfd1"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_renewal_invoices::test_composite_before_renewal_invoice[dict-order-crypto]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kh-ki-review-opjbez4u"
+}
