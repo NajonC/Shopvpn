@@ -1,0 +1,372 @@
+{
+  "hashes": {
+    "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+    "tests/integration/test_composite_admin_custom_mutations.py": "98d860a479f828ea3b16100a0bafa0ff597369c9f641ecca1f17fefee2614f8c",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050kr-ks/variants.py": "3504783abdceae0dff1af11e670cb97379c6cbf3f8ec48e83f0ed6857e2297fe",
+    "specs/001-composite-subscriptions/briefs/review/T050kr-ks/verify.py": "c5ab6c07d6d1d0a14b490175bac864465a2f2eaa7acd455a97ec366add445de8"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "admin_panel/server.py": "77ef2a2798ae97b5a6e3166e6a659c8c73499f02c5304741a0bd03011f7288eb"
+      },
+      "failure_messages": [],
+      "cases": 71,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_api_admin_custom_config_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "028a9ca63e38b0d09ece4c7e26229f8b5c1be690fdf5066b9c8baa0dc354c262"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-composite-custom-delete]"
+      ]
+    },
+    {
+      "name": "overstrict_api_admin_custom_config_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "a2fa7d3ff4f4db158f8fda43457911831f95e0837d5bb3eb06416b3336ed23eb"
+      },
+      "failure_messages": [
+        "assert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    },
+    {
+      "name": "early_audit_api_admin_custom_config_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "52ad4cfeb080e3fbe81005b8d34a6ce9e3392a15980966fd5ae3f64ac662042d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('log_admin_...'user', 5101)] == [('provider',...'user', 5101)]\n  \n  At index 0 diff: ('log_admin_action', 1, 'late', 'late', 'user', 5101) != ('provider', 1)\n  Left contains one more item: ('log_admin_action', 1, 'custom_config_delete_admin', '\u0633\u0631\u0648\u06cc\u0633 \u00abalpha\u00bb \u06a9\u0627\u0631\u0628\u0631 5101 \u062d\u0630\u0641 \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - owner)', 'user', 5101)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    },
+    {
+      "name": "missing_api_admin_custom_config_transfer",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "576e2490c6bded957f0d3ac544b15f109fd88b4c9401def0e973230f82ffbf01"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-composite-custom-transfer]"
+      ]
+    },
+    {
+      "name": "overstrict_api_admin_custom_config_transfer",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "8c6e9ced677706362665c737f8318609ab51ad8f3b983b93ecd4ef99091cfea2"
+      },
+      "failure_messages": [
+        "assert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "early_audit_api_admin_custom_config_transfer",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "70a5fc2bc7db88b430e3158d6bf9548cd9af25fb96c3a387f043b4d162fc6baa"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('log_admin_... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')] == [('transfer_c... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')]\n  \n  At index 0 diff: ('log_admin_action', 1, 'late', 'late', 'user', 5101) != ('transfer_custom_config', 1, 5101, 5202)\n  Left contains one more item: ('notification', 5202, '\ud83d\udce6 \u06cc\u06a9 \u06a9\u0627\u0646\u0641\u06cc\u06af (\u00abalpha\u00bb) \u0627\u0632 \u0637\u0631\u0641 \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0647 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0645\u0646\u062a\u0642\u0644 \u0634\u062f.\\n\u0628\u0631\u0627\u06cc \u0645\u0634\u0627\u0647\u062f\u0647\u060c \u062d\u0633\u0627\u0628 \u06a9\u0627\u0631\u0628\u0631\u06cc \u2190 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0647\u0627 \u0648 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627\u06cc \u0645\u0646 \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "missing_metadata_cc",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "bc7f827e15f0cc2fe3e6115b5f0e264c44b3d98793f4e5b77b2e52d46b71507c"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-composite-custom-delete]"
+      ]
+    },
+    {
+      "name": "missing_metadata_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "c82ea8f63d0213830603aa4659a9f5aed060bb7b4bb7930503337178228b828e"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-composite-order-delete]"
+      ]
+    },
+    {
+      "name": "missing_metadata_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "d69f5f29555e5c7663429f1135a109784db25650430689d4072358a7a82dda16"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-composite-product-delete]"
+      ]
+    },
+    {
+      "name": "wrong_0_api_admin_custom_config_delete_await provider.delete_user(cc[\"username\"])",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "eb366ca9680faf2b7b8e9920f6f925d3c70abd0c3da8b6dee690a9a4fbdabc8c"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...'user', 5101)] == [('provider',...'user', 5101)]\n  \n  At index 1 diff: ('remote_delete', 'wrong') != ('remote_delete', 'alpha')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    },
+    {
+      "name": "wrong_1_api_admin_custom_config_delete_db.delete_owned_custom_config, custom_config_id, cc[\"user_id\"]",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "34c963b50deef12413c60c83038ff59fd855579fa66dfd23d105bec4437e4189"
+      },
+      "failure_messages": [
+        "AssertionError: legacy delete must remove the selected owned row\nassert <sqlite3.Row object at 0x72ea90b522c0> is None"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    },
+    {
+      "name": "wrong_2_api_admin_custom_config_delete_db.delete_owned_custom_config, custom_config_id, cc[\"user_id\"]",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "1c8951b982fb3a786b0c4e33a9dd7a025e8426b75207ce329cdf32447c2ca17d"
+      },
+      "failure_messages": [
+        "AssertionError: legacy delete must remove the selected owned row\nassert <sqlite3.Row object at 0x749676986590> is None"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    },
+    {
+      "name": "wrong_3_api_admin_custom_config_delete_            except Exception:",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "1b23f5baa601426aefb09ce85b5efedb65f3fdd13869d525cf24dec3bfa7ffa6"
+      },
+      "failure_messages": [
+        "AssertionError: assert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\n +    where <Response [500 Internal Server Error]> = request(namespace(db=<database.Database object at 0x7121876dda00>, server=1, custom=1, sibling=2, cid=1, oid=1, pending=2, eve...el_server of <database.Database object at 0x7121876dda00>>}, mark=<function webcustom.<locals>.mark at 0x7121844c5c60>), 'delete')"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_delete_best_effort[remote_error]"
+      ]
+    },
+    {
+      "name": "wrong_4_api_admin_custom_config_delete_\"custom_config_delete_admin\"",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "6a3f9c0e7f9e65f5e287dc03b99b1caccf7cffa25c1077b46c359bbd4fcce12f"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...'user', 5101)] == [('provider',...'user', 5101)]\n  \n  At index 3 diff: ('log_admin_action', 1, 'wrong', '\u0633\u0631\u0648\u06cc\u0633 \u00abalpha\u00bb \u06a9\u0627\u0631\u0628\u0631 5101 \u062d\u0630\u0641 \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - owner)', 'user', 5101) != ('log_admin_action', 1, 'custom_config_delete_admin', '\u0633\u0631\u0648\u06cc\u0633 \u00abalpha\u00bb \u06a9\u0627\u0631\u0628\u0631 5101 \u062d\u0630\u0641 \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - owner)', 'user', 5101)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    },
+    {
+      "name": "wrong_5_api_admin_custom_config_transfer_db.transfer_custom_config, cc[\"id\"], from_user_id, target_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "6f6e8edb8a81c0bc22a619681c633b4fff346f80268cc4c8b840016a45c93ce1"
+      },
+      "failure_messages": [
+        "assert (<sqlite3.Row object at 0x7fd585de3280> is not None and 5101 == 5202)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "wrong_6_api_admin_custom_config_transfer_db.transfer_custom_config, cc[\"id\"], from_user_id, target_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "3692339dbd0a76106e8dd372d4a7078bdc6b5e8516ff1ad92045125bdbb8cc76"
+      },
+      "failure_messages": [
+        "assert (409 == 200)\n +  where 409 = <Response [409 Conflict]>.status_code"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "wrong_7_api_admin_custom_config_transfer_db.transfer_custom_config, cc[\"id\"], from_user_id, target_id",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "447a4ec9feab431271750fef341a41eca6f76b8404eacfed024f2e14da8c8882"
+      },
+      "failure_messages": [
+        "assert (<sqlite3.Row object at 0x760b6cc03100> is not None and 5203 == 5202)"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "wrong_8_api_admin_custom_config_transfer_db.add_custom_config_history, cc[\"id\"], \"transfer\"",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "c12952ae814334fb4bd0b530553cd17a5ad4da710a743373164551171e2cfa37"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'purchase' == 'transfer'\n  \n  - transfer\n  + purchase"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "wrong_9_api_admin_custom_config_transfer_f\"\u0627\u0632 {from_user_id} \u0628\u0647 {target_id} (\u067e\u0646\u0644 \u0648\u0628 - {admin['username']})\"",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "de1e97a77b1abad8fd575300012e50be631a3eb1d7cc211b3c2ad494ecb386d5"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('transfer_c... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')] == [('transfer_c... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')]\n  \n  At index 1 diff: ('add_custom_config_history', 1, 'transfer', 'wrong') != ('add_custom_config_history', 1, 'transfer', '\u0627\u0632 5101 \u0628\u0647 5202 (\u067e\u0646\u0644 \u0648\u0628 - owner)')\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "wrong_10_api_admin_custom_config_transfer_\"custom_config_transfer\"",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "2e5779b1bdc12c9fa7baa97fb17c321588260641254d3d1b134bd7056bd74e38"
+      },
+      "failure_messages": [
+        "AssertionError: assert 'wrong' == 'custom_config_transfer'\n  \n  - custom_config_transfer\n  + wrong"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "wrong_11_api_admin_custom_config_transfer_await notify_user(target_id,",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ef2eaae89c00d310094f30ffd6f37a1d56435155c3148f1018d963955ce35b6a"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('transfer_c... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')] == [('transfer_c... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')]\n  \n  At index 3 diff: ('notification', 5101, '\ud83d\udce6 \u06cc\u06a9 \u06a9\u0627\u0646\u0641\u06cc\u06af (\u00abalpha\u00bb) \u0627\u0632 \u0637\u0631\u0641 \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0647 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0645\u0646\u062a\u0642\u0644 \u0634\u062f.\\n\u0628\u0631\u0627\u06cc \u0645\u0634\u0627\u0647\u062f\u0647\u060c \u062d\u0633\u0627\u0628 \u06a9\u0627\u0631\u0628\u0631\u06cc \u2190 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0647\u0627 \u0648 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627\u06cc \u0645\u0646 \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.') != ('notification', 5202, '\ud83d\udce6 \u06cc\u06a9 \u06a9\u0627\u0646\u0641\u06cc\u06af (\u00abalpha\u00bb) \u0627\u0632 \u0637\u0631\u0641 \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0647 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0645\u0646\u062a\u0642\u0644 \u0634\u062f.\\n\u0628\u0631\u0627\u06cc \u0645\u0634\u0627\u0647\u062f\u0647\u060c \u062d\u0633\u0627\u0628 \u06a9\u0627\u0631\u0628\u0631\u06cc \u2190 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0647\u0627 \u0648 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627\u06cc \u0645\u0646 \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "wrong_12_api_admin_custom_config_transfer_f\"\ud83d\udce6 \u06cc\u06a9 \u06a9\u0627\u0646\u0641\u06cc\u06af (\u00ab{label}\u00bb) \u0627\u0632 \u0637\u0631\u0641 \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0647 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0645\u0646\u062a\u0642\u0644 \u0634\u062f.\\n\"",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "d6d76e945747478bdb378e18203df3ec653400dc59b64bdda5061465a0f819e6"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('transfer_c... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')] == [('transfer_c... \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')]\n  \n  At index 3 diff: ('notification', 5202, 'wrong\u0628\u0631\u0627\u06cc \u0645\u0634\u0627\u0647\u062f\u0647\u060c \u062d\u0633\u0627\u0628 \u06a9\u0627\u0631\u0628\u0631\u06cc \u2190 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0647\u0627 \u0648 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627\u06cc \u0645\u0646 \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.') != ('notification', 5202, '\ud83d\udce6 \u06cc\u06a9 \u06a9\u0627\u0646\u0641\u06cc\u06af (\u00abalpha\u00bb) \u0627\u0632 \u0637\u0631\u0641 \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0647 \u062d\u0633\u0627\u0628 \u0634\u0645\u0627 \u0645\u0646\u062a\u0642\u0644 \u0634\u062f.\\n\u0628\u0631\u0627\u06cc \u0645\u0634\u0627\u0647\u062f\u0647\u060c \u062d\u0633\u0627\u0628 \u06a9\u0627\u0631\u0628\u0631\u06cc \u2190 \u0633\u0631\u0648\u06cc\u0633\\u200c\u0647\u0627 \u0648 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627\u06cc \u0645\u0646 \u0631\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.')\n  Use -v to get more diff"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "audit_before_local_api_admin_custom_config_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "10b6c8237efcf2c65877eee35e8ae6ae1be5b20a20b3c2c65ecda3c35fcc3dfd"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...ig', 1, 5101)] == [('provider',...'user', 5101)]\n  \n  At index 2 diff: ('log_admin_action', 1, 'custom_config_delete_admin', '\u0633\u0631\u0648\u06cc\u0633 \u00abalpha\u00bb \u06a9\u0627\u0631\u0628\u0631 5101 \u062d\u0630\u0641 \u0634\u062f (\u067e\u0646\u0644 \u0648\u0628 - owner)', 'user', 5101) != ('delete_owned_custom_config', 1, 5101)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    },
+    {
+      "name": "audit_before_local_api_admin_custom_config_transfer",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "541f8c139a3f39d95b81251570e7abbc2a7a46e1998866b79e76ce853a421b46"
+      },
+      "failure_messages": [
+        "assert (500 == 200)\n +  where 500 = <Response [500 Internal Server Error]>.status_code"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-transfer]"
+      ]
+    },
+    {
+      "name": "local_before_remote",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "b5ae2aeae6aec0a233f4d7ef07a6b8dc84705f01be7d199874070e1dd01960d9"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('delete_own...'user', 5101)] == [('provider',...'user', 5101)]\n  \n  At index 0 diff: ('delete_owned_custom_config', 1, 5101) != ('provider', 1)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_custom_mutations::test_admin_custom_mutations[dict-None-custom-delete]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kr-ks-review-z9sh3ozp"
+}
