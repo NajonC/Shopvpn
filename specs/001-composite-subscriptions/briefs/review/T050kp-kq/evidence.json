@@ -1,0 +1,400 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+    "tests/integration/test_composite_ai_confirmation_dispatch.py": "123e9e16ac7cac28d6a8b2ec61fbc2973e734dad0a051226b620525bb5a042f3",
+    "tests/integration/test_composite_admin_bank_delete.py": "921b07be196506840a3ed6a1f903bbc036da6802d377a953e3ec480293a1b7c1",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050kp-kq/variants.py": "fab770792046dc7a800fae0553c7cbf497a4343bdafaa66b533a6f70b0d6c962",
+    "specs/001-composite-subscriptions/briefs/review/T050kp-kq/verify.py": "ba82dbdc3e759fc73797e26b162b289aad297a0ce70aa3fb6526d86372ec0e8f"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [],
+      "cases": 98,
+      "failed_ids": []
+    },
+    {
+      "name": "missing__ai_regenerate_service_access",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "258af19267be07165447f41ab4a793195d5643998a8ad276965e4849e84cd64e",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-regenerate_service_access-custom]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_regenerate_service_access",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5a83d3d80fffc093990a1d538f4a3baf24dbabe4b4f06dc6cfa6a27387104913",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-None-regenerate_service_access-custom]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_regenerate_service_access",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "aed5e634c5a07ab6b85ddc7a3034523af120e6c1183c4bdf4e4901b3824f54f6",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-regenerate_service_access-custom]"
+      ]
+    },
+    {
+      "name": "missing__ai_transfer_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "df1bc17b14732f0803dc52f9f098c44ed9b3769f1eb3a6cfe737dbf3098a3889",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 12,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-transfer_service-custom]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_transfer_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4471838337f7c8f74e7c7f66e2da7112c63cfc72966d7da7286df14935bb4a66",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 2,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-None-transfer_service-custom]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_transfer_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c651fa3c38dd13921893ea87c1fbf0adee48ffd29c517b22229bd69db19ebefc",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 12,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-transfer_service-custom]"
+      ]
+    },
+    {
+      "name": "missing__ai_delete_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f578edc6856d8636846290ec9743f3a29ce06f77f827c45256955db534ffa160",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-delete_service-custom]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_delete_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "53a4fe1dbbcead97c8b81a2e76537fa556403cf28b9751da9f416c233078312a",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-None-delete_service-custom]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_delete_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a9ccb0c2e9161b9ae34dfe0ab24b0ba55402a4b1799865536f7c9676a791bfd0",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-delete_service-custom]"
+      ]
+    },
+    {
+      "name": "missing_item_custom",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f3743feeac8a572b56019e59f166568aaf647d719067e31c219b1270dd280c60",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 11,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-regenerate_service_access-custom]"
+      ]
+    },
+    {
+      "name": "missing_item_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "aa5fe7811e357c014b26ee3fb8afa5663c59358bcfba08530de55a49f480a65a",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 14,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-delete_service-config]"
+      ]
+    },
+    {
+      "name": "missing_item_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e42e1ee53587d82979887486caf68c2da9963d6ee1553783241ee9b730d57535",
+        "admin_panel/server.py": "43904f6be28c0b58ccf9ae331b147af1e6c3e3872ec8e9f2f6e6ab66f42f884b"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 15,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-delete_service-order]"
+      ]
+    },
+    {
+      "name": "missing_api_user_config_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "8a14da9561a3fbe08c18d6ec8ac1a5ddbf0787ce3aafb63b87737b2c24dc6b73"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 46,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-composite-bank-config]"
+      ]
+    },
+    {
+      "name": "overstrict_api_user_config_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "fbe0d0b799cf7f0fca95a85bee18da069c36f4a7acf6c99fbee36f4b12747c7d"
+      },
+      "failure_messages": [
+        "assert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-bank-config]"
+      ]
+    },
+    {
+      "name": "late_audit_api_user_config_delete",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "0e5ea43690caa09143e1a9096c6e21cbd474366ac194a7a555a7e27c928e8ab7"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('log_admin_a..., 'config', 1) == ('admin_delet...nk_config', 1)\n  \n  At index 0 diff: 'log_admin_action' != 'admin_delete_bank_config'\n  Left contains 4 more items, first extra item: 'late'\n  Use -v to get more diff"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-bank-config]"
+      ]
+    },
+    {
+      "name": "missing_api_delete_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "fc760cc7f8395e17f99317fb9dec3e6e5bc13e9a77e8eaef3d133a3e74b70646"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-composite-inventory-config]"
+      ]
+    },
+    {
+      "name": "overstrict_api_delete_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "c29fbda59abc9401807b50ce78ffa1e7528eede295777b720e13ace76fcdd8fe"
+      },
+      "failure_messages": [
+        "assert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-inventory-config]"
+      ]
+    },
+    {
+      "name": "late_audit_api_delete_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "210960c639ea24b2787a4f8e89a2bef61a345f41ea4f4b477f99423e87cfbe51"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('log_admin_a..., 'config', 2) == ('delete_config', 2)\n  \n  At index 0 diff: 'log_admin_action' != 'delete_config'\n  Left contains 4 more items, first extra item: 'late'\n  Use -v to get more diff"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-inventory-config]"
+      ]
+    },
+    {
+      "name": "missing_bank_[product,order]",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "d8a53e674cbbf189f5e6913341266388e3e15ddf0f8fd41e85eaf268bd9b13a7"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 46,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-composite-bank-config]"
+      ]
+    },
+    {
+      "name": "missing_bank_[row,order]",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "f6a24452f9ec5e565925086ccd932a0a86f67778d27ddd5f444a53c1f2b1a99d"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 47,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-composite-bank-product]"
+      ]
+    },
+    {
+      "name": "missing_bank_[row,product]",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "5e4bbfb28113927b055206ef407049a2e0baf456cd732fd284a6edfe5c35c284"
+      },
+      "failure_messages": [
+        "assert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+      ],
+      "cases": 48,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-composite-bank-order]"
+      ]
+    },
+    {
+      "name": "wrong_api_user_config_delete_db.admin_delete_bank_config(config_id)",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "ddc2b141de76b7f709b3f70665568464943334ce0f15bf3d50a9167058817710"
+      },
+      "failure_messages": [
+        "assert <sqlite3.Row object at 0x7f2a6ae633a0> is None\n +  where <sqlite3.Row object at 0x7f2a6ae633a0> = get_config_by_id(1)"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-bank-config]"
+      ]
+    },
+    {
+      "name": "wrong_api_delete_config_db.delete_config(config_id)",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "09be648b7e6f99bad5da369a8cc20dffe8e6b7e2860cf3c3764976e147481bdf"
+      },
+      "failure_messages": [
+        "assert <sqlite3.Row object at 0x71827c8f7a00> is None\n +  where <sqlite3.Row object at 0x71827c8f7a00> = get_config_by_id(2)"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-inventory-config]"
+      ]
+    },
+    {
+      "name": "wrong_api_user_config_delete_\"config_delete_admin\"",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "76ff4b7849fcf9c303a4f1a969c3e0308447a176552c36450cbae3512892bfe1"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('log_admin_a... 'user', 5101) == ('log_admin_a... 'user', 5101)\n  \n  At index 2 diff: 'wrong' != 'config_delete_admin'\n  Use -v to get more diff"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-bank-config]"
+      ]
+    },
+    {
+      "name": "wrong_api_delete_config_\"config_delete\"",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a31d17390bd2fc1da9f3e5408940649ad559f3a8898297bb5fed86968b15eff3",
+        "admin_panel/server.py": "b8af67f3dea799f3bb6325a60b37a3b6543be0fd782648567f2f961853ba868a"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('log_admin_a..., 'config', 2) == ('log_admin_a..., 'config', 2)\n  \n  At index 2 diff: 'wrong' != 'config_delete'\n  Use -v to get more diff"
+      ],
+      "cases": 39,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_bank_delete::test_admin_bank_delete[dict-None-inventory-config]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kp-kq-review-s8coc6b6"
+}
