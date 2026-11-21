@@ -1,0 +1,667 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_ai_mutation_dispatch.py": "190098968339c4571f496d2bfdc4d5ff05008430ec8255c82ef2ce4c7f47e89b",
+    "tests/integration/test_composite_ai_disclosure_dispatch.py": "6349dca8554eb650023a4c8d3a5ab7ac1cba343e570dd7fe7ea8f9594bd1540d",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050kn-ko/variants.py": "48e99bfa49acdfa28237e798a31132a8e4b086e1feecb6cc3dd8b39e03ce852d",
+    "specs/001-composite-subscriptions/briefs/review/T050kn-ko/verify.py": "5c2190f546ed980308ea5afc5166f8ec02d2ad0a8c9100ad0c0631f5f21f6868"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "f44a373f1316405e0974c4e615fa11fa2657e40129689daeb2b65dd0634b2796"
+      },
+      "failure_messages": [],
+      "cases": 104,
+      "failed_ids": []
+    },
+    {
+      "name": "missing__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1110cbded9bd6e96a11d509bdd67612f012f90000c6338bfc7994950115b5ac8"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "065436f09b8b7e9c1a8265e78ccbd18424410eb6f27c8dfe9e3d455f243f3b18"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "62e152a14fc0bed49bdf554cc9ae0b1c387eeb7de72d9a36aa826e9193d2cc6f"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "late_effects__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "12bb512c925564affb8cdd0f9d2290dceeb14db0e5b0128395a6d60a39766fc1"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('set_custom...ad', 'alpha')] == []\n  \n  Left contains 4 more items, first extra item: ('set_custom_config_auto_renew', 1, 5101, False)\n  Use -v to get more diff)"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "missing__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "315589860ccfcb179f16d56f5184a54c24bf80c52ec761a68f3bfff6afda7884"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1a47674145620f61e1548f1c833bfaa919d1bfdfaf350c61ae3c737411f581a3"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a610b1bf809009053104c8f73d59cb04164314acf0ed80980901c6c434b998cd"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "late_effects__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8ea3a3cf7654f26bee79ce2ff54c7f9c1e61561e3a837d0b2d97de6cac29017c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('provider',...ad', 'alpha')] == []\n  \n  Left contains 6 more items, first extra item: ('provider', 1)\n  Use -v to get more diff)"
+      ],
+      "cases": 23,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "missing__ai_rename_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5b87d421eefac706cc5dce7a3bbe7415ca83e8d364995b5daf02ef413f1d0c35"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_rename_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "691f06b5fcac41fe3c37aeda81dedc921522f65488ed02b6f65b62942d9b1870"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_rename_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "529a7be0160f039054d2b56a277c38abc8c70fdf1afa69b495bed16ce3d21fb4"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "late_effects__ai_rename_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "25da7b58a8348a9492f97a3c371755544967087bfe368eb682d4460567395ff7"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('provider',..., 'new_name')] == []\n  \n  Left contains 6 more items, first extra item: ('provider', 1)\n  Use -v to get more diff)"
+      ],
+      "cases": 25,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "missing__ai_send_service_qr",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "776e27a5bee9f96dea67a56a6ca4daf6a3f2526ba9ef164a839442aa01900b99"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 60,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-custom-send_service_qr]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_send_service_qr",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d12d95dac8723b461b7e97ff5aecbcdd34b339034672f59dbbd4a24db1164d97"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_service_qr]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_send_service_qr",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ee54750bd9d5a44da88335d8f116c0a7d3cd2812c53f2d42cec9092b4100b7ca"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 60,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-custom-send_service_qr]"
+      ]
+    },
+    {
+      "name": "late_effects__ai_send_service_qr",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "0d3af771b740efdbb3f82e1bc614c0cd6199a2895a6f37be01ccf0316e64e24e"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('qr', 'http...alid/custom')] == []\n  \n  Left contains one more item: ('qr', 'https://sub.example.invalid/custom')\n  Use -v to get more diff)"
+      ],
+      "cases": 60,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-custom-send_service_qr]"
+      ]
+    },
+    {
+      "name": "missing__ai_send_individual_configs",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e6fb7df33b0262fd5d4b33219ca7871bf7c791c94ff41b126b88abc2c919b9fd"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 61,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-custom-send_individual_configs]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_send_individual_configs",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ce21ef3608b39958649d86f8c78971d206de155d2d31bffabc0581ad791a5ef6"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_individual_configs]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_send_individual_configs",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e7069a920d7d4e1ad2464e3e7ebedd398187533f0180fbe021d73add03324ae8"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 61,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-custom-send_individual_configs]"
+      ]
+    },
+    {
+      "name": "late_effects__ai_send_individual_configs",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ad48e3d8d1b60a263fe689f889ad3738b83722bdd811ab2a9bb3e320c94c0f50"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('links', 'h...alid/custom')] == []\n  \n  Left contains one more item: ('links', 'https://sub.example.invalid/custom')\n  Use -v to get more diff)"
+      ],
+      "cases": 61,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-custom-send_individual_configs]"
+      ]
+    },
+    {
+      "name": "missing_item_custom",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ff45e436fea16789078fbf61e2f14012d9a6021da7cd77512a6b5df19789a5d0"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 21,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "missing_item_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bb16fc0ca39286a01c6d1e9ee31395114a2faf7da028ba49f405ba59d1cf30c3"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 62,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-config-send_service_qr]"
+      ]
+    },
+    {
+      "name": "missing_item_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "be67ced1d78578947454ed2bdbf33b92cdd524e55e7b650057d9b613b97acc9a"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 64,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[composite-dict-order-send_service_qr]"
+      ]
+    },
+    {
+      "name": "wrong_flag__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c87043ece30f303a2dfec3fcf7708c727db4f13f6284b716827fc1672066e876"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 0 diff: ('set_custom_config_auto_renew', 1, 5101, True) != ('set_custom_config_auto_renew', 1, 5101, False)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "wrong_owner__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "35f61a955c7d1f1c97a5dd4d0d223135ef087412048870b47c7d09e1ea4049c8"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 0 diff: ('set_custom_config_auto_renew', 1, 5102, False) != ('set_custom_config_auto_renew', 1, 5101, False)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "skip_local__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "69abcd7c15fd66c66d1fa656a72f15242d8f2050f428d7444abf3daf5fa851d8"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('add_custom...provider', 1)] == [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 0 diff: ('add_custom_config_history', 1, 'auto_renew_toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f') != ('set_custom_config_auto_renew', 1, 5101, False)\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "wrong_flag__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1275394c30510ff43cf4b2c211f8095b4d9b44cee02cd674026e2abae5550154"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 2 diff: ('set_custom_config_enabled', 1, 5101, True) != ('set_custom_config_enabled', 1, 5101, False)\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "wrong_owner__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "843a16bf6708cd96dd249bf283e114cc9fb5f83d1f0e826c4f897a58a262fb7e"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 2 diff: ('set_custom_config_enabled', 1, 5102, False) != ('set_custom_config_enabled', 1, 5101, False)\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "skip_local__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "52219fb3fdda27f9dab5abdc491397ce4c12c3b1c58d6990b15504623069a52d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...provider', 1)] == [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 2 diff: ('add_custom_config_history', 1, 'toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f') != ('set_custom_config_enabled', 1, 5101, False)\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "skip_history__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "16f22034d81e28fd3e33bbbccac1d4aceb5e3a9c65edb1966ba44927f7deb00a"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('set_custom...provider', 1)] == [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 1 diff: ('provider', 1) != ('add_custom_config_history', 1, 'auto_renew_toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "wrong_history_target__ai_toggle_auto_renew",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8c5fed67560eac994a761321cbcbeddc6f48e5c34e652d0caf94fde10e4db52d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('set_custom...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 1 diff: ('add_custom_config_history', 2, 'auto_renew_toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f') != ('add_custom_config_history', 1, 'auto_renew_toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-False]"
+      ]
+    },
+    {
+      "name": "skip_history__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a8fc0abd772bbad28c7c7fac5e7641ba915a0b0789fc361b7192fdc9760575e2"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...provider', 1)] == [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 3 diff: ('provider', 1) != ('add_custom_config_history', 1, 'toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "wrong_history_target__ai_toggle_service_enabled",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9b2bd95ede6e73210b6ba6762b9dd6e07c75afc9e82ed7ccfdab55d541f76010"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 3 diff: ('add_custom_config_history', 2, 'toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f') != ('add_custom_config_history', 1, 'toggle', '\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "skip_history__ai_rename_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "731cb4ed0bc8035ee7944f3ee703d8acb095dc4cd69a9456952bd3d691bf48f4"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...provider', 1)] == [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')]\n  \n  At index 3 diff: ('provider', 1) != ('add_custom_config_history', 1, 'rename', 'alpha \u2190 new_name (\u0631\u0648\u06cc \u062e\u0648\u062f\u0650 \u067e\u0646\u0644 \u0647\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "wrong_history_target__ai_rename_service",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b803a2f3a17ed7258abe739a0e383300bf24f70a5384a09f08e360ff638eea72"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')] == [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')]\n  \n  At index 3 diff: ('add_custom_config_history', 2, 'rename', 'alpha \u2190 new_name (\u0631\u0648\u06cc \u062e\u0648\u062f\u0650 \u067e\u0646\u0644 \u0647\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)') != ('add_custom_config_history', 1, 'rename', 'alpha \u2190 new_name (\u0631\u0648\u06cc \u062e\u0648\u062f\u0650 \u067e\u0646\u0644 \u0647\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "enabled_remote_value",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "187bb21215aa5cc87b7f504f382de4ac4f491917619fe91e265b70f075fb0977"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')] == [('provider',...'\u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0634\u062f')]\n  \n  At index 1 diff: ('remote_enabled', 'alpha', True) != ('remote_enabled', 'alpha', False)\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]"
+      ]
+    },
+    {
+      "name": "rename_remote_value",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c02c0a8bb6814ccdb5b78021fb06b1d49a1cc36b8376a4090273f94959f57c85"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')] == [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')]\n  \n  At index 1 diff: ('remote_rename', 'alpha', 'wrong') != ('remote_rename', 'alpha', 'new_name')\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "rename_local_label",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2d95b9e9fc134aaca22323c9d879f1830db2200aa668cf7baaef058deb622316"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')] == [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')]\n  \n  At index 2 diff: ('rename_custom_config', 1, 5101, 'wrong', 'new_name') != ('rename_custom_config', 1, 5101, 'new_name', 'new_name')\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "rename_local_owner",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "9651bb4a64ccb78e7845cac35f41e354916000b840fe84c94226e1708f93800d"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')] == [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')]\n  \n  At index 2 diff: ('rename_custom_config', 1, 5102, 'new_name', 'new_name') != ('rename_custom_config', 1, 5101, 'new_name', 'new_name')\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "rename_no_panel_name",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "5aa9568f50a57114dc041cc40f25fcf1f274d609a18f867e8c38a7da64ca6853"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')] == [('provider',...\u0645 \u0627\u0639\u0645\u0627\u0644 \u0634\u062f)')]\n  \n  At index 2 diff: ('rename_custom_config', 1, 5101, 'new_name', None) != ('rename_custom_config', 1, 5101, 'new_name', 'new_name')\n  Use -v to get more diff"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]"
+      ]
+    },
+    {
+      "name": "qr_recipient",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "86b52cadf933b513d97db9cf39c1a907aada73856977dcbb8575b3c2a31822ea"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('qr', 'http...alid/custom')] == [('qr', 'http...alid/custom')]\n  \n  Use -v to get more diff and [(5102, 'conf... \u06a9\u0627\u0646\u0641\u06cc\u06af \u0634\u0645\u0627')] == [(5101, 'conf... \u06a9\u0627\u0646\u0641\u06cc\u06af \u0634\u0645\u0627')]\n  \n  At index 0 diff: (5102, 'config_qr.png', b'synthetic-qr', '\u2b1c \u06a9\u06cc\u0648\u0622\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0634\u0645\u0627') != (5101, 'config_qr.png', b'synthetic-qr', '\u2b1c \u06a9\u06cc\u0648\u0622\u0631 \u06a9\u0627\u0646\u0641\u06cc\u06af \u0634\u0645\u0627')\n  Use -v to get more diff)"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_service_qr]"
+      ]
+    },
+    {
+      "name": "qr_link",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "dc874dcbc91abb8a50c6d89d43b7a258983926fdecc90241d52d34aebe4a3626"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('qr', 'wrong')] == [('qr', 'http...alid/custom')]\n  \n  At index 0 diff: ('qr', 'wrong') != ('qr', 'https://sub.example.invalid/custom')\n  Use -v to get more diff)"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_service_qr]"
+      ]
+    },
+    {
+      "name": "qr_bytes",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "2abd2b79ed98086fdc9078926d55ca69a71c13436833a625e0da0b9a7ca54406"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([] == [('qr', 'http...alid/custom')]\n  \n  Right contains one more item: ('qr', 'https://sub.example.invalid/custom')\n  Use -v to get more diff)"
+      ],
+      "cases": 36,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_service_qr]"
+      ]
+    },
+    {
+      "name": "links_fetch",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "8e6f86b882a972b7814f18677f970b3b7fd37a556f29493edc9b17e0aa964d9d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([('links', 'h...ple.invalid')] == [('links', 'h...alid/custom')]\n  \n  At index 0 diff: ('links', 'https://wrong.example.invalid') != ('links', 'https://sub.example.invalid/custom')\n  Use -v to get more diff)"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_individual_configs]"
+      ]
+    },
+    {
+      "name": "links_disclosure",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "d63a8d13bb63050065031409c155632ef2423da115fdb776f7ea8bb786fc91bf"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('\ud83d\udccb \u06a9\u0627\u0646\u0641\u06cc\u06af\\u20...):\\n\\n`wrong`' == '\ud83d\udccb \u06a9\u0627\u0646\u0641\u06cc\u06af\\u20...nthetic-link`'\n  \n    \ud83d\udccb \u06a9\u0627\u0646\u0641\u06cc\u06af\u200c\u0647\u0627\u06cc \u062a\u06a9\u06cc \u0627\u06cc\u0646 \u0633\u0631\u0648\u06cc\u0633 (1 \u0639\u062f\u062f):\n    \n  - `vless://synthetic-link`\n  + `wrong`)"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_individual_configs]"
+      ]
+    },
+    {
+      "name": "links_format",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "87d2b8ee452edfcf5287e3675d6e192183ea26ba6e4e98563d916d28477d6812"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('\\U0001f4cb \\...nthetic-link`' == '\\U0001f4cb \\...nthetic-link`'\n  \n  Skipping 50 identical leading characters in diff, use -v to show\n    hetic-link` and None == 'Markdown')\n +  where None = TelegramEvent(kind='message_answer', chat_id=5101, message_id=4, text='\ud83d\udccb \u06a9\u0627\u0646\u0641\u06cc\u06af\\u200c\u0647\u0627\u06cc \u062a\u06a9\u06cc \u0627\u06cc\u0646 \u0633\u0631\u0648\u06cc\u0633 (1 \u0639\u062f\u062f):\\n\\n`vless://synthetic-link`', parse_mode=None, reply_markup=None, show_alert=False, delivered=True).parse_mode"
+      ],
+      "cases": 37,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_disclosure_dispatch::test_ai_disclosure_dispatch[None-dict-custom-send_individual_configs]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kn-ko-review-t0n4pcr7"
+}
