@@ -1,0 +1,73 @@
+{
+  "disposition": "whole_suite_excluded",
+  "accepted_suite_count": 0,
+  "cause": "wrong pre-GAP01 ledger; manage.sh export omitted; pytest state must be outside exported source for existing web helper contract",
+  "exact_expected_inherited_and_new_failures_match": true,
+  "unexpected": {
+    "tests.characterization.test_backup_restore::test_manage_sh_restore_restores_main_only": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/batch70-full-source-np7ght23/manage.sh'",
+    "tests.unit.test_legacy_web::test_load_admin_panel_uses_a_throwaway_database": "AssertionError: assert not True\n +  where True = <built-in method startswith of str object at 0x7fa2c6c42830>('/tmp/batch70-full-source-np7ght23')\n +    where <built-in method startswith of str object at 0x7fa2c6c42830> = '/tmp/batch70-full-source-np7ght23/pytest-state-0/shopvpn-admin-panel-spduggu1/import.db'.startswith\n +      where '/tmp/batch70-full-source-np7ght23/pytest-state-0/shopvpn-admin-panel-spduggu1/import.db' = <database.Database object at 0x7fa2c6884380>.db_path\n +        where <database.Database object at 0x7fa2c6884380> = <module 'admin_panel.server' from '/tmp/batch70-full-source-np7ght23/admin_panel/server.py'>.main_db\n +    and   '/tmp/batch70-full-source-np7ght23' = <module 'config' from '/tmp/batch70-full-source-np7ght23/config.py'>.BASE_DIR"
+  },
+  "cases": 20265,
+  "collection_id_hash": "1192f12ccfae5259ce70fdf05c528a4795189ae44498401f077321676215d30c",
+  "source_identity_verified": true,
+  "scratch_cleaned": true,
+  "manifest": {
+    "thread_id": "mcp:launch:68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6",
+    "t3": "/home/nojan/projects/shopvpn-develop/Shopvpn/specs/001-composite-subscriptions/briefs/review/T050ku-kv/quiet_t3.sh",
+    "t3_base_dir": "/home/nojan/.t3",
+    "run_id": "bf08807a93c240978fae802700028412",
+    "label": "batch70 P04 complete five-suite offline",
+    "created_at": "2026-11-21T21:59:28.037041+00:00",
+    "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6",
+    "launch_run_id": "run:thread:mcp%3Alaunch%3A68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6:ordinal:5",
+    "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+    "command": [
+      ".venv/bin/python",
+      "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full.py"
+    ],
+    "timeout_seconds": 1800.0,
+    "kill_grace_seconds": 15.0,
+    "source": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "707f4e9956d9c0ca6f348cb9bd872d0302cf4198",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_no_bot_fulfillment.py": "9e9a92f31e3611c20f01b1b5b33fb9754fa79088d09d9805f326b2bea26fe818",
+        "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full.py": "faebbb15e643938a27e1b88415a4a31192bcfd8dcca2f1f09baea5594a043755",
+        "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-config.json": "56cae3521fbbb2c06fbbd1e3b9027577bf55f5e4bad722cab68f059c8bf00065",
+        "specs/001-composite-subscriptions/briefs/review/T050ku-kv/expected_failures.json": "a2b74aadeef894348fa60b43b59b43835ac10c69b7cd3a32227bfbaf39a96137",
+        "specs/001-composite-subscriptions/briefs/T050ku-kv.md": "cf88b8d6e0f80554f5ef20ec742848e8ac669992ef2fa0a68df31fd4b764eb54"
+      }
+    }
+  },
+  "result": {
+    "run_id": "bf08807a93c240978fae802700028412",
+    "started_at": "2026-11-21T21:59:28.061585+00:00",
+    "finished_at": "2026-11-21T22:17:33.233760+00:00",
+    "elapsed_seconds": 1085.172,
+    "outcome": "failed",
+    "exit_code": 1,
+    "error": null,
+    "source_after": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "707f4e9956d9c0ca6f348cb9bd872d0302cf4198",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_no_bot_fulfillment.py": "9e9a92f31e3611c20f01b1b5b33fb9754fa79088d09d9805f326b2bea26fe818",
+        "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full.py": "faebbb15e643938a27e1b88415a4a31192bcfd8dcca2f1f09baea5594a043755",
+        "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-config.json": "56cae3521fbbb2c06fbbd1e3b9027577bf55f5e4bad722cab68f059c8bf00065",
+        "specs/001-composite-subscriptions/briefs/review/T050ku-kv/expected_failures.json": "a2b74aadeef894348fa60b43b59b43835ac10c69b7cd3a32227bfbaf39a96137",
+        "specs/001-composite-subscriptions/briefs/T050ku-kv.md": "cf88b8d6e0f80554f5ef20ec742848e8ac669992ef2fa0a68df31fd4b764eb54"
+      }
+    },
+    "source_changed": false
+  },
+  "diagnostic_hashes": {
+    "part0.log": "adeb2c4778b28fa309849410bd06055c9d386387771b8518f5cfbff38ea5e9fb",
+    "collection.log": "6b751d1dca714a396707410db0ec08f2974ebde6c6db6961074c14ea92abb326",
+    "part1.log": "ce13ee6c6da20b64d00299ff95e85f0d3d0721ee37afac4381608e4959520a93",
+    "part0.xml": "a3644a0fc317144b588b96fbac3c8bf4aa341108b8a4f538e103c46a931a4f0a",
+    "collection.json": "85b99ea983c708900728b3e1eee132c46af30efedaea0ad52a8684952613ea3f",
+    "part1.xml": "1487e7560aad159b9bd08dbb801d7e8e06129fb81a05aa54bb0f8bedeb96d1ff"
+  }
+}

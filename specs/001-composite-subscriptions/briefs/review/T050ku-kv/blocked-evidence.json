@@ -1,0 +1,79 @@
+{
+  "status": "INTERVENTION_BLOCKER_NOT_BATCH_COMPLETE",
+  "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+  "branch": "001-composite-subscriptions-impl",
+  "head": "707f4e9956d9c0ca6f348cb9bd872d0302cf4198",
+  "own_thread_id": "mcp:launch:68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6",
+  "cli_preflight": "/home/nojan/.local/bin/t3 --log-level none thread show --base-dir /home/nojan/.t3 mcp:launch:68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6 --messages 0 --json",
+  "settings": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "high",
+    "capabilities_inherited_and_supported": true,
+    "thread_read_validated": true,
+    "executedModel_field": null
+  },
+  "command": ".venv/bin/python -m pytest tests/integration/test_composite_no_bot_fulfillment.py --network=deny -q --tb=line --basetemp=/tmp/batch70-p04-diagnostic-MoUZaB/pytest-state --junitxml=/tmp/batch70-p04-diagnostic-MoUZaB/result.xml",
+  "diagnostic_only": true,
+  "cases": 13,
+  "passes": 9,
+  "failures": {
+    "tests.integration.test_composite_no_bot_fulfillment::test_stored_no_bot_admission[composite-web]": "AssertionError: composite no-bot caller invoked registration/settings/grant/completion",
+    "tests.integration.test_composite_no_bot_fulfillment::test_stored_no_bot_admission[composite-telegram]": "AssertionError: composite no-bot caller invoked registration/settings/grant/completion",
+    "tests.integration.test_composite_no_bot_fulfillment::test_web_actual_encoded_list[legacy]": "AssertionError: exact no-bot business effect order",
+    "tests.integration.test_composite_no_bot_fulfillment::test_web_actual_encoded_list[composite]": "AssertionError: second composite list item escaped web admission before settings/grant"
+  },
+  "errors": 0,
+  "skips": 0,
+  "log_sha256": "b1fb368daeb3e808266db013d3073fc6cc8aaf1ae2d73a00a004e8f418262b69",
+  "xml_sha256": "d3846a4cab51df0fb4b9a56f7d46446e5749558034b16397b5b6a41c7c4d44d2",
+  "inputs": {
+    "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+    "handlers_admin.py": "73d8781de295b74025735702b21df2548f28e54f83c89e8e0d87210068b63648",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_no_bot_fulfillment.py": "7fbbed30a3f7ccad6abe8791442d5fd2b2c0312ecee15753f94a83e8cb2fc410",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/decoder_diagnostic.py": "bd66ab0357a97428d3733840d3ccdeefdb51531532be40a6c11e986cb759867c"
+  },
+  "excluded_files_sha256": {
+    "build_audit_records.py": "1e4a4f586908862ab51f218f08f895fb7e6f19d4b337bde4b8f50d54ce88cc72",
+    "collect_suite.py": "844525791bbf0976ab6d49992a92ffc6fde401cb1c0ba842436cb9bbc35b1955",
+    "compare.py": "adb9abeac737dbeff39af8033547e3a20de5ea30e651895234744b2715a55f1e",
+    "full.py": "769ed9f7c9d103210650c84b9db4f5709d84167aecdd85a7ddaa1e99de8b376a",
+    "offline.py": "6e79103a32f4a95ab4cdc286818d85896ec6ea3946008c5cf3eb577756b64e8b",
+    "development-diagnostic.json": "97f1ad3e836112aac7470300e60274d19ecbf76181219f86f50a9d137c8020c5",
+    "history/pre-GAP01-correction.tar.gz": "96b6306d181e6443e1a4017f550c28a8bef96e4e5c1995290ad277220683dd73"
+  },
+  "tracked_index_unchanged": true,
+  "original36_gap01_history_ancestor_preserved": true,
+  "accepted_reference_executions": 0,
+  "accepted_valid_kills": 0,
+  "accepted_full_suites": 0,
+  "packet_commits": [],
+  "dispositions": {
+    "C05": "blocked_unaccepted",
+    "C09": "unaccepted_P04_blocked",
+    "C01": "unstarted_dependency_P04",
+    "C02": "unstarted_dependency_P04"
+  },
+  "accounting": {
+    "families": 21,
+    "packets": 12,
+    "batches": 6,
+    "accepted_this_batch": 0,
+    "remaining_families": 21,
+    "remaining_packets": 12,
+    "remaining_batches": 6,
+    "forecast": "conditional on resolving actual legacy list parser conflict; no split or extra family proposed"
+  },
+  "pending_checks_children_requests": [],
+  "cleanup": [
+    {
+      "path": "/tmp/batch70-p04-diagnostic-MoUZaB",
+      "deleted": true
+    },
+    {
+      "path": "/tmp/batch70-p04-development-state",
+      "deleted": true
+    }
+  ]
+}

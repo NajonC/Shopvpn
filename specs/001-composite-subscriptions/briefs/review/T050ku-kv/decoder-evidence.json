@@ -1,0 +1,24 @@
+{
+  "source_revision": "707f4e9956d9c0ca6f348cb9bd872d0302cf4198",
+  "source_file": "admin_panel/server.py",
+  "source_sha256": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+  "decoder_line": 4541,
+  "decoder_sha256": "86e7aa767cf174a84cd3fbd67c9246c4be3a704d6b7b5993722e779a3a89db04",
+  "encoder_line": 4687,
+  "encoder_expression": "f\"{request_text} [[RESSELLER_SUPPLY_ITEMS:{_json.dumps(fixed_items, separators=(',', ':'))}]]\"",
+  "input_items": [
+    {
+      "product_id": 2,
+      "quantity": 2
+    },
+    {
+      "product_id": 1,
+      "quantity": 4
+    }
+  ],
+  "encoded_text": "Synthetic stored request [[RESSELLER_SUPPLY_ITEMS:[{\"product_id\":2,\"quantity\":2},{\"product_id\":1,\"quantity\":4}]]]",
+  "raw_decoder_slice": "[{\"product_id\":2,\"quantity\":2},{\"product_id\":1,\"quantity\":4}",
+  "parse_error": "Expecting ',' delimiter: line 1 column 61 (char 60)",
+  "actual_decoded_items": [],
+  "impact": "actual web finalizer falls back to primary selector; valid legacy encoded list loses second allocation; composite second is not selected by existing decoder"
+}

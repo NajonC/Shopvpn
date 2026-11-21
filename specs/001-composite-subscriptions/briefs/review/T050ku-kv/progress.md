@@ -1,0 +1,1 @@
+B01/P04 accepted: C05/C09 unsplit;2of21correctivefamilies,1of12packets,0of6batches complete. P01/C01+C02 only next. Remaining19families/11packets;B01 still incomplete. No B02/batch71 authorization. Parser loss concern remains; no production fix. Original36+GAP01 bounds preserved.
