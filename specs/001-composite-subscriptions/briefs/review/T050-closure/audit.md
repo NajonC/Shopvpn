@@ -1,0 +1,51 @@
+# T050 closure audit — settled T050_REMAINING / GAP_FOUND
+
+**GAP-01 blocks positive closure:** independent admin fixed-product inventory supply adjustment lacks caller-specific composite isolation evidence. See [GAP-01.md](GAP-01.md) for exact contract, source, effects, evidence searches, later-task reconciliation and smallest corrective scope.
+
+The original36 remain previously accepted; none was reopened, waived or renamed. [original36.md](original36.md) preserves their numbering, packet/test-function/evidence index. That is an index of accepted inputs, not a new whole-ledger acceptance. This audit stopped on a concrete additional caller omission. It does not certify all other required paths or claim an exhaustive remainder count. T050 remains unchecked, T051–T053 unchecked/UNIMPLEMENTED. No completion records changed and no commit made.
+
+## Verification and identities
+
+One new accepted full offline run, no excluded/superseded/retry runs or new reference/mutation campaigns. Run `2261ab3778cc4bd383b24599caad185c`, directory `/home/nojan/.local/state/shopvpn-verification/2261ab3778cc4bd383b24599caad185c`, log `check.log` there. Exact runner command and manifest/result/log hash in [run-inputs.json](run-inputs.json). Launch command: `python3 .agents/skills/speckit-delegate/scripts/verification_runner.py start --label 'T050 closure final complete offline' --timeout 1800 --kill-grace 15 --thread 'mcp:launch:c3837d8d314958ccb153b98960546d1e6045f1f88f35ffe43f7aeac43e745a24' --t3 specs/001-composite-subscriptions/briefs/review/T050jd-je/t3-quiet` plus the five explicit source-file pins recorded in the manifest, then `-- .venv/bin/python specs/001-composite-subscriptions/briefs/review/T050-closure/full.py`.
+
+The wrapper was read: it execs exactly `/home/nojan/.local/bin/t3 --log-level none` preserving routing arguments. Mandatory CLI preflight validated this own literal thread, never supervisor. Deadline1800/grace15; elapsed1077.306seconds. `full.py` independently collects all five suites with network denial, then `offline.py` executes the two complete disjoint file partitions. Commands use `.venv/bin/python -m pytest <all files in partition> --network=deny -q -p no:warnings -p no:cacheprovider --tb=no --no-summary --basetemp=<owned scratch>/pytest-state-{0,1} --junitxml=<owned scratch>/part{0,1}.xml`. Exact file lists in [suite-layout.json](suite-layout.json), source scripts preserved. Merged unique collection hash `f11972eb82a10902c59df954737ab26ffa77fda15ae1274d8887073245cbeebd`:20233 IDs;15500passes+4733exactdeclaredfailures;588characterization+53providerfactorypass;zeroerrors/skips/unexplainedregressions. Exact failure messages in offline-failures.json, independently compared against T050kr-ks accepted baseline by ID and canonical first assertion line (only accepted process-address/date-time normalization). No arbitrary reason drift accepted. These remain test-first failures for unimplemented follow-on tasks, not production/release acceptance.
+
+[tested-inputs.json](tested-inputs.json) pins1081source/test/tool/dependency files; SHA256 `1a533bbf2c923b7646a94435c574e69bd9c84411bf9b56e83e3f19916b8d9f34`. Manifest before=after;source_changed=false;all hashes independently rechecked after run. Interpreter hash and exact pip freeze rechecked in dependencies.json. Source revision9e4d787848c81441c27cf07c3f99dacb67e03aaf, empty tracked diff hash `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Only new review artifacts were written. No tested source/test/tool changes occurred before/during/after verification. All scratch deleted after XML/log hashes/tails were preserved; merged XML and raw collection log moved to private runner directory. Runner acknowledged. No further fullsuite justified by artifact-only recording.
+
+All131inventory pins match, preserved in inventory-review.json.128structured historical evidence files' source/test/tool hashes match current inputs, indexed in older-evidence-index.json; this establishes provenance, not semantic coverage. Both batch69 closing audits were rerun as read-only identity checks and pass. No reference/mutation campaign was rerun. Batch69 accepted98+71references/25+25kills remain their own historical counts, not new closure executions. Its entire excluded campaign a32c06b8722b4ccc8e70f5e6186e191f remains excluded with zero counts reused. Actual excluded transfer-audit mutant failure was500; repaired accepted variant fails the intended transfer-before-audit sequence. Separately inspected narrow-exception mutant500 is tied to valid synthetic RuntimeError and the required best-effort200 assertion. No blanket500kill rule accepted. Historical exclusions/finite bounds remain authoritative, not all semantically reaccepted here.
+
+## Bounds and settlement
+
+Retain T014receipt/T016approval barrier-before-DBread race concerns unchanged/unwaived. Neither occurred in this final run; no retries or fixes. Preserve approved ordinary composite manual payments/full renewal FR005/FR014/NG01, unrelated legacy topups, invite-only rewards/relationships, nonfixed reseller requests/free-form GBcredit. Synthetic metadata/remote/Telegram evidence proves finite named boundaries, not arbitrary persistence/authority/concurrency/durability/compensation closure. Positive receipt associationT211–T214, destructive infrastructureT192, broader web and live/G-P/release gates remain separate. No spec/plan/requirements/skill, production code or test edits; no new workers/batches, worktree, push or commit. All unpublished history preserved.
+
+Root `/home/nojan/projects/shopvpn-develop/Shopvpn`; branch`001-composite-subscriptions-impl`; baseline=finalHEAD`9e4d787848c81441c27cf07c3f99dacb67e03aaf`,origin0behind/26ahead. Final tracked/index diffs empty; only untracked `specs/001-composite-subscriptions/briefs/review/T050-closure/` audit artifacts. Codex/gpt-6.1-sol/high supported/inherited/actual settings verified without substitution. Prerequisites via bash;checklist26/26;no extension hooks;existing ignores sufficient.
+
+Gap investigation, final verification review/acknowledgment and result preservation are settled. No pending local verification, delegation, background task or user request. Scratch cleanup complete. Positive full source-to-evidence closure remains unestablished because GAP-01 blocks it; remaining unchecked review rows are not silently accepted. No automatic corrective work is authorized or launched. Supervisor receives final report only; own thread settlement requested at final handback.
+
+---
+Historical working notes below are superseded by this settled disposition; they retain the exact limits of the review actually performed.
+
+# T050 closure review — pending
+
+Owner-authorized closure audit only; no additional workers, tests or production edits.
+Actual codex/gpt-6.1-sol/high confirmed by T3 capabilities and thread metadata.
+Root /home/nojan/projects/shopvpn-develop/Shopvpn; branch 001-composite-subscriptions-impl; clean baseline 9e4d787848c81441c27cf07c3f99dacb67e03aaf, origin 0 behind / 26 ahead.
+Own thread mcp:launch:c3837d8d314958ccb153b98960546d1e6045f1f88f35ffe43f7aeac43e745a24.
+
+Installed delegate/verification/implementation instructions loaded. Prerequisites pass. No extensions.yml/hooks. Existing Python/secrets/database/log ignores suffice.
+Final offline verification pending; source-to-evidence reconciliation pending. No completion verdict yet; T050 remains unchecked, T051–T053 unimplemented.
+The final suite uses independent five-suite collection and two disjoint existing file partitions; baseline exact IDs/stable first assertion reasons from T050kr-ks. No reference/mutation campaign is launched by this record.
+
+## Reviewed so far (not final acceptance)
+
+- T050a actual execute_renewal source and all eight manual-renewal assertions: selected order discriminator, both target kinds; rejection before panel/SQL/history; missing/legacy controls assert exact provider arguments and renewal history.
+- T050b reminder assertions inspected through the expiry/volume/connection selector matrix: actual job dispatch, synthetic candidate projections, no external fetch/send/SQL changes and safe warning; legacy flags/codes and known custom-volume wrong-table behavior retained. Remaining auto-renew cases/source reconciliation pending.
+- T050kr/ks full actual test file read: independent signed admin DELETE/POST routes, valid target5202, actual persistence/history/audit and scheduled tg_send order; custom/order/product metadata projections and unrelated sibling control; best-effort remote failure and missing-server controls. Full variants.py and verify.py inspected; accepted and excluded identities still need closure review.
+- Screening 3534 structured historical evidence records found no setup/syntax/unbound error claims in accepted evidence. Two NoneType mentions in T050fl/fm are expected comparison of caught RuntimeError versus absence of exception, not attribute dereference failures. This screening is triage only, not a substitute for requirement/effect/mutation reading.
+- Final full run2261ab3778cc4bd383b24599caad185c launched with CLI preflight; exact manifest/run/log path saved in run-inputs.json. No source/tests changed during run.
+
+## Resume responsibilities
+Read manifest/result/logs on completion, review tested identity independently (including dependencies), preserve useful partition diagnostics, acknowledge runner. Continue full substantive original36 and older caller/effect reconciliation before any T050 completion. No supervisor notification until genuinely settled final or blocker. No test/production fixes, worker or next packet authorized.
+
+## Final offline reviewed
+Run2261ab3778cc4bd383b24599caad185c accepted for offline regression only: 20233 unique full-five-suite IDs, hash f11972eb82a10902c59df954737ab26ffa77fda15ae1274d8887073245cbeebd; 15500pass+4733 exact declared failure IDs/stable first-assertion reasons, all588characterization+53provider-factorypass, noerrors/skips. Source before=after; 1081source/test/tool/dependency hashes and interpreter/freeze independently rechecked. 1077.306seconds, timeout1800/grace15. Partition diagnostics preserved, owned scratch deleted. No excluded/replacement run. Substantive audit remains pending.

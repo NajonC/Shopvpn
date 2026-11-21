@@ -1,0 +1,2239 @@
+[
+  {
+    "packet": "T050ax-ay",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ax-ay/evidence.json",
+    "source_paths": [
+      "abangateway_payment.py",
+      "database.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_abangateway_fulfillment_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050az-ba",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050az-ba/evidence.json",
+    "source_paths": [
+      "blupal_payment.py",
+      "database.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_blupal_fulfillment_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bb-bc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bb-bc/evidence.json",
+    "source_paths": [
+      "noapay_payment.py",
+      "database.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_noapay_fulfillment_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bd-be",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bd-be/evidence.json",
+    "source_paths": [
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "renewal_engine.py",
+      "database.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_gateway_renewal_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 66,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bf-bg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bf-bg/evidence.json",
+    "source_paths": [
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "database.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_gateway_stock_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 61,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bh-bi",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bh-bi/evidence.json",
+    "source_paths": [
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "renewal_engine.py",
+      "database.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 59,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bj-bk",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bj-bk/evidence.json",
+    "source_paths": [
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "database.py",
+      "direct_panel_provision.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 62,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bl-bm",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bl-bm/evidence.json",
+    "source_paths": [
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "database.py",
+      "reseller_auto_provision.py",
+      "panel_providers/__init__.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_gateway_auto_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 70,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bn-bo",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bn-bo/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_abangateway_status_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bp-bq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bp-bq/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "blupal_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_blupal_status_guards.py",
+      "tests/characterization/test_callbacks_fsm.py",
+      "tests/integration/test_composite_admin_abangateway_status_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050br-bs",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050br-bs/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_aban_catalog_status_guards.py",
+      "tests/characterization/test_callbacks_fsm.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 31,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bt-bu",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bt-bu/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "blupal_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_blupal_catalog_status_guards.py",
+      "tests/characterization/test_callbacks_fsm.py",
+      "tests/integration/test_composite_admin_aban_catalog_status_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 31,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bv-bw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bv-bw/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "abangateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_manual_catalog_guards.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 22,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bx-by",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bx-by/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "abangateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_manual_auto_pool_guards.py",
+      "tests/integration/test_composite_manual_catalog_guards.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050bz-ca",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050bz-ca/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "abangateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_manual_custom_guards.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 21,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cb-cc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cb-cc/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "renewal_engine.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_manual_custom_renewal_guards.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cd-ce",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cd-ce/evidence.json",
+    "source_paths": [
+      "extra_gateway_admin.py",
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_admin_guards.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cf-cg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cf-cg/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "database.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_stars_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ch-ci",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ch-ci/evidence.json",
+    "source_paths": [
+      "extra_gateway_user.py",
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_user_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cj-ck",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cj-ck/evidence.json",
+    "source_paths": [
+      "extra_gateway_user.py",
+      "extra_gateway_payment.py",
+      "database.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_stars_adapter_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 36,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cl-cm",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cl-cm/evidence.json",
+    "source_paths": [
+      "extra_gateway_user.py",
+      "extra_gateway_payment.py",
+      "database.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_order_entry_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 26,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cn-co",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cn-co/evidence.json",
+    "source_paths": [
+      "extra_gateway_user.py",
+      "extra_gateway_payment.py",
+      "database.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_topup_entry_controls.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 29,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cp-cq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cp-cq/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_direct_create_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 21,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cr-cs",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cr-cs/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_direct_payable_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ct-cu",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ct-cu/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_direct_check_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cv-cw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cv-cw/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_direct_callers_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 29,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cx-cy",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cx-cy/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_poll_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 29,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050cz-da",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050cz-da/evidence.json",
+    "source_paths": [
+      "extra_gateway_admin.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_admin_view_cancel_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 32,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050db-dc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050db-dc/evidence.json",
+    "source_paths": [
+      "extra_gateway_admin.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_admin_list_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 30,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dd-de",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dd-de/evidence.json",
+    "source_paths": [
+      "extra_gateway_admin.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_cancel_alias_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 32,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050df-dg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050df-dg/evidence.json",
+    "source_paths": [
+      "extra_gateway_admin.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_list_alias_page_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dh-di",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dh-di/evidence.json",
+    "source_paths": [
+      "extra_gateway_admin.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_admin_domain_view_controls.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_admin_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 31,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dj-dk",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dj-dk/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_poll_cache_sql_controls.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 20,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dl-dm",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dl-dm/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_housekeeping_alias_poll_failure_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 26,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dn-do",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dn-do/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_create_payable_alias_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 22,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dp-dq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dp-dq/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_settlement_alias_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 34,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dr-ds",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dr-ds/evidence.json",
+    "source_paths": [
+      "extra_gateway_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_entry_alias_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dt-du",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dt-du/evidence.json",
+    "source_paths": [
+      "extra_gateway_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_adapter_alias_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 33,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dv-dw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dv-dw/evidence.json",
+    "source_paths": [
+      "extra_gateway_admin.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_admin_check_alias_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 20,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dx-dy",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dx-dy/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_stars_alias_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050dz-ea",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050dz-ea/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_custom_fulfillment_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 29,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050eb-ec",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050eb-ec/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "renewal_engine.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_custom_renewal_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 32,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ed-ee",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ed-ee/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_topup_settlement.py",
+      "tests/characterization/test_wallet_helpers.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 15,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ef-eg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ef-eg/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_reseller_settlement.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050eh-ei",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050eh-ei/evidence.json",
+    "source_paths": [
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_reseller_direct_gateway.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_reseller_settlement.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 17,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ej-ek",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ej-ek/evidence.json",
+    "source_paths": [
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_reseller_direct_manual.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_reseller_settlement.py",
+      "tests/integration/test_composite_extra_poll_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 18,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050el-em",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050el-em/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "direct_panel_provision.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 33,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050en-eo",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050en-eo/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "direct_panel_provision.py",
+      "reseller_auto_provision.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_auto_fulfillment.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 41,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ep-eq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ep-eq/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_stock_fulfillment.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 28,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050er-es",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050er-es/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py",
+      "blupal_payment.py",
+      "noapay_payment.py",
+      "database.py",
+      "renewal_engine.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_pool_fulfillment.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 29,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050et-eu",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050et-eu/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py",
+      "database.py",
+      "stock_alerts.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_stock_alerts.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_extra_stock_fulfillment.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ev-ew",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ev-ew/evidence.json",
+    "source_paths": [
+      "extra_gateway_payment.py",
+      "abangateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_notifications.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_stock_alerts.py",
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_extra_stock_fulfillment.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 31,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ex-ey",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ex-ey/evidence.json",
+    "source_paths": [
+      "database.py",
+      "extra_gateway_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_extra_open_admission.py",
+      "tests/integration/test_composite_extra_poll_cache_sql_controls.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_stock_alerts.py",
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_extra_stock_fulfillment.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 18,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ez-fa",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ez-fa/evidence.json",
+    "source_paths": [
+      "stock_alerts.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_stock_alert_direct_sql.py",
+      "tests/integration/test_composite_stock_guards.py",
+      "tests/characterization/test_order_approval.py",
+      "tests/integration/test_composite_extra_stock_alerts.py",
+      "tests/integration/test_composite_extra_direct_fulfillment.py",
+      "tests/integration/test_composite_gateway_direct_guards.py",
+      "tests/integration/test_composite_extra_stock_fulfillment.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 26,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fb-fc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fb-fc/evidence.json",
+    "source_paths": [
+      "handlers_user.py",
+      "extra_gateway_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_payment_policies.py",
+      "tests/characterization/test_buy_start.py",
+      "tests/characterization/test_payment_methods_legacy.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 17,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fd-fe",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fd-fe/evidence.json",
+    "source_paths": [
+      "handlers_user.py",
+      "stock_alerts.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "tests/characterization/test_buy_start.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 26,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ff-fg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ff-fg/evidence.json",
+    "source_paths": [
+      "handlers_admin.py",
+      "stock_alerts.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_stock_alerts.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 21,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fh-fi",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fh-fi/evidence.json",
+    "source_paths": [
+      "admin_panel/server.py",
+      "stock_alerts.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_web_admin_stock_alerts.py",
+      "tests/characterization/test_order_approval.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fj-fk",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fj-fk/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "stock_alerts.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fl-fm",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fl-fm/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "stock_alerts.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 32,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fn-fo",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fn-fo/evidence.json",
+    "source_paths": [
+      "abangateway_payment.py",
+      "database.py",
+      "stock_alerts.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_aban_stock_alerts.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 30,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fp-fq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fp-fq/evidence.json",
+    "source_paths": [
+      "blupal_payment.py",
+      "database.py",
+      "stock_alerts.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_blupal_stock_alerts.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 37,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fr-fs",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fr-fs/evidence.json",
+    "source_paths": [
+      "noapay_payment.py",
+      "database.py",
+      "stock_alerts.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_noapay_stock_alerts.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 37,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ft-fu",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ft-fu/evidence.json",
+    "source_paths": [
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_direct_stock_database.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_gateway_stock_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fv-fw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fv-fw/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "noapay_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_noapay_webhook_upstream.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 20,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fx-fy",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fx-fy/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_completion_upstream.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050fz-ga",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050fz-ga/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "card_to_card_payment.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_sms_webhook_upstream.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gb-gc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gb-gc/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_webhook_upstream.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 30,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gd-ge",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gd-ge/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_return_upstream.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_custom_webhook_upstream.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 28,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gf-gg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gf-gg/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_webhook_terminal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_custom_webhook_upstream.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 28,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gh-gi",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gh-gi/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_return_terminal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_custom_webhook_upstream.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 26,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gj-gk",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gj-gk/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_webhook_terminal_amount.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_custom_webhook_upstream.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 37,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gl-gm",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gl-gm/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_aban_inline_stock.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gn-go",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gn-go/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gp-gq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gp-gq/evidence.json",
+    "source_paths": [
+      "miniapp/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_inline_stock.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gr-gs",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gr-gs/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "plisio_client.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_upstream.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_plisio_inline_stock.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gt-gu",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gt-gu/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "renewal_engine.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_plisio_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gv-gw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gv-gw/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "renewal_engine.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_custom_renewal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_plisio_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 31,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gx-gy",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gx-gy/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "direct_panel_provision.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_direct.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_custom_renewal.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_plisio_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 28,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050gz-ha",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050gz-ha/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "reseller_auto_provision.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_auto.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_direct.py",
+      "tests/integration/test_composite_miniapp_plisio_custom_renewal.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_plisio_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hb-hc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hb-hc/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "direct_panel_provision.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_aban_direct.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_custom_renewal.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_aban_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 28,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hd-he",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hd-he/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "reseller_auto_provision.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_aban_auto.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_aban_direct.py",
+      "tests/integration/test_composite_miniapp_plisio_custom_renewal.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_aban_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 36,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hf-hg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hf-hg/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "direct_panel_provision.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_blupal_direct.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_custom_renewal.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_aban_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 28,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hh-hi",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hh-hi/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "reseller_auto_provision.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_blupal_auto.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_blupal_direct.py",
+      "tests/integration/test_composite_miniapp_plisio_custom_renewal.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_plisio_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 36,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hj-hk",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hj-hk/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "renewal_engine.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_aban_pool_renewal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_aban_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hl-hm",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hl-hm/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "renewal_engine.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_aban_custom_renewal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_aban_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_aban_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 31,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hn-ho",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hn-ho/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "renewal_engine.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hp-hq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hp-hq/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "renewal_engine.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_blupal_custom_renewal.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 31,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hr-hs",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hr-hs/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_aban_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 20,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ht-hu",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ht-hu/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_blupal_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 20,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hv-hw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hv-hw/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_aban_reseller.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hx-hy",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hx-hy/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_blupal_reseller.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050hz-ia",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050hz-ia/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ib-ic",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ib-ic/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 21,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050id-ie",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050id-ie/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 21,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050if-ig",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050if-ig/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_generic_reseller.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ih-ii",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ih-ii/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_reseller.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ij-ik",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ij-ik/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_generic_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050il-im",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050il-im/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_custom_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050in-io",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050in-io/evidence.json",
+    "source_paths": [
+      "miniapp/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_direct_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 15,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ip-iq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ip-iq/evidence.json",
+    "source_paths": [
+      "admin_panel/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_direct_topup.py",
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py",
+      "tests/_harness/legacy_web.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ir-is",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ir-is/evidence.json",
+    "source_paths": [
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_direct_reject_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_direct_topup.py",
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py",
+      "tests/_harness/legacy_web.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 12,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050it-iu",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050it-iu/evidence.json",
+    "source_paths": [
+      "admin_panel/server.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_reject_topup.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_admin_topup.py",
+      "tests/integration/test_composite_direct_reject_topup.py",
+      "tests/integration/test_composite_direct_topup.py",
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py",
+      "tests/_harness/legacy_web.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050iv-iw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050iv-iw/evidence.json",
+    "source_paths": [
+      "admin_panel/server.py",
+      "admin_panel/telegram_notify.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_notification_transport.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_admin_topup.py",
+      "tests/integration/test_composite_admin_reject_topup.py",
+      "tests/integration/test_composite_direct_reject_topup.py",
+      "tests/integration/test_composite_direct_topup.py",
+      "tests/integration/test_composite_miniapp_plisio_topup.py",
+      "tests/integration/test_composite_direct_reseller.py",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py",
+      "tests/integration/test_composite_miniapp_paid_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_wallet_stock_alerts.py",
+      "tests/integration/test_composite_miniapp_blupal_inline_stock.py",
+      "tests/integration/test_composite_gateway_pool_renewal_guards.py",
+      "tests/integration/test_composite_miniapp_blupal_pool_renewal.py",
+      "tests/_harness/legacy_web.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050ix-iy",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050ix-iy/evidence.json",
+    "source_paths": [
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_pending_topup_receipt.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 17,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050iz-ja",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050iz-ja/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_topup_receipt_fallback.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_pending_topup_receipt.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jb-jc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jb-jc/evidence.json",
+    "source_paths": [
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_pending_order_receipt.py",
+      "tests/characterization/test_receipt_linkage.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 18,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jd-je",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jd-je/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_order_receipt_fallback.py",
+      "tests/characterization/test_receipt_linkage.py",
+      "tests/integration/test_composite_pending_order_receipt.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 13,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jf-jg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jf-jg/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_topup_receipt_fsm.py",
+      "tests/characterization/test_receipt_linkage.py",
+      "tests/integration/test_composite_pending_order_receipt.py",
+      "tests/integration/test_composite_order_receipt_fallback.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 23,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jh-ji",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jh-ji/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_order_receipt_fsm.py",
+      "tests/characterization/test_receipt_linkage.py",
+      "tests/integration/test_composite_pending_order_receipt.py",
+      "tests/integration/test_composite_order_receipt_fallback.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 2,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jj-jk",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jj-jk/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_catalog_coupon_continuations.py",
+      "tests/characterization/test_buy_start.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jl-jm",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jl-jm/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_purchase_naming_continuations.py",
+      "tests/characterization/test_buy_start.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 24,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jn-jo",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jn-jo/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_order_card_crypto_entry.py",
+      "tests/characterization/test_buy_start.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 19,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jp-jq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jp-jq/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_order_gateway_phone_entry.py",
+      "tests/characterization/test_buy_start.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 44,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jr-js",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jr-js/evidence.json",
+    "source_paths": [
+      "handlers_user.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_cancel_trial_entry.py",
+      "tests/characterization/test_buy_start.py",
+      "tests/characterization/test_free_test_flow.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 34,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jt-ju",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jt-ju/evidence.json",
+    "source_paths": [
+      "handlers_user.py",
+      "handlers_admin.py",
+      "database.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_gift_admin_issuance.py",
+      "tests/characterization/test_referral_and_block.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 25,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jv-jw",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jv-jw/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_reseller_fixed_callers.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 32,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jx-jy",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jx-jy/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_reseller_request_callers.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 40,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050jz-ka",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050jz-ka/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_service_reads.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 29,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kb-kc",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kb-kc/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_service_destruction.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_telegram_service_reads.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 30,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kd-ke",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kd-ke/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_toggle_renew_entry.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_telegram_service_reads.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 20,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kf-kg",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kf-kg/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py",
+      "tests/integration/test_composite_telegram_renewal_cards.py",
+      "tests/characterization/test_unsupported_surfaces.py",
+      "tests/integration/test_composite_telegram_service_reads.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 43,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kh-ki",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kh-ki/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 40,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kj-kk",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kj-kk/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_telegram_renewal_phone.py",
+      "tests/integration/test_composite_telegram_renewal_receipt.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 41,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kl-km",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kl-km/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_ai_purchase_dispatch.py",
+      "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 27,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kn-ko",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kn-ko/evidence.json",
+    "source_paths": [
+      "handlers_user.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py",
+      "tests/integration/test_composite_ai_disclosure_dispatch.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 47,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kp-kq",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kp-kq/evidence.json",
+    "source_paths": [
+      "handlers_user.py",
+      "admin_panel/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py",
+      "tests/integration/test_composite_admin_bank_delete.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 26,
+    "scope": "identity index only; not fresh semantic acceptance"
+  },
+  {
+    "packet": "T050kr-ks",
+    "evidence": "specs/001-composite-subscriptions/briefs/review/T050kr-ks/evidence.json",
+    "source_paths": [
+      "admin_panel/server.py"
+    ],
+    "test_paths": [
+      "tests/integration/test_composite_admin_custom_mutations.py",
+      "tests/characterization/test_unsupported_surfaces.py"
+    ],
+    "hashes_match_current": true,
+    "structured_records": 26,
+    "scope": "identity index only; not fresh semantic acceptance"
+  }
+]

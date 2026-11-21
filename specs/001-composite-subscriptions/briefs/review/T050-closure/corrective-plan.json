@@ -1,0 +1,3605 @@
+{
+  "status": "proposed_only_not_authorized",
+  "baseline": "a1cd80b924fd9e558b217e7734ff5002ae9f985f",
+  "families": [
+    {
+      "id": "C01",
+      "gap": "GAP-02",
+      "title": "Fixed supply PATCH",
+      "sources": [
+        {
+          "path": "admin_panel/server.py",
+          "function": "api_edit_reseller",
+          "line": 4154,
+          "body_sha256": "308f94bfb0eaf915fecffd74a9e4f1e5e4ad82446aaacf1925ce172b6a7283d6",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4153,
+              "call": "app.patch('/api/resellers/{tg_id}')"
+            },
+            {
+              "line": 4154,
+              "call": "Depends(require_permission('resellers'))"
+            },
+            {
+              "line": 4154,
+              "call": "require_permission('resellers')"
+            },
+            {
+              "line": 4155,
+              "call": "db.get_user(tg_id)"
+            },
+            {
+              "line": 4157,
+              "call": "HTTPException(404, 'کاربر یافت نشد.')"
+            },
+            {
+              "line": 4159,
+              "call": "HTTPException(400, 'مدل تامین نامعتبر است.')"
+            },
+            {
+              "line": 4164,
+              "call": "set()"
+            },
+            {
+              "line": 4166,
+              "call": "int(item.get('product_id'))"
+            },
+            {
+              "line": 4166,
+              "call": "item.get('product_id')"
+            },
+            {
+              "line": 4166,
+              "call": "int(item.get('qty'))"
+            },
+            {
+              "line": 4166,
+              "call": "item.get('qty')"
+            },
+            {
+              "line": 4167,
+              "call": "HTTPException(400, 'فهرست محصولات نامعتبر است.')"
+            },
+            {
+              "line": 4168,
+              "call": "HTTPException(400, 'محصول تکراری یا تعداد نامعتبر است.')"
+            },
+            {
+              "line": 4169,
+              "call": "db.get_product(pid)"
+            },
+            {
+              "line": 4171,
+              "call": "HTTPException(400, f'محصول #{pid} فعال یا خودکار-ساز نیست.')"
+            },
+            {
+              "line": 4172,
+              "call": "seen.add(pid)"
+            },
+            {
+              "line": 4172,
+              "call": "normalized.append((pid, qty))"
+            },
+            {
+              "line": 4173,
+              "call": "HTTPException(400, 'حداقل یک محصول را انتخاب کنید.')"
+            },
+            {
+              "line": 4174,
+              "call": "getattr(body, 'model_fields_set', set())"
+            },
+            {
+              "line": 4174,
+              "call": "set()"
+            },
+            {
+              "line": 4176,
+              "call": "db.get_panel_server(body.panel_server_id)"
+            },
+            {
+              "line": 4178,
+              "call": "HTTPException(400, 'پنل انتخاب\\u200cشده فعال نیست یا برای نمایندگی مجاز نشده است.')"
+            },
+            {
+              "line": 4180,
+              "call": "db.update_user_profile(tg_id, first_name=body.owner_name)"
+            },
+            {
+              "line": 4182,
+              "call": "db.set_reseller_status(tg_id, body.enabled)"
+            },
+            {
+              "line": 4185,
+              "call": "db.set_reseller_supply_model(tg_id, body.supply_model, normalized[0][0] if normalized else None)"
+            },
+            {
+              "line": 4186,
+              "call": "getattr(body, 'model_fields_set', set())"
+            },
+            {
+              "line": 4186,
+              "call": "set()"
+            },
+            {
+              "line": 4188,
+              "call": "int(x['product_id'])"
+            },
+            {
+              "line": 4188,
+              "call": "int(x['qty_remaining'] or 0)"
+            },
+            {
+              "line": 4188,
+              "call": "db.get_reseller_product_inventory(tg_id)"
+            },
+            {
+              "line": 4190,
+              "call": "set(existing)"
+            },
+            {
+              "line": 4190,
+              "call": "set(wanted)"
+            },
+            {
+              "line": 4191,
+              "call": "wanted.get(pid, 0)"
+            },
+            {
+              "line": 4192,
+              "call": "existing.get(pid, 0)"
+            },
+            {
+              "line": 4194,
+              "call": "db.adjust_reseller_product_credit(tg_id, pid, target - current, admin_id=admin['id'], reason='تنظیم چندمحصولی نمایندگی از پنل مدیریت')"
+            },
+            {
+              "line": 4196,
+              "call": "db.set_reseller_panel(tg_id, body.panel_server_id)"
+            },
+            {
+              "line": 4200,
+              "call": "db.log_admin_action(admin['id'], 'reseller_level2_edit', f'ویرایش نماینده {tg_id} (پنل وب - {admin['username']})', 'reseller', tg_id)"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 supply routes; FR081/FR005/NG01.",
+      "observations": [
+        "- [api_edit_reseller](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4154): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: profile/status when submitted → supply model → selected positive product credit/log → panel setting when submitted → admin audit. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Single selector preserves existing credit; list selector increases selected credit 3→7 and retains sibling 9 by explicitly retaining it in the submitted list. Put composite second after a valid legacy product to expose first-item-only checks. Include valid owner_name/enabled/panel fields in refusal case so no earlier profile/status write escapes. No omitted-inventory removal or negative adjustment contract.",
+      "reuse": "T050kt; T050jv-jw",
+      "size": "Supply-model and positive credit/log are one short PATCH; not the accepted delta POST.",
+      "packet": "P01",
+      "batch": 1,
+      "specific_mutations": [
+        {
+          "id": "C01_wrong_patch_target_or_delta",
+          "assertion": "Legacy list must persist selected 3→7 and sibling 9; single selector changes model without credit reset."
+        },
+        {
+          "id": "C01_audit_before_credit",
+          "assertion": "Credit/log SQL visible before reseller_level2_edit audit with authenticated actor."
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "gap": "GAP-03",
+      "title": "Initial fixed reseller grant",
+      "sources": [
+        {
+          "path": "admin_panel/server.py",
+          "function": "api_make_user_reseller",
+          "line": 4723,
+          "body_sha256": "63a4d518189321ae1c107e94a962e7e8e78ca2cddf81fd16e7ce22ff5d869dce",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4722,
+              "call": "app.post('/api/users/{tg_id}/make-reseller')"
+            },
+            {
+              "line": 4723,
+              "call": "Depends(require_permission('resellers'))"
+            },
+            {
+              "line": 4723,
+              "call": "require_permission('resellers')"
+            },
+            {
+              "line": 4731,
+              "call": "asyncio.to_thread(db.get_reseller_tier, body.tier_code)"
+            },
+            {
+              "line": 4733,
+              "call": "HTTPException(400, 'سطح نمایندگی نامعتبر یا غیرفعال است.')"
+            },
+            {
+              "line": 4734,
+              "call": "asyncio.to_thread(db.get_user, tg_id)"
+            },
+            {
+              "line": 4736,
+              "call": "HTTPException(404, 'کاربر یافت نشد.')"
+            },
+            {
+              "line": 4738,
+              "call": "asyncio.to_thread(db.is_reseller, tg_id)"
+            },
+            {
+              "line": 4739,
+              "call": "asyncio.to_thread(db.is_inline_reseller, tg_id)"
+            },
+            {
+              "line": 4740,
+              "call": "asyncio.to_thread(db.get_agent_tier, tg_id)"
+            },
+            {
+              "line": 4742,
+              "call": "HTTPException(400, 'این کاربر همین الان هم نماینده است.')"
+            },
+            {
+              "line": 4743,
+              "call": "asyncio.to_thread(db.get_open_reseller_request, tg_id)"
+            },
+            {
+              "line": 4744,
+              "call": "HTTPException(400, 'این کاربر یک درخواست نمایندگی باز دارد؛ ابتدا از تب «درخواست\\u200cهای نمایندگی» آن را ببندید.')"
+            },
+            {
+              "line": 4745,
+              "call": "_provision_reseller_tier(tg_id, tier, body, request, admin, is_change=False)"
+            }
+          ]
+        },
+        {
+          "path": "admin_panel/server.py",
+          "function": "_provision_reseller_tier",
+          "line": 4587,
+          "body_sha256": "a752411ab9d8d72849e4302e89c2db8ff7d9eac36205b3ad047c6fb6fad0276c",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4598,
+              "call": "HTTPException(400, f'درصد کمیسیون باید بین {low} تا {high} باشد.')"
+            },
+            {
+              "line": 4599,
+              "call": "asyncio.to_thread(db.enable_inline_reseller, tg_id, percent)"
+            },
+            {
+              "line": 4600,
+              "call": "asyncio.to_thread(db.set_user_reseller_tier, tg_id, tier['code'])"
+            },
+            {
+              "line": 4601,
+              "call": "asyncio.to_thread(db.log_admin_action, admin['id'], 'reseller_change_tier' if is_change else 'reseller_make_direct', f'کاربر {tg_id} {('به سطح جدید' if is_change else 'مستقیم در سطح')} {tier['code']} نماینده شد ({percent}٪) (پنل وب - {admin['username']})', 'user', tg_id)"
+            },
+            {
+              "line": 4606,
+              "call": "notify_user(tg_id, (f'✅ سطح نمایندگی شما توسط مدیریت به {tier_label} تغییر کرد!\\n\\n' if is_change else f'✅ شما توسط مدیریت به\\u200cعنوان نماینده\\u200cی سطح {tier_label} انتخاب شدید!\\n\\n') + f'روی هر خرید مشتریانی که با لینک اختصاصی\\u200cتان وارد شوند، {percent}٪ کارمزد به کیف پول شما اضافه می\\u200cشود.\\nبرای دیدن لینک و آمار، دستور /reseller_link را در بات بفرستید.')"
+            },
+            {
+              "line": 4618,
+              "call": "HTTPException(400, 'برای نمایندگی نقره\\u200cای درصد تخفیف را مشخص کنید.')"
+            },
+            {
+              "line": 4619,
+              "call": "int(discount_percent)"
+            },
+            {
+              "line": 4620,
+              "call": "HTTPException(400, 'درصد تخفیف نقره\\u200cای باید بین ۱ تا ۱۰۰ باشد.')"
+            },
+            {
+              "line": 4622,
+              "call": "HTTPException(400, 'درصد تخفیف فقط برای سطح نقره\\u200cای قابل تنظیم است.')"
+            },
+            {
+              "line": 4623,
+              "call": "asyncio.to_thread(db.set_user_reseller_tier, tg_id, tier['code'], discount_percent)"
+            },
+            {
+              "line": 4624,
+              "call": "asyncio.to_thread(db.log_admin_action, admin['id'], 'reseller_change_tier' if is_change else 'reseller_make_direct', f'کاربر {tg_id} {('به سطح جدید' if is_change else 'مستقیم در سطح')} {tier['code']} نماینده شد | تخفیف: {discount_percent}% (پنل وب - {admin['username']})', 'user', tg_id)"
+            },
+            {
+              "line": 4629,
+              "call": "notify_user(tg_id, (f'✅ سطح نمایندگی شما توسط مدیریت به {tier_label} تغییر کرد.\\n' if is_change else f'✅ شما توسط مدیریت در سطح {tier_label} قرار گرفتید.\\n') + f'🏷 تخفیف اختصاصی نمایندگی: {discount_percent}٪\\nتخفیف خرید عمده نیز در صورت رسیدن به پلکان مربوطه اعمال می\\u200cشود.')"
+            },
+            {
+              "line": 4636,
+              "call": "HTTPException(400, 'مدل این سطح پشتیبانی نمی\\u200cشود.')"
+            },
+            {
+              "line": 4640,
+              "call": "bool(tier['has_web_panel'])"
+            },
+            {
+              "line": 4641,
+              "call": "bool(tier['has_miniapp'])"
+            },
+            {
+              "line": 4649,
+              "call": "int(raw.get('product_id') or 0)"
+            },
+            {
+              "line": 4649,
+              "call": "raw.get('product_id')"
+            },
+            {
+              "line": 4650,
+              "call": "int(raw.get('quantity') or 0)"
+            },
+            {
+              "line": 4650,
+              "call": "raw.get('quantity')"
+            },
+            {
+              "line": 4654,
+              "call": "fixed_items.append({'product_id': pid, 'quantity': qty})"
+            },
+            {
+              "line": 4658,
+              "call": "merged.get(item['product_id'], 0)"
+            },
+            {
+              "line": 4659,
+              "call": "merged.items()"
+            },
+            {
+              "line": 4661,
+              "call": "int(body.supply_product_id)"
+            },
+            {
+              "line": 4661,
+              "call": "int(body.supply_qty)"
+            },
+            {
+              "line": 4663,
+              "call": "HTTPException(400, 'حداقل یک محصول و تعداد آن را انتخاب کنید.')"
+            },
+            {
+              "line": 4665,
+              "call": "db.get_product(item['product_id'])"
+            },
+            {
+              "line": 4667,
+              "call": "HTTPException(400, f'محصول #{item['product_id']} فعال یا خودکار-ساز نیست.')"
+            },
+            {
+              "line": 4675,
+              "call": "HTTPException(400, 'حجم اعتبار اولیه باید عددی مثبت باشد.')"
+            },
+            {
+              "line": 4679,
+              "call": "db.get_panel_server(body.panel_server_id)"
+            },
+            {
+              "line": 4681,
+              "call": "HTTPException(400, 'پنل انتخاب\\u200cشده فعال نیست یا برای نمایندگی مجاز نشده است.')"
+            },
+            {
+              "line": 4683,
+              "call": "(body.note or '').strip()"
+            },
+            {
+              "line": 4687,
+              "call": "_json.dumps(fixed_items, separators=(',', ':'))"
+            },
+            {
+              "line": 4688,
+              "call": "asyncio.to_thread(db.create_reseller_request, tg_id, volume_gb, request_text, 0, body.supply_model, body.supply_product_id, body.supply_qty, body.bot_choice, int(body.wants_web_panel), int(body.wants_miniapp), tier['code'])"
+            },
+            {
+              "line": 4691,
+              "call": "int(body.wants_web_panel)"
+            },
+            {
+              "line": 4691,
+              "call": "int(body.wants_miniapp)"
+            },
+            {
+              "line": 4693,
+              "call": "asyncio.to_thread(db.log_admin_action, admin['id'], 'reseller_change_tier' if is_change else 'reseller_make_direct', f'کاربر {tg_id} {('به سطح جدید نماینده شد' if is_change else 'مستقیم نماینده شد')} (درخواست #{request_id}) (پنل وب - {admin['username']})', 'user', tg_id)"
+            },
+            {
+              "line": 4700,
+              "call": "asyncio.to_thread(db.set_reseller_request_status, request_id, 'awaiting_bot_info', reviewed_by=admin['id'], panel_server_id=body.panel_server_id)"
+            },
+            {
+              "line": 4704,
+              "call": "_set_main_bot_fsm_state(tg_id, 'ResellerRequestFlow:waiting_bot_token', {'resreq_request_id': request_id})"
+            },
+            {
+              "line": 4705,
+              "call": "notify_user(tg_id, (f'✅ سطح نمایندگی شما توسط مدیریت به {tier_label} تغییر کرد!\\n\\n' if is_change else f'✅ شما توسط مدیریت به\\u200cعنوان نماینده\\u200cی سطح {tier_label} انتخاب شدید!\\n\\n') + 'برای تکمیل، توکن بات نماینده\\u200cی خودتان را ارسال کنید (همانی که از @BotFather گرفته\\u200cاید):')"
+            },
+            {
+              "line": 4712,
+              "call": "asyncio.to_thread(db.set_reseller_request_status, request_id, 'awaiting_payment_review', reviewed_by=admin['id'], panel_server_id=body.panel_server_id)"
+            },
+            {
+              "line": 4716,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 4717,
+              "call": "_finalize_no_bot_reseller_request_web(req, request)"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 supply/grant; FR081/NG01.",
+      "observations": [
+        "- [api_make_user_reseller](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4723): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: authenticated validated tier/body → actual _provision_reseller_tier(is_change=False) call; no separate prior grant. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [_provision_reseller_tier](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4587): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: initial selected fixed-supply request creation → audit → status/FSM/notification or actual no-bot grant; destructive is_change=True excluded. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Actual POST /api/users/{tg_id}/make-reseller, enabled fixed tier, existing nonreseller user, is_change=False. Single primary and persisted SUPPLY_ITEMS list with composite in second position; dedicated and none branches only. Assert exact created request primary/list quantities, reviewed_by, panel and FSM request ID; none invokes actual web finalizer after request creation.",
+      "reuse": "T050kt; T050jx-jy; C05",
+      "size": "Wrapper has no independent grant before actual helper; one initial creation family. C05 owns downstream finalizer grant internals.",
+      "packet": "P01",
+      "batch": 1,
+      "specific_mutations": [
+        {
+          "id": "C02_wrong_initial_request_selector",
+          "assertion": "Created request primary and encoded list equal supplied items, is_change=False."
+        },
+        {
+          "id": "C02_initial_audit_before_request",
+          "assertion": "Audit/requester FSM must reference the newly persisted request, not a decoy."
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "gap": "GAP-04",
+      "title": "Web quotation",
+      "sources": [
+        {
+          "path": "admin_panel/server.py",
+          "function": "api_quote_reseller_request",
+          "line": 4339,
+          "body_sha256": "a59bb10a5d6177514a57fd390947be8bf09f436653263aca60cb78bd63ef16fa",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4338,
+              "call": "app.post('/api/reseller-requests/{request_id}/quote')"
+            },
+            {
+              "line": 4339,
+              "call": "Depends(require_permission('resellers'))"
+            },
+            {
+              "line": 4339,
+              "call": "require_permission('resellers')"
+            },
+            {
+              "line": 4340,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 4342,
+              "call": "HTTPException(400, 'این درخواست دیگر معتبر نیست.')"
+            },
+            {
+              "line": 4344,
+              "call": "HTTPException(400, 'هزینه باید عددی مثبت باشد.')"
+            },
+            {
+              "line": 4345,
+              "call": "asyncio.to_thread(db.get_reseller_tier, req['tier_code'])"
+            },
+            {
+              "line": 4347,
+              "call": "int(tier['commission_min'] or 1)"
+            },
+            {
+              "line": 4348,
+              "call": "int(tier['commission_max'] or 100)"
+            },
+            {
+              "line": 4350,
+              "call": "HTTPException(400, 'برای نمایندگی برنزی درصد کمیسیون را مشخص کنید.')"
+            },
+            {
+              "line": 4352,
+              "call": "HTTPException(400, f'درصد کمیسیون باید بین {low} تا {high} باشد.')"
+            },
+            {
+              "line": 4355,
+              "call": "HTTPException(400, 'برای نمایندگی نقره\\u200cای درصد تخفیف را مشخص کنید.')"
+            },
+            {
+              "line": 4357,
+              "call": "HTTPException(400, 'درصد تخفیف باید بین ۱ تا ۱۰۰ باشد.')"
+            },
+            {
+              "line": 4360,
+              "call": "asyncio.to_thread(db.get_payment_methods_catalog)"
+            },
+            {
+              "line": 4363,
+              "call": "HTTPException(400, 'حداقل یک روش پرداخت انتخاب کنید.')"
+            },
+            {
+              "line": 4365,
+              "call": "asyncio.to_thread(db.quote_reseller_request, request_id, body.price_toman, body.panel_server_id, admin['id'], body.commission_percent, body.discount_percent, payment_methods)"
+            },
+            {
+              "line": 4367,
+              "call": "HTTPException(400, str(e))"
+            },
+            {
+              "line": 4367,
+              "call": "str(e)"
+            },
+            {
+              "line": 4368,
+              "call": "asyncio.to_thread(db.log_admin_action, admin['id'], 'reseller_request_quote', f'درخواست #{request_id} | کاربر {req['user_id']} | هزینه: {body.price_toman:,} (پنل وب - {admin['username']})')"
+            },
+            {
+              "line": 4375,
+              "call": "tg_send(_bot_token(), req['user_id'], f'🏪 درخواست نمایندگی #{request_id} شما تایید شد!\\n\\n🏅 سطح: {tier_title}\\n💰 هزینه\\u200cی نمایندگی: {body.price_toman:,} تومان{commission_note}{discount_note}\\n\\nروش پرداخت را انتخاب کنید:', reply_markup={'inline_keyboard': [[{'text': '💳 انتخاب روش پرداخت', 'callback_data': f'resreq_pay:{request_id}'}]]})"
+            },
+            {
+              "line": 4376,
+              "call": "_bot_token()"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 supply approval; FR081/NG01.",
+      "observations": [
+        "- [api_quote_reseller_request](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4339): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: quote/status persistence → attributed admin audit → actionable customer payment notification. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "POST /api/reseller-requests/{request_id}/quote, pending_review, positive price 12000, valid panel and enabled nonwallet method. Assert price/status/reviewer/methods in SQL, audit actor/action and resreq_pay:<selected id> notification. Include one nonfixed request with no product selector.",
+      "reuse": "T050ej-ek; T050jx-jy",
+      "size": "One route, one quote transition; lower SQL approval is reusable but not route evidence.",
+      "packet": "P02",
+      "batch": 2,
+      "specific_mutations": [
+        {
+          "id": "C03_wrong_quote_actor_price_methods",
+          "assertion": "SQL selected request has 12000, exact reviewer, panel and allowed methods."
+        },
+        {
+          "id": "C03_notify_before_quote",
+          "assertion": "Customer resreq_pay control published only after quote/status/audit."
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "gap": "GAP-05",
+      "title": "Web payment approval",
+      "sources": [
+        {
+          "path": "admin_panel/server.py",
+          "function": "api_approve_reseller_request_payment",
+          "line": 4387,
+          "body_sha256": "4c90575df70f4a2cd07da0f0699467a5c876e4602e4a38381aea95027e47f44c",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4386,
+              "call": "app.post('/api/reseller-requests/{request_id}/approve-payment')"
+            },
+            {
+              "line": 4387,
+              "call": "Depends(require_permission('resellers'))"
+            },
+            {
+              "line": 4387,
+              "call": "require_permission('resellers')"
+            },
+            {
+              "line": 4388,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 4390,
+              "call": "HTTPException(400, 'این درخواست دیگر معتبر نیست.')"
+            },
+            {
+              "line": 4394,
+              "call": "asyncio.to_thread(db.approve_reseller_request_payment, request_id, admin['id'])"
+            },
+            {
+              "line": 4395,
+              "call": "HTTPException(400, 'این درخواست همین الان از جای دیگری تایید شد.')"
+            },
+            {
+              "line": 4396,
+              "call": "asyncio.to_thread(db.log_admin_action, admin['id'], 'reseller_request_payment_approve', f'درخواست #{request_id} | کاربر {req['user_id']} | هزینه: {req['price_toman'] or 0:,} (پنل وب - {admin['username']})')"
+            },
+            {
+              "line": 4401,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 4403,
+              "call": "asyncio.to_thread(db.get_reseller_tier, req['tier_code'])"
+            },
+            {
+              "line": 4405,
+              "call": "tg_send(_bot_token(), req['user_id'], f'✅ پرداخت هزینه {label} تایید شد و نمایندگی شما فعال شد.')"
+            },
+            {
+              "line": 4405,
+              "call": "_bot_token()"
+            },
+            {
+              "line": 4407,
+              "call": "req.keys()"
+            },
+            {
+              "line": 4409,
+              "call": "_set_main_bot_fsm_state(req['user_id'], 'ResellerRequestFlow:waiting_bot_token', {'resreq_request_id': request_id})"
+            },
+            {
+              "line": 4410,
+              "call": "notify_user(req['user_id'], '✅ پرداخت شما تایید شد!\\n\\nحالا توکن بات نماینده\\u200cی خودتان را ارسال کنید (همانی که از @BotFather گرفته\\u200cاید):')"
+            },
+            {
+              "line": 4418,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 4419,
+              "call": "_finalize_no_bot_reseller_request_web(req, request)"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 supply approval/fulfillment; FR081/NG01.",
+      "observations": [
+        "- [api_approve_reseller_request_payment](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4387): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: own payment approval claim → audit → dedicated-bot FSM/notify or no-bot finalizer. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "POST /api/reseller-requests/{request_id}/approve-payment, awaiting_payment_review, dedicated and none requests. Assert admission before approve claim; exact audit actor/request, dedicated target FSM and notify, or actual C05 invocation. No replacement of the approval caller or claim by canned success.",
+      "reuse": "T050ej-ek; C05",
+      "size": "Approval claim/audit/FSM is separate from >100-line web fulfillment.",
+      "packet": "P03",
+      "batch": 2,
+      "specific_mutations": [
+        {
+          "id": "C04_wrong_web_approval_requester",
+          "assertion": "Actual claim request ID/admin and target requester FSM/notice match selected request."
+        },
+        {
+          "id": "C04_audit_before_web_claim",
+          "assertion": "Approval status visible at audit; no audit or dedicated state before approval."
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "gap": "GAP-05",
+      "title": "Web no-bot fulfillment",
+      "sources": [
+        {
+          "path": "admin_panel/server.py",
+          "function": "_finalize_no_bot_reseller_request_web",
+          "line": 4423,
+          "body_sha256": "3eb4ce352c840634ee2d71d8a141cb464e08e3e972066911ac34ed83660c9738",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4428,
+              "call": "_bot_token()"
+            },
+            {
+              "line": 4430,
+              "call": "os.makedirs(RESELLER_DBS_DIR, exist_ok=True)"
+            },
+            {
+              "line": 4433,
+              "call": "os.path.join(RESELLER_DBS_DIR, f'{fake_slug}.db')"
+            },
+            {
+              "line": 4436,
+              "call": "asyncio.to_thread(db.get_reseller_owner_display_name, owner_id)"
+            },
+            {
+              "line": 4437,
+              "call": "asyncio.to_thread(db.register_reseller_bot, fake_token, fake_slug, owner_id, owner_name, db_path, has_live_bot=0)"
+            },
+            {
+              "line": 4442,
+              "call": "asyncio.to_thread(db.enable_reseller_web_panel, reseller_bot_id)"
+            },
+            {
+              "line": 4443,
+              "call": "asyncio.to_thread(db.set_reseller_miniapp_enabled, reseller_bot_id, bool(req['wants_miniapp']))"
+            },
+            {
+              "line": 4443,
+              "call": "bool(req['wants_miniapp'])"
+            },
+            {
+              "line": 4444,
+              "call": "Database(db_path)"
+            },
+            {
+              "line": 4445,
+              "call": "asyncio.to_thread(reseller_db.init_db, owner_id=owner_id)"
+            },
+            {
+              "line": 4447,
+              "call": "asyncio.to_thread(reseller_db.set_setting, 'miniapp_tenant_id', str(reseller_bot_id))"
+            },
+            {
+              "line": 4447,
+              "call": "str(reseller_bot_id)"
+            },
+            {
+              "line": 4448,
+              "call": "asyncio.to_thread(reseller_db.set_setting, 'custom_config_enabled', '0')"
+            },
+            {
+              "line": 4450,
+              "call": "asyncio.to_thread(db.set_reseller_status, owner_id, True)"
+            },
+            {
+              "line": 4451,
+              "call": "asyncio.to_thread(db.set_reseller_supply_model, owner_id, req['supply_model'], req['supply_product_id'])"
+            },
+            {
+              "line": 4453,
+              "call": "_decode_reseller_supply_items(req.get('request_text') if hasattr(req, 'get') else req['request_text'])"
+            },
+            {
+              "line": 4453,
+              "call": "hasattr(req, 'get')"
+            },
+            {
+              "line": 4453,
+              "call": "req.get('request_text')"
+            },
+            {
+              "line": 4455,
+              "call": "int(req['supply_product_id'])"
+            },
+            {
+              "line": 4455,
+              "call": "int(req['supply_qty'])"
+            },
+            {
+              "line": 4457,
+              "call": "asyncio.to_thread(db.set_reseller_product_credit, owner_id, item['product_id'], item['quantity'], admin_id=req['reviewed_by'], reason=f'تخصیص خودکار پس از تایید درخواست نمایندگی #{req['id']} (پنل وب)')"
+            },
+            {
+              "line": 4463,
+              "call": "asyncio.to_thread(db.adjust_reseller_credit, owner_id, req['volume_gb'], admin_id=req['reviewed_by'], reason=f'تخصیص خودکار پس از تایید درخواست نمایندگی #{req['id']} (پنل وب)')"
+            },
+            {
+              "line": 4468,
+              "call": "asyncio.to_thread(db.set_reseller_panel, owner_id, req['panel_server_id'])"
+            },
+            {
+              "line": 4469,
+              "call": "asyncio.to_thread(db.complete_reseller_request, req['id'], owner_id)"
+            },
+            {
+              "line": 4476,
+              "call": "asyncio.to_thread(db.get_reseller_bot, reseller_bot_id)"
+            },
+            {
+              "line": 4480,
+              "call": "asyncio.to_thread(db.regenerate_reseller_web_panel_token, reseller_bot_id)"
+            },
+            {
+              "line": 4483,
+              "call": "_resolved_admin_panel_url(request)"
+            },
+            {
+              "line": 4485,
+              "call": "str(reseller_bot_id)"
+            },
+            {
+              "line": 4500,
+              "call": "logger.exception('ساخت لینک اولیه پنل وب نماینده #%s ناموفق بود', reseller_bot_id)"
+            },
+            {
+              "line": 4508,
+              "call": "interface_bits.append('پنل وب')"
+            },
+            {
+              "line": 4510,
+              "call": "interface_bits.append('مینی\\u200cاپ')"
+            },
+            {
+              "line": 4511,
+              "call": "' و '.join(interface_bits)"
+            },
+            {
+              "line": 4514,
+              "call": "asyncio.to_thread(db.enable_inline_reseller, owner_id)"
+            },
+            {
+              "line": 4515,
+              "call": "tg_get_me(bot_token)"
+            },
+            {
+              "line": 4516,
+              "call": "(me or {}).get('username')"
+            },
+            {
+              "line": 4519,
+              "call": "asyncio.to_thread(db.get_setting, 'reseller_inline_commission_percent', '10')"
+            },
+            {
+              "line": 4525,
+              "call": "notify_user(owner_id, f'✅ نمایندگی شما تکمیل شد.\\n🧩 رابط: {interface_label}{note}{web_panel_note}')"
+            },
+            {
+              "line": 4527,
+              "call": "asyncio.to_thread(db.list_admins_with_roles)"
+            },
+            {
+              "line": 4529,
+              "call": "notify_user(a['telegram_id'], f'✅ نمایندگی #{req['id']} (بدون بات مستقل) تکمیل شد.\\n👤 مالک: {owner_id}')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 supply approval/fulfillment; FR081/NG01.",
+      "observations": [
+        "- [_finalize_no_bot_reseller_request_web](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4423): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: reseller settings/registration → selected fixed product credit/log → request completion → notifications. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Independently invoke actual stored-request finalizer as well as retain route reachability. Positive fixed single and encoded list, selected quantity 4, reviewed_by admin, optional interface setup enabled once to expose earliest registration. Refusal leaves registration/settings/credit/log/completion unchanged; legacy exact no-bot registration, owner/product/quantity/panel, completion then notice. One inline_link legacy control preserves existing referral publication; no referral redesign.",
+      "reuse": "T050ej-ek; T050kt",
+      "size": "Independent stored entry and registration before grant justify separate family. Do not cross all interface flags.",
+      "packet": "P04",
+      "batch": 1,
+      "specific_mutations": [
+        {
+          "id": "C05_wrong_web_grant_quantity_owner",
+          "assertion": "SQL fixed credit/log uses stored owner, selected product quantity4, reviewed_by and web reason."
+        },
+        {
+          "id": "C05_web_complete_before_grant",
+          "assertion": "Completion observes persisted credit/log; notification observes completed request."
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "gap": "GAP-06",
+      "title": "Telegram review entry",
+      "sources": [
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_resreq_approve",
+          "line": 5822,
+          "body_sha256": "917858839206a182756f0083fad5bddddab36e2d98c084c6c85b76dc41e8a2b8",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5821,
+              "call": "router.callback_query(F.data.startswith('resreq_approve:'))"
+            },
+            {
+              "line": 5821,
+              "call": "F.data.startswith('resreq_approve:')"
+            },
+            {
+              "line": 5823,
+              "call": "senior_admin_only(call.from_user.id)"
+            },
+            {
+              "line": 5824,
+              "call": "deny_mid(call)"
+            },
+            {
+              "line": 5825,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 5825,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 5826,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5828,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5834,
+              "call": "asyncio.to_thread(db.claim_reseller_request, request_id, call.from_user.id)"
+            },
+            {
+              "line": 5835,
+              "call": "call.answer('این درخواست همین الان توسط ادمین دیگری در حال بررسی است.', show_alert=True)"
+            },
+            {
+              "line": 5837,
+              "call": "asyncio.to_thread(db.get_panel_servers, active_only=True)"
+            },
+            {
+              "line": 5838,
+              "call": "call.message.answer('🔗 این نماینده روی کدام پنل کانفیگ بسازد؟\\n(نماینده هیچ\\u200cوقت آدرس/مشخصات این پنل را نمی\\u200cبیند.)', reply_markup=kb.reseller_request_panel_pick_kb(request_id, panels))"
+            },
+            {
+              "line": 5840,
+              "call": "kb.reseller_request_panel_pick_kb(request_id, panels)"
+            },
+            {
+              "line": 5842,
+              "call": "call.answer()"
+            }
+          ]
+        },
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_resreq_panel",
+          "line": 5845,
+          "body_sha256": "8978d57ba27db660280b0b3c7ddb0cda14c445c8fd73f81d8d39f2e618b605fb",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5844,
+              "call": "router.callback_query(F.data.startswith('resreq_panel:'))"
+            },
+            {
+              "line": 5844,
+              "call": "F.data.startswith('resreq_panel:')"
+            },
+            {
+              "line": 5846,
+              "call": "senior_admin_only(call.from_user.id)"
+            },
+            {
+              "line": 5847,
+              "call": "deny_mid(call)"
+            },
+            {
+              "line": 5848,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 5849,
+              "call": "int(request_id_str)"
+            },
+            {
+              "line": 5849,
+              "call": "int(panel_id_str)"
+            },
+            {
+              "line": 5850,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5852,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5855,
+              "call": "call.answer('این درخواست توسط ادمین دیگری در حال بررسی است.', show_alert=True)"
+            },
+            {
+              "line": 5857,
+              "call": "state.update_data(resreq_request_id=request_id, resreq_panel_id=panel_id or None)"
+            },
+            {
+              "line": 5858,
+              "call": "state.set_state(AdminResellerRequestFlow.waiting_price)"
+            },
+            {
+              "line": 5859,
+              "call": "call.message.answer(f'💰 هزینه\\u200cی این نمایندگی (به تومان) چقدر باشد؟ فقط عدد ارسال کنید:')"
+            },
+            {
+              "line": 5860,
+              "call": "call.answer()"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 legacy supply approval; FR081/NG01.",
+      "observations": [
+        "- [cb_resreq_approve](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:5822): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: claim_reseller_request → actionable panel-pick prompt. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [cb_resreq_panel](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:5845): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: resreq_request_id/panel FSM data → waiting_price state → price prompt. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Dispatch resreq_approve:<id> and resreq_panel:<id>:<panel> as senior admin, pending_review, unclaimed or claimed by same admin. Independent composite observation at each callback; assert no claim/panel menu or resreq_request_id/resreq_panel_id/waiting_price write. Legacy claim actor and panel/FSM/prompt exact.",
+      "reuse": "T050jx-jy",
+      "size": "Two short entry callbacks share pending_review setup; later stored quotation is separate.",
+      "packet": "P05",
+      "batch": 3,
+      "specific_mutations": [
+        {
+          "id": "C06_wrong_review_panel_or_claim_actor",
+          "assertion": "Claim actor and resreq_panel_id/request_id exact; waiting_price set before price prompt."
+        },
+        {
+          "id": "C06_panel_prompt_before_claim",
+          "assertion": "Actual claim persisted before panel prompt."
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "gap": "GAP-06",
+      "title": "Telegram price and quotation",
+      "sources": [
+        {
+          "path": "handlers_admin.py",
+          "function": "process_resreq_price",
+          "line": 5863,
+          "body_sha256": "b66ed1c7c194da7cdcc3dedd88e835681ea02636c757ed8818ed448ff43df269",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5862,
+              "call": "router.message(AdminResellerRequestFlow.waiting_price)"
+            },
+            {
+              "line": 5864,
+              "call": "(message.text or '').strip().replace(',', '')"
+            },
+            {
+              "line": 5864,
+              "call": "(message.text or '').strip()"
+            },
+            {
+              "line": 5865,
+              "call": "text.isdigit()"
+            },
+            {
+              "line": 5865,
+              "call": "int(text)"
+            },
+            {
+              "line": 5866,
+              "call": "message.answer('لطفاً یک عدد صحیح و مثبت ارسال کنید.')"
+            },
+            {
+              "line": 5868,
+              "call": "int(text)"
+            },
+            {
+              "line": 5869,
+              "call": "state.get_data()"
+            },
+            {
+              "line": 5870,
+              "call": "data.get('resreq_request_id')"
+            },
+            {
+              "line": 5870,
+              "call": "data.get('resreq_panel_id')"
+            },
+            {
+              "line": 5871,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5873,
+              "call": "state.clear()"
+            },
+            {
+              "line": 5874,
+              "call": "message.answer('این درخواست دیگر معتبر نیست.')"
+            },
+            {
+              "line": 5877,
+              "call": "state.clear()"
+            },
+            {
+              "line": 5878,
+              "call": "message.answer('این درخواست توسط ادمین دیگری در حال بررسی است.')"
+            },
+            {
+              "line": 5880,
+              "call": "state.update_data(resreq_price=price)"
+            },
+            {
+              "line": 5881,
+              "call": "asyncio.to_thread(db.get_reseller_tier, req['tier_code'])"
+            },
+            {
+              "line": 5883,
+              "call": "int(tier['commission_min'] or 1)"
+            },
+            {
+              "line": 5884,
+              "call": "int(tier['commission_max'] or 100)"
+            },
+            {
+              "line": 5885,
+              "call": "state.update_data(resreq_percent_kind='commission', resreq_percent_low=low, resreq_percent_high=high)"
+            },
+            {
+              "line": 5886,
+              "call": "state.set_state(AdminResellerRequestFlow.waiting_percent)"
+            },
+            {
+              "line": 5888,
+              "call": "int(proposed)"
+            },
+            {
+              "line": 5888,
+              "call": "kb.reseller_request_accept_percent_kb(proposed)"
+            },
+            {
+              "line": 5890,
+              "call": "message.answer(f'📈 درصد کمیسیون تاییدشده برای این نماینده برنزی را بفرستید (بین {low} تا {high}):{hint}', reply_markup=accept_kb)"
+            },
+            {
+              "line": 5893,
+              "call": "state.update_data(resreq_percent_kind='discount', resreq_percent_low=1, resreq_percent_high=100)"
+            },
+            {
+              "line": 5894,
+              "call": "state.set_state(AdminResellerRequestFlow.waiting_percent)"
+            },
+            {
+              "line": 5896,
+              "call": "int(proposed)"
+            },
+            {
+              "line": 5896,
+              "call": "kb.reseller_request_accept_percent_kb(proposed)"
+            },
+            {
+              "line": 5898,
+              "call": "message.answer(f'🏷 درصد تخفیف دائمی تاییدشده برای این نماینده نقره\\u200cای را بفرستید (بین 1 تا 100):{hint}', reply_markup=accept_kb)"
+            },
+            {
+              "line": 5900,
+              "call": "_resreq_show_payment_methods(message, state, req, price)"
+            }
+          ]
+        },
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_resreq_payment_methods",
+          "line": 5959,
+          "body_sha256": "bfc106d280ce14c76a99cfee1436f20b6b6d361b57621cd89e9f30b234dd275e",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5958,
+              "call": "router.callback_query(AdminResellerRequestFlow.waiting_payment_methods, F.data.startswith('rrpm:'))"
+            },
+            {
+              "line": 5958,
+              "call": "F.data.startswith('rrpm:')"
+            },
+            {
+              "line": 5960,
+              "call": "senior_admin_only(call.from_user.id)"
+            },
+            {
+              "line": 5961,
+              "call": "deny_mid(call)"
+            },
+            {
+              "line": 5962,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 5963,
+              "call": "state.get_data()"
+            },
+            {
+              "line": 5964,
+              "call": "data.get('resreq_pm_items')"
+            },
+            {
+              "line": 5965,
+              "call": "list(data.get('resreq_pm_selected') or [])"
+            },
+            {
+              "line": 5965,
+              "call": "data.get('resreq_pm_selected')"
+            },
+            {
+              "line": 5966,
+              "call": "len(parts)"
+            },
+            {
+              "line": 5966,
+              "call": "parts[2].isdigit()"
+            },
+            {
+              "line": 5967,
+              "call": "int(parts[2])"
+            },
+            {
+              "line": 5968,
+              "call": "len(items)"
+            },
+            {
+              "line": 5971,
+              "call": "state.update_data(resreq_pm_selected=selected)"
+            },
+            {
+              "line": 5973,
+              "call": "call.message.edit_reply_markup(reply_markup=kb.reseller_request_payment_methods_kb(items, selected))"
+            },
+            {
+              "line": 5973,
+              "call": "kb.reseller_request_payment_methods_kb(items, selected)"
+            },
+            {
+              "line": 5976,
+              "call": "call.answer()"
+            },
+            {
+              "line": 5979,
+              "call": "call.answer()"
+            },
+            {
+              "line": 5982,
+              "call": "call.answer('حداقل یک روش پرداخت انتخاب کنید.', show_alert=True)"
+            },
+            {
+              "line": 5984,
+              "call": "data.get('resreq_price')"
+            },
+            {
+              "line": 5985,
+              "call": "data.get('resreq_request_id')"
+            },
+            {
+              "line": 5985,
+              "call": "data.get('resreq_panel_id')"
+            },
+            {
+              "line": 5986,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5987,
+              "call": "state.clear()"
+            },
+            {
+              "line": 5989,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5992,
+              "call": "call.answer('این درخواست توسط ادمین دیگری در حال بررسی است.', show_alert=True)"
+            },
+            {
+              "line": 5995,
+              "call": "data.get('resreq_commission_percent')"
+            },
+            {
+              "line": 5996,
+              "call": "data.get('resreq_discount_percent')"
+            },
+            {
+              "line": 5997,
+              "call": "asyncio.to_thread(db.quote_reseller_request, request_id, price, panel_id, call.from_user.id, commission_percent, discount_percent, selected)"
+            },
+            {
+              "line": 5999,
+              "call": "asyncio.to_thread(db.log_admin_action, call.from_user.id, 'reseller_request_quote', f'درخواست #{request_id} | کاربر {req['user_id']} | هزینه: {price:,}{percent_log} | روش\\u200cها: {', '.join(selected)}')"
+            },
+            {
+              "line": 6001,
+              "call": "', '.join(selected)"
+            },
+            {
+              "line": 6004,
+              "call": "safe_edit(call, f'✅ هزینه برای کاربر ارسال شد ({price:,} تومان).\\n💳 روش\\u200cهای پرداخت: ' + '، '.join((labels.get(k, k) for k in selected)))"
+            },
+            {
+              "line": 6004,
+              "call": "'، '.join((labels.get(k, k) for k in selected))"
+            },
+            {
+              "line": 6004,
+              "call": "labels.get(k, k)"
+            },
+            {
+              "line": 6005,
+              "call": "call.answer()"
+            },
+            {
+              "line": 6008,
+              "call": "req.keys()"
+            },
+            {
+              "line": 6011,
+              "call": "int(proposed_percent)"
+            },
+            {
+              "line": 6011,
+              "call": "int(approved_percent)"
+            },
+            {
+              "line": 6014,
+              "call": "bot.send_message(req['user_id'], f'🏪 درخواست نمایندگی #{request_id} شما تایید شد!\\n\\n💰 هزینه\\u200cی نمایندگی: {price:,} تومان\\n{percent_line}{volume_line}\\nدر صورت موافقت روی «پرداخت می\\u200cکنم» بزنید:', reply_markup=kb.reseller_request_pay_kb(request_id))"
+            },
+            {
+              "line": 6020,
+              "call": "kb.reseller_request_pay_kb(request_id)"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 legacy supply approval; FR081/NG01.",
+      "observations": [
+        "- [process_resreq_price](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:5863): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: persist resreq_price → fixed-tier payment-method FSM/menu; commission/discount branches are not invented fixed selectors. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [cb_resreq_payment_methods](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:5959): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: toggle persisted method selection or confirm quotation/status/audit → state clear → actionable payment notification. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Dispatch waiting_price message 12000 and waiting_payment_methods rrpm:t:0 / rrpm:ok separately from preseeded valid FSM/request. Toggle must resolve stored request before update_data; confirm must admit before state.clear (currently occurs BEFORE quote, despite gap prose listing it later). Assert exact price, methods, panel, reviewer, quote/status, audit, FSM clear and selected resreq_pay control. Fixed tier only; no commission/discount Cartesian matrix.",
+      "reuse": "T050jx-jy; T050ej-ek",
+      "size": "Price continuation plus toggle/confirm share quotation FSM; separate from claim/panel entry because independently resumed state and early clear need own reference edits.",
+      "packet": "P05",
+      "batch": 3,
+      "specific_mutations": [
+        {
+          "id": "C07_wrong_quote_method_or_price",
+          "assertion": "Stored FSM toggle selection and final SQL price12000/methods/reviewer match selected request."
+        },
+        {
+          "id": "C07_quote_notice_before_persistence",
+          "assertion": "Quote/audit precede customer actionable menu; composite confirm leaves preexisting FSM intact."
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "gap": "GAP-07",
+      "title": "Telegram payment approval",
+      "sources": [
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_resreq_payok",
+          "line": 6125,
+          "body_sha256": "868e7301db75e44b7c5350975b03ff225e90cf7944df7f0f4799055d6d9e1110",
+          "actual_calls_in_source_order": [
+            {
+              "line": 6124,
+              "call": "router.callback_query(F.data.startswith('resreq_payok:'))"
+            },
+            {
+              "line": 6124,
+              "call": "F.data.startswith('resreq_payok:')"
+            },
+            {
+              "line": 6126,
+              "call": "senior_admin_only(call.from_user.id)"
+            },
+            {
+              "line": 6127,
+              "call": "deny_mid(call)"
+            },
+            {
+              "line": 6128,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 6128,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 6129,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 6131,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 6139,
+              "call": "asyncio.to_thread(db.approve_reseller_request_payment, request_id, call.from_user.id)"
+            },
+            {
+              "line": 6140,
+              "call": "call.answer('این درخواست همین الان توسط ادمین دیگری تایید شد.', show_alert=True)"
+            },
+            {
+              "line": 6142,
+              "call": "asyncio.to_thread(db.log_admin_action, call.from_user.id, 'reseller_request_payment_approve', f'درخواست #{request_id} | کاربر {req['user_id']} | هزینه: {req['price_toman']:,}')"
+            },
+            {
+              "line": 6147,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 6149,
+              "call": "asyncio.to_thread(db.get_reseller_tier, req['tier_code'])"
+            },
+            {
+              "line": 6152,
+              "call": "bot.send_message(req['user_id'], f'✅ پرداخت هزینه {label} تایید شد و نمایندگی شما فعال شد.')"
+            },
+            {
+              "line": 6156,
+              "call": "call.message.edit_caption(caption=(call.message.caption or '') + '\\n\\n✅ پرداخت تایید شد و نمایندگی فعال شد.')"
+            },
+            {
+              "line": 6159,
+              "call": "call.answer('پرداخت تایید و نمایندگی فعال شد.')"
+            },
+            {
+              "line": 6161,
+              "call": "req.keys()"
+            },
+            {
+              "line": 6163,
+              "call": "FSMContext(storage=dispatcher.storage, key=StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id']))"
+            },
+            {
+              "line": 6165,
+              "call": "StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id'])"
+            },
+            {
+              "line": 6172,
+              "call": "user_state.get_state()"
+            },
+            {
+              "line": 6173,
+              "call": "user_state.set_state(ResellerRequestFlow.waiting_bot_token)"
+            },
+            {
+              "line": 6174,
+              "call": "user_state.update_data(resreq_request_id=request_id)"
+            },
+            {
+              "line": 6186,
+              "call": "bot.send_message(req['user_id'], '✅ پرداخت شما تایید شد!\\n\\nحالا توکن بات نماینده\\u200cی خودتان را ارسال کنید (همانی که از @BotFather گرفته\\u200cاید):' + interrupted_note)"
+            },
+            {
+              "line": 6197,
+              "call": "_finalize_no_bot_reseller_request(req, bot)"
+            },
+            {
+              "line": 6200,
+              "call": "call.message.edit_caption(caption=(call.message.caption or '') + '\\n\\n✅ پرداخت تایید شد.')"
+            },
+            {
+              "line": 6203,
+              "call": "safe_edit(call, (call.message.text or '') + '\\n\\n✅ پرداخت تایید شد.')"
+            },
+            {
+              "line": 6206,
+              "call": "call.answer('پرداخت تایید شد.')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 legacy supply approval/fulfillment; FR081/NG01.",
+      "observations": [
+        "- [cb_resreq_payok](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:6125): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: payment approval claim → audit → dedicated FSM/notification or no-bot finalizer. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Senior resreq_payok:<id>, awaiting_payment_review; dedicated and none paths. Assert no approve claim/audit/requester FSM or notification/finalizer before refusal. Legacy exact actor/status, requester state/data, caption and actual no-bot call. Reuse downstream SQL/finalizer assertions; do not recreate payment settlement matrices.",
+      "reuse": "T050ej-ek; C09",
+      "size": "Distinct callback with own claim and state; cannot borrow web route guard.",
+      "packet": "P03",
+      "batch": 2,
+      "specific_mutations": [
+        {
+          "id": "C08_wrong_telegram_approval_actor",
+          "assertion": "Claim reviewer/requester FSM request ID and message recipient exact."
+        },
+        {
+          "id": "C08_tg_audit_before_claim",
+          "assertion": "Approval is persisted before audit/dedicated continuation."
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "gap": "GAP-07",
+      "title": "Telegram no-bot fulfillment",
+      "sources": [
+        {
+          "path": "handlers_admin.py",
+          "function": "_finalize_no_bot_reseller_request",
+          "line": 6208,
+          "body_sha256": "13e287537d0c954c4bf2a543d10b572bbc6f3ca3150ef23fbf2629d7741d37db",
+          "actual_calls_in_source_order": [
+            {
+              "line": 6221,
+              "call": "os.makedirs(RESELLER_DBS_DIR, exist_ok=True)"
+            },
+            {
+              "line": 6224,
+              "call": "os.path.join(RESELLER_DBS_DIR, f'{fake_slug}.db')"
+            },
+            {
+              "line": 6230,
+              "call": "os.path.exists(db_path)"
+            },
+            {
+              "line": 6231,
+              "call": "logger.warning('فایل دیتابیس قدیمی روی مسیر نماینده\\u200cی تازه (بدون بات) پیدا شد و پاک می\\u200cشود: %s', db_path)"
+            },
+            {
+              "line": 6235,
+              "call": "os.remove(db_path)"
+            },
+            {
+              "line": 6237,
+              "call": "logger.exception('پاک\\u200cکردن فایل دیتابیس قدیمی نماینده ناموفق بود: %s', db_path)"
+            },
+            {
+              "line": 6241,
+              "call": "asyncio.to_thread(db.get_reseller_owner_display_name, owner_id)"
+            },
+            {
+              "line": 6242,
+              "call": "asyncio.to_thread(db.register_reseller_bot, fake_token, fake_slug, owner_id, owner_name, db_path, has_live_bot=0)"
+            },
+            {
+              "line": 6247,
+              "call": "asyncio.to_thread(db.enable_reseller_web_panel, reseller_bot_id)"
+            },
+            {
+              "line": 6248,
+              "call": "asyncio.to_thread(db.set_reseller_miniapp_enabled, reseller_bot_id, bool(req['wants_miniapp']))"
+            },
+            {
+              "line": 6248,
+              "call": "bool(req['wants_miniapp'])"
+            },
+            {
+              "line": 6249,
+              "call": "Database(db_path)"
+            },
+            {
+              "line": 6250,
+              "call": "asyncio.to_thread(reseller_db.init_db, owner_id=owner_id)"
+            },
+            {
+              "line": 6252,
+              "call": "asyncio.to_thread(reseller_db.set_setting, 'miniapp_tenant_id', str(reseller_bot_id))"
+            },
+            {
+              "line": 6252,
+              "call": "str(reseller_bot_id)"
+            },
+            {
+              "line": 6254,
+              "call": "asyncio.to_thread(reseller_db.set_setting, 'custom_config_enabled', wants_custom_config)"
+            },
+            {
+              "line": 6256,
+              "call": "asyncio.to_thread(db.set_reseller_status, owner_id, True)"
+            },
+            {
+              "line": 6257,
+              "call": "asyncio.to_thread(db.set_reseller_supply_model, owner_id, req['supply_model'], req['supply_product_id'])"
+            },
+            {
+              "line": 6259,
+              "call": "asyncio.to_thread(db.set_reseller_product_credit, owner_id, req['supply_product_id'], req['supply_qty'], admin_id=req['reviewed_by'], reason=f'تخصیص خودکار پس از تایید درخواست نمایندگی #{req['id']}')"
+            },
+            {
+              "line": 6265,
+              "call": "asyncio.to_thread(db.adjust_reseller_credit, owner_id, req['volume_gb'], admin_id=req['reviewed_by'], reason=f'تخصیص خودکار پس از تایید درخواست نمایندگی #{req['id']}')"
+            },
+            {
+              "line": 6270,
+              "call": "asyncio.to_thread(db.set_reseller_panel, owner_id, req['panel_server_id'])"
+            },
+            {
+              "line": 6271,
+              "call": "asyncio.to_thread(db.complete_reseller_request, req['id'], owner_id)"
+            },
+            {
+              "line": 6275,
+              "call": "interface_bits.append('پنل وب')"
+            },
+            {
+              "line": 6277,
+              "call": "interface_bits.append('مینی\\u200cاپ')"
+            },
+            {
+              "line": 6278,
+              "call": "' و '.join(interface_bits)"
+            },
+            {
+              "line": 6281,
+              "call": "asyncio.to_thread(db.enable_inline_reseller, owner_id)"
+            },
+            {
+              "line": 6282,
+              "call": "bot.get_me()"
+            },
+            {
+              "line": 6284,
+              "call": "asyncio.to_thread(db.get_setting, 'reseller_inline_commission_percent', '10')"
+            },
+            {
+              "line": 6296,
+              "call": "asyncio.to_thread(db.get_reseller_bot, reseller_bot_id)"
+            },
+            {
+              "line": 6297,
+              "call": "_get_admin_panel_url(db)"
+            },
+            {
+              "line": 6299,
+              "call": "str(reseller_bot_id)"
+            },
+            {
+              "line": 6310,
+              "call": "logger.exception('ساخت لینک پنل وب برای نماینده no-bot #%s ناموفق بود', reseller_bot_id)"
+            },
+            {
+              "line": 6312,
+              "call": "bot.send_message(owner_id, f'✅ نمایندگی شما تکمیل شد.\\n🧩 رابط: {interface_label}{note}{web_panel_note}')"
+            },
+            {
+              "line": 6319,
+              "call": "asyncio.to_thread(db.list_admins_with_roles)"
+            },
+            {
+              "line": 6321,
+              "call": "bot.send_message(a['telegram_id'], f'✅ نمایندگی #{req['id']} (بدون بات مستقل) تکمیل شد.\\n👤 مالک: {owner_id}')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 legacy supply approval/fulfillment; FR081/NG01.",
+      "observations": [
+        "- [_finalize_no_bot_reseller_request](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:6208): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: registration/settings → selected fixed product credit/log → request completion → messages. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Independently enter actual stored no-bot request finalizer. Single supply_product_id/supply_qty (this implementation does NOT decode web multi-item marker). Valid interface-enabled control exposes registration/settings before fixed credit. Assert exact owner/quantity/reviewer/log, panel, completed request and notification; preserve volume-credit legacy control.",
+      "reuse": "T050ej-ek; T050kt",
+      "size": "Separate transport implementation from C05; share fixtures, not coverage. Do not add multi-item semantics absent here.",
+      "packet": "P04",
+      "batch": 1,
+      "specific_mutations": [
+        {
+          "id": "C09_wrong_tg_grant_quantity_owner",
+          "assertion": "Single fixed credit/log exact product/quantity/reviewer and selected owner."
+        },
+        {
+          "id": "C09_tg_complete_before_grant",
+          "assertion": "Completion sees granted SQL credit; messages see completion."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "gap": "GAP-08",
+      "title": "Stored token and owner preparation",
+      "sources": [
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_continue",
+          "line": 5264,
+          "body_sha256": "e0c60a5c02eba298ea820dbe8909065ab4607ee62979ed9da43bcb93cafb98cb",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5263,
+              "call": "router.callback_query(F.data.startswith('resreq_continue:'))"
+            },
+            {
+              "line": 5263,
+              "call": "F.data.startswith('resreq_continue:')"
+            },
+            {
+              "line": 5265,
+              "call": "int(call.data.split(':', 1)[1])"
+            },
+            {
+              "line": 5265,
+              "call": "call.data.split(':', 1)"
+            },
+            {
+              "line": 5266,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5268,
+              "call": "call.answer('این مرحله دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5270,
+              "call": "state.set_state(ResellerRequestFlow.waiting_bot_token)"
+            },
+            {
+              "line": 5271,
+              "call": "state.update_data(resreq_request_id=request_id)"
+            },
+            {
+              "line": 5272,
+              "call": "call.answer()"
+            },
+            {
+              "line": 5273,
+              "call": "call.message.answer('🤖 توکن بات نمایندگی خودتان را از @BotFather ارسال کنید:')"
+            }
+          ]
+        },
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_bot_token",
+          "line": 5276,
+          "body_sha256": "b37993609a4a0476f7d632076a1aaecb122b1447fea09b4a1300a8e4b94f9a68",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5275,
+              "call": "router.message(ResellerRequestFlow.waiting_bot_token)"
+            },
+            {
+              "line": 5277,
+              "call": "(message.text or '').strip()"
+            },
+            {
+              "line": 5278,
+              "call": "Bot(token=token)"
+            },
+            {
+              "line": 5280,
+              "call": "temp_bot.get_me()"
+            },
+            {
+              "line": 5282,
+              "call": "message.answer('❌ این توکن معتبر نیست. توکن بات را دوباره از @BotFather بگیرید و ارسال کنید:')"
+            },
+            {
+              "line": 5283,
+              "call": "temp_bot.session.close()"
+            },
+            {
+              "line": 5285,
+              "call": "temp_bot.session.close()"
+            },
+            {
+              "line": 5286,
+              "call": "asyncio.to_thread(db.get_reseller_bot_by_token, token)"
+            },
+            {
+              "line": 5287,
+              "call": "message.answer('⛔️ این توکن قبلاً برای یک بات نمایندگی دیگر ثبت شده است.')"
+            },
+            {
+              "line": 5289,
+              "call": "state.get_data()"
+            },
+            {
+              "line": 5290,
+              "call": "data.get('resreq_request_id')"
+            },
+            {
+              "line": 5297,
+              "call": "asyncio.to_thread(db.set_reseller_request_bot, request_id, token, me.username)"
+            },
+            {
+              "line": 5298,
+              "call": "state.update_data(resreq_bot_token=token, resreq_bot_username=me.username)"
+            },
+            {
+              "line": 5299,
+              "call": "state.set_state(ResellerRequestFlow.waiting_owner_id)"
+            },
+            {
+              "line": 5300,
+              "call": "message.answer(f'✅ توکن معتبر است: @{me.username}\\n\\nحالا آیدی عددی تلگرام خودتان (که مالک این بات خواهد بود) را ارسال کنید:')"
+            }
+          ]
+        },
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_owner_id",
+          "line": 5306,
+          "body_sha256": "214998cecdb8403a31b48ad20f83bd597a14da72bb82da6725af5d0c4d504df6",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5305,
+              "call": "router.message(ResellerRequestFlow.waiting_owner_id)"
+            },
+            {
+              "line": 5307,
+              "call": "(message.text or '').strip()"
+            },
+            {
+              "line": 5308,
+              "call": "raw.isdigit()"
+            },
+            {
+              "line": 5309,
+              "call": "message.answer('لطفاً فقط آیدی عددی ارسال کنید.')"
+            },
+            {
+              "line": 5311,
+              "call": "int(raw)"
+            },
+            {
+              "line": 5312,
+              "call": "state.get_data()"
+            },
+            {
+              "line": 5313,
+              "call": "data.get('resreq_request_id')"
+            },
+            {
+              "line": 5314,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5316,
+              "call": "state.clear()"
+            },
+            {
+              "line": 5317,
+              "call": "message.answer('این درخواست دیگر معتبر نیست.')"
+            },
+            {
+              "line": 5320,
+              "call": "asyncio.to_thread(db.set_reseller_request_status, request_id, 'awaiting_bot_info', owner_telegram_id=owner_id)"
+            },
+            {
+              "line": 5325,
+              "call": "state.update_data(resreq_owner_id=owner_id)"
+            },
+            {
+              "line": 5326,
+              "call": "state.set_state(ResellerRequestFlow.waiting_owner_id_confirm)"
+            },
+            {
+              "line": 5327,
+              "call": "message.answer(f'آیدی عددی وارد\\u200cشده: `{owner_id}`\\n\\nاین عدد از این به بعد مالکِ بات نمایندگی و صاحبِ اعتبار/موجودی آن خواهد بود. آیا تایید می\\u200cکنید؟', parse_mode='Markdown', reply_markup=kb.reseller_owner_id_confirm_kb())"
+            },
+            {
+              "line": 5332,
+              "call": "kb.reseller_owner_id_confirm_kb()"
+            },
+            {
+              "line": 5342,
+              "call": "state.clear()"
+            },
+            {
+              "line": 5345,
+              "call": "message.bot.send_message(owner_id, f'🏪 کاربری با آیدی عددی {message.from_user.id} درخواست کرده که شما مالکِ یک بات نمایندگی (@{req['bot_username']}) با {req['volume_gb']:,} گیگ اعتبار حجمی اولیه باشید.\\n\\nبا تایید، این بات و کلِ اعتبار/موجودیِ آن از این پس متعلق به آیدی شما (همین چت) خواهد بود. آیا تایید می\\u200cکنید؟', reply_markup=kb.reseller_owner_external_confirm_kb(request_id))"
+            },
+            {
+              "line": 5351,
+              "call": "kb.reseller_owner_external_confirm_kb(request_id)"
+            },
+            {
+              "line": 5358,
+              "call": "message.answer(f'✅ درخواست تاییدِ مالکیت برای آیدی {owner_id} ارسال شد. تا وقتی خودشان تایید نکنند، نمایندگی نهایی نمی\\u200cشود.', reply_markup=kb.reseller_request_owner_wait_kb(request_id))"
+            },
+            {
+              "line": 5361,
+              "call": "kb.reseller_request_owner_wait_kb(request_id)"
+            },
+            {
+              "line": 5364,
+              "call": "asyncio.to_thread(db.set_reseller_request_status, request_id, 'awaiting_bot_info', owner_telegram_id=None)"
+            },
+            {
+              "line": 5367,
+              "call": "state.set_state(ResellerRequestFlow.waiting_owner_id)"
+            },
+            {
+              "line": 5368,
+              "call": "message.answer('⚠️ نتوانستم به این آیدی پیام بدهم (احتمالاً هنوز با این بات شروع نکرده\\u200cاند).\\n\\nیا از خودشان بخواهید ابتدا با /start وارد بات شوند و دوباره همین آیدی را بفرستید، یا آیدی عددی خودتان را به\\u200cعنوان مالک ارسال کنید:')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 fixed supply continuations; T052 grant; FR081/NG01.",
+      "observations": [
+        "- [reseller_request_continue](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5264): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: waiting_bot_token FSM data/state → token prompt. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [reseller_request_bot_token](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5276): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: remote bot identity read → stored bot token/request data → owner-confirmation FSM/prompt. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [reseller_request_owner_id](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5306): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: stored owner id → requester FSM/confirmation or external-owner notification. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Owned awaiting_bot_info request. Dispatch resreq_continue, waiting_bot_token with syntactically valid synthetic unused token, and waiting_owner_id with self/external numeric owner separately. Composite token path must resolve persisted request BEFORE Bot.get_me; transport fake only. Assert no token/username SQL, owner write, FSM or confirmation. Legacy exact request token/username and self confirmation versus external-recipient prompt; no delivery-fault campaign.",
+      "reuse": "T050jx-jy",
+      "size": "Three preparation entries share persisted request; bounded self/external branch controls only.",
+      "packet": "P07",
+      "batch": 4,
+      "specific_mutations": [
+        {
+          "id": "C10_wrong_stored_token_or_owner",
+          "assertion": "Stored request token/username and self/external owner/recipient match supplied synthetic input."
+        },
+        {
+          "id": "C10_token_remote_before_admission",
+          "assertion": "Composite selected request yields no get_me or token persistence."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "gap": "GAP-08",
+      "title": "Stored owner decisions",
+      "sources": [
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_owner_id_confirmed",
+          "line": 5567,
+          "body_sha256": "887586318d7c50dbf57a925a48d4ffc918a2d176567fbcee95876ca7da2e7371",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5566,
+              "call": "router.callback_query(ResellerRequestFlow.waiting_owner_id_confirm, F.data == 'resreq_ownerok')"
+            },
+            {
+              "line": 5568,
+              "call": "state.get_data()"
+            },
+            {
+              "line": 5569,
+              "call": "data.get('resreq_request_id')"
+            },
+            {
+              "line": 5570,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5572,
+              "call": "state.clear()"
+            },
+            {
+              "line": 5573,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5575,
+              "call": "call.answer()"
+            },
+            {
+              "line": 5576,
+              "call": "state.clear()"
+            },
+            {
+              "line": 5577,
+              "call": "_finalize_dedicated_bot_reseller(req, bot, dispatcher)"
+            }
+          ]
+        },
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_owner_confirm_external",
+          "line": 5580,
+          "body_sha256": "40c2f25c241ee6e4073b5fc073fc704de72960097c183dcf27f86e6b7b4c4c10",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5579,
+              "call": "router.callback_query(F.data.startswith('resreq_ownerx_ok:'))"
+            },
+            {
+              "line": 5579,
+              "call": "F.data.startswith('resreq_ownerx_ok:')"
+            },
+            {
+              "line": 5583,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 5583,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 5584,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5586,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5591,
+              "call": "call.answer('این تاییدیه برای شما نیست.', show_alert=True)"
+            },
+            {
+              "line": 5593,
+              "call": "call.answer()"
+            },
+            {
+              "line": 5595,
+              "call": "call.message.edit_reply_markup(reply_markup=None)"
+            },
+            {
+              "line": 5598,
+              "call": "_finalize_dedicated_bot_reseller(req, bot, dispatcher)"
+            }
+          ]
+        },
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_owner_reject_external",
+          "line": 5601,
+          "body_sha256": "4637b31d328d504d77cc95e4c6b62776537564d3ca490495f16da41c2a4db3e9",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5600,
+              "call": "router.callback_query(F.data.startswith('resreq_ownerx_no:'))"
+            },
+            {
+              "line": 5600,
+              "call": "F.data.startswith('resreq_ownerx_no:')"
+            },
+            {
+              "line": 5602,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 5602,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 5603,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5605,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5608,
+              "call": "call.answer('این تاییدیه برای شما نیست.', show_alert=True)"
+            },
+            {
+              "line": 5610,
+              "call": "call.answer()"
+            },
+            {
+              "line": 5612,
+              "call": "asyncio.to_thread(db.set_reseller_request_status, request_id, 'awaiting_bot_info', owner_telegram_id=None)"
+            },
+            {
+              "line": 5615,
+              "call": "_safe_edit(call.message, '❌ درخواست مالکیت این نمایندگی را رد کردید.')"
+            },
+            {
+              "line": 5617,
+              "call": "FSMContext(storage=dispatcher.storage, key=StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id']))"
+            },
+            {
+              "line": 5619,
+              "call": "StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id'])"
+            },
+            {
+              "line": 5621,
+              "call": "user_state.set_state(ResellerRequestFlow.waiting_owner_id)"
+            },
+            {
+              "line": 5622,
+              "call": "bot.send_message(req['user_id'], f'❌ آیدی {rejected_owner_id} مالکیت نمایندگی #{request_id} شما را نپذیرفت.\\n\\nلطفاً یک آیدی عددی دیگر (یا آیدی عددی خودتان) را ارسال کنید:')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 fixed supply continuations; T052 grant; FR081/NG01.",
+      "observations": [
+        "- [reseller_request_owner_id_confirmed](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5567): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: requester state.clear → dedicated fixed-supply finalizer. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [reseller_request_owner_confirm_external](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5580): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: edit external confirmation markup → dedicated fixed-supply finalizer. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [reseller_request_owner_reject_external](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5601): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: request owner reset → requester FSM → notification. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Preseed valid awaiting_bot_info, token/username and nominated owner. Dispatch resreq_ownerok, resreq_ownerx_ok:<id>, resreq_ownerx_no:<id> under actual rightful actor. Refuse before requester clear, external markup edit or owner reset. Legacy self/external accept reaches actual C12; reject resets owner only, requester waiting_owner_id and exact recipient.",
+      "reuse": "C10; C12",
+      "size": "Three short decisions are one family; dedicated provisioning is too large and effectful to hide in it.",
+      "packet": "P07",
+      "batch": 4,
+      "specific_mutations": [
+        {
+          "id": "C11_wrong_owner_reset_or_recipient",
+          "assertion": "External rejection clears only selected owner and resumes exact requester; accept uses stored request."
+        },
+        {
+          "id": "C11_owner_clear_or_markup_before_admission",
+          "assertion": "Composite leaves requester FSM, markup and stored owner unchanged."
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "gap": "GAP-08",
+      "title": "Dedicated fixed fulfillment",
+      "sources": [
+        {
+          "path": "handlers_user.py",
+          "function": "_finalize_dedicated_bot_reseller",
+          "line": 5380,
+          "body_sha256": "4f34db759f3cd38121df97c0710d8e594d48a0e78b00ed707c7a21c8364cfc4c",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5386,
+              "call": "asyncio.to_thread(db.claim_reseller_request_finalization, req['id'])"
+            },
+            {
+              "line": 5388,
+              "call": "asyncio.to_thread(db.get_reseller_request, req['id'])"
+            },
+            {
+              "line": 5394,
+              "call": "os.makedirs(RESELLER_DBS_DIR, exist_ok=True)"
+            },
+            {
+              "line": 5395,
+              "call": "os.path.join(RESELLER_DBS_DIR, f'{username}.db')"
+            },
+            {
+              "line": 5404,
+              "call": "os.path.exists(db_path)"
+            },
+            {
+              "line": 5405,
+              "call": "logging.getLogger('handlers_user').warning('فایل دیتابیس قدیمی روی مسیر نماینده\\u200cی تازه پیدا شد و قبل از ثبت\\u200cنام پاک می\\u200cشود: %s', db_path)"
+            },
+            {
+              "line": 5405,
+              "call": "logging.getLogger('handlers_user')"
+            },
+            {
+              "line": 5409,
+              "call": "os.remove(db_path)"
+            },
+            {
+              "line": 5411,
+              "call": "logging.getLogger('handlers_user').exception('پاک\\u200cکردن فایل دیتابیس قدیمی نماینده ناموفق بود: %s', db_path)"
+            },
+            {
+              "line": 5411,
+              "call": "logging.getLogger('handlers_user')"
+            },
+            {
+              "line": 5414,
+              "call": "os.path.exists(stale_fsm)"
+            },
+            {
+              "line": 5416,
+              "call": "os.remove(stale_fsm)"
+            },
+            {
+              "line": 5422,
+              "call": "asyncio.to_thread(db.get_reseller_owner_display_name, owner_id)"
+            },
+            {
+              "line": 5424,
+              "call": "asyncio.to_thread(db.register_reseller_bot, token, username, owner_id, owner_name, db_path)"
+            },
+            {
+              "line": 5432,
+              "call": "asyncio.to_thread(db.set_reseller_request_status, req['id'], 'awaiting_bot_info', owner_telegram_id=None, bot_token=None, bot_username=None)"
+            },
+            {
+              "line": 5437,
+              "call": "FSMContext(storage=dispatcher.storage, key=StorageKey(bot_id=bot.id, chat_id=requester_id, user_id=requester_id))"
+            },
+            {
+              "line": 5439,
+              "call": "StorageKey(bot_id=bot.id, chat_id=requester_id, user_id=requester_id)"
+            },
+            {
+              "line": 5441,
+              "call": "requester_state.set_state(ResellerRequestFlow.waiting_bot_token)"
+            },
+            {
+              "line": 5445,
+              "call": "bot.send_message(requester_id, '⛔️ این توکن همین الان توسط یک ثبت\\u200cنام دیگر مصرف شد؛ لطفاً یک توکن جدید از @BotFather بگیرید و دوباره ارسال کنید.')"
+            },
+            {
+              "line": 5454,
+              "call": "asyncio.to_thread(db.set_reseller_miniapp_enabled, reseller_bot_id, bool(req['wants_miniapp']))"
+            },
+            {
+              "line": 5454,
+              "call": "bool(req['wants_miniapp'])"
+            },
+            {
+              "line": 5456,
+              "call": "asyncio.to_thread(db.enable_reseller_web_panel, reseller_bot_id)"
+            },
+            {
+              "line": 5460,
+              "call": "bot_manager.start_bot(token, db_path, owner_id, is_main_bot=False)"
+            },
+            {
+              "line": 5462,
+              "call": "Database(db_path)"
+            },
+            {
+              "line": 5463,
+              "call": "asyncio.to_thread(reseller_db.init_db, owner_id=owner_id)"
+            },
+            {
+              "line": 5465,
+              "call": "asyncio.to_thread(reseller_db.set_setting, 'miniapp_tenant_id', str(reseller_bot_id))"
+            },
+            {
+              "line": 5465,
+              "call": "str(reseller_bot_id)"
+            },
+            {
+              "line": 5467,
+              "call": "asyncio.to_thread(reseller_db.set_setting, 'custom_config_enabled', wants_custom_config)"
+            },
+            {
+              "line": 5469,
+              "call": "asyncio.to_thread(db.set_reseller_status, owner_id, True)"
+            },
+            {
+              "line": 5470,
+              "call": "asyncio.to_thread(db.set_reseller_supply_model, owner_id, req['supply_model'], req['supply_product_id'])"
+            },
+            {
+              "line": 5480,
+              "call": "text.index(marker)"
+            },
+            {
+              "line": 5480,
+              "call": "len(marker)"
+            },
+            {
+              "line": 5481,
+              "call": "text.index(']]', start)"
+            },
+            {
+              "line": 5482,
+              "call": "_json.loads(text[start:end])"
+            },
+            {
+              "line": 5483,
+              "call": "isinstance(raw, list)"
+            },
+            {
+              "line": 5485,
+              "call": "int(item.get('product_id') or 0)"
+            },
+            {
+              "line": 5485,
+              "call": "item.get('product_id')"
+            },
+            {
+              "line": 5486,
+              "call": "int(item.get('quantity') or 0)"
+            },
+            {
+              "line": 5486,
+              "call": "item.get('quantity')"
+            },
+            {
+              "line": 5488,
+              "call": "items.append((pid, qty))"
+            },
+            {
+              "line": 5492,
+              "call": "int(req['supply_product_id'])"
+            },
+            {
+              "line": 5492,
+              "call": "int(req['supply_qty'])"
+            },
+            {
+              "line": 5494,
+              "call": "asyncio.to_thread(db.set_reseller_product_credit, owner_id, product_id, quantity, admin_id=req['reviewed_by'], reason=f'تخصیص خودکار پس از تایید درخواست نمایندگی #{req['id']}')"
+            },
+            {
+              "line": 5500,
+              "call": "asyncio.to_thread(db.adjust_reseller_credit, owner_id, req['volume_gb'], admin_id=req['reviewed_by'], reason=f'تخصیص خودکار پس از تایید درخواست نمایندگی #{req['id']}')"
+            },
+            {
+              "line": 5505,
+              "call": "asyncio.to_thread(db.set_reseller_panel, owner_id, req['panel_server_id'])"
+            },
+            {
+              "line": 5506,
+              "call": "asyncio.to_thread(db.complete_reseller_request, req['id'], owner_id)"
+            },
+            {
+              "line": 5512,
+              "call": "asyncio.to_thread(db.get_setting, 'admin_panel_url', '')"
+            },
+            {
+              "line": 5513,
+              "call": "panel_url.rstrip('/')"
+            },
+            {
+              "line": 5516,
+              "call": "asyncio.to_thread(db.get_reseller_bot, reseller_bot_id)"
+            },
+            {
+              "line": 5522,
+              "call": "asyncio.to_thread(db.regenerate_reseller_web_panel_token, reseller_bot_id)"
+            },
+            {
+              "line": 5537,
+              "call": "bot.send_message(owner_id, f'{status_text}\\n\\n🤖 بات: @{username}\\n📦 اعتبار حجمی تخصیص\\u200cیافته: {req['volume_gb']:,} گیگ\\n\\nبرای شروع، با /start به بات خودتان (@{username}) وارد شوید.{web_panel_note}', reply_markup=kb.menu_for_user(db, owner_id, is_main_bot))"
+            },
+            {
+              "line": 5544,
+              "call": "kb.menu_for_user(db, owner_id, is_main_bot)"
+            },
+            {
+              "line": 5550,
+              "call": "bot.send_message(requester_id, f'✅ آیدی {owner_id} مالکیت نمایندگی #{req['id']} شما را تایید کرد و راه\\u200cاندازی تکمیل شد.\\n🤖 بات: @{username}')"
+            },
+            {
+              "line": 5558,
+              "call": "_senior_admin_ids()"
+            },
+            {
+              "line": 5559,
+              "call": "bot.send_message(admin_id, f'✅ نمایندگی #{req['id']} تکمیل شد.\\n🤖 بات: @{username}\\n👤 مالک: {owner_id}')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 fixed supply continuations; T052 grant; FR081/NG01.",
+      "observations": [
+        "- [_finalize_dedicated_bot_reseller](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5380): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: provisioning claim → registration/files/settings → selected fixed product credit → request completion/notification; T192 preexisting-file protection separate. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Independent stored request invocation, actual finalization claim and real synthetic SQL. Admit selected single/list fixed products before claim, mkdir/register/start/settings/credit/complete. Use fresh synthetic path (no preexisting protected file recovery). Legacy selected owner/token/username, all list quantities, reviewer, panel, completion and recipient exact; transport start fake records arguments.",
+      "reuse": "T050kt; T050jx-jy",
+      "size": "~185-line finalizer owns claim/files/registration/tenant SQL/grants; singleton packet avoids oversized owner-decision packet.",
+      "packet": "P08",
+      "batch": 4,
+      "specific_mutations": [
+        {
+          "id": "C12_wrong_dedicated_list_credit",
+          "assertion": "Every encoded selected list quantity, owner/reviewer, bot start tuple and panel matches stored request."
+        },
+        {
+          "id": "C12_dedicated_complete_before_credit",
+          "assertion": "Completion occurs after actual claim/registration/settings/credit; notification after completion."
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "gap": "GAP-09",
+      "title": "User payment-menu entry",
+      "sources": [
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_pay",
+          "line": 5007,
+          "body_sha256": "b02b4783c1a5501d6087e35110d416d63890df502db201aa888258cb20cebc7e",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5006,
+              "call": "router.callback_query(F.data.startswith('resreq_pay:'))"
+            },
+            {
+              "line": 5006,
+              "call": "F.data.startswith('resreq_pay:')"
+            },
+            {
+              "line": 5008,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 5008,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 5009,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5011,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5013,
+              "call": "call.answer()"
+            },
+            {
+              "line": 5014,
+              "call": "_send_reseller_payment_menu(call.message, req)"
+            }
+          ]
+        },
+        {
+          "path": "handlers_user.py",
+          "function": "_send_reseller_payment_menu",
+          "line": 4625,
+          "body_sha256": "3e4a1f949312e00fcce350bcb8f233aedceba15ed4ad3412e5b334f24a4eb0ee",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4626,
+              "call": "_reseller_payment_methods(req)"
+            },
+            {
+              "line": 4628,
+              "call": "target.answer('⚠️ هیچ روش پرداخت فعالی برای هزینه نمایندگی تنظیم نشده است. با مدیریت تماس بگیرید.')"
+            },
+            {
+              "line": 4630,
+              "call": "asyncio.to_thread(db.get_reseller_tier, req['tier_code'])"
+            },
+            {
+              "line": 4632,
+              "call": "target.answer(f'💳 <b>پرداخت هزینه {escape_html(label)}</b>\\n\\n💰 مبلغ: <b>{req['price_toman']:,} تومان</b>\\n\\nروش پرداخت را انتخاب کنید:', reply_markup=kb.reseller_payment_choice_kb(db, methods), parse_mode='HTML')"
+            },
+            {
+              "line": 4633,
+              "call": "escape_html(label)"
+            },
+            {
+              "line": 4636,
+              "call": "kb.reseller_payment_choice_kb(db, methods)"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 unsupported supply; FR005/NG01.",
+      "observations": [
+        "- [reseller_request_pay](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5007): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: callback answer → actual selected request payment-menu publication. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [_send_reseller_payment_menu](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:4625): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: effective methods/tier reads → selected request actionable payment-method menu. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Owned awaiting_payment, active allowed method, real resreq_pay:<id> dispatch and independent actual menu helper. Composite refusal precedes success answer/effective-method and tier reads/actionable menu. Legacy exact selected price/tier and respay choices; nonfixed request remains usable.",
+      "reuse": "T050jx-jy",
+      "size": "Short wrapper+helper share one menu outcome; choose_payment accepted evidence starts later.",
+      "packet": "P06",
+      "batch": 3,
+      "specific_mutations": [
+        {
+          "id": "C13_wrong_payment_menu_price_methods",
+          "assertion": "Menu displays selected tier/price and exact allowed respay choices."
+        },
+        {
+          "id": "C13_menu_read_before_admission",
+          "assertion": "Composite has zero effective-method/tier reads or actionable menu."
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "gap": "GAP-10",
+      "title": "User cancellation",
+      "sources": [
+        {
+          "path": "handlers_user.py",
+          "function": "reseller_request_cancel",
+          "line": 5109,
+          "body_sha256": "668e59081a1ba539383e4e46963bd2fc070ee3609cec2cfd8c36387318bf191e",
+          "actual_calls_in_source_order": [
+            {
+              "line": 5108,
+              "call": "router.callback_query(F.data.startswith('resreq_cancel:'))"
+            },
+            {
+              "line": 5108,
+              "call": "F.data.startswith('resreq_cancel:')"
+            },
+            {
+              "line": 5110,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 5110,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 5111,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 5113,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 5120,
+              "call": "call.answer('این درخواست دیگر قابل انصراف نیست.', show_alert=True)"
+            },
+            {
+              "line": 5122,
+              "call": "asyncio.to_thread(db.set_reseller_request_status, request_id, 'cancelled')"
+            },
+            {
+              "line": 5123,
+              "call": "_safe_edit(call.message, (call.message.text or '') + '\\n\\n❌ انصراف داده شد.')"
+            },
+            {
+              "line": 5124,
+              "call": "call.answer()"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 unsupported fixed-supply request; FR081/NG01.",
+      "observations": [
+        "- [reseller_request_cancel](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_user.py:5109): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: owned selected request status=cancelled → edited message/answer. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Owned resreq_cancel:<id> in awaiting_payment and awaiting_bot_info only. Composite leaves request and message unchanged except explicit refusal; legacy status cancelled then edited message/success answer, exact selected id; sibling request unchanged. Nonfixed volume/commission remains cancellable.",
+      "reuse": "T050jx-jy",
+      "size": "One callback, two actual admitted statuses, no refund or new cancellation state machine.",
+      "packet": "P06",
+      "batch": 3,
+      "specific_mutations": [
+        {
+          "id": "C14_wrong_cancel_request",
+          "assertion": "Only selected owned request changes to cancelled; sibling unchanged."
+        },
+        {
+          "id": "C14_cancel_message_before_status",
+          "assertion": "Edited success message observes committed cancelled status."
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "gap": "GAP-10",
+      "title": "Telegram request termination",
+      "sources": [
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_resreq_reject",
+          "line": 6026,
+          "body_sha256": "e70b811c3ba326988d8d8f7d5382d36aff33a7492293686047b547621e6c003e",
+          "actual_calls_in_source_order": [
+            {
+              "line": 6025,
+              "call": "router.callback_query(F.data.startswith('resreq_reject:'))"
+            },
+            {
+              "line": 6025,
+              "call": "F.data.startswith('resreq_reject:')"
+            },
+            {
+              "line": 6027,
+              "call": "senior_admin_only(call.from_user.id)"
+            },
+            {
+              "line": 6028,
+              "call": "deny_mid(call)"
+            },
+            {
+              "line": 6029,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 6029,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 6030,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 6032,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 6034,
+              "call": "state.update_data(resreq_reject_id=request_id, resreq_reject_status='rejected')"
+            },
+            {
+              "line": 6035,
+              "call": "state.set_state(AdminResellerRequestFlow.waiting_reject_reason)"
+            },
+            {
+              "line": 6036,
+              "call": "call.message.answer('دلیل رد درخواست را بنویسید (برای کاربر ارسال می\\u200cشود):')"
+            },
+            {
+              "line": 6037,
+              "call": "call.answer()"
+            }
+          ]
+        },
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_resreq_payreject",
+          "line": 6080,
+          "body_sha256": "678288851dc9dae006ce05357196cbf39783b06e3b3b5cec8ac8fd25b4a819e2",
+          "actual_calls_in_source_order": [
+            {
+              "line": 6079,
+              "call": "router.callback_query(F.data.startswith('resreq_payreject:'))"
+            },
+            {
+              "line": 6079,
+              "call": "F.data.startswith('resreq_payreject:')"
+            },
+            {
+              "line": 6081,
+              "call": "senior_admin_only(call.from_user.id)"
+            },
+            {
+              "line": 6082,
+              "call": "deny_mid(call)"
+            },
+            {
+              "line": 6083,
+              "call": "int(call.data.split(':')[1])"
+            },
+            {
+              "line": 6083,
+              "call": "call.data.split(':')"
+            },
+            {
+              "line": 6084,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 6086,
+              "call": "call.answer('این درخواست دیگر معتبر نیست.', show_alert=True)"
+            },
+            {
+              "line": 6088,
+              "call": "state.update_data(resreq_reject_id=request_id, resreq_reject_status='payment_rejected')"
+            },
+            {
+              "line": 6089,
+              "call": "state.set_state(AdminResellerRequestFlow.waiting_reject_reason)"
+            },
+            {
+              "line": 6090,
+              "call": "call.message.answer('دلیل رد پرداخت را بنویسید (برای کاربر ارسال می\\u200cشود):')"
+            },
+            {
+              "line": 6091,
+              "call": "call.answer()"
+            }
+          ]
+        },
+        {
+          "path": "handlers_admin.py",
+          "function": "process_resreq_reject_reason",
+          "line": 6094,
+          "body_sha256": "85202df9a3b558929e893233aef741d531db29735f1d6df545477f6dd2cf0264",
+          "actual_calls_in_source_order": [
+            {
+              "line": 6093,
+              "call": "router.message(AdminResellerRequestFlow.waiting_reject_reason)"
+            },
+            {
+              "line": 6095,
+              "call": "(message.text or '').strip()"
+            },
+            {
+              "line": 6097,
+              "call": "message.answer('لطفاً دلیل را به\\u200cصورت متن بنویسید.')"
+            },
+            {
+              "line": 6099,
+              "call": "state.get_data()"
+            },
+            {
+              "line": 6100,
+              "call": "data.get('resreq_reject_id')"
+            },
+            {
+              "line": 6101,
+              "call": "data.get('resreq_reject_status', 'rejected')"
+            },
+            {
+              "line": 6102,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 6103,
+              "call": "state.clear()"
+            },
+            {
+              "line": 6105,
+              "call": "message.answer('این درخواست دیگر معتبر نیست.')"
+            },
+            {
+              "line": 6108,
+              "call": "asyncio.to_thread(db.reject_reseller_request, request_id, status, message.from_user.id, reason)"
+            },
+            {
+              "line": 6109,
+              "call": "asyncio.to_thread(db.log_admin_action, message.from_user.id, 'reseller_request_reject', f'درخواست #{request_id} | کاربر {req['user_id']} | وضعیت: {status} | دلیل: {reason}')"
+            },
+            {
+              "line": 6113,
+              "call": "message.answer('✅ ثبت شد و به کاربر اطلاع داده شد.')"
+            },
+            {
+              "line": 6116,
+              "call": "bot.send_message(req['user_id'], f'❌ متاسفانه {label} شما (#{request_id}) رد شد.\\n\\nدلیل: {reason}')"
+            },
+            {
+              "line": 6120,
+              "call": "_notify_user_inline_menu(bot, req['user_id'])"
+            }
+          ]
+        },
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_resreq_admin_cancel",
+          "line": 6352,
+          "body_sha256": "65f8b17873461645d8058ce87903fbf0f01d12a0ad375258747b1a6a4af3d951",
+          "actual_calls_in_source_order": [
+            {
+              "line": 6351,
+              "call": "router.callback_query(F.data.startswith('resreq_admin_cancel:'))"
+            },
+            {
+              "line": 6351,
+              "call": "F.data.startswith('resreq_admin_cancel:')"
+            },
+            {
+              "line": 6353,
+              "call": "senior_admin_only(call.from_user.id)"
+            },
+            {
+              "line": 6354,
+              "call": "deny_mid(call)"
+            },
+            {
+              "line": 6355,
+              "call": "callback_id(call.data, 'resreq_admin_cancel')"
+            },
+            {
+              "line": 6357,
+              "call": "call.answer('❌ درخواست نامعتبر است.', show_alert=True)"
+            },
+            {
+              "line": 6359,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 6360,
+              "call": "asyncio.to_thread(db.is_reseller_request_open, req['status'])"
+            },
+            {
+              "line": 6361,
+              "call": "call.answer('این درخواست دیگر باز نیست.', show_alert=True)"
+            },
+            {
+              "line": 6364,
+              "call": "asyncio.to_thread(db.admin_cancel_reseller_request, request_id, call.from_user.id)"
+            },
+            {
+              "line": 6368,
+              "call": "FSMContext(storage=dispatcher.storage, key=StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id']))"
+            },
+            {
+              "line": 6370,
+              "call": "StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id'])"
+            },
+            {
+              "line": 6372,
+              "call": "user_state.clear()"
+            },
+            {
+              "line": 6375,
+              "call": "asyncio.to_thread(db.log_admin_action, call.from_user.id, 'reseller_request_admin_cancel', f'درخواست #{request_id} | کاربر {req['user_id']}')"
+            },
+            {
+              "line": 6380,
+              "call": "bot.send_message(req['user_id'], f'⚪️ درخواست نمایندگی شما (#{request_id}) توسط مدیریت کنسل شد.')"
+            },
+            {
+              "line": 6384,
+              "call": "_notify_user_inline_menu(bot, req['user_id'])"
+            },
+            {
+              "line": 6388,
+              "call": "asyncio.to_thread(db.list_open_reseller_requests)"
+            },
+            {
+              "line": 6390,
+              "call": "safe_edit(call, f'📋 درخواست\\u200cهای باز نمایندگی ({len(requests)} مورد):\\n\\n✅ درخواست #{request_id} کنسل شد.', reply_markup=kb.reseller_requests_open_kb(requests))"
+            },
+            {
+              "line": 6392,
+              "call": "len(requests)"
+            },
+            {
+              "line": 6393,
+              "call": "kb.reseller_requests_open_kb(requests)"
+            },
+            {
+              "line": 6396,
+              "call": "safe_edit(call, f'📋 درخواست\\u200cهای باز نمایندگی\\n\\n✅ درخواست #{request_id} کنسل شد. دیگر درخواست باز دیگری باقی نمانده.', reply_markup=kb.admin_back_kb('adm_cat:daily'))"
+            },
+            {
+              "line": 6399,
+              "call": "kb.admin_back_kb('adm_cat:daily')"
+            },
+            {
+              "line": 6401,
+              "call": "call.answer('درخواست کنسل شد.')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 unsupported fixed-supply request; FR081/NG01.",
+      "observations": [
+        "- [cb_resreq_reject](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:6026): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: reject request FSM data → waiting_reject_reason state → reason prompt. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [cb_resreq_payreject](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:6080): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: payment-reject FSM data → waiting_reject_reason state → reason prompt. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [process_resreq_reject_reason](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:6094): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: state.clear → actual reject/status → audit → admin/customer messages/menu. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [cb_resreq_admin_cancel](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:6352): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: request cancellation → affected requester FSM clear → audit → notification. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Senior dispatch reject at pending_review, payreject at awaiting_payment_review, nonempty reason from stored waiting_reject_reason with rejected/payment_rejected, admin cancel at awaiting_bot_info to expose affected requester FSM. Refuse before initial FSM writes, reason state.clear, reject/cancel SQL, audit and notices. Legacy exact status/reason/reviewer, recipient and selected requester clear; open-list/menu remains coherent.",
+      "reuse": "T050jx-jy; T050ej-ek",
+      "size": "Four related termination entries fit one family with independent assertions, but use a singleton packet because setup spans admin/requester FSM and two terminal statuses.",
+      "packet": "P09",
+      "batch": 5,
+      "specific_mutations": [
+        {
+          "id": "C15_wrong_reject_status_reason_actor",
+          "assertion": "Selected request gets rejected/payment_rejected and exact reason/reviewer; cancel clears selected requester only."
+        },
+        {
+          "id": "C15_termination_notice_before_status",
+          "assertion": "Audit/notice sees terminal SQL; composite reason case retains original FSM instead of clearing."
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "gap": "GAP-10",
+      "title": "Web request termination",
+      "sources": [
+        {
+          "path": "admin_panel/server.py",
+          "function": "api_reject_reseller_request",
+          "line": 4779,
+          "body_sha256": "568c924dd42b8c5f12cb359505f3a39b43a019f003dd72f9f9e34cf6a91e7c46",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4778,
+              "call": "app.post('/api/reseller-requests/{request_id}/reject')"
+            },
+            {
+              "line": 4779,
+              "call": "Depends(require_permission('resellers'))"
+            },
+            {
+              "line": 4779,
+              "call": "require_permission('resellers')"
+            },
+            {
+              "line": 4781,
+              "call": "HTTPException(400, 'نوع رد نامعتبر است.')"
+            },
+            {
+              "line": 4782,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 4783,
+              "call": "asyncio.to_thread(db.is_reseller_request_open, req['status'])"
+            },
+            {
+              "line": 4784,
+              "call": "HTTPException(400, 'این درخواست دیگر باز نیست.')"
+            },
+            {
+              "line": 4785,
+              "call": "(body.reason or '').strip()"
+            },
+            {
+              "line": 4787,
+              "call": "HTTPException(400, 'دلیل رد الزامی است.')"
+            },
+            {
+              "line": 4788,
+              "call": "asyncio.to_thread(db.reject_reseller_request, request_id, body.kind, admin['id'], reason)"
+            },
+            {
+              "line": 4789,
+              "call": "asyncio.to_thread(db.log_admin_action, admin['id'], 'reseller_request_reject', f'درخواست #{request_id} | کاربر {req['user_id']} | وضعیت: {body.kind} | دلیل: {reason} (پنل وب - {admin['username']})')"
+            },
+            {
+              "line": 4794,
+              "call": "notify_user(req['user_id'], f'❌ متاسفانه {label} شما (#{request_id}) رد شد.\\n\\nدلیل: {reason}')"
+            }
+          ]
+        },
+        {
+          "path": "admin_panel/server.py",
+          "function": "api_cancel_reseller_request",
+          "line": 4799,
+          "body_sha256": "7456fe57d03e3e6f180a7fa97aef93920afa78389b4613849714cfcb6a211b26",
+          "actual_calls_in_source_order": [
+            {
+              "line": 4798,
+              "call": "app.post('/api/reseller-requests/{request_id}/cancel')"
+            },
+            {
+              "line": 4799,
+              "call": "Depends(require_permission('resellers'))"
+            },
+            {
+              "line": 4799,
+              "call": "require_permission('resellers')"
+            },
+            {
+              "line": 4800,
+              "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+            },
+            {
+              "line": 4801,
+              "call": "asyncio.to_thread(db.is_reseller_request_open, req['status'])"
+            },
+            {
+              "line": 4802,
+              "call": "HTTPException(400, 'این درخواست دیگر باز نیست.')"
+            },
+            {
+              "line": 4803,
+              "call": "asyncio.to_thread(db.admin_cancel_reseller_request, request_id, admin['id'])"
+            },
+            {
+              "line": 4805,
+              "call": "_set_main_bot_fsm_state(req['user_id'], None, {})"
+            },
+            {
+              "line": 4806,
+              "call": "asyncio.to_thread(db.log_admin_action, admin['id'], 'reseller_request_admin_cancel', f'درخواست #{request_id} | کاربر {req['user_id']} (پنل وب - {admin['username']})')"
+            },
+            {
+              "line": 4809,
+              "call": "notify_user(req['user_id'], f'⚪️ درخواست نمایندگی شما (#{request_id}) توسط مدیریت کنسل شد.')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 unsupported fixed-supply request; FR081/NG01.",
+      "observations": [
+        "- [api_reject_reseller_request](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4779): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: reject/status persistence → admin audit → notify_user. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [api_cancel_reseller_request](/home/nojan/projects/shopvpn-develop/Shopvpn/admin_panel/server.py:4799): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: admin cancellation → affected main-bot FSM clear → audit → notify_user. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Authenticated POST /api/reseller-requests/{request_id}/reject and /cancel; valid open request, rejection body/reason; cancel awaiting_bot_info exposes main-bot FSM clear. Refuse before reject/cancel persistence, clear, audit/notify. Legacy exact selected id/status/reason/actor and affected user only; nonfixed request permitted.",
+      "reuse": "T050ej-ek; T050jx-jy",
+      "size": "Two short HTTP terminal routes share auth and selected-request fixture; no broad admin UI matrix.",
+      "packet": "P02",
+      "batch": 2,
+      "specific_mutations": [
+        {
+          "id": "C16_wrong_web_termination_actor",
+          "assertion": "Exact kind/reason/reviewer and requester FSM/recipient, sibling retained."
+        },
+        {
+          "id": "C16_web_termination_notice_before_write",
+          "assertion": "Audit/notify follows rejection/cancel persistence."
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "gap": "GAP-11",
+      "title": "MiniApp catalog and quote",
+      "sources": [
+        {
+          "path": "miniapp/server.py",
+          "function": "api_catalog",
+          "line": 1118,
+          "body_sha256": "d010f1915c41e7548962312650ed31ee1ef70a27f8300c1a42c1bac8e2b35dc2",
+          "actual_calls_in_source_order": [
+            {
+              "line": 1117,
+              "call": "app.get('/api/catalog')"
+            },
+            {
+              "line": 1118,
+              "call": "Depends(get_verified_user)"
+            },
+            {
+              "line": 1120,
+              "call": "db.get_categories(active_only=True)"
+            },
+            {
+              "line": 1123,
+              "call": "db.get_products(c['id'], active_only=True)"
+            },
+            {
+              "line": 1124,
+              "call": "result.append({'id': c['id'], 'name': c['name'], 'products': [{'id': p['id'], 'name': p['name'], 'price': p['price'], 'description': p['description'], 'stock': db.count_available_configs(p['id']), 'is_auto_provision': bool(p['is_auto_provision'])} for p in products]})"
+            },
+            {
+              "line": 1133,
+              "call": "db.count_available_configs(p['id'])"
+            },
+            {
+              "line": 1134,
+              "call": "bool(p['is_auto_provision'])"
+            }
+          ]
+        },
+        {
+          "path": "miniapp/server.py",
+          "function": "api_tier_quote",
+          "line": 1690,
+          "body_sha256": "ace757da8c06fbd9877cdf640af9f7708df6a5064f17a07769821591a4aa9267",
+          "actual_calls_in_source_order": [
+            {
+              "line": 1689,
+              "call": "app.get('/api/tier-quote')"
+            },
+            {
+              "line": 1690,
+              "call": "Depends(get_verified_user)"
+            },
+            {
+              "line": 1692,
+              "call": "db.get_product(product_id)"
+            },
+            {
+              "line": 1694,
+              "call": "HTTPException(status_code=404, detail='محصول یافت نشد.')"
+            },
+            {
+              "line": 1695,
+              "call": "db.get_tier_price_info(tg_id, product['price'], max(1, quantity))"
+            },
+            {
+              "line": 1695,
+              "call": "max(1, quantity)"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 customer purchase/retrieval; FR005/NG01.",
+      "observations": [
+        "- [api_catalog](/home/nojan/projects/shopvpn-develop/Shopvpn/miniapp/server.py:1118): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: selected active product legacy stock count → successful product/pricing/stock payload. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+        "- [api_tier_quote](/home/nojan/projects/shopvpn-develop/Shopvpn/miniapp/server.py:1690): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: selected product legacy tier quantity/pricing calculation → quote response. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Authenticated actual GET /api/catalog and /api/tier-quote?product_id=<id>&quantity=2. Mixed active category includes legacy and composite; no composite stock call or successful composite payload. Quote refuses before get_tier_price_info; legacy exact price/stock and quantity-two discount result. Decoy composite elsewhere cannot ban selected legacy quote.",
+      "reuse": "T050h",
+      "size": "Two short purchase GETs share product/pricing harness; POST checkout acceptance does not cover them.",
+      "packet": "P10",
+      "batch": 5,
+      "specific_mutations": [
+        {
+          "id": "C17_wrong_catalog_stock_or_quote_quantity",
+          "assertion": "Selected legacy payload stock/name/price exact and quantity2 reaches tier pricing unchanged."
+        },
+        {
+          "id": "C17_stock_read_before_admission",
+          "assertion": "Composite triggers no legacy stock/pricing read nor successful product disclosure."
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "gap": "GAP-12",
+      "title": "MiniApp fixed inventory retrieval",
+      "sources": [
+        {
+          "path": "miniapp/server.py",
+          "function": "api_reseller_overview",
+          "line": 470,
+          "body_sha256": "2b1da3623a3e8f55a2c4e14bced5ce22fc6c9f2a0e15f274c175870f84d07bbb",
+          "actual_calls_in_source_order": [
+            {
+              "line": 469,
+              "call": "app.get('/api/reseller/overview')"
+            },
+            {
+              "line": 470,
+              "call": "Depends(get_verified_user)"
+            },
+            {
+              "line": 473,
+              "call": "HTTPException(404, 'این بخش فقط برای پنل نمایندگی است.')"
+            },
+            {
+              "line": 475,
+              "call": "main_db.get_reseller_bot_by_slug(tenant.tenant_id)"
+            },
+            {
+              "line": 476,
+              "call": "str(tenant.tenant_id).isdigit()"
+            },
+            {
+              "line": 476,
+              "call": "str(tenant.tenant_id)"
+            },
+            {
+              "line": 477,
+              "call": "main_db.get_reseller_bot(int(tenant.tenant_id))"
+            },
+            {
+              "line": 477,
+              "call": "int(tenant.tenant_id)"
+            },
+            {
+              "line": 478,
+              "call": "int(rb['owner_telegram_id'])"
+            },
+            {
+              "line": 479,
+              "call": "HTTPException(403, 'این داشبورد فقط برای مالک نمایندگی است.')"
+            },
+            {
+              "line": 480,
+              "call": "main_db.get_agent_tier(tg_id)"
+            },
+            {
+              "line": 481,
+              "call": "main_db.get_reseller_tier(tier_code)"
+            },
+            {
+              "line": 482,
+              "call": "main_db.get_reseller_supply(tg_id)"
+            },
+            {
+              "line": 483,
+              "call": "main_db.get_reseller_product_inventory(tg_id)"
+            },
+            {
+              "line": 484,
+              "call": "main_db.get_reseller_credit_log(tg_id, 8)"
+            },
+            {
+              "line": 485,
+              "call": "db.get_custom_configs_for_user(tg_id)"
+            },
+            {
+              "line": 486,
+              "call": "len(local_configs)"
+            },
+            {
+              "line": 486,
+              "call": "sum((int(x['volume_gb'] or 0) for x in local_configs))"
+            },
+            {
+              "line": 486,
+              "call": "int(x['volume_gb'] or 0)"
+            },
+            {
+              "line": 487,
+              "call": "db.get_bot_revenue_summary()"
+            },
+            {
+              "line": 492,
+              "call": "int(main_db.get_reseller_credit(tg_id) or 0)"
+            },
+            {
+              "line": 492,
+              "call": "main_db.get_reseller_credit(tg_id)"
+            },
+            {
+              "line": 494,
+              "call": "int(x['product_id'])"
+            },
+            {
+              "line": 494,
+              "call": "int(x['qty_remaining'] or 0)"
+            },
+            {
+              "line": 494,
+              "call": "int(x['qty_remaining'] or 0)"
+            },
+            {
+              "line": 495,
+              "call": "int(revenue.get('revenue_toman', 0) or 0)"
+            },
+            {
+              "line": 495,
+              "call": "revenue.get('revenue_toman', 0)"
+            },
+            {
+              "line": 495,
+              "call": "int(revenue.get('paid_orders', 0) or 0)"
+            },
+            {
+              "line": 495,
+              "call": "revenue.get('paid_orders', 0)"
+            },
+            {
+              "line": 496,
+              "call": "int(sales.get('configs', 0) or 0)"
+            },
+            {
+              "line": 496,
+              "call": "sales.get('configs', 0)"
+            },
+            {
+              "line": 496,
+              "call": "int(sales.get('volume_gb', 0) or 0)"
+            },
+            {
+              "line": 496,
+              "call": "sales.get('volume_gb', 0)"
+            },
+            {
+              "line": 497,
+              "call": "dict(x)"
+            },
+            {
+              "line": 502,
+              "call": "logging.getLogger('miniapp.reseller').exception('داشبورد نمایندگی ناموفق بود.')"
+            },
+            {
+              "line": 502,
+              "call": "logging.getLogger('miniapp.reseller')"
+            },
+            {
+              "line": 503,
+              "call": "HTTPException(500, 'اطلاعات داشبورد نمایندگی موقتاً در دسترس نیست.')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 retrieval; FR005/NG01 fixed inventory.",
+      "observations": [
+        "- [api_reseller_overview](/home/nojan/projects/shopvpn-develop/Shopvpn/miniapp/server.py:470): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: tenant-owner selected fixed inventory rows → product_id/name/qty export. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Actual GET /api/reseller/overview with valid tenant and its owner, positive selected inventory row. No composite product id/name/qty export; legacy exact inventory quantity/name/id and generic supply/account/sales fields. Unrelated composite outside this owner inventory leaves legacy overview valid; nonfixed dashboard retained.",
+      "reuse": "T050i; T050jv-jw",
+      "size": "One selected fixed inventory export, not generic account ban or wider owner-web management.",
+      "packet": "P10",
+      "batch": 5,
+      "specific_mutations": [
+        {
+          "id": "C18_wrong_overview_inventory_row",
+          "assertion": "Legacy response contains exact owned selected product_id/name/qty; unrelated inventory excluded."
+        },
+        {
+          "id": "C18_inventory_export_before_admission",
+          "assertion": "Composite name/id/qty absent from any successful export; generic nonfixed data allowed."
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "gap": "GAP-13",
+      "title": "MiniApp bank deletion",
+      "sources": [
+        {
+          "path": "miniapp/server.py",
+          "function": "api_delete_order_config",
+          "line": 565,
+          "body_sha256": "398c966e28a817a55f31e84e0a712efc31d9082a413563a1de7466acecf79aa5",
+          "actual_calls_in_source_order": [
+            {
+              "line": 564,
+              "call": "app.delete('/api/orders/configs/{config_id}')"
+            },
+            {
+              "line": 565,
+              "call": "Depends(get_verified_user)"
+            },
+            {
+              "line": 571,
+              "call": "db.delete_owned_config(config_id, tg_id)"
+            },
+            {
+              "line": 573,
+              "call": "HTTPException(status_code=404, detail='کانفیگ یافت نشد یا متعلق به شما نیست.')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T050 legacy deletion isolation; FR081/NG07 unsupported customer MiniApp.",
+      "observations": [
+        "- [api_delete_order_config](/home/nojan/projects/shopvpn-develop/Shopvpn/miniapp/server.py:565): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: owned bank-config delete_owned_config → associated-order hiding. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Authenticated DELETE /api/orders/configs/{config_id}, owned bank config with valid associated order/product. Composite selected order or product refuses before delete_owned_config invocation. Real SQL verifies config and order visibility unchanged; legacy selected config removed and associated empty order hidden, sibling/other owner retained.",
+      "reuse": "T050j; T050kp-kq",
+      "size": "Separate bank DELETE contract from custom mutation; singleton packet since deletion persistence differs from read-only GETs.",
+      "packet": "P11",
+      "batch": 6,
+      "specific_mutations": [
+        {
+          "id": "C19_wrong_bank_delete_owner_or_config",
+          "assertion": "Only selected owned config removed; empty associated order hidden and sibling remains."
+        },
+        {
+          "id": "C19_delete_before_admission",
+          "assertion": "Composite causes no delete_owned_config call or changed SQL/visibility."
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "gap": "GAP-14",
+      "title": "Admin Noapay verification entry",
+      "sources": [
+        {
+          "path": "handlers_admin.py",
+          "function": "cb_check_noapay_invoice",
+          "line": 2563,
+          "body_sha256": "f63e4b76439ab360e67cdae18e25e64f2dc0e8d464a07d553e6257cb5b348677",
+          "actual_calls_in_source_order": [
+            {
+              "line": 2562,
+              "call": "router.callback_query(F.data.startswith('check_noapay_invoice:'))"
+            },
+            {
+              "line": 2562,
+              "call": "F.data.startswith('check_noapay_invoice:')"
+            },
+            {
+              "line": 2564,
+              "call": "admin_only(call.from_user.id)"
+            },
+            {
+              "line": 2565,
+              "call": "call.answer()"
+            },
+            {
+              "line": 2566,
+              "call": "callback_id(call.data, 'check_noapay_invoice')"
+            },
+            {
+              "line": 2568,
+              "call": "call.answer('❌ درخواست نامعتبر است.', show_alert=True)"
+            },
+            {
+              "line": 2570,
+              "call": "asyncio.to_thread(db.get_noapay_invoice, invoice_id)"
+            },
+            {
+              "line": 2572,
+              "call": "call.answer('فاکتور یافت نشد.', show_alert=True)"
+            },
+            {
+              "line": 2574,
+              "call": "call.answer('در حال بررسی...')"
+            },
+            {
+              "line": 2575,
+              "call": "noapay_payment.try_verify_and_finalize(db, invoice)"
+            },
+            {
+              "line": 2578,
+              "call": "noapay_payment.finalize_paid_topup(db, invoice['ref_id'])"
+            },
+            {
+              "line": 2580,
+              "call": "noapay_payment.finalize_paid_order(db, bot, invoice['ref_id'])"
+            },
+            {
+              "line": 2581,
+              "call": "call.message.answer(text)"
+            },
+            {
+              "line": 2583,
+              "call": "call.message.answer('⏳ هنوز واریزی برای این فاکتور تایید نشده.')"
+            },
+            {
+              "line": 2585,
+              "call": "call.message.answer('✅ این پرداخت قبلاً تایید و تحویل داده شده است.')"
+            },
+            {
+              "line": 2587,
+              "call": "call.message.answer('❌ اعتبار این فاکتور تمام شده یا رد شده است.')"
+            },
+            {
+              "line": 2588,
+              "call": "result.startswith('error:')"
+            },
+            {
+              "line": 2589,
+              "call": "call.message.answer(f'⚠️ خطا در بررسی وضعیت: {result[6:]}')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T052 legacy approval/fulfillment; FR081.",
+      "observations": [
+        "- [cb_check_noapay_invoice](/home/nojan/projects/shopvpn-develop/Shopvpn/handlers_admin.py:2563): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: remote try_verify_and_finalize/status/claim → paid-order branch finalizer/messages. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Actual authorized check_noapay_invoice:<id>; selected existing Noapay order invoice with composite associated order/product separately. Refuse before try_verify_and_finalize remote/status/claim and paid-order finalizer. Legacy verified_now retains exact invoice/ref_id to actual helpers and final message; wallet_topup with unrelated composite remains allowed. Reuse downstream payment result matrix.",
+      "reuse": "T050aw; T050bb-bc; T050bn-bo",
+      "size": "One missing admin entry; no new provider result/fault matrix or invoice list/purge scope.",
+      "packet": "P12",
+      "batch": 6,
+      "specific_mutations": [
+        {
+          "id": "C20_wrong_noapay_invoice_ref",
+          "assertion": "Actual selected invoice/ref_id reaches remote verifier and appropriate order/topup finalizer."
+        },
+        {
+          "id": "C20_verify_before_admission",
+          "assertion": "Composite yields no remote verification/status/claim/finalization effects."
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "gap": "GAP-15",
+      "title": "Nowpayments IPN metadata",
+      "sources": [
+        {
+          "path": "miniapp/server.py",
+          "function": "api_nowpayments_ipn",
+          "line": 2611,
+          "body_sha256": "a907877c98330882ab898fd5788510834a44f7ca319a2f80e09c9a722087528c",
+          "actual_calls_in_source_order": [
+            {
+              "line": 2610,
+              "call": "app.post('/api/webhooks/nowpayments')"
+            },
+            {
+              "line": 2611,
+              "call": "Depends(get_tenant)"
+            },
+            {
+              "line": 2614,
+              "call": "json.loads(await request.body() or b'{}')"
+            },
+            {
+              "line": 2614,
+              "call": "request.body()"
+            },
+            {
+              "line": 2616,
+              "call": "HTTPException(status_code=400, detail='invalid json')"
+            },
+            {
+              "line": 2617,
+              "call": "isinstance(body, dict)"
+            },
+            {
+              "line": 2618,
+              "call": "HTTPException(status_code=400, detail='invalid body')"
+            },
+            {
+              "line": 2619,
+              "call": "(await asyncio.to_thread(db.get_setting, 'nowpayments_ipn_secret', '') or '').strip()"
+            },
+            {
+              "line": 2619,
+              "call": "asyncio.to_thread(db.get_setting, 'nowpayments_ipn_secret', '')"
+            },
+            {
+              "line": 2620,
+              "call": "extra_gateway_clients.nowpayments_verify_ipn_signature(secret, body, request.headers.get('x-nowpayments-sig', ''))"
+            },
+            {
+              "line": 2621,
+              "call": "request.headers.get('x-nowpayments-sig', '')"
+            },
+            {
+              "line": 2623,
+              "call": "HTTPException(status_code=401, detail='invalid signature')"
+            },
+            {
+              "line": 2624,
+              "call": "str(body.get('order_id') or '')"
+            },
+            {
+              "line": 2624,
+              "call": "body.get('order_id')"
+            },
+            {
+              "line": 2625,
+              "call": "body.get('payment_id')"
+            },
+            {
+              "line": 2626,
+              "call": "asyncio.to_thread(db.get_extra_invoice_by_order_number, order_number)"
+            },
+            {
+              "line": 2628,
+              "call": "asyncio.to_thread(db.merge_extra_invoice_meta, invoice['id'], {'payment_id': str(payment_id), 'payment_status': str(body.get('payment_status') or '')})"
+            },
+            {
+              "line": 2630,
+              "call": "str(payment_id)"
+            },
+            {
+              "line": 2630,
+              "call": "str(body.get('payment_status') or '')"
+            },
+            {
+              "line": 2630,
+              "call": "body.get('payment_status')"
+            }
+          ]
+        }
+      ],
+      "requirement": "T053 invoice side-effect boundary and T052 direct fulfillment dependency; FR081.",
+      "observations": [
+        "- [api_nowpayments_ipn](/home/nojan/projects/shopvpn-develop/Shopvpn/miniapp/server.py:2611): With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: selected nowpayments invoice merge_extra_invoice_meta(payment_id,payment_status); later _remote_state consumes stored payment_id. Preserve exact permitted legacy/unrelated-composite state and attribution."
+      ],
+      "scenarios": "Actual POST /api/webhooks/nowpayments in correct tenant, independently signed valid JSON, matching order_id/gateway/payment_id. Composite associated order/product refuses before merge_extra_invoice_meta; old metadata and invoice status unchanged. Legacy merges exact string payment_id/payment_status retaining unrelated metadata; selected wallet_topup stays permitted despite unrelated composite. Read actual _remote_state to prove persisted ID dependency, without adding protocol/provider cases.",
+      "reuse": "T050h; accepted extra-gateway invoice/check evidence",
+      "size": "One upstream metadata writer; later check refusal cannot undo its write.",
+      "packet": "P12",
+      "batch": 6,
+      "specific_mutations": [
+        {
+          "id": "C21_wrong_ipn_payment_metadata",
+          "assertion": "Exact payment_id/payment_status strings merged into selected invoice retaining unrelated keys."
+        },
+        {
+          "id": "C21_ipn_merge_before_admission",
+          "assertion": "Composite leaves invoice metadata/status unchanged before later remote-state dependency."
+        }
+      ]
+    }
+  ],
+  "packets": [
+    {
+      "id": "P04",
+      "members": [
+        "C05",
+        "C09"
+      ],
+      "batch": 1,
+      "rationale": "Two no-bot implementations share synthetic registration/grant setup; independent function bodies retained."
+    },
+    {
+      "id": "P01",
+      "members": [
+        "C01",
+        "C02"
+      ],
+      "batch": 1,
+      "rationale": "Admin selected fixed supply: shared signed routing, product selector and real inventory SQL. C02 reuses already accepted C05 downstream grant reference; no duplicate primary coverage."
+    },
+    {
+      "id": "P03",
+      "members": [
+        "C04",
+        "C08"
+      ],
+      "batch": 2,
+      "rationale": "Two payment-approval transports share request/claim fixtures; independent upstream guards and state assertions."
+    },
+    {
+      "id": "P02",
+      "members": [
+        "C03",
+        "C16"
+      ],
+      "batch": 2,
+      "rationale": "Web selected request quote/termination: same authenticated lifecycle routes and SQL/audit/notify harness, distinct observations."
+    },
+    {
+      "id": "P05",
+      "members": [
+        "C06",
+        "C07"
+      ],
+      "batch": 3,
+      "rationale": "Telegram review entry and quotation form one coherent workflow, independent resumed-entry observations."
+    },
+    {
+      "id": "P06",
+      "members": [
+        "C13",
+        "C14"
+      ],
+      "batch": 3,
+      "rationale": "User request payment/cancel callbacks share owned request dispatch; no new settlement contract."
+    },
+    {
+      "id": "P08",
+      "members": [
+        "C12"
+      ],
+      "batch": 4,
+      "rationale": "Dedicated fulfillment is a large enough independent grant unit to remain unpaired."
+    },
+    {
+      "id": "P07",
+      "members": [
+        "C10",
+        "C11"
+      ],
+      "batch": 4,
+      "rationale": "Stored dedicated setup/owner decisions share persisted request and requester/nominated-owner FSM. Already accepted C12 supplies actual finalizer reference and primary grant assertions."
+    },
+    {
+      "id": "P09",
+      "members": [
+        "C15"
+      ],
+      "batch": 5,
+      "rationale": "Telegram termination has four independent continuations and requester/admin state; leave unpaired."
+    },
+    {
+      "id": "P10",
+      "members": [
+        "C17",
+        "C18"
+      ],
+      "batch": 5,
+      "rationale": "MiniApp catalog/quote and fixed inventory are selected-product read/publication boundaries with common signed tenant harness."
+    },
+    {
+      "id": "P11",
+      "members": [
+        "C19"
+      ],
+      "batch": 6,
+      "rationale": "Bank deletion requires actual destructive SQL/visibility observations; do not force it into the read packet."
+    },
+    {
+      "id": "P12",
+      "members": [
+        "C20",
+        "C21"
+      ],
+      "batch": 6,
+      "rationale": "Invoice admission before external verification or stored remote-ID mutation: share selected invoice/order/product fixtures, retain Noapay admin and Nowpayments signed IPN independently."
+    }
+  ],
+  "caller_reuse_exception": "C02 api_make_user_reseller has no business effect before _provision_reseller_tier(is_change=False); authenticate actual route and observe real helper traversal. Admission may live in that helper. Omission/late mutations target helper and fail request-before-admission assertion through both actual wrapper and independent helper entry. Do not require a redundant wrapper guard or count its removal as independent kill."
+}
