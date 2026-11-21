@@ -1,0 +1,19 @@
+{
+  "disposition": "intended_production_test_first_diagnostic_only",
+  "cases": 24,
+  "passes": 18,
+  "expected_failures": {
+    "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-single]": "AssertionError: composite PATCH reached profile/status/supply/credit/panel/audit",
+    "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-list]": "AssertionError: composite PATCH reached profile/status/supply/credit/panel/audit",
+    "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-route]": "AssertionError: composite initial supply reached request/audit/status/FSM/grant",
+    "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-helper]": "AssertionError: composite initial supply reached request/audit/status/FSM/grant",
+    "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-route]": "AssertionError: composite initial supply reached request/audit/status/FSM/grant",
+    "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-helper]": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+  },
+  "errors": 0,
+  "skips": 0,
+  "command": ".venv/bin/python -m pytest tests/integration/test_composite_admin_initial_supply.py --network=deny -q --tb=line --basetemp=/tmp/batch70-P01-development-IW6B7F/pytest-state --junitxml=/tmp/batch70-P01-development-IW6B7F/result.xml",
+  "log_sha256": "e90e952807a4c1676c6f16645023638956685a81eeeac191e8fa104409ebb28c",
+  "test_sha256": "ac9597d1562b4ea43e745d81a5921528ebe4bf413de33843554b483b951e0fd1",
+  "scratch_cleaned": true
+}

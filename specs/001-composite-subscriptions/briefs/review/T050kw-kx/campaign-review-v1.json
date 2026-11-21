@@ -1,0 +1,1019 @@
+{
+  "disposition": "reference_mutations_reviewed_packet_paused_before_full_suite",
+  "run_dir": "/home/nojan/.local/state/shopvpn-verification/21cff609491f45b097cfc025941922f0",
+  "manifest": {
+    "thread_id": "mcp:launch:68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6",
+    "t3": "/home/nojan/projects/shopvpn-develop/Shopvpn/specs/001-composite-subscriptions/briefs/review/T050kw-kx/quiet_t3.sh",
+    "t3_base_dir": "/home/nojan/.t3",
+    "run_id": "21cff609491f45b097cfc025941922f0",
+    "label": "batch70 P01 reference mutations v1",
+    "created_at": "2026-11-21T22:42:58.604006+00:00",
+    "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6",
+    "launch_run_id": "run:thread:mcp%3Alaunch%3A68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6:ordinal:7",
+    "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+    "command": [
+      ".venv/bin/python",
+      "specs/001-composite-subscriptions/briefs/review/T050kw-kx/verify.py"
+    ],
+    "timeout_seconds": 1800.0,
+    "kill_grace_seconds": 15.0,
+    "source": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "a12c520d8f07827cc99fc2df51b9f4ec2fa13c6f",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_admin_initial_supply.py": "ac9597d1562b4ea43e745d81a5921528ebe4bf413de33843554b483b951e0fd1",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/variants.py": "1754b3b890c0f22667265b1223d973a93a937104978bfa18b68762430a69da25",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/verify.py": "9808f9d12ba6e19ea31d1959a7b8c109b421915e4c42cf553235d168cd124955",
+        "specs/001-composite-subscriptions/briefs/T050kw-kx.md": "3b896fab9ccd8cc8c85b4d63b4aec565e2c32ca708b3cd1b683e8c99da6f190d"
+      }
+    }
+  },
+  "result": {
+    "run_id": "21cff609491f45b097cfc025941922f0",
+    "started_at": "2026-11-21T22:42:58.628366+00:00",
+    "finished_at": "2026-11-21T22:45:28.289338+00:00",
+    "elapsed_seconds": 149.661,
+    "outcome": "passed",
+    "exit_code": 0,
+    "error": null,
+    "source_after": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "a12c520d8f07827cc99fc2df51b9f4ec2fa13c6f",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_admin_initial_supply.py": "ac9597d1562b4ea43e745d81a5921528ebe4bf413de33843554b483b951e0fd1",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/variants.py": "1754b3b890c0f22667265b1223d973a93a937104978bfa18b68762430a69da25",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/verify.py": "9808f9d12ba6e19ea31d1959a7b8c109b421915e4c42cf553235d168cd124955",
+        "specs/001-composite-subscriptions/briefs/T050kw-kx.md": "3b896fab9ccd8cc8c85b4d63b4aec565e2c32ca708b3cd1b683e8c99da6f190d"
+      }
+    },
+    "source_changed": false
+  },
+  "reference_executions": 40,
+  "new_primary_cases": 24,
+  "reused_p04_dependency_cases": 16,
+  "valid_independent_kills": 37,
+  "excluded_campaigns": [],
+  "all_inputs_interpreter_dependencies_and_generated_sources_independently_verified": true,
+  "intended_assertions": [
+    {
+      "mutation": "C01_omit",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-single]",
+          "reason": "AssertionError: composite PATCH reached profile/status/supply/credit/panel/audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-list]",
+          "reason": "AssertionError: composite PATCH reached profile/status/supply/credit/panel/audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_late",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-single]",
+          "reason": "AssertionError: composite PATCH reached profile/status/supply/credit/panel/audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-list]",
+          "reason": "AssertionError: composite PATCH reached profile/status/supply/credit/panel/audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_reason",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-single]",
+          "reason": "AssertionError: assert (403 == 403 and 'unsupported' == 'composite_unsupported'"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-list]",
+          "reason": "AssertionError: assert (403 == 403 and 'unsupported' == 'composite_unsupported'"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_strict_legacy",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-single]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "assert (403 == 200)"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_strict_missing",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-single]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "assert (403 == 200)"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_strict_unrelated",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "assert (403 == 200)"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_primary_only",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[composite-list]",
+          "reason": "AssertionError: composite PATCH reached profile/status/supply/credit/panel/audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_omit",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-route]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-helper]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-route]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-helper]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_late",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-route]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-helper]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-route]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-helper]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_reason",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-route]",
+          "reason": "AssertionError: assert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-single-dedicated-helper]",
+          "reason": "AssertionError: assert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-route]",
+          "reason": "AssertionError: assert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-helper]",
+          "reason": "AssertionError: assert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_strict_legacy",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-helper]",
+          "reason": "assert (403 == 200)"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_strict_missing",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-helper]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-helper]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-helper]",
+          "reason": "assert (403 == 200)"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_strict_unrelated",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-helper]",
+          "reason": "assert (403 == 200)"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_primary_only",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-route]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[composite-list-none-helper]",
+          "reason": "AssertionError: composite initial supply reached request/audit/status/FSM/grant"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_owner",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_product",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_delta",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_admin",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_reason",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_profile",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-single]",
+          "reason": "AssertionError: assert ((6101,), {'f...Wrong owner'}) == ((6101,), {'f...anged owner'})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: assert ((6101,), {'f...Wrong owner'}) == ((6101,), {'f...anged owner'})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-single]",
+          "reason": "AssertionError: assert ((6101,), {'f...Wrong owner'}) == ((6101,), {'f...anged owner'})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: assert ((6101,), {'f...Wrong owner'}) == ((6101,), {'f...anged owner'})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "AssertionError: assert ((6101,), {'f...Wrong owner'}) == ((6101,), {'f...anged owner'})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: assert ((6101,), {'f...Wrong owner'}) == ((6101,), {'f...anged owner'})"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_status",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-single]",
+          "reason": "assert ((6101, True), {}) == ((6101, False), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "assert ((6101, True), {}) == ((6101, False), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-single]",
+          "reason": "assert ((6101, True), {}) == ((6101, False), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "assert ((6101, True), {}) == ((6101, False), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "assert ((6101, True), {}) == ((6101, False), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "assert ((6101, True), {}) == ((6101, False), {})"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_panel",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-single]",
+          "reason": "assert ((6101, None), {}) == ((6101, 1), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "assert ((6101, None), {}) == ((6101, 1), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-single]",
+          "reason": "assert ((6101, None), {}) == ((6101, 1), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "assert ((6101, None), {}) == ((6101, 1), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "assert ((6101, None), {}) == ((6101, 1), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "assert ((6101, None), {}) == ((6101, 1), {})"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_model_product",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: assert ((6101, 'fixe...duct', 1), {}) == ((6101, 'fixe...duct', 2), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: assert ((6101, 'fixe...duct', 1), {}) == ((6101, 'fixe...duct', 2), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: assert ((6101, 'fixe...duct', 1), {}) == ((6101, 'fixe...duct', 2), {})"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_audit_actor",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-single]",
+          "reason": "AssertionError: assert ((1, 'reselle...r', 6101), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: assert ((1, 'reselle...r', 6101), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-single]",
+          "reason": "AssertionError: assert ((1, 'reselle...r', 6101), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: assert ((1, 'reselle...r', 6101), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "AssertionError: assert ((1, 'reselle...r', 6101), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: assert ((1, 'reselle...r', 6101), {}) == ((2, 'reselle...r', 6101), {})"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_wrong_audit_target",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-single]",
+          "reason": "AssertionError: assert ((2, 'reselle...r', 6102), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: assert ((2, 'reselle...r', 6102), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-single]",
+          "reason": "AssertionError: assert ((2, 'reselle...r', 6102), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: assert ((2, 'reselle...r', 6102), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "AssertionError: assert ((2, 'reselle...r', 6102), {}) == ((2, 'reselle...r', 6101), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: assert ((2, 'reselle...r', 6102), {}) == ((2, 'reselle...r', 6101), {})"
+        }
+      ]
+    },
+    {
+      "mutation": "C01_audit_before_credit",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-single]",
+          "reason": "AssertionError: assert ['log_admin_a...seller_panel'] == ['update_user...admin_action']"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[legacy-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-single]",
+          "reason": "AssertionError: assert ['log_admin_a...seller_panel'] == ['update_user...admin_action']"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[None-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-single]",
+          "reason": "AssertionError: assert ['log_admin_a...seller_panel'] == ['update_user...admin_action']"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_patch_supply_before_profile_credit_audit[unrelated-list]",
+          "reason": "AssertionError: PATCH credit/log must persist before audit"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_request_owner",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_request_primary",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-route]",
+          "reason": "assert (403 == 200)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-helper]",
+          "reason": "assert (403 == 200)"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_request_quantity",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_encoded_list",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_reviewer",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_panel",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: exact persisted initial primary/list/reviewer/panel"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_fsm_request",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: assert ((6101, 'Rese..._id': 1}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: assert ((6101, 'Rese..._id': 1}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: assert ((6101, 'Rese..._id': 1}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: assert ((6101, 'Rese..._id': 1}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: assert ((6101, 'Rese..._id': 1}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: assert ((6101, 'Rese..._id': 1}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_fsm_owner",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: assert ((6102, 'Rese..._id': 2}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: assert ((6102, 'Rese..._id': 2}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: assert ((6102, 'Rese..._id': 2}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: assert ((6102, 'Rese..._id': 2}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: assert ((6102, 'Rese..._id': 2}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: assert ((6102, 'Rese..._id': 2}), {}) == ((6101, 'Rese..._id': 2}), {})"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_wrong_recipient",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: assert (1 == 1 and 6102 == 6101)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: assert (1 == 1 and 6102 == 6101)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: assert (1 == 1 and 6102 == 6101)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: assert (1 == 1 and 6102 == 6101)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: assert (1 == 1 and 6102 == 6101)"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: assert (1 == 1 and 6102 == 6101)"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_notice_before_fsm",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: initial notification must observe persisted requester FSM"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: initial notification must observe persisted requester FSM"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: initial notification must observe persisted requester FSM"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: initial notification must observe persisted requester FSM"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: initial notification must observe persisted requester FSM"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: initial notification must observe persisted requester FSM"
+        }
+      ]
+    },
+    {
+      "mutation": "C02_audit_before_request",
+      "failures": [
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-route]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-single-dedicated-helper]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-route]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[legacy-list-none-helper]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-route]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-single-dedicated-helper]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-route]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[None-list-none-helper]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-route]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-single-dedicated-helper]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-route]",
+          "reason": "AssertionError: initial request must persist before audit"
+        },
+        {
+          "test": "tests.integration.test_composite_admin_initial_supply::test_initial_supply_before_request_audit_fsm[unrelated-list-none-helper]",
+          "reason": "AssertionError: initial request must persist before audit"
+        }
+      ]
+    }
+  ],
+  "scratch_cleaned": true,
+  "packet_accepted": false,
+  "full_suite_count": 0,
+  "packet_commit": null,
+  "user_pause_honored": true
+}

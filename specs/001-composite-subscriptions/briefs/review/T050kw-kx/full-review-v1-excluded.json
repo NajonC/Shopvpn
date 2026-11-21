@@ -1,0 +1,71 @@
+{
+  "disposition": "whole_full_suite_excluded_no_count_reuse",
+  "manifest": {
+    "thread_id": "mcp:launch:68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6",
+    "t3": "/home/nojan/projects/shopvpn-develop/Shopvpn/specs/001-composite-subscriptions/briefs/review/T050kw-kx/quiet_t3.sh",
+    "t3_base_dir": "/home/nojan/.t3",
+    "run_id": "1fd21057d514491999559aeb067e9f85",
+    "label": "batch70 P01 complete five-suite offline",
+    "created_at": "2026-11-21T22:49:11.654665+00:00",
+    "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6",
+    "launch_run_id": "run:thread:mcp%3Alaunch%3A68eef96ba0fa7cbe30aa3b2d531cb93da1f13e250a8d0022345207637d9b2fe6:ordinal:11",
+    "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+    "command": [
+      ".venv/bin/python",
+      "specs/001-composite-subscriptions/briefs/review/T050kw-kx/full.py"
+    ],
+    "timeout_seconds": 1800.0,
+    "kill_grace_seconds": 15.0,
+    "source": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "a12c520d8f07827cc99fc2df51b9f4ec2fa13c6f",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_admin_initial_supply.py": "ac9597d1562b4ea43e745d81a5921528ebe4bf413de33843554b483b951e0fd1",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/full.py": "59bc10947f0d0d69376f68b35f4e446186c52490257f2785737c9545f63e27c1",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/full-config.json": "e56d1c83c4b4351ec5bed7be48cd06af0e3c1156c146e764d05d3d1337ff3d1b",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/expected_failures.json": "dc2d3977da6d30d053d2bb858e8f956bdcb38e923c88784df5ca4223780978f5",
+        "specs/001-composite-subscriptions/briefs/T050kw-kx.md": "c76f870110774330957d2afbfb5067fb24ea72a85e94d3939eec8470236ee599"
+      }
+    }
+  },
+  "result": {
+    "run_id": "1fd21057d514491999559aeb067e9f85",
+    "started_at": "2026-11-21T22:49:11.680734+00:00",
+    "finished_at": "2026-11-21T23:09:33.583255+00:00",
+    "elapsed_seconds": 1221.903,
+    "outcome": "failed",
+    "exit_code": 1,
+    "error": null,
+    "source_after": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "a12c520d8f07827cc99fc2df51b9f4ec2fa13c6f",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_admin_initial_supply.py": "ac9597d1562b4ea43e745d81a5921528ebe4bf413de33843554b483b951e0fd1",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/full.py": "59bc10947f0d0d69376f68b35f4e446186c52490257f2785737c9545f63e27c1",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/full-config.json": "e56d1c83c4b4351ec5bed7be48cd06af0e3c1156c146e764d05d3d1337ff3d1b",
+        "specs/001-composite-subscriptions/briefs/review/T050kw-kx/expected_failures.json": "dc2d3977da6d30d053d2bb858e8f956bdcb38e923c88784df5ca4223780978f5",
+        "specs/001-composite-subscriptions/briefs/T050kw-kx.md": "c76f870110774330957d2afbfb5067fb24ea72a85e94d3939eec8470236ee599"
+      }
+    },
+    "source_changed": false
+  },
+  "cases": 20289,
+  "all4747_expected_failure_ids_and_stable_reasons_match": true,
+  "unexpected": {
+    "tests.characterization.test_order_approval::test_web_concurrent_approvals_settle_once": "AssertionError: assert 1 == 2\n +  where 1 = <built-in method count of list object at 0x79888fe3bd80>('claim_order')\n +    where <built-in method count of list object at 0x79888fe3bd80> = ['claim_order', 'take_unused_configs', 'approve_order', 'log_admin_action', 'reward_referrer_if_first_purchase'].count\n +      where ['claim_order', 'take_unused_configs', 'approve_order', 'log_admin_action', 'reward_referrer_if_first_purchase'] = names([('claim_order', 0), ('take_unused_configs', 0), ('approve_order', 0), ('log_admin_action', 0), ('reward_referrer_if_first_purchase', 0)])"
+  },
+  "diagnosis": "Unchanged test hold_first_two at227-238 releases barrier before actual get_order read; API2242-2246 refuses nonpending status before claim. Earlier assertions at801-808 passed (one200/one400, approved, one allocation/audit/delivery); claim count at809 observed1instead2. From those observations and source control flow, second request can read already processing/approved and return preclaim. No production/test change. Unchanged isolated test passes1case/0.82s; no acceptance count from diagnostic. Historical same failure at T050kf-kg is corroboration only, not automatic waiver. Require new complete passing suite, no assertion loosening. T014/T016 races remain unfixed/unwaived.",
+  "source_test_tool_inputs_verified": true,
+  "scratch_cleaned": true,
+  "diagnostic_hashes": {
+    "part0.log": "85024c94d0e62d8ef12fe3d85167d073c174d52e42cae21835b930a49ec1343c",
+    "collection.log": "6a0cf1f9b954f5a0b16e447e68f45508a8805c1924dbbb9fb4cc8a6e1cfa5792",
+    "part1.log": "d1a1d99c79b6df50af82e85838c688f2905a77b7e094c361e246b770b354613a",
+    "part0.xml": "00b4b4bc09ca66b1c0704b78a438dc29f75eceacb3ff3f5925c32d1062b44a03",
+    "collection.json": "f1f3b53bad798a1cb8e4a0ea8a78f1910dec402ba9666a013e4d8f5d1c22cfd4",
+    "part1.xml": "c18336751983258f84a8d9c8cdd1866765d7da5e7b0c46212eca15ebab805349"
+  },
+  "accepted_suite_count": 0
+}

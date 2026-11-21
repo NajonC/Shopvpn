@@ -1,0 +1,27 @@
+{
+  "kind": "diagnostic_only_no_acceptance_counts",
+  "full_run": "1fd21057d514491999559aeb067e9f85",
+  "source_test_tool_inputs_unchanged": true,
+  "test": "tests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once",
+  "command": [
+    "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once",
+    "--network=deny",
+    "-q",
+    "--tb=line",
+    "--basetemp=/tmp/batch70-T016-diagnostic-zqkmmulg/pytest-state",
+    "--junitxml=/tmp/batch70-T016-diagnostic-zqkmmulg/result.xml"
+  ],
+  "cwd": "/tmp/batch70-T016-diagnostic-zqkmmulg/source",
+  "exit_code": 0,
+  "stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\ntests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once\n  /tmp/batch70-T016-diagnostic-zqkmmulg/source/admin_panel/server.py:482: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    @app.on_event(\"startup\")\n\ntests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once\n  /home/nojan/projects/shopvpn-develop/Shopvpn/.venv/lib/python3.12/site-packages/fastapi/applications.py:4723: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    return self.router.on_event(event_type)  # ty: ignore[deprecated]\n\ntests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once\ntests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once\n  /tmp/batch70-T016-diagnostic-zqkmmulg/source/database.py:3420: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    (datetime.utcnow().isoformat(), order_id),\n\ntests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once\n  /tmp/batch70-T016-diagnostic-zqkmmulg/source/database.py:3151: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    now = datetime.utcnow()\n\ntests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once\n  /tmp/batch70-T016-diagnostic-zqkmmulg/source/database.py:3443: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    (config_ids[0], datetime.utcnow().isoformat(), order_id),\n\ntests/characterization/test_order_approval.py::test_web_concurrent_approvals_settle_once\n  /tmp/batch70-T016-diagnostic-zqkmmulg/source/database.py:2752: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    str(record_id) if record_id is not None else None, datetime.utcnow().isoformat()),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 7 warnings in 0.82s\n",
+  "stderr": "",
+  "xml_sha256": "4eb0cf3e3592a1099d4513b4ce36e89ce22e9e39882586ffee83880e9d473be6",
+  "cases": 1,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "scratch_cleaned": true
+}
