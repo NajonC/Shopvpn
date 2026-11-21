@@ -1,0 +1,387 @@
+{
+  "hashes": {
+    "handlers_user.py": "611ce8a3ddab0d2298f0777187c6bf688958eaa2cce22fbabc2b3bf352182c90",
+    "tests/integration/test_composite_ai_purchase_dispatch.py": "cb9b213d1c87905f615c7266ffd1373fafaff9dfcde7ef88556ab6308b0e6f00",
+    "tests/integration/test_composite_ai_renewal_dispatch.py": "58e73f98c63bce9bbb2cbf6e0513ef82008f3f1ccfc8e64df28f36d5baf8a63a",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050kl-km/variants.py": "2cf191cde0729ede928b6a58b5b84434229c204d4f76b80d5a7e5faa9594544d",
+    "specs/001-composite-subscriptions/briefs/review/T050kl-km/verify.py": "e6afe6b7d2927ae3c2674ef7a3a593fe47aac3497fad147d4ffca77262a34a47"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "handlers_user.py": "8108f88427d3e93ccf802c1706244470ffbcfc745f0cc16cd83ffd4e9aafcf81"
+      },
+      "failure_messages": [],
+      "cases": 143,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_ai_chat_receive",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "15b40ade075ecac44ff84851a0b3f5abbddde0fb39199ea498a1cedb57b450bb"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-show_product-direct]"
+      ]
+    },
+    {
+      "name": "overstrict_ai_chat_receive",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "be041c574f68467a75f76caf1bdfb5b22a77cd39b95ed1b83ede00ce88c9cff9"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-show_product-direct]"
+      ]
+    },
+    {
+      "name": "late_publication_ai_chat_receive",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "bc21b88587e17497a03b29de787ee848eca7b8417dd5ba223d66384e156e510c"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 17,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-show_product-direct]"
+      ]
+    },
+    {
+      "name": "missing__ai_finalize_wallet_purchase",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "b648f1e83546694d86865d0353fda606e66d84fc72c9db7f702d56440128bae2"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 19,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-funded-direct]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_finalize_wallet_purchase",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "a2355c59a6acb4a0936856fa2cc64bb8e03d71c1ef78f7892c8b649d5b49c3be"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_finalize_wallet_purchase",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c023c03d45c6b019449b945e111059be5bf8622ac0696d045ba88fd475301857"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 19,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-funded-direct]"
+      ]
+    },
+    {
+      "name": "missing__ai_finalize_wallet_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "76ecc540a0e0f43d9b0f9648fada416df412e0e6e3253bebd45a12a4e1c0a61e"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 60,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[1000-dict-composite-custom-volume]"
+      ]
+    },
+    {
+      "name": "overstrict__ai_finalize_wallet_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3fa554f640d0e364afdfbd975c328961de29f4e71b3c84aea89701aaf3710c39"
+      },
+      "failure_messages": [
+        "ValueError: composite_unsupported"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[1000-dict-None-custom-full]"
+      ]
+    },
+    {
+      "name": "late_publication__ai_finalize_wallet_renewal",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3f512772de155b995ae081457fe0b8611006234ccb7e10a7c4f730f3387a5a1f"
+      },
+      "failure_messages": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...'late action'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']\n  \n  Left contains one more item: 'late action'\n  Use -v to get more diff"
+      ],
+      "cases": 59,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[1000-dict-composite-custom-full]"
+      ]
+    },
+    {
+      "name": "missing_renewal_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "625206fab7efb6b5bd3f22858eff68f37b10fda7e85a182db822114d9d89e345"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 109,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_product_independent_admission[dict]"
+      ]
+    },
+    {
+      "name": "missing_item_custom",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "4a2cb248ef3250547558f6c0de07931266f98058d32402566347ee0406dc12f4"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 60,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[1000-dict-composite-custom-volume]"
+      ]
+    },
+    {
+      "name": "missing_item_config",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ff59470021a6dc99d027585a558ad7d9454af910002e73fb1c68c712a5cc82d0"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 62,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[1000-dict-composite-config-time]"
+      ]
+    },
+    {
+      "name": "missing_item_order",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "58ab4b1f93a6f97a06adda4ac9998011db9a8eb348f50d3858ec86f774d715a6"
+      },
+      "failure_messages": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "cases": 63,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[1000-dict-composite-order-time]"
+      ]
+    },
+    {
+      "name": "purchase_debit",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "ef307736a63217c7e377008e9533dc6ceca9e1a92d545e44860e3b947f297b78"
+      },
+      "failure_messages": [
+        "AssertionError: assert (50001 == 50000)\n +  where 50001 = <function test_ai_purchase_dispatch.<locals>.observed at 0x7a64dcf58c20>(1001)\n +    where <function test_ai_purchase_dispatch.<locals>.observed at 0x7a64dcf58c20> = <database.Database object at 0x7a64deb1ecf0>.get_wallet_credit\n +      where <database.Database object at 0x7a64deb1ecf0> = namespace(db=<database.Database object at 0x7a64deb1ecf0>, db_path='/tmp/T050kl-km-review-i4h7btd2/pytest-state/test_a...ness.legacy_bot.FakeMessage object at 0x7a64dec73fe0>, state=<aiogram.fsm.context.FSMContext object at 0x7a64dec73bc0>).db"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "purchase_qty",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e62d2830abebeae987686da724a2b864d22e41db8314e88bdea96c90634a3951"
+      },
+      "failure_messages": [
+        "assert (1001, 1, 1, ...00000, 0, ...) == (1001, 1, 2, ...00000, 0, ...)\n  \n  At index 2 diff: 1 != 2\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "purchase_direct_owner0",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "3b599745d1383a32071216bac4ba1877d1c51941e419e8db1be0f763f0e055dd"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('direct', T..., 2, 1002, 1)] == [('direct', T..., 2, 1001, 1)]\n  \n  At index 0 diff: ('direct', True, 1, 2, 1002, 1) != ('direct', True, 1, 2, 1001, 1)\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "purchase_direct_owner1",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "cbf4c897528bd0be40abb38c0ec43629ed3700d69b72d3f3054236d89303baa3"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('auto', Tru..., 2, 1002, 1)] == [('auto', Tru..., 2, 1001, 1)]\n  \n  At index 0 diff: ('auto', True, 1, 2, 1002, 1) != ('auto', True, 1, 2, 1001, 1)\n  Use -v to get more diff"
+      ],
+      "cases": 4,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-auto]"
+      ]
+    },
+    {
+      "name": "purchase_direct_route",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "78ddaa4a4e290defd60d3b0029e60be39d218958bac925a47a590067215e8bba"
+      },
+      "failure_messages": [
+        "AssertionError: assert [('auto', Tru..., 2, 1001, 1)] == [('direct', T..., 2, 1001, 1)]\n  \n  At index 0 diff: ('auto', True, 1, 2, 1001, 1) != ('direct', True, 1, 2, 1001, 1)\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "purchase_no_approve",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "f85ae465eb026e0f46b269fe935f4daa72cd6aeec554be221e42ab48632f38b9"
+      },
+      "failure_messages": [
+        "AssertionError: assert (1001, 1, 2, ...00000, 0, ...) == (1001, 1, 2, ...00000, 0, ...)\n  \n  At index 6 diff: 'pending' != 'approved'\n  Use -v to get more diff"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "purchase_no_reward",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "1a6bd10100d5a94ac0ffe0303eebf9a0a981e7862fa239aa0ee4fc175748c460"
+      },
+      "failure_messages": [
+        "AssertionError: assert (50000 == 50000 and 0 == 20000)\n +  where 50000 = <function test_ai_purchase_dispatch.<locals>.observed at 0x7b17ec6f8d60>(1001)\n +    where <function test_ai_purchase_dispatch.<locals>.observed at 0x7b17ec6f8d60> = <database.Database object at 0x7b17f1fc7cb0>.get_wallet_credit\n +      where <database.Database object at 0x7b17f1fc7cb0> = namespace(db=<database.Database object at 0x7b17f1fc7cb0>, db_path='/tmp/T050kl-km-review-i4h7btd2/pytest-state/test_a...ness.legacy_bot.FakeMessage object at 0x7b17ee427b90>, state=<aiogram.fsm.context.FSMContext object at 0x7b17ee427da0>).db\n +  and   0 = <function test_ai_purchase_dispatch.<locals>.observed at 0x7b17ec6f8d60>(1002)\n +    where <function test_ai_purchase_dispatch.<locals>.observed at 0x7b17ec6f8d60> = <database.Database object at 0x7b17f1fc7cb0>.get_wallet_credit\n +      where <database.Database object at 0x7b17f1fc7cb0> = namespace(db=<database.Database object at 0x7b17f1fc7cb0>, db_path='/tmp/T050kl-km-review-i4h7btd2/pytest-state/test_a...ness.legacy_bot.FakeMessage object at 0x7b17ee427b90>, state=<aiogram.fsm.context.FSMContext object at 0x7b17ee427da0>).db"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "purchase_wallet_boundary",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "44ae4fa09812ce9f59b8830e6ec408b960f3d0aafe63c8bdce47d657eb22caba"
+      },
+      "failure_messages": [
+        "AssertionError: funded valid AI purchase must create its order\nassert None is not None"
+      ],
+      "cases": 3,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-funded-direct]"
+      ]
+    },
+    {
+      "name": "purchase_wallet_policy",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "e6ccc9629b917dd00f9515c3bf8e9673cb16c1de2f3f71fc1364dc63a3561349"
+      },
+      "failure_messages": [
+        "assert ([(1,)] == [(0,)]\n  \n  At index 0 diff: (1,) != (0,)\n  Use -v to get more diff)"
+      ],
+      "cases": 7,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-None-wallet_disabled-direct]"
+      ]
+    },
+    {
+      "name": "renewal_wallet",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "c8fe4d4451beb1292ec7f2d550acff61540174ab7c80dd8f33690b186ae08403"
+      },
+      "failure_messages": [
+        "AssertionError: assert ([{'id': 3, 'u...ending', ...}] == []\n  \n  Left contains one more item: {'id': 3, 'user_id': 5101, 'product_id': 0, 'status': 'pending', ...}\n  Use -v to get more diff)"
+      ],
+      "cases": 49,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[1000-dict-None-custom-full]"
+      ]
+    },
+    {
+      "name": "renewal_target",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "881bb9e06b983a6f23c3077d81d6bb4d99b0d30a988f351f803a1759bec31d9d"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('custom', 2,...30, 3000, ...) == ('custom', 1,...30, 3000, ...)\n  \n  At index 1 diff: 2 != 1\n  Use -v to get more diff"
+      ],
+      "cases": 79,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-None-custom-full]"
+      ]
+    },
+    {
+      "name": "renewal_volume",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "cfee369ebfdc68f559a4003c3e2cad6f263b65d97c3a372b756c266faff2c9c5"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('custom', 1,...30, 3000, ...) == ('custom', 1,...30, 3000, ...)\n  \n  At index 3 diff: 18 != 17\n  Use -v to get more diff"
+      ],
+      "cases": 79,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-None-custom-full]"
+      ]
+    },
+    {
+      "name": "renewal_price",
+      "disposition": "killed",
+      "source_sha256": {
+        "handlers_user.py": "eaf298895e7ca107d94409e6cee595ed5921736040d6b367ca1e371b8a2610f6"
+      },
+      "failure_messages": [
+        "AssertionError: assert ('custom', 1,...30, 3001, ...) == ('custom', 1,...30, 3000, ...)\n  \n  At index 5 diff: 3001 != 3000\n  Use -v to get more diff"
+      ],
+      "cases": 79,
+      "failed_ids": [
+        "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-None-custom-full]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kl-km-review-i4h7btd2"
+}

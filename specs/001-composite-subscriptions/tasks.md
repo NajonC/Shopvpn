@@ -288,6 +288,8 @@ Each task pins today's observable behavior, including known unsafe behavior, usi
   - Mobile-auth tokens are rejected for composite management until parity is verified (contracts/application.md).
   - Errors use 401, 403, opaque 404, 422, 409 and 503; a replayed accepted request returns its earlier 202 or 200
 - [ ] T050 [P] Write `tests/integration/test_composite_legacy_guards.py`. Every legacy path listed in T051–T053 rejects a composite product, order or subscription with an explicit reason before any side effect, and the T013–T031 characterization suites still pass for legacy rows (FR-081; SC-012)
+  - T050kl/km accepted BATCH68 firstpair original#29/#30 unsplit: actual AI purchase/card andrenewal dispatch;130new(86pass+44missingT052/T053),161reference/26validkills;offline15374pass+4679exactdeclared/20053unique. Threewholecampaignsexcluded/superseded;no countreuse. Inventory briefs/review/T050kl-km/remaining.md;6original#31–36remain,#31/#32nextONLY;T050unfinished.
+
   - T050kj/kk accepted BATCH67 FINAL original#27/#28: independent initial/resumed renewalcustomgateway and dedicatedrenewalreceipt/notifier;78new(38pass+40missingT052/T053),109reference/40validkills;offline15288pass+4635exactdeclared/19923unique. Batch67fourunsplit#25–28/twopairs:142new/204reference/79kills/twofullsuites. Inventory briefs/review/T050kj-kk/remaining.md;8original#29–36remain;STOP/no68authorized;T050unfinished.
 
   - T050kh/ki accepted BATCH67 firstpair original#25/#26: renewalcrypto and three independent gatewayinvoice entries;64new(32pass+32missingT052/T053),95reference/39validkills;offline15250pass+4595exactdeclared/19845unique. Inventory briefs/review/T050kh-ki/remaining.md;T050unfinished;#27/#28 still authorized.
