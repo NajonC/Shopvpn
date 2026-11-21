@@ -1,0 +1,294 @@
+{
+  "hashes": {
+    "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_admin_inventory_supply.py": "516fd9021cee7f18cf320d0be26715183dd9f16936d72e7b5182a69fd45c890c",
+    "tests/characterization/test_unsupported_surfaces.py": "4dee58c924d83f592f2c76dd71626addea7774f69f91bb219d3b1c38710e4bfd",
+    "specs/001-composite-subscriptions/briefs/review/T050kt/variants.py": "e7f082253b53d15691952a3277a27a01086f9778dd9f8ea817bb58e6fd024034",
+    "specs/001-composite-subscriptions/briefs/review/T050kt/verify.py": "3fc055ad5bdd8b7c865215af8d687f5affb059d70e7713f98daf8519e1938c8d"
+  },
+  "records": [
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "source_sha256": {
+        "admin_panel/server.py": "fe5f184274765a643647a488cc241d874c233859b3fab50a3a94dd9f959ecdc3",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [],
+      "cases": 47,
+      "failed_ids": []
+    },
+    {
+      "name": "missing_guard",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "ee9c2dc47c30d7c4a502e6a6f4b57ecfe93343f1468a7e601703da8c1bef7511",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite supply reached credit adjustment or admin audit\nassert [('adjust', 6...supply', 2)])] == []\n  \n  Left contains 2 more items, first extra item: ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[composite-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_kind",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "88d7c1e20ba467cdfa2f03e001046106f01b0b9348e31f4af6e528d9827f176c",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite supply reached credit adjustment or admin audit\nassert [('adjust', 6...supply', 2)])] == []\n  \n  Left contains 2 more items, first extra item: ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[composite-dict-insert]"
+      ]
+    },
+    {
+      "name": "no_reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "42d3f0a377d7595f207e4d1ebbdeae0831a8e4dd9620e692b4b5968a857528ca",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (403 == 403 and 'composite' in 'unsupported')\n +  where 403 = <Response [403 Forbidden]>.status_code\n +  and   'unsupported' = <built-in method lower of str object at 0x73defb25ca30>()\n +    where <built-in method lower of str object at 0x73defb25ca30> = 'unsupported'.lower"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[composite-dict-insert]"
+      ]
+    },
+    {
+      "name": "overstrict_missing",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "3a0f608bfaa4f4d9376e34ce7fbe5feb90ac15ded5889269c0e5e0cea610d7d1",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "overstrict_legacy",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "e0965d67f619d6d42740185985cae683d083dbe0106ed8a8859ad8b9daff2d3a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ],
+      "cases": 5,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[legacy-dict-insert]"
+      ]
+    },
+    {
+      "name": "overstrict_unrelated",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "4895d1ba3917d609711a4c03cc3c0ea713fe47ee11aca678af9fa72dd0dab36a",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "assert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ],
+      "cases": 13,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[unrelated-dict-insert]"
+      ]
+    },
+    {
+      "name": "late_credit",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "768f4d235f56a87dd1300abaf4a07567575a1b8f0aa90f6e848c2168e65853fe",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite supply reached credit adjustment or admin audit\nassert [('adjust', 6...cted supply')] == []\n  \n  Left contains one more item: ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[composite-dict-insert]"
+      ]
+    },
+    {
+      "name": "late_both",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "9c55ee10f11fa76089a3f39959a34a6a208580b095f93c47ea4df4ae16063dce",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: composite supply reached credit adjustment or admin audit\nassert [('adjust', 6...supply', 2)])] == []\n  \n  Left contains 2 more items, first extra item: ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Use -v to get more diff"
+      ],
+      "cases": 9,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[composite-dict-insert]"
+      ]
+    },
+    {
+      "name": "early_audit",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "0d4e6afbf146f86caf922e61c29b22e6867b38636829e1b5894a7a6d58a02ea5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: selected grant/log must precede the exact attributed audit\nassert [('audit', (2...supply', 2)])] == [('adjust', 6...supply', 2)])]\n  \n  At index 0 diff: ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 0, []) != ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Left contains one more item: ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 4, [(6101, 0, 'synthetic selected supply', 2)])\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "audit_before_credit",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "9971be910fe4b93098a25d3586ba048720a5e78ffcabc4dc3fa3011d857d7b64",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: selected grant/log must precede the exact attributed audit\nassert [('audit', (2...cted supply')] == [('adjust', 6...supply', 2)])]\n  \n  At index 0 diff: ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 0, []) != ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_product",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "5287cd971653cf112988efee68aaf8281cb370e81cfda6713ca9270624a0aa05",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (200 == 200 and {'ok': True, ...emaining': 11} == {'ok': True, ...remaining': 4}\n +  where 200 = <Response [200 OK]>.status_code\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'qty_remaining': 11} != {'qty_remaining': 4}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_reseller",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "547346ff5df16cd585317e219ff0546e2e74e99d36bf27e03e594f589eaafbc7",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (200 == 200 and {'ok': True, ...emaining': 15} == {'ok': True, ...remaining': 4}\n +  where 200 = <Response [200 OK]>.status_code\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'qty_remaining': 15} != {'qty_remaining': 4}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_delta",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "cf5131e64456e0634f87c4e3dd0fcbcd46ecd796a00a7d39c342df8d34cebfad",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: assert (200 == 200 and {'ok': True, ...remaining': 5} == {'ok': True, ...remaining': 4}\n +  where 200 = <Response [200 OK]>.status_code\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {'qty_remaining': 5} != {'qty_remaining': 4}\n  Use -v to get more diff)"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_admin",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "9f5472ad8efb02d376be14074612ddd3f45d30f884481eb2309efbf54116c4a0",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: selected grant/log must precede the exact attributed audit\nassert [('adjust', 6...supply', 1)])] == [('adjust', 6...supply', 2)])]\n  \n  At index 0 diff: ('adjust', 6101, 1, 4, 1, 'synthetic selected supply') != ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_reason",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "29c959a27a508c55ef6dc0f592440703ffd99111d2720673de8666c4a4bf14f5",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: selected grant/log must precede the exact attributed audit\nassert [('adjust', 6...'wrong', 2)])] == [('adjust', 6...supply', 2)])]\n  \n  At index 0 diff: ('adjust', 6101, 1, 4, 2, 'wrong') != ('adjust', 6101, 1, 4, 2, 'synthetic selected supply')\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_audit_action",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "151b4ef02032057867448b16a1807f531355cdb5f6f10db7bf85cf9c69329195",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: selected grant/log must precede the exact attributed audit\nassert [('adjust', 6...supply', 2)])] == [('adjust', 6...supply', 2)])]\n  \n  At index 1 diff: ('audit', (2, 'wrong', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 4, [(6101, 0, 'synthetic selected supply', 2)]) != ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 4, [(6101, 0, 'synthetic selected supply', 2)])\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "wrong_audit_target",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "0f25688ae598fa07d9218c4eabace64939d61d8351f473eebff9f6305268df70",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "failure_messages": [
+        "AssertionError: selected grant/log must precede the exact attributed audit\nassert [('adjust', 6...supply', 2)])] == [('adjust', 6...supply', 2)])]\n  \n  At index 1 diff: ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6102), 4, [(6101, 0, 'synthetic selected supply', 2)]) != ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 4, [(6101, 0, 'synthetic selected supply', 2)])\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    },
+    {
+      "name": "missing_credit_log",
+      "disposition": "killed",
+      "source_sha256": {
+        "admin_panel/server.py": "fe5f184274765a643647a488cc241d874c233859b3fab50a3a94dd9f959ecdc3",
+        "database.py": "e9065e69f4e2b59aea7f117e4759360fbe7cf121bb4abc512c32c24d8c2e0778"
+      },
+      "failure_messages": [
+        "AssertionError: selected grant/log must precede the exact attributed audit\nassert [('adjust', 6...6101), 4, [])] == [('adjust', 6...supply', 2)])]\n  \n  At index 1 diff: ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 4, []) != ('audit', (2, 'reseller_product_inventory', '\u0646\u0645\u0627\u06cc\u0646\u062f\u0647 6101 | \u0645\u062d\u0635\u0648\u0644 1 | +4', 'reseller', 6101), 4, [(6101, 0, 'synthetic selected supply', 2)])\n  Use -v to get more diff"
+      ],
+      "cases": 1,
+      "failed_ids": [
+        "tests.integration.test_composite_admin_inventory_supply::test_inventory_supply_before_credit_log_audit[None-dict-insert]"
+      ]
+    }
+  ],
+  "scratch": "/tmp/T050kt-review-2bqncb44"
+}
