@@ -1,0 +1,1202 @@
+{
+  "planning_commit": "707f4e9956d9c0ca6f348cb9bd872d0302cf4198",
+  "entry_head": "4728649adcf0f7bb7d90c8b078c7c13360246237",
+  "assigned_sources": [
+    {
+      "family": "C15",
+      "source": {
+        "path": "handlers_admin.py",
+        "function": "cb_resreq_reject",
+        "line": 6026,
+        "body_sha256": "e70b811c3ba326988d8d8f7d5382d36aff33a7492293686047b547621e6c003e",
+        "actual_calls_in_source_order": [
+          {
+            "line": 6025,
+            "call": "router.callback_query(F.data.startswith('resreq_reject:'))"
+          },
+          {
+            "line": 6025,
+            "call": "F.data.startswith('resreq_reject:')"
+          },
+          {
+            "line": 6027,
+            "call": "senior_admin_only(call.from_user.id)"
+          },
+          {
+            "line": 6028,
+            "call": "deny_mid(call)"
+          },
+          {
+            "line": 6029,
+            "call": "int(call.data.split(':')[1])"
+          },
+          {
+            "line": 6029,
+            "call": "call.data.split(':')"
+          },
+          {
+            "line": 6030,
+            "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+          },
+          {
+            "line": 6032,
+            "call": "call.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0645\u0639\u062a\u0628\u0631 \u0646\u06cc\u0633\u062a.', show_alert=True)"
+          },
+          {
+            "line": 6034,
+            "call": "state.update_data(resreq_reject_id=request_id, resreq_reject_status='rejected')"
+          },
+          {
+            "line": 6035,
+            "call": "state.set_state(AdminResellerRequestFlow.waiting_reject_reason)"
+          },
+          {
+            "line": 6036,
+            "call": "call.message.answer('\u062f\u0644\u06cc\u0644 \u0631\u062f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0631\u0627 \u0628\u0646\u0648\u06cc\u0633\u06cc\u062f (\u0628\u0631\u0627\u06cc \u06a9\u0627\u0631\u0628\u0631 \u0627\u0631\u0633\u0627\u0644 \u0645\u06cc\\u200c\u0634\u0648\u062f):')"
+          },
+          {
+            "line": 6037,
+            "call": "call.answer()"
+          }
+        ]
+      },
+      "matrix_rows": [
+        {
+          "id": "handlers_admin.py:cb_resreq_reject:GAP-10",
+          "source": {
+            "path": "handlers_admin.py",
+            "function": "cb_resreq_reject",
+            "line": 6026,
+            "body_sha256": "e70b811c3ba326988d8d8f7d5382d36aff33a7492293686047b547621e6c003e",
+            "actual_calls_in_source_order": [
+              {
+                "line": 6025,
+                "call": "router.callback_query(F.data.startswith('resreq_reject:'))"
+              },
+              {
+                "line": 6025,
+                "call": "F.data.startswith('resreq_reject:')"
+              },
+              {
+                "line": 6027,
+                "call": "senior_admin_only(call.from_user.id)"
+              },
+              {
+                "line": 6028,
+                "call": "deny_mid(call)"
+              },
+              {
+                "line": 6029,
+                "call": "int(call.data.split(':')[1])"
+              },
+              {
+                "line": 6029,
+                "call": "call.data.split(':')"
+              },
+              {
+                "line": 6030,
+                "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+              },
+              {
+                "line": 6032,
+                "call": "call.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0645\u0639\u062a\u0628\u0631 \u0646\u06cc\u0633\u062a.', show_alert=True)"
+              },
+              {
+                "line": 6034,
+                "call": "state.update_data(resreq_reject_id=request_id, resreq_reject_status='rejected')"
+              },
+              {
+                "line": 6035,
+                "call": "state.set_state(AdminResellerRequestFlow.waiting_reject_reason)"
+              },
+              {
+                "line": 6036,
+                "call": "call.message.answer('\u062f\u0644\u06cc\u0644 \u0631\u062f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0631\u0627 \u0628\u0646\u0648\u06cc\u0633\u06cc\u062f (\u0628\u0631\u0627\u06cc \u06a9\u0627\u0631\u0628\u0631 \u0627\u0631\u0633\u0627\u0644 \u0645\u06cc\\u200c\u0634\u0648\u062f):')"
+              },
+              {
+                "line": 6037,
+                "call": "call.answer()"
+              }
+            ]
+          },
+          "requirement": "T052 legacy supply/rejection; FR081/NG01",
+          "admission_predicate": "selected fixed request/product before reject FSM,status/audit/notification or cancellation/affected FSM",
+          "direct_effects_to_observe": "reject request FSM data \u2192 waiting_reject_reason state \u2192 reason prompt",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-10: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one bounded Telegram fixed-request termination family with separate initial/reason/cancel caller observations; no generic admin lifecycle redesign",
+          "scope": "GAP-10",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: reject request FSM data \u2192 waiting_reject_reason state \u2192 reason prompt. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ],
+      "new_primary_test": "tests/integration/test_composite_telegram_termination.py",
+      "prior_evidence_not_upstream_substitute": "T050jx-jy; T050ej-ek"
+    },
+    {
+      "family": "C15",
+      "source": {
+        "path": "handlers_admin.py",
+        "function": "cb_resreq_payreject",
+        "line": 6080,
+        "body_sha256": "678288851dc9dae006ce05357196cbf39783b06e3b3b5cec8ac8fd25b4a819e2",
+        "actual_calls_in_source_order": [
+          {
+            "line": 6079,
+            "call": "router.callback_query(F.data.startswith('resreq_payreject:'))"
+          },
+          {
+            "line": 6079,
+            "call": "F.data.startswith('resreq_payreject:')"
+          },
+          {
+            "line": 6081,
+            "call": "senior_admin_only(call.from_user.id)"
+          },
+          {
+            "line": 6082,
+            "call": "deny_mid(call)"
+          },
+          {
+            "line": 6083,
+            "call": "int(call.data.split(':')[1])"
+          },
+          {
+            "line": 6083,
+            "call": "call.data.split(':')"
+          },
+          {
+            "line": 6084,
+            "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+          },
+          {
+            "line": 6086,
+            "call": "call.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0645\u0639\u062a\u0628\u0631 \u0646\u06cc\u0633\u062a.', show_alert=True)"
+          },
+          {
+            "line": 6088,
+            "call": "state.update_data(resreq_reject_id=request_id, resreq_reject_status='payment_rejected')"
+          },
+          {
+            "line": 6089,
+            "call": "state.set_state(AdminResellerRequestFlow.waiting_reject_reason)"
+          },
+          {
+            "line": 6090,
+            "call": "call.message.answer('\u062f\u0644\u06cc\u0644 \u0631\u062f \u067e\u0631\u062f\u0627\u062e\u062a \u0631\u0627 \u0628\u0646\u0648\u06cc\u0633\u06cc\u062f (\u0628\u0631\u0627\u06cc \u06a9\u0627\u0631\u0628\u0631 \u0627\u0631\u0633\u0627\u0644 \u0645\u06cc\\u200c\u0634\u0648\u062f):')"
+          },
+          {
+            "line": 6091,
+            "call": "call.answer()"
+          }
+        ]
+      },
+      "matrix_rows": [
+        {
+          "id": "handlers_admin.py:cb_resreq_payreject:GAP-10",
+          "source": {
+            "path": "handlers_admin.py",
+            "function": "cb_resreq_payreject",
+            "line": 6080,
+            "body_sha256": "678288851dc9dae006ce05357196cbf39783b06e3b3b5cec8ac8fd25b4a819e2",
+            "actual_calls_in_source_order": [
+              {
+                "line": 6079,
+                "call": "router.callback_query(F.data.startswith('resreq_payreject:'))"
+              },
+              {
+                "line": 6079,
+                "call": "F.data.startswith('resreq_payreject:')"
+              },
+              {
+                "line": 6081,
+                "call": "senior_admin_only(call.from_user.id)"
+              },
+              {
+                "line": 6082,
+                "call": "deny_mid(call)"
+              },
+              {
+                "line": 6083,
+                "call": "int(call.data.split(':')[1])"
+              },
+              {
+                "line": 6083,
+                "call": "call.data.split(':')"
+              },
+              {
+                "line": 6084,
+                "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+              },
+              {
+                "line": 6086,
+                "call": "call.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0645\u0639\u062a\u0628\u0631 \u0646\u06cc\u0633\u062a.', show_alert=True)"
+              },
+              {
+                "line": 6088,
+                "call": "state.update_data(resreq_reject_id=request_id, resreq_reject_status='payment_rejected')"
+              },
+              {
+                "line": 6089,
+                "call": "state.set_state(AdminResellerRequestFlow.waiting_reject_reason)"
+              },
+              {
+                "line": 6090,
+                "call": "call.message.answer('\u062f\u0644\u06cc\u0644 \u0631\u062f \u067e\u0631\u062f\u0627\u062e\u062a \u0631\u0627 \u0628\u0646\u0648\u06cc\u0633\u06cc\u062f (\u0628\u0631\u0627\u06cc \u06a9\u0627\u0631\u0628\u0631 \u0627\u0631\u0633\u0627\u0644 \u0645\u06cc\\u200c\u0634\u0648\u062f):')"
+              },
+              {
+                "line": 6091,
+                "call": "call.answer()"
+              }
+            ]
+          },
+          "requirement": "T052 legacy supply/rejection; FR081/NG01",
+          "admission_predicate": "selected fixed request/product before reject FSM,status/audit/notification or cancellation/affected FSM",
+          "direct_effects_to_observe": "payment-reject FSM data \u2192 waiting_reject_reason state \u2192 reason prompt",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-10: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one bounded Telegram fixed-request termination family with separate initial/reason/cancel caller observations; no generic admin lifecycle redesign",
+          "scope": "GAP-10",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: payment-reject FSM data \u2192 waiting_reject_reason state \u2192 reason prompt. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ],
+      "new_primary_test": "tests/integration/test_composite_telegram_termination.py",
+      "prior_evidence_not_upstream_substitute": "T050jx-jy; T050ej-ek"
+    },
+    {
+      "family": "C15",
+      "source": {
+        "path": "handlers_admin.py",
+        "function": "process_resreq_reject_reason",
+        "line": 6094,
+        "body_sha256": "85202df9a3b558929e893233aef741d531db29735f1d6df545477f6dd2cf0264",
+        "actual_calls_in_source_order": [
+          {
+            "line": 6093,
+            "call": "router.message(AdminResellerRequestFlow.waiting_reject_reason)"
+          },
+          {
+            "line": 6095,
+            "call": "(message.text or '').strip()"
+          },
+          {
+            "line": 6097,
+            "call": "message.answer('\u0644\u0637\u0641\u0627\u064b \u062f\u0644\u06cc\u0644 \u0631\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u0645\u062a\u0646 \u0628\u0646\u0648\u06cc\u0633\u06cc\u062f.')"
+          },
+          {
+            "line": 6099,
+            "call": "state.get_data()"
+          },
+          {
+            "line": 6100,
+            "call": "data.get('resreq_reject_id')"
+          },
+          {
+            "line": 6101,
+            "call": "data.get('resreq_reject_status', 'rejected')"
+          },
+          {
+            "line": 6102,
+            "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+          },
+          {
+            "line": 6103,
+            "call": "state.clear()"
+          },
+          {
+            "line": 6105,
+            "call": "message.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0645\u0639\u062a\u0628\u0631 \u0646\u06cc\u0633\u062a.')"
+          },
+          {
+            "line": 6108,
+            "call": "asyncio.to_thread(db.reject_reseller_request, request_id, status, message.from_user.id, reason)"
+          },
+          {
+            "line": 6109,
+            "call": "asyncio.to_thread(db.log_admin_action, message.from_user.id, 'reseller_request_reject', f'\u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} | \u06a9\u0627\u0631\u0628\u0631 {req['user_id']} | \u0648\u0636\u0639\u06cc\u062a: {status} | \u062f\u0644\u06cc\u0644: {reason}')"
+          },
+          {
+            "line": 6113,
+            "call": "message.answer('\u2705 \u062b\u0628\u062a \u0634\u062f \u0648 \u0628\u0647 \u06a9\u0627\u0631\u0628\u0631 \u0627\u0637\u0644\u0627\u0639 \u062f\u0627\u062f\u0647 \u0634\u062f.')"
+          },
+          {
+            "line": 6116,
+            "call": "bot.send_message(req['user_id'], f'\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 {label} \u0634\u0645\u0627 (#{request_id}) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: {reason}')"
+          },
+          {
+            "line": 6120,
+            "call": "_notify_user_inline_menu(bot, req['user_id'])"
+          }
+        ]
+      },
+      "matrix_rows": [
+        {
+          "id": "handlers_admin.py:process_resreq_reject_reason:GAP-10",
+          "source": {
+            "path": "handlers_admin.py",
+            "function": "process_resreq_reject_reason",
+            "line": 6094,
+            "body_sha256": "85202df9a3b558929e893233aef741d531db29735f1d6df545477f6dd2cf0264",
+            "actual_calls_in_source_order": [
+              {
+                "line": 6093,
+                "call": "router.message(AdminResellerRequestFlow.waiting_reject_reason)"
+              },
+              {
+                "line": 6095,
+                "call": "(message.text or '').strip()"
+              },
+              {
+                "line": 6097,
+                "call": "message.answer('\u0644\u0637\u0641\u0627\u064b \u062f\u0644\u06cc\u0644 \u0631\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u0645\u062a\u0646 \u0628\u0646\u0648\u06cc\u0633\u06cc\u062f.')"
+              },
+              {
+                "line": 6099,
+                "call": "state.get_data()"
+              },
+              {
+                "line": 6100,
+                "call": "data.get('resreq_reject_id')"
+              },
+              {
+                "line": 6101,
+                "call": "data.get('resreq_reject_status', 'rejected')"
+              },
+              {
+                "line": 6102,
+                "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+              },
+              {
+                "line": 6103,
+                "call": "state.clear()"
+              },
+              {
+                "line": 6105,
+                "call": "message.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0645\u0639\u062a\u0628\u0631 \u0646\u06cc\u0633\u062a.')"
+              },
+              {
+                "line": 6108,
+                "call": "asyncio.to_thread(db.reject_reseller_request, request_id, status, message.from_user.id, reason)"
+              },
+              {
+                "line": 6109,
+                "call": "asyncio.to_thread(db.log_admin_action, message.from_user.id, 'reseller_request_reject', f'\u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} | \u06a9\u0627\u0631\u0628\u0631 {req['user_id']} | \u0648\u0636\u0639\u06cc\u062a: {status} | \u062f\u0644\u06cc\u0644: {reason}')"
+              },
+              {
+                "line": 6113,
+                "call": "message.answer('\u2705 \u062b\u0628\u062a \u0634\u062f \u0648 \u0628\u0647 \u06a9\u0627\u0631\u0628\u0631 \u0627\u0637\u0644\u0627\u0639 \u062f\u0627\u062f\u0647 \u0634\u062f.')"
+              },
+              {
+                "line": 6116,
+                "call": "bot.send_message(req['user_id'], f'\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 {label} \u0634\u0645\u0627 (#{request_id}) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: {reason}')"
+              },
+              {
+                "line": 6120,
+                "call": "_notify_user_inline_menu(bot, req['user_id'])"
+              }
+            ]
+          },
+          "requirement": "T052 legacy supply/rejection; FR081/NG01",
+          "admission_predicate": "selected fixed request/product before reject FSM,status/audit/notification or cancellation/affected FSM",
+          "direct_effects_to_observe": "state.clear \u2192 actual reject/status \u2192 audit \u2192 admin/customer messages/menu",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-10: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one bounded Telegram fixed-request termination family with separate initial/reason/cancel caller observations; no generic admin lifecycle redesign",
+          "scope": "GAP-10",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: state.clear \u2192 actual reject/status \u2192 audit \u2192 admin/customer messages/menu. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ],
+      "new_primary_test": "tests/integration/test_composite_telegram_termination.py",
+      "prior_evidence_not_upstream_substitute": "T050jx-jy; T050ej-ek"
+    },
+    {
+      "family": "C15",
+      "source": {
+        "path": "handlers_admin.py",
+        "function": "cb_resreq_admin_cancel",
+        "line": 6352,
+        "body_sha256": "65f8b17873461645d8058ce87903fbf0f01d12a0ad375258747b1a6a4af3d951",
+        "actual_calls_in_source_order": [
+          {
+            "line": 6351,
+            "call": "router.callback_query(F.data.startswith('resreq_admin_cancel:'))"
+          },
+          {
+            "line": 6351,
+            "call": "F.data.startswith('resreq_admin_cancel:')"
+          },
+          {
+            "line": 6353,
+            "call": "senior_admin_only(call.from_user.id)"
+          },
+          {
+            "line": 6354,
+            "call": "deny_mid(call)"
+          },
+          {
+            "line": 6355,
+            "call": "callback_id(call.data, 'resreq_admin_cancel')"
+          },
+          {
+            "line": 6357,
+            "call": "call.answer('\u274c \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0627\u0645\u0639\u062a\u0628\u0631 \u0627\u0633\u062a.', show_alert=True)"
+          },
+          {
+            "line": 6359,
+            "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+          },
+          {
+            "line": 6360,
+            "call": "asyncio.to_thread(db.is_reseller_request_open, req['status'])"
+          },
+          {
+            "line": 6361,
+            "call": "call.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0628\u0627\u0632 \u0646\u06cc\u0633\u062a.', show_alert=True)"
+          },
+          {
+            "line": 6364,
+            "call": "asyncio.to_thread(db.admin_cancel_reseller_request, request_id, call.from_user.id)"
+          },
+          {
+            "line": 6368,
+            "call": "FSMContext(storage=dispatcher.storage, key=StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id']))"
+          },
+          {
+            "line": 6370,
+            "call": "StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id'])"
+          },
+          {
+            "line": 6372,
+            "call": "user_state.clear()"
+          },
+          {
+            "line": 6375,
+            "call": "asyncio.to_thread(db.log_admin_action, call.from_user.id, 'reseller_request_admin_cancel', f'\u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} | \u06a9\u0627\u0631\u0628\u0631 {req['user_id']}')"
+          },
+          {
+            "line": 6380,
+            "call": "bot.send_message(req['user_id'], f'\u26aa\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#{request_id}) \u062a\u0648\u0633\u0637 \u0645\u062f\u06cc\u0631\u06cc\u062a \u06a9\u0646\u0633\u0644 \u0634\u062f.')"
+          },
+          {
+            "line": 6384,
+            "call": "_notify_user_inline_menu(bot, req['user_id'])"
+          },
+          {
+            "line": 6388,
+            "call": "asyncio.to_thread(db.list_open_reseller_requests)"
+          },
+          {
+            "line": 6390,
+            "call": "safe_edit(call, f'\ud83d\udccb \u062f\u0631\u062e\u0648\u0627\u0633\u062a\\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc ({len(requests)} \u0645\u0648\u0631\u062f):\\n\\n\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} \u06a9\u0646\u0633\u0644 \u0634\u062f.', reply_markup=kb.reseller_requests_open_kb(requests))"
+          },
+          {
+            "line": 6392,
+            "call": "len(requests)"
+          },
+          {
+            "line": 6393,
+            "call": "kb.reseller_requests_open_kb(requests)"
+          },
+          {
+            "line": 6396,
+            "call": "safe_edit(call, f'\ud83d\udccb \u062f\u0631\u062e\u0648\u0627\u0633\u062a\\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc\\n\\n\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} \u06a9\u0646\u0633\u0644 \u0634\u062f. \u062f\u06cc\u06af\u0631 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0628\u0627\u0632 \u062f\u06cc\u06af\u0631\u06cc \u0628\u0627\u0642\u06cc \u0646\u0645\u0627\u0646\u062f\u0647.', reply_markup=kb.admin_back_kb('adm_cat:daily'))"
+          },
+          {
+            "line": 6399,
+            "call": "kb.admin_back_kb('adm_cat:daily')"
+          },
+          {
+            "line": 6401,
+            "call": "call.answer('\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u06a9\u0646\u0633\u0644 \u0634\u062f.')"
+          }
+        ]
+      },
+      "matrix_rows": [
+        {
+          "id": "handlers_admin.py:cb_resreq_admin_cancel:GAP-10",
+          "source": {
+            "path": "handlers_admin.py",
+            "function": "cb_resreq_admin_cancel",
+            "line": 6352,
+            "body_sha256": "65f8b17873461645d8058ce87903fbf0f01d12a0ad375258747b1a6a4af3d951",
+            "actual_calls_in_source_order": [
+              {
+                "line": 6351,
+                "call": "router.callback_query(F.data.startswith('resreq_admin_cancel:'))"
+              },
+              {
+                "line": 6351,
+                "call": "F.data.startswith('resreq_admin_cancel:')"
+              },
+              {
+                "line": 6353,
+                "call": "senior_admin_only(call.from_user.id)"
+              },
+              {
+                "line": 6354,
+                "call": "deny_mid(call)"
+              },
+              {
+                "line": 6355,
+                "call": "callback_id(call.data, 'resreq_admin_cancel')"
+              },
+              {
+                "line": 6357,
+                "call": "call.answer('\u274c \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0627\u0645\u0639\u062a\u0628\u0631 \u0627\u0633\u062a.', show_alert=True)"
+              },
+              {
+                "line": 6359,
+                "call": "asyncio.to_thread(db.get_reseller_request, request_id)"
+              },
+              {
+                "line": 6360,
+                "call": "asyncio.to_thread(db.is_reseller_request_open, req['status'])"
+              },
+              {
+                "line": 6361,
+                "call": "call.answer('\u0627\u06cc\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u062f\u06cc\u06af\u0631 \u0628\u0627\u0632 \u0646\u06cc\u0633\u062a.', show_alert=True)"
+              },
+              {
+                "line": 6364,
+                "call": "asyncio.to_thread(db.admin_cancel_reseller_request, request_id, call.from_user.id)"
+              },
+              {
+                "line": 6368,
+                "call": "FSMContext(storage=dispatcher.storage, key=StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id']))"
+              },
+              {
+                "line": 6370,
+                "call": "StorageKey(bot_id=bot.id, chat_id=req['user_id'], user_id=req['user_id'])"
+              },
+              {
+                "line": 6372,
+                "call": "user_state.clear()"
+              },
+              {
+                "line": 6375,
+                "call": "asyncio.to_thread(db.log_admin_action, call.from_user.id, 'reseller_request_admin_cancel', f'\u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} | \u06a9\u0627\u0631\u0628\u0631 {req['user_id']}')"
+              },
+              {
+                "line": 6380,
+                "call": "bot.send_message(req['user_id'], f'\u26aa\ufe0f \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#{request_id}) \u062a\u0648\u0633\u0637 \u0645\u062f\u06cc\u0631\u06cc\u062a \u06a9\u0646\u0633\u0644 \u0634\u062f.')"
+              },
+              {
+                "line": 6384,
+                "call": "_notify_user_inline_menu(bot, req['user_id'])"
+              },
+              {
+                "line": 6388,
+                "call": "asyncio.to_thread(db.list_open_reseller_requests)"
+              },
+              {
+                "line": 6390,
+                "call": "safe_edit(call, f'\ud83d\udccb \u062f\u0631\u062e\u0648\u0627\u0633\u062a\\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc ({len(requests)} \u0645\u0648\u0631\u062f):\\n\\n\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} \u06a9\u0646\u0633\u0644 \u0634\u062f.', reply_markup=kb.reseller_requests_open_kb(requests))"
+              },
+              {
+                "line": 6392,
+                "call": "len(requests)"
+              },
+              {
+                "line": 6393,
+                "call": "kb.reseller_requests_open_kb(requests)"
+              },
+              {
+                "line": 6396,
+                "call": "safe_edit(call, f'\ud83d\udccb \u062f\u0631\u062e\u0648\u0627\u0633\u062a\\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc\\n\\n\u2705 \u062f\u0631\u062e\u0648\u0627\u0633\u062a #{request_id} \u06a9\u0646\u0633\u0644 \u0634\u062f. \u062f\u06cc\u06af\u0631 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0628\u0627\u0632 \u062f\u06cc\u06af\u0631\u06cc \u0628\u0627\u0642\u06cc \u0646\u0645\u0627\u0646\u062f\u0647.', reply_markup=kb.admin_back_kb('adm_cat:daily'))"
+              },
+              {
+                "line": 6399,
+                "call": "kb.admin_back_kb('adm_cat:daily')"
+              },
+              {
+                "line": 6401,
+                "call": "call.answer('\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u06a9\u0646\u0633\u0644 \u0634\u062f.')"
+              }
+            ]
+          },
+          "requirement": "T052 legacy supply/rejection; FR081/NG01",
+          "admission_predicate": "selected fixed request/product before reject FSM,status/audit/notification or cancellation/affected FSM",
+          "direct_effects_to_observe": "request cancellation \u2192 affected requester FSM clear \u2192 audit \u2192 notification",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-10: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one bounded Telegram fixed-request termination family with separate initial/reason/cancel caller observations; no generic admin lifecycle redesign",
+          "scope": "GAP-10",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: request cancellation \u2192 affected requester FSM clear \u2192 audit \u2192 notification. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ],
+      "new_primary_test": "tests/integration/test_composite_telegram_termination.py",
+      "prior_evidence_not_upstream_substitute": "T050jx-jy; T050ej-ek"
+    },
+    {
+      "family": "C17",
+      "source": {
+        "path": "miniapp/server.py",
+        "function": "api_catalog",
+        "line": 1118,
+        "body_sha256": "d010f1915c41e7548962312650ed31ee1ef70a27f8300c1a42c1bac8e2b35dc2",
+        "actual_calls_in_source_order": [
+          {
+            "line": 1117,
+            "call": "app.get('/api/catalog')"
+          },
+          {
+            "line": 1118,
+            "call": "Depends(get_verified_user)"
+          },
+          {
+            "line": 1120,
+            "call": "db.get_categories(active_only=True)"
+          },
+          {
+            "line": 1123,
+            "call": "db.get_products(c['id'], active_only=True)"
+          },
+          {
+            "line": 1124,
+            "call": "result.append({'id': c['id'], 'name': c['name'], 'products': [{'id': p['id'], 'name': p['name'], 'price': p['price'], 'description': p['description'], 'stock': db.count_available_configs(p['id']), 'is_auto_provision': bool(p['is_auto_provision'])} for p in products]})"
+          },
+          {
+            "line": 1133,
+            "call": "db.count_available_configs(p['id'])"
+          },
+          {
+            "line": 1134,
+            "call": "bool(p['is_auto_provision'])"
+          }
+        ]
+      },
+      "matrix_rows": [
+        {
+          "id": "miniapp/server.py:api_catalog:GAP-11",
+          "source": {
+            "path": "miniapp/server.py",
+            "function": "api_catalog",
+            "line": 1118,
+            "body_sha256": "d010f1915c41e7548962312650ed31ee1ef70a27f8300c1a42c1bac8e2b35dc2",
+            "actual_calls_in_source_order": [
+              {
+                "line": 1117,
+                "call": "app.get('/api/catalog')"
+              },
+              {
+                "line": 1118,
+                "call": "Depends(get_verified_user)"
+              },
+              {
+                "line": 1120,
+                "call": "db.get_categories(active_only=True)"
+              },
+              {
+                "line": 1123,
+                "call": "db.get_products(c['id'], active_only=True)"
+              },
+              {
+                "line": 1124,
+                "call": "result.append({'id': c['id'], 'name': c['name'], 'products': [{'id': p['id'], 'name': p['name'], 'price': p['price'], 'description': p['description'], 'stock': db.count_available_configs(p['id']), 'is_auto_provision': bool(p['is_auto_provision'])} for p in products]})"
+              },
+              {
+                "line": 1133,
+                "call": "db.count_available_configs(p['id'])"
+              },
+              {
+                "line": 1134,
+                "call": "bool(p['is_auto_provision'])"
+              }
+            ]
+          },
+          "requirement": "T053 customer purchase/retrieval; FR005/NG01",
+          "admission_predicate": "returned active composite product before legacy stock/pricing/publication; independently selected product before tier quote",
+          "direct_effects_to_observe": "selected active product legacy stock count \u2192 successful product/pricing/stock payload",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-11: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one coherent customer catalog/quote family with both actual GET caller observations; h reference/tests cover POST checkout/invoices only",
+          "scope": "GAP-11",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: selected active product legacy stock count \u2192 successful product/pricing/stock payload. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ],
+      "new_primary_test": "tests/integration/test_composite_miniapp_customer_gets.py",
+      "prior_evidence_not_upstream_substitute": "T050h"
+    },
+    {
+      "family": "C17",
+      "source": {
+        "path": "miniapp/server.py",
+        "function": "api_tier_quote",
+        "line": 1690,
+        "body_sha256": "ace757da8c06fbd9877cdf640af9f7708df6a5064f17a07769821591a4aa9267",
+        "actual_calls_in_source_order": [
+          {
+            "line": 1689,
+            "call": "app.get('/api/tier-quote')"
+          },
+          {
+            "line": 1690,
+            "call": "Depends(get_verified_user)"
+          },
+          {
+            "line": 1692,
+            "call": "db.get_product(product_id)"
+          },
+          {
+            "line": 1694,
+            "call": "HTTPException(status_code=404, detail='\u0645\u062d\u0635\u0648\u0644 \u06cc\u0627\u0641\u062a \u0646\u0634\u062f.')"
+          },
+          {
+            "line": 1695,
+            "call": "db.get_tier_price_info(tg_id, product['price'], max(1, quantity))"
+          },
+          {
+            "line": 1695,
+            "call": "max(1, quantity)"
+          }
+        ]
+      },
+      "matrix_rows": [
+        {
+          "id": "miniapp/server.py:api_tier_quote:GAP-11",
+          "source": {
+            "path": "miniapp/server.py",
+            "function": "api_tier_quote",
+            "line": 1690,
+            "body_sha256": "ace757da8c06fbd9877cdf640af9f7708df6a5064f17a07769821591a4aa9267",
+            "actual_calls_in_source_order": [
+              {
+                "line": 1689,
+                "call": "app.get('/api/tier-quote')"
+              },
+              {
+                "line": 1690,
+                "call": "Depends(get_verified_user)"
+              },
+              {
+                "line": 1692,
+                "call": "db.get_product(product_id)"
+              },
+              {
+                "line": 1694,
+                "call": "HTTPException(status_code=404, detail='\u0645\u062d\u0635\u0648\u0644 \u06cc\u0627\u0641\u062a \u0646\u0634\u062f.')"
+              },
+              {
+                "line": 1695,
+                "call": "db.get_tier_price_info(tg_id, product['price'], max(1, quantity))"
+              },
+              {
+                "line": 1695,
+                "call": "max(1, quantity)"
+              }
+            ]
+          },
+          "requirement": "T053 customer purchase/retrieval; FR005/NG01",
+          "admission_predicate": "returned active composite product before legacy stock/pricing/publication; independently selected product before tier quote",
+          "direct_effects_to_observe": "selected product legacy tier quantity/pricing calculation \u2192 quote response",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-11: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one coherent customer catalog/quote family with both actual GET caller observations; h reference/tests cover POST checkout/invoices only",
+          "scope": "GAP-11",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: selected product legacy tier quantity/pricing calculation \u2192 quote response. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ],
+      "new_primary_test": "tests/integration/test_composite_miniapp_customer_gets.py",
+      "prior_evidence_not_upstream_substitute": "T050h"
+    },
+    {
+      "family": "C18",
+      "source": {
+        "path": "miniapp/server.py",
+        "function": "api_reseller_overview",
+        "line": 470,
+        "body_sha256": "2b1da3623a3e8f55a2c4e14bced5ce22fc6c9f2a0e15f274c175870f84d07bbb",
+        "actual_calls_in_source_order": [
+          {
+            "line": 469,
+            "call": "app.get('/api/reseller/overview')"
+          },
+          {
+            "line": 470,
+            "call": "Depends(get_verified_user)"
+          },
+          {
+            "line": 473,
+            "call": "HTTPException(404, '\u0627\u06cc\u0646 \u0628\u062e\u0634 \u0641\u0642\u0637 \u0628\u0631\u0627\u06cc \u067e\u0646\u0644 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0627\u0633\u062a.')"
+          },
+          {
+            "line": 475,
+            "call": "main_db.get_reseller_bot_by_slug(tenant.tenant_id)"
+          },
+          {
+            "line": 476,
+            "call": "str(tenant.tenant_id).isdigit()"
+          },
+          {
+            "line": 476,
+            "call": "str(tenant.tenant_id)"
+          },
+          {
+            "line": 477,
+            "call": "main_db.get_reseller_bot(int(tenant.tenant_id))"
+          },
+          {
+            "line": 477,
+            "call": "int(tenant.tenant_id)"
+          },
+          {
+            "line": 478,
+            "call": "int(rb['owner_telegram_id'])"
+          },
+          {
+            "line": 479,
+            "call": "HTTPException(403, '\u0627\u06cc\u0646 \u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0641\u0642\u0637 \u0628\u0631\u0627\u06cc \u0645\u0627\u0644\u06a9 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0627\u0633\u062a.')"
+          },
+          {
+            "line": 480,
+            "call": "main_db.get_agent_tier(tg_id)"
+          },
+          {
+            "line": 481,
+            "call": "main_db.get_reseller_tier(tier_code)"
+          },
+          {
+            "line": 482,
+            "call": "main_db.get_reseller_supply(tg_id)"
+          },
+          {
+            "line": 483,
+            "call": "main_db.get_reseller_product_inventory(tg_id)"
+          },
+          {
+            "line": 484,
+            "call": "main_db.get_reseller_credit_log(tg_id, 8)"
+          },
+          {
+            "line": 485,
+            "call": "db.get_custom_configs_for_user(tg_id)"
+          },
+          {
+            "line": 486,
+            "call": "len(local_configs)"
+          },
+          {
+            "line": 486,
+            "call": "sum((int(x['volume_gb'] or 0) for x in local_configs))"
+          },
+          {
+            "line": 486,
+            "call": "int(x['volume_gb'] or 0)"
+          },
+          {
+            "line": 487,
+            "call": "db.get_bot_revenue_summary()"
+          },
+          {
+            "line": 492,
+            "call": "int(main_db.get_reseller_credit(tg_id) or 0)"
+          },
+          {
+            "line": 492,
+            "call": "main_db.get_reseller_credit(tg_id)"
+          },
+          {
+            "line": 494,
+            "call": "int(x['product_id'])"
+          },
+          {
+            "line": 494,
+            "call": "int(x['qty_remaining'] or 0)"
+          },
+          {
+            "line": 494,
+            "call": "int(x['qty_remaining'] or 0)"
+          },
+          {
+            "line": 495,
+            "call": "int(revenue.get('revenue_toman', 0) or 0)"
+          },
+          {
+            "line": 495,
+            "call": "revenue.get('revenue_toman', 0)"
+          },
+          {
+            "line": 495,
+            "call": "int(revenue.get('paid_orders', 0) or 0)"
+          },
+          {
+            "line": 495,
+            "call": "revenue.get('paid_orders', 0)"
+          },
+          {
+            "line": 496,
+            "call": "int(sales.get('configs', 0) or 0)"
+          },
+          {
+            "line": 496,
+            "call": "sales.get('configs', 0)"
+          },
+          {
+            "line": 496,
+            "call": "int(sales.get('volume_gb', 0) or 0)"
+          },
+          {
+            "line": 496,
+            "call": "sales.get('volume_gb', 0)"
+          },
+          {
+            "line": 497,
+            "call": "dict(x)"
+          },
+          {
+            "line": 502,
+            "call": "logging.getLogger('miniapp.reseller').exception('\u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f.')"
+          },
+          {
+            "line": 502,
+            "call": "logging.getLogger('miniapp.reseller')"
+          },
+          {
+            "line": 503,
+            "call": "HTTPException(500, '\u0627\u0637\u0644\u0627\u0639\u0627\u062a \u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0645\u0648\u0642\u062a\u0627\u064b \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.')"
+          }
+        ]
+      },
+      "matrix_rows": [
+        {
+          "id": "miniapp/server.py:api_reseller_overview:GAP-12",
+          "source": {
+            "path": "miniapp/server.py",
+            "function": "api_reseller_overview",
+            "line": 470,
+            "body_sha256": "2b1da3623a3e8f55a2c4e14bced5ce22fc6c9f2a0e15f274c175870f84d07bbb",
+            "actual_calls_in_source_order": [
+              {
+                "line": 469,
+                "call": "app.get('/api/reseller/overview')"
+              },
+              {
+                "line": 470,
+                "call": "Depends(get_verified_user)"
+              },
+              {
+                "line": 473,
+                "call": "HTTPException(404, '\u0627\u06cc\u0646 \u0628\u062e\u0634 \u0641\u0642\u0637 \u0628\u0631\u0627\u06cc \u067e\u0646\u0644 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0627\u0633\u062a.')"
+              },
+              {
+                "line": 475,
+                "call": "main_db.get_reseller_bot_by_slug(tenant.tenant_id)"
+              },
+              {
+                "line": 476,
+                "call": "str(tenant.tenant_id).isdigit()"
+              },
+              {
+                "line": 476,
+                "call": "str(tenant.tenant_id)"
+              },
+              {
+                "line": 477,
+                "call": "main_db.get_reseller_bot(int(tenant.tenant_id))"
+              },
+              {
+                "line": 477,
+                "call": "int(tenant.tenant_id)"
+              },
+              {
+                "line": 478,
+                "call": "int(rb['owner_telegram_id'])"
+              },
+              {
+                "line": 479,
+                "call": "HTTPException(403, '\u0627\u06cc\u0646 \u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0641\u0642\u0637 \u0628\u0631\u0627\u06cc \u0645\u0627\u0644\u06a9 \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0627\u0633\u062a.')"
+              },
+              {
+                "line": 480,
+                "call": "main_db.get_agent_tier(tg_id)"
+              },
+              {
+                "line": 481,
+                "call": "main_db.get_reseller_tier(tier_code)"
+              },
+              {
+                "line": 482,
+                "call": "main_db.get_reseller_supply(tg_id)"
+              },
+              {
+                "line": 483,
+                "call": "main_db.get_reseller_product_inventory(tg_id)"
+              },
+              {
+                "line": 484,
+                "call": "main_db.get_reseller_credit_log(tg_id, 8)"
+              },
+              {
+                "line": 485,
+                "call": "db.get_custom_configs_for_user(tg_id)"
+              },
+              {
+                "line": 486,
+                "call": "len(local_configs)"
+              },
+              {
+                "line": 486,
+                "call": "sum((int(x['volume_gb'] or 0) for x in local_configs))"
+              },
+              {
+                "line": 486,
+                "call": "int(x['volume_gb'] or 0)"
+              },
+              {
+                "line": 487,
+                "call": "db.get_bot_revenue_summary()"
+              },
+              {
+                "line": 492,
+                "call": "int(main_db.get_reseller_credit(tg_id) or 0)"
+              },
+              {
+                "line": 492,
+                "call": "main_db.get_reseller_credit(tg_id)"
+              },
+              {
+                "line": 494,
+                "call": "int(x['product_id'])"
+              },
+              {
+                "line": 494,
+                "call": "int(x['qty_remaining'] or 0)"
+              },
+              {
+                "line": 494,
+                "call": "int(x['qty_remaining'] or 0)"
+              },
+              {
+                "line": 495,
+                "call": "int(revenue.get('revenue_toman', 0) or 0)"
+              },
+              {
+                "line": 495,
+                "call": "revenue.get('revenue_toman', 0)"
+              },
+              {
+                "line": 495,
+                "call": "int(revenue.get('paid_orders', 0) or 0)"
+              },
+              {
+                "line": 495,
+                "call": "revenue.get('paid_orders', 0)"
+              },
+              {
+                "line": 496,
+                "call": "int(sales.get('configs', 0) or 0)"
+              },
+              {
+                "line": 496,
+                "call": "sales.get('configs', 0)"
+              },
+              {
+                "line": 496,
+                "call": "int(sales.get('volume_gb', 0) or 0)"
+              },
+              {
+                "line": 496,
+                "call": "sales.get('volume_gb', 0)"
+              },
+              {
+                "line": 497,
+                "call": "dict(x)"
+              },
+              {
+                "line": 502,
+                "call": "logging.getLogger('miniapp.reseller').exception('\u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f.')"
+              },
+              {
+                "line": 502,
+                "call": "logging.getLogger('miniapp.reseller')"
+              },
+              {
+                "line": 503,
+                "call": "HTTPException(500, '\u0627\u0637\u0644\u0627\u0639\u0627\u062a \u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0645\u0648\u0642\u062a\u0627\u064b \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.')"
+              }
+            ]
+          },
+          "requirement": "T053 retrieval; FR005/NG01 fixed inventory",
+          "admission_predicate": "selected tenant-owner fixed inventory product rows before legacy product-id/name/qty export",
+          "direct_effects_to_observe": "tenant-owner selected fixed inventory rows \u2192 product_id/name/qty export",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-12: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one authenticated fixed-inventory retrieval family; preserve generic account/topup/nonfixed dashboard semantics",
+          "scope": "GAP-12",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: tenant-owner selected fixed inventory rows \u2192 product_id/name/qty export. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ],
+      "new_primary_test": "tests/integration/test_composite_miniapp_customer_gets.py",
+      "prior_evidence_not_upstream_substitute": "T050i; T050jv-jw"
+    }
+  ],
+  "prior_evidence": {
+    "T050jx-jy": {
+      "artifact": "specs/001-composite-subscriptions/briefs/review/T050jx-jy/evidence.json",
+      "sha256": "91c6d0308096111c790425deffb28862f13d317a32618d92df9d60b01e871e56",
+      "test_observation_files": [
+        "tests/integration/test_composite_reseller_request_callers.py"
+      ],
+      "bounds": "Retained accepted finite assertions; no historical reexecution/recount or independent upstream admission substitution."
+    },
+    "T050ej-ek": {
+      "artifact": "specs/001-composite-subscriptions/briefs/review/T050ej-ek/evidence.json",
+      "sha256": "1623708cb1295927b042283685a7ba176ea37d3ddc308c5ed414c2b742f5b1ab",
+      "test_observation_files": [
+        "tests/integration/test_composite_reseller_direct_manual.py",
+        "tests/integration/test_composite_extra_reseller_settlement.py",
+        "tests/integration/test_composite_extra_poll_guards.py"
+      ],
+      "bounds": "Retained accepted finite assertions; no historical reexecution/recount or independent upstream admission substitution."
+    },
+    "T050h": {
+      "artifact": "specs/001-composite-subscriptions/briefs/review/T050h/evidence.md",
+      "sha256": "6a05f14a79d1978d733ce4c2cd7783d78626921e15b0b846f53bf044cac7375a",
+      "test_observation_files": [
+        "tests/integration/test_composite_miniapp_purchase_invoice_guards.py"
+      ],
+      "bounds": "Retained accepted finite assertions; no historical reexecution/recount or independent upstream admission substitution."
+    },
+    "T050i": {
+      "artifact": "specs/001-composite-subscriptions/briefs/review/T050i/evidence.md",
+      "sha256": "18f1be37eaf891fbc14e1da8ceddcf27fdedb482031a8c49a8506095714be039",
+      "test_observation_files": [
+        "tests/integration/test_composite_miniapp_retrieval_guards.py"
+      ],
+      "bounds": "Retained accepted finite assertions; no historical reexecution/recount or independent upstream admission substitution."
+    },
+    "T050jv-jw": {
+      "artifact": "specs/001-composite-subscriptions/briefs/review/T050jv-jw/evidence.json",
+      "sha256": "888eeac2499596247ebaf7acda5b29db64602587c4e7b2639e6e56e2f0d14b0c",
+      "test_observation_files": [
+        "tests/integration/test_composite_reseller_fixed_callers.py"
+      ],
+      "bounds": "Retained accepted finite assertions; no historical reexecution/recount or independent upstream admission substitution."
+    }
+  },
+  "record_pins": {
+    "corrective-plan.md": "de07d8c3a11e47dc07b37f04a2f9e62e48fe17372b68b6877c9944078b58f72a",
+    "corrective-plan.json": "f8976173125006c5eefb2f04815010175ab9f8bc93c732954b1d4fadaec5ed32",
+    "complete-matrix.md": "f4ca16b64bdfd1e5acfe95dfe09c76c01dd10c373ad46fd596fd480e0e27c20e",
+    "complete-matrix.json": "5b15a77ec29f1609a6c70eb3b0b2d026d90344d32d8f929e7d95241a55cdd806",
+    "remaining-gaps.md": "4def4b0feac73a42fa5ae82600ae7188c8ae1bc264affa404477f49300478e84",
+    "record-review.md": "21e8b2b82a95c8df974a7fae11a91134fe54258ca8133f25103649e3fbdd793c",
+    "reviewed-evidence.json": "9635168cc94c7d3314d071960e499c236f04549b417b40b1d99b1b62959a81a3",
+    "original36-reuse-review.json": "7779392898cabf0232a46989e2a4434444c2b66ee5e9ca34f8f139dad87e2824"
+  },
+  "assigned_boundary_count": 7,
+  "no_final_closure_audit": true
+}

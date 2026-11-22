@@ -1,0 +1,517 @@
+{
+  "manifest": {
+    "thread_id": "mcp:launch:9d700019640b8666a9520eef73e0c556607516740093844b075f646da69cf018",
+    "t3": "specs/001-composite-subscriptions/briefs/review/T050le-lf/quiet_t3.sh",
+    "t3_base_dir": "/home/nojan/.t3",
+    "run_id": "91767fddbd344fd896ef22af2deb8cf5",
+    "label": "B05 P10 precise HTTP500 classification reference mutations",
+    "created_at": "2026-11-22T16:26:54.842854+00:00",
+    "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A9d700019640b8666a9520eef73e0c556607516740093844b075f646da69cf018",
+    "launch_run_id": "run:thread:mcp%3Alaunch%3A9d700019640b8666a9520eef73e0c556607516740093844b075f646da69cf018:ordinal:10",
+    "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+    "command": [
+      ".venv/bin/python",
+      "specs/001-composite-subscriptions/briefs/review/T050lm-ln-P10/verify.py"
+    ],
+    "timeout_seconds": 1800.0,
+    "kill_grace_seconds": 15.0,
+    "source": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "bd6f5f13f97bfca9ab78d0ed692a8438f703b21c",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_miniapp_customer_gets.py": "47bed1084fc39304c3a5364d42081cade251e1dc8040647f96724e87b226c6e8",
+        "specs/001-composite-subscriptions/briefs/review/T050lm-ln-P10/variants.py": "b34c914008e9eaade4470b6bcd8b252057ce00a5110d0805b75915da88b10454",
+        "specs/001-composite-subscriptions/briefs/review/T050lm-ln-P10/verify.py": "624b6273117b94fc64a7e2f9abd6827b4dc36db2b67d9ccbb3755e1d22ac8744"
+      }
+    }
+  },
+  "result": {
+    "run_id": "91767fddbd344fd896ef22af2deb8cf5",
+    "started_at": "2026-11-22T16:26:54.865149+00:00",
+    "finished_at": "2026-11-22T16:29:08.566031+00:00",
+    "elapsed_seconds": 133.701,
+    "outcome": "passed",
+    "exit_code": 0,
+    "error": null,
+    "source_after": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "bd6f5f13f97bfca9ab78d0ed692a8438f703b21c",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_miniapp_customer_gets.py": "47bed1084fc39304c3a5364d42081cade251e1dc8040647f96724e87b226c6e8",
+        "specs/001-composite-subscriptions/briefs/review/T050lm-ln-P10/variants.py": "b34c914008e9eaade4470b6bcd8b252057ce00a5110d0805b75915da88b10454",
+        "specs/001-composite-subscriptions/briefs/review/T050lm-ln-P10/verify.py": "624b6273117b94fc64a7e2f9abd6827b4dc36db2b67d9ccbb3755e1d22ac8744"
+      }
+    },
+    "source_changed": false
+  },
+  "log_sha256": "26a5705eadf550bc9854c085cef3e1626ef8816b9e93732e26518887f2f7ff75",
+  "independent_generated_identity_review": true,
+  "all_intended_assertion_ids_and_reasons_reviewed": true,
+  "reference_passes": 13,
+  "valid_kills": 35,
+  "production_failures": [
+    "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]",
+    "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]",
+    "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]"
+  ],
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('count_avai...s', (2,), {})] == []\n  \n  Left contains 2 more items, first extra item: ('count_available_configs', (1,), {})\n  Use -v to get more diff",
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('get_tier_p...2000, 2), {})] == []\n  \n  Left contains one more item: ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('inventory_...ng': 7, ...})] == []\n  \n  Left contains one more item: ('inventory_export', {'id': 1, 'reseller_id': 5001, 'product_id': 1, 'qty_remaining': 7, ...})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "failure_messages": []
+    },
+    {
+      "name": "catalog_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('count_avai...s', (2,), {})] == []\n  \n  Left contains 2 more items, first extra item: ('count_available_configs', (1,), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "catalog_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('count_avai...s', (2,), {})] == []\n  \n  Left contains 2 more items, first extra item: ('count_available_configs', (1,), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "catalog_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit customer GET composite refusal\nassert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}\n  \n  Differing items:\n  {'detail': 'unsupported'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "catalog_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "catalog_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200",
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200",
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "catalog_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "quote_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('get_tier_p...2000, 2), {})] == []\n  \n  Left contains one more item: ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "quote_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('get_tier_p...2000, 2), {})] == []\n  \n  Left contains one more item: ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "quote_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit customer GET composite refusal\nassert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}\n  \n  Differing items:\n  {'detail': 'unsupported'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "quote_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "quote_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200",
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "quote_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "overview_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('inventory_...ng': 7, ...})] == []\n  \n  Left contains one more item: ('inventory_export', {'id': 1, 'reseller_id': 5001, 'product_id': 1, 'qty_remaining': 7, ...})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "overview_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('inventory_...ng': 7, ...})] == []\n  \n  Left contains one more item: ('inventory_export', {'id': 1, 'reseller_id': 5001, 'product_id': 1, 'qty_remaining': 7, ...})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "overview_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit customer GET composite refusal\nassert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}\n  \n  Differing items:\n  {'detail': 'unsupported'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "overview_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "overview_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200",
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200",
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "overview_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200"
+      ]
+    },
+    {
+      "name": "catalog_stock_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact catalog selected stock reads\nassert [('count_avai..., (999,), {})] == [('count_avai...s', (2,), {})]\n  \n  At index 0 diff: ('count_available_configs', (999,), {}) != ('count_available_configs', (1,), {})\n  Use -v to get more diff",
+        "AssertionError: exact catalog selected stock reads\nassert [('count_avai..., (999,), {})] == [('count_avai...s', (2,), {})]\n  \n  At index 0 diff: ('count_available_configs', (999,), {}) != ('count_available_configs', (1,), {})\n  Use -v to get more diff",
+        "AssertionError: exact catalog selected stock reads\nassert [('count_avai..., (999,), {})] == [('count_avai...s', (2,), {})]\n  \n  At index 0 diff: ('count_available_configs', (999,), {}) != ('count_available_configs', (1,), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "catalog_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 999, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 999, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Si...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 999, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 999, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Si...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 999, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 999, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Si...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show"
+      ]
+    },
+    {
+      "name": "catalog_name",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'wrong', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'wrong', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]}\n  Use -v to get more diff",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'wrong', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'wrong', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]}\n  Use -v to get more diff",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'wrong', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'wrong', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "catalog_price",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12001, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7001, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Siblin...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12001, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7001, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Siblin...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12001, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7001, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Siblin...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show"
+      ]
+    },
+    {
+      "name": "catalog_description",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...rong', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'wrong', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'wrong', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]}\n  Use -v to get more diff",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...rong', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'wrong', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'wrong', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]}\n  Use -v to get more diff",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...rong', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'wrong', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'wrong', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "catalog_auto",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': False}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibli...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': False}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibli...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show",
+        "AssertionError: exact legacy catalog payload\nassert [{'id': 1, 'n...tion', ...}]}] == [{'id': 1, 'n...tion', ...}]}]\n  \n  At index 0 diff: {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': False}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibling description', 'stock': 2, 'is_auto_provision': False}]} != {'id': 1, 'name': 'Active category', 'products': [{'id': 1, 'name': 'Selected', 'price': 12000, 'description': 'Selected description', 'stock': 17, 'is_auto_provision': True}, {'id': 2, 'name': 'Legacy sibling', 'price': 7000, 'description': 'Sibli...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show"
+      ]
+    },
+    {
+      "name": "quote_quantity",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2000, 1), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5001, 12000, 1), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2000, 1), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5001, 12000, 1), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2000, 1), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5001, 12000, 1), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "quote_price",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2001, 2), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5001, 12001, 2), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2001, 2), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5001, 12001, 2), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2001, 2), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5001, 12001, 2), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "quote_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2000, 2), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5002, 12000, 2), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2000, 2), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5002, 12000, 2), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+        "AssertionError: exact quote actor unit price quantity2\nassert [('get_tier_p...2000, 2), {})] == [('get_tier_p...2000, 2), {})]\n  \n  At index 0 diff: ('get_tier_price_info', (5002, 12000, 2), {}) != ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "overview_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact owned inventory id name quantity\nassert [{'product_id...: 'Selected'}] == [{'product_id...: 'Selected'}]\n  \n  At index 0 diff: {'product_id': 999, 'qty': 7, 'name': 'Selected'} != {'product_id': 1, 'qty': 7, 'name': 'Selected'}\n  Use -v to get more diff",
+        "AssertionError: exact owned inventory id name quantity\nassert [{'product_id...: 'Selected'}] == [{'product_id...: 'Selected'}]\n  \n  At index 0 diff: {'product_id': 999, 'qty': 7, 'name': 'Selected'} != {'product_id': 1, 'qty': 7, 'name': 'Selected'}\n  Use -v to get more diff",
+        "AssertionError: exact owned inventory id name quantity\nassert [{'product_id...: 'Selected'}] == [{'product_id...: 'Selected'}]\n  \n  At index 0 diff: {'product_id': 999, 'qty': 7, 'name': 'Selected'} != {'product_id': 1, 'qty': 7, 'name': 'Selected'}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "overview_name",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact owned inventory export only\nassert (0 == 1)\n +  where 0 = len([])\n +    where [] = namespace(server=<module 'miniapp.server' from '/tmp/batch74-P10-reference-gdvywbf9/source/miniapp/server.py'>, main=<...in_qty': None, 'min_volume_gb': None, 'has_miniapp': 0, 'has_web_panel': 0, 'has_dedicated_bot': 0, 'auto_approve': 0}).trace",
+        "AssertionError: exact owned inventory export only\nassert (0 == 1)\n +  where 0 = len([])\n +    where [] = namespace(server=<module 'miniapp.server' from '/tmp/batch74-P10-reference-gdvywbf9/source/miniapp/server.py'>, main=<...in_qty': None, 'min_volume_gb': None, 'has_miniapp': 0, 'has_web_panel': 0, 'has_dedicated_bot': 0, 'auto_approve': 0}).trace",
+        "AssertionError: exact owned inventory export only\nassert (0 == 1)\n +  where 0 = len([])\n +    where [] = namespace(server=<module 'miniapp.server' from '/tmp/batch74-P10-reference-gdvywbf9/source/miniapp/server.py'>, main=<...in_qty': None, 'min_volume_gb': None, 'has_miniapp': 0, 'has_web_panel': 0, 'has_dedicated_bot': 0, 'auto_approve': 0}).trace"
+      ]
+    },
+    {
+      "name": "overview_quantity",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact owned inventory id name quantity\nassert [{'product_id...: 'Selected'}] == [{'product_id...: 'Selected'}]\n  \n  At index 0 diff: {'product_id': 1, 'qty': 8, 'name': 'Selected'} != {'product_id': 1, 'qty': 7, 'name': 'Selected'}\n  Use -v to get more diff",
+        "AssertionError: exact owned inventory id name quantity\nassert [{'product_id...: 'Selected'}] == [{'product_id...: 'Selected'}]\n  \n  At index 0 diff: {'product_id': 1, 'qty': 8, 'name': 'Selected'} != {'product_id': 1, 'qty': 7, 'name': 'Selected'}\n  Use -v to get more diff",
+        "AssertionError: exact owned inventory id name quantity\nassert [{'product_id...: 'Selected'}] == [{'product_id...: 'Selected'}]\n  \n  At index 0 diff: {'product_id': 1, 'qty': 8, 'name': 'Selected'} != {'product_id': 1, 'qty': 7, 'name': 'Selected'}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "overview_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact owned inventory export only\nassert (1 == 1 and 'inventory_export' == 'inventory_export'\n +  where 1 = len([('inventory_export', {'id': 3, 'reseller_id': 5002, 'product_id': 3, 'qty_remaining': 11, ...})])\n +    where [('inventory_export', {'id': 3, 'reseller_id': 5002, 'product_id': 3, 'qty_remaining': 11, ...})] = namespace(server=<module 'miniapp.server' from '/tmp/batch74-P10-reference-gdvywbf9/source/miniapp/server.py'>, main=<...in_qty': None, 'min_volume_gb': None, 'has_miniapp': 0, 'has_web_panel': 0, 'has_dedicated_bot': 0, 'auto_approve': 0}).trace)\n  \n    inventory_export and 3 == 1\n +  and   1 = namespace(server=<module 'miniapp.server' from '/tmp/batch74-P10-reference-gdvywbf9/source/miniapp/server.py'>, main=<...in_qty': None, 'min_volume_gb': None, 'has_miniapp': 0, 'has_web_panel': 0, 'has_dedicated_bot': 0, 'auto_approve': 0}).p",
+        "AssertionError: exact owned inventory export only\nassert (1 == 1 and 'inventory_export' == 'inventory_export'\n +  where 1 = len([('inventory_export', {'id': 3, 'reseller_id': 5002, 'product_id': 3, 'qty_remaining': 11, ...})])\n +    where [('inventory_export', {'id': 3, 'reseller_id': 5002, 'product_id': 3, 'qty_remaining': 11, ...})] = namespace(server=<module 'miniapp.server' from '/tmp/batch74-P10-reference-gdvywbf9/source/miniapp/server.py'>, main=<...in_qty': None, 'min_volume_gb': None, 'has_miniapp': 0, 'has_web_panel': 0, 'has_dedicated_bot': 0, 'auto_approve': 0}).trace)\n  \n    inventory_export and 3 == 1\n +  and   1 = namespace(server=<module 'miniapp.server' from '/tmp/batch74-P10-reference-gdvywbf9/source/miniapp/server.py'>, main=<...in_qty': None, 'min_volume_gb': None, 'has_miniapp': 0, 'has_web_panel': 0, 'has_dedicated_bot': 0, 'auto_approve': 0}).p",
+        "AssertionError: permitted customer GET must succeed\nassert 403 == 200",
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('inventory_...g': 11, ...})] == []\n  \n  Left contains one more item: ('inventory_export', {'id': 3, 'reseller_id': 5002, 'product_id': 3, 'qty_remaining': 11, ...})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "overview_supply",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview"
+      ],
+      "failure_messages": [
+        "AssertionError: assert {'model': 'fi...duct_id': 999} == {'model': 'fi...roduct_id': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'fixed_product_id': 999} != {'fixed_product_id': 1}\n  Use -v to get more diff",
+        "AssertionError: assert {'model': 'fi...duct_id': 999} == {'model': 'fi...roduct_id': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'fixed_product_id': 999} != {'fixed_product_id': 1}\n  Use -v to get more diff",
+        "AssertionError: assert {'model': 'fi...duct_id': 999} == {'model': 'fi...roduct_id': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'fixed_product_id': 999} != {'fixed_product_id': 1}\n  Use -v to get more diff",
+        "AssertionError: nonfixed dashboard retained\nassert (200 == 200 and [] == []\n  \n  Use -v to get more diff and {'model': 'vo...duct_id': 999} == {'model': 'vo...uct_id': None}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'fixed_product_id': 999} != {'fixed_product_id': None}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "overview_sales",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview"
+      ],
+      "failure_messages": [
+        "AssertionError: assert {'revenue_tom...e_sold_gb': 0} == {'revenue_tom...e_sold_gb': 0}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {'paid_orders': 99} != {'paid_orders': 0}\n  Use -v to get more diff",
+        "AssertionError: assert {'revenue_tom...e_sold_gb': 0} == {'revenue_tom...e_sold_gb': 0}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {'paid_orders': 99} != {'paid_orders': 0}\n  Use -v to get more diff",
+        "AssertionError: assert {'revenue_tom...e_sold_gb': 0} == {'revenue_tom...e_sold_gb': 0}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {'paid_orders': 99} != {'paid_orders': 0}\n  Use -v to get more diff",
+        "AssertionError: assert ({'revenue_tom...e_sold_gb': 0} == {'revenue_tom...e_sold_gb': 0}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {'paid_orders': 99} != {'paid_orders': 0}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "overview_credit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview"
+      ],
+      "failure_messages": [
+        "AssertionError: assert {'model': 'fi...roduct_id': 1} == {'model': 'fi...roduct_id': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'credit_gb': 99} != {'credit_gb': 0}\n  Use -v to get more diff",
+        "AssertionError: assert {'model': 'fi...roduct_id': 1} == {'model': 'fi...roduct_id': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'credit_gb': 99} != {'credit_gb': 0}\n  Use -v to get more diff",
+        "AssertionError: assert {'model': 'fi...roduct_id': 1} == {'model': 'fi...roduct_id': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'credit_gb': 99} != {'credit_gb': 0}\n  Use -v to get more diff",
+        "AssertionError: nonfixed dashboard retained\nassert (200 == 200 and [] == []\n  \n  Use -v to get more diff and {'model': 'vo...uct_id': None} == {'model': 'vo...uct_id': None}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'credit_gb': 99} != {'credit_gb': 12}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "overview_log",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]"
+      ],
+      "failure_messages": [
+        "AssertionError: generic account credit log retained\nassert [] == [{'id': 2, 'u... #1: 7', ...}]\n  \n  Right contains 2 more items, first extra item: {'id': 2, 'user_id': 5001, 'delta_gb': 0, 'reason': '\u062a\u0646\u0638\u06cc\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc \u0627\u0648\u0644\u06cc\u0647 \u0645\u062d\u0635\u0648\u0644 #2: 0', ...}\n  Use -v to get more diff",
+        "AssertionError: generic account credit log retained\nassert [] == [{'id': 2, 'u... #1: 7', ...}]\n  \n  Right contains 2 more items, first extra item: {'id': 2, 'user_id': 5001, 'delta_gb': 0, 'reason': '\u062a\u0646\u0638\u06cc\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc \u0627\u0648\u0644\u06cc\u0647 \u0645\u062d\u0635\u0648\u0644 #2: 0', ...}\n  Use -v to get more diff",
+        "AssertionError: generic account credit log retained\nassert [] == [{'id': 2, 'u... #1: 7', ...}]\n  \n  Right contains 2 more items, first extra item: {'id': 2, 'user_id': 5001, 'delta_gb': 0, 'reason': '\u062a\u0646\u0638\u06cc\u0645 \u0645\u0648\u062c\u0648\u062f\u06cc \u0627\u0648\u0644\u06cc\u0647 \u0645\u062d\u0635\u0648\u0644 #2: 0', ...}\n  Use -v to get more diff"
+      ]
+    }
+  ]
+}
