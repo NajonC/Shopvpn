@@ -1,0 +1,843 @@
+{
+  "manifest": {
+    "thread_id": "mcp:launch:9d700019640b8666a9520eef73e0c556607516740093844b075f646da69cf018",
+    "t3": "specs/001-composite-subscriptions/briefs/review/T050le-lf/quiet_t3.sh",
+    "t3_base_dir": "/home/nojan/.t3",
+    "run_id": "a609c97831a8474ebec22ec9be56fd83",
+    "label": "B05 P09 final exact admission and observable campaign",
+    "created_at": "2026-11-22T15:57:28.770153+00:00",
+    "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A9d700019640b8666a9520eef73e0c556607516740093844b075f646da69cf018",
+    "launch_run_id": "run:thread:mcp%3Alaunch%3A9d700019640b8666a9520eef73e0c556607516740093844b075f646da69cf018:ordinal:5",
+    "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+    "command": [
+      ".venv/bin/python",
+      "specs/001-composite-subscriptions/briefs/review/T050lk-ll-P09/verify.py"
+    ],
+    "timeout_seconds": 1800.0,
+    "kill_grace_seconds": 15.0,
+    "source": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "4728649adcf0f7bb7d90c8b078c7c13360246237",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_telegram_termination.py": "8bf8b93969f1005b07a7e4c3360e64953c85bc6a2f8d673d0de47cbceead252b",
+        "specs/001-composite-subscriptions/briefs/review/T050lk-ll-P09/variants.py": "2d1e5810c86cef72b4009d091b020d69297251e38c8845435b86f39241dcd110",
+        "specs/001-composite-subscriptions/briefs/review/T050lk-ll-P09/verify.py": "f85c08bd9f1a1eb9ccfd529db87b1d9c4776a43afad5cd36af9754b630b4b4f8"
+      }
+    }
+  },
+  "result": {
+    "run_id": "a609c97831a8474ebec22ec9be56fd83",
+    "started_at": "2026-11-22T15:57:28.792375+00:00",
+    "finished_at": "2026-11-22T16:01:51.318290+00:00",
+    "elapsed_seconds": 262.526,
+    "outcome": "passed",
+    "exit_code": 0,
+    "error": null,
+    "source_after": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "4728649adcf0f7bb7d90c8b078c7c13360246237",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_telegram_termination.py": "8bf8b93969f1005b07a7e4c3360e64953c85bc6a2f8d673d0de47cbceead252b",
+        "specs/001-composite-subscriptions/briefs/review/T050lk-ll-P09/variants.py": "2d1e5810c86cef72b4009d091b020d69297251e38c8845435b86f39241dcd110",
+        "specs/001-composite-subscriptions/briefs/review/T050lk-ll-P09/verify.py": "f85c08bd9f1a1eb9ccfd529db87b1d9c4776a43afad5cd36af9754b630b4b4f8"
+      }
+    },
+    "source_changed": false
+  },
+  "log_sha256": "af5d9d3ffece69b0bc592c749342bada45680b04d877d321d332deffac95e32a",
+  "independent_generated_identity_review": true,
+  "all_intended_assertion_ids_and_reasons_reviewed": true,
+  "reference_passes": 21,
+  "valid_kills": 53,
+  "production_failures": [
+    "tests.integration.test_composite_telegram_termination::test_termination[composite-reject]",
+    "tests.integration.test_composite_telegram_termination::test_termination[composite-payreject]",
+    "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_rejected]",
+    "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_payment_rejected]",
+    "tests.integration.test_composite_telegram_termination::test_termination[composite-cancel]"
+  ],
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-cancel]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x776c293a1970>)",
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x776c293a32a0>)",
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x776c29338ee0>)",
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x776c2933a740>)",
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x776c29339630>)"
+      ]
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "failure_messages": []
+    },
+    {
+      "name": "reject_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x7d100e50fe00>)"
+      ]
+    },
+    {
+      "name": "reject_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x70dd1e357e00>)"
+      ]
+    },
+    {
+      "name": "reject_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit termination composite refusal\nassert False\n +  where False = any(<generator object test_termination.<locals>.<genexpr> at 0x72ee6d19d000>)"
+      ]
+    },
+    {
+      "name": "reject_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reject_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff",
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reject_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "payreject_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x7f206cd9dbe0>)"
+      ]
+    },
+    {
+      "name": "payreject_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x79437ebc5be0>)"
+      ]
+    },
+    {
+      "name": "payreject_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit termination composite refusal\nassert False\n +  where False = any(<generator object test_termination.<locals>.<genexpr> at 0x7b7c341bfae0>)"
+      ]
+    },
+    {
+      "name": "payreject_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "payreject_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[None-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff",
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "payreject_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert [] == ['fsm_update_...te', 'prompt']\n  \n  Right contains 3 more items, first extra item: 'fsm_update_data'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x79196e98a5a0>)",
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x79196e98bed0>)"
+      ]
+    },
+    {
+      "name": "reason_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x70a3cab325a0>)",
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x70a3cab31be0>)"
+      ]
+    },
+    {
+      "name": "reason_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x767b837665a0>)",
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x767b83767ed0>)"
+      ]
+    },
+    {
+      "name": "reason_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'pending_...', None, None) == (1, 'rejected...id rejection')\n  \n  At index 1 diff: 'pending_review' != 'rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'awaiting_payment_review' != 'payment_rejected'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'pending_...', None, None) == (1, 'rejected...id rejection')\n  \n  At index 1 diff: 'pending_review' != 'rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'awaiting_payment_review' != 'payment_rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'pending_...', None, None) == (1, 'rejected...id rejection')\n  \n  At index 1 diff: 'pending_review' != 'rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'awaiting_payment_review' != 'payment_rejected'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'pending_...', None, None) == (1, 'rejected...id rejection')\n  \n  At index 1 diff: 'pending_review' != 'rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'awaiting_payment_review' != 'payment_rejected'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-cancel]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x7bd446149970>)"
+      ]
+    },
+    {
+      "name": "cancel_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-cancel]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice\nassert False\n +  where False = all(<generator object test_termination.<locals>.<genexpr> at 0x72fafb6e7ed0>)"
+      ]
+    },
+    {
+      "name": "cancel_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[composite-cancel]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit termination composite refusal\nassert False\n +  where False = any(<generator object test_termination.<locals>.<genexpr> at 0x7449a059e5e0>)"
+      ]
+    },
+    {
+      "name": "cancel_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reject_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...: 'rejected'}) == (9001, (), {'...: 'rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 999, 'resreq_reject_status': 'rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...: 'rejected'}) == (9001, (), {'...: 'rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 999, 'resreq_reject_status': 'rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...: 'rejected'}) == (9001, (), {'...: 'rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 999, 'resreq_reject_status': 'rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reject_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...nt_rejected'}) == (9001, (), {'...: 'rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...nt_rejected'}) == (9001, (), {'...: 'rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...nt_rejected'}) == (9001, (), {'...: 'rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "payreject_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...nt_rejected'}) == (9001, (), {'...nt_rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 999, 'resreq_reject_status': 'payment_rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...nt_rejected'}) == (9001, (), {'...nt_rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 999, 'resreq_reject_status': 'payment_rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...nt_rejected'}) == (9001, (), {'...nt_rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 999, 'resreq_reject_status': 'payment_rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "payreject_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...: 'rejected'}) == (9001, (), {'...nt_rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...: 'rejected'}) == (9001, (), {'...nt_rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'}\n  Use -v to get more diff",
+        "AssertionError: exact reject entry selector/status\nassert (9001, (), {'...: 'rejected'}) == (9001, (), {'...nt_rejected'})\n  \n  At index 2 diff: {'resreq_reject_id': 1, 'resreq_reject_status': 'rejected'} != {'resreq_reject_id': 1, 'resreq_reject_status': 'payment_rejected'}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'pending_...', None, None) == (1, 'rejected...id rejection')\n  \n  At index 1 diff: 'pending_review' != 'rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'awaiting_payment_review' != 'payment_rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'pending_...', None, None) == (1, 'rejected...id rejection')\n  \n  At index 1 diff: 'pending_review' != 'rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'awaiting_payment_review' != 'payment_rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'pending_...', None, None) == (1, 'rejected...id rejection')\n  \n  At index 1 diff: 'pending_review' != 'rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'awaiting_payment_review' != 'payment_rejected'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected...id rejection') == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'rejected' != 'payment_rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected...id rejection') == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'rejected' != 'payment_rejected'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected...id rejection') == (1, 'payment_...id rejection')\n  \n  At index 1 diff: 'rejected' != 'payment_rejected'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected...id rejection') == (1, 'rejected...id rejection')\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'payment_...id rejection') == (1, 'payment_...id rejection')\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected...id rejection') == (1, 'rejected...id rejection')\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'payment_...id rejection') == (1, 'payment_...id rejection')\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected...id rejection') == (1, 'rejected...id rejection')\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'payment_...id rejection') == (1, 'payment_...id rejection')\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected', 9001, 'wrong') == (1, 'rejected...id rejection')\n  \n  At index 3 diff: 'wrong' != 'Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'payment_...9001, 'wrong') == (1, 'payment_...id rejection')\n  \n  At index 3 diff: 'wrong' != 'Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected', 9001, 'wrong') == (1, 'rejected...id rejection')\n  \n  At index 3 diff: 'wrong' != 'Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'payment_...9001, 'wrong') == (1, 'payment_...id rejection')\n  \n  At index 3 diff: 'wrong' != 'Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'rejected', 9001, 'wrong') == (1, 'rejected...id rejection')\n  \n  At index 3 diff: 'wrong' != 'Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'payment_...9001, 'wrong') == (1, 'payment_...id rejection')\n  \n  At index 3 diff: 'wrong' != 'Synthetic valid rejection'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Right contains one more item: 'notice'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact rejection customer publication\nassert (6102, '\u274c \u0645\u062a\u0627...ejection', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6102, '\u274c \u0645\u062a\u0627...ejection', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6102, '\u274c \u0645\u062a\u0627...ejection', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6102, '\u274c \u0645\u062a\u0627...ejection', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6102, '\u274c \u0645\u062a\u0627...ejection', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6102, '\u274c \u0645\u062a\u0627...ejection', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'awaiting...', None, None) == (1, 'cancelled', 9001, None)\n  \n  At index 1 diff: 'awaiting_bot_info' != 'cancelled'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'cancelled', 6102, None) == (1, 'cancelled', 9001, None)\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'cancelled', 6102, None) == (1, 'cancelled', 9001, None)\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'cancelled', 6102, None) == (1, 'cancelled', 9001, None)\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff",
+        "AssertionError: exact termination status reason reviewer target\nassert (1, 'cancelled', 6102, None) == (1, 'cancelled', 9001, None)\n  \n  At index 2 diff: 6102 != 9001\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Right contains one more item: 'edit'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Right contains one more item: 'edit'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Right contains one more item: 'edit'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Right contains one more item: 'edit'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: exact cancel recipient notice\nassert (6102, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {}) == (6101, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact cancel recipient notice\nassert (6102, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {}) == (6101, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact cancel recipient notice\nassert (6102, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {}) == (6101, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff",
+        "AssertionError: exact cancel recipient notice\nassert (6102, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {}) == (6101, '\u26aa\ufe0f \u062f\u0631...\u06a9\u0646\u0633\u0644 \u0634\u062f.', {})\n  \n  At index 0 diff: 6102 != 6101\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_fsm_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: termination sibling FSM retained\nassert (None, {}) == ('ResellerReq...'keep': 6102})\n  \n  At index 0 diff: None != 'ResellerRequestFlow:waiting_bot_token'\n  Use -v to get more diff",
+        "AssertionError: termination sibling FSM retained\nassert (None, {}) == ('ResellerReq...'keep': 6102})\n  \n  At index 0 diff: None != 'ResellerRequestFlow:waiting_bot_token'\n  Use -v to get more diff",
+        "AssertionError: termination sibling FSM retained\nassert (None, {}) == ('ResellerReq...'keep': 6102})\n  \n  At index 0 diff: None != 'ResellerRequestFlow:waiting_bot_token'\n  Use -v to get more diff",
+        "AssertionError: termination sibling FSM retained\nassert (None, {}) == ('ResellerReq...'keep': 6102})\n  \n  At index 0 diff: None != 'ResellerRequestFlow:waiting_bot_token'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reject_prompt_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert ['fsm_update_...sm_set_state'] == ['fsm_update_...te', 'prompt']\n  \n  At index 1 diff: 'prompt' != 'fsm_set_state'\n  Use -v to get more diff",
+        "AssertionError: reject data before state before prompt\nassert ['fsm_update_...sm_set_state'] == ['fsm_update_...te', 'prompt']\n  \n  At index 1 diff: 'prompt' != 'fsm_set_state'\n  Use -v to get more diff",
+        "AssertionError: reject data before state before prompt\nassert ['fsm_update_...sm_set_state'] == ['fsm_update_...te', 'prompt']\n  \n  At index 1 diff: 'prompt' != 'fsm_set_state'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "payreject_prompt_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-payreject]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-payreject]"
+      ],
+      "failure_messages": [
+        "AssertionError: reject data before state before prompt\nassert ['fsm_update_...sm_set_state'] == ['fsm_update_...te', 'prompt']\n  \n  At index 1 diff: 'prompt' != 'fsm_set_state'\n  Use -v to get more diff",
+        "AssertionError: reject data before state before prompt\nassert ['fsm_update_...sm_set_state'] == ['fsm_update_...te', 'prompt']\n  \n  At index 1 diff: 'prompt' != 'fsm_set_state'\n  Use -v to get more diff",
+        "AssertionError: reject data before state before prompt\nassert ['fsm_update_...sm_set_state'] == ['fsm_update_...te', 'prompt']\n  \n  At index 1 diff: 'prompt' != 'fsm_set_state'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_notice_before_sql",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 1 diff: 'log_admin_action' != 'reject_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 1 diff: 'log_admin_action' != 'reject_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 1 diff: 'log_admin_action' != 'reject_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 1 diff: 'log_admin_action' != 'reject_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 1 diff: 'log_admin_action' != 'reject_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 1 diff: 'log_admin_action' != 'reject_reseller_request'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_notice_before_sql",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['fsm_clear',...uest', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 0 diff: 'fsm_clear' != 'admin_cancel_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['fsm_clear',...uest', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 0 diff: 'fsm_clear' != 'admin_cancel_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['fsm_clear',...uest', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 0 diff: 'fsm_clear' != 'admin_cancel_reseller_request'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['fsm_clear',...uest', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 0 diff: 'fsm_clear' != 'admin_cancel_reseller_request'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection') != (9001, 'reseller_request_reject', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101 | \u0648\u0636\u0639\u06cc\u062a: payment_rejected | \u062f\u0644\u06cc\u0644: Synthetic valid rejection')\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_menu_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...pt', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...pt', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...pt', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...pt', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...pt', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  Right contains one more item: 'notice'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['fsm_clear',...pt', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  Right contains one more item: 'notice'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_publication_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact rejection customer publication\nassert (6101, '\u274c \u0645\u062a\u0627...\u0644: wrong', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 1 diff: '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: wrong' != '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6101, '\u274c \u0645\u062a\u0627...\u0644: wrong', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 1 diff: '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u067e\u0631\u062f\u0627\u062e\u062a \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: wrong' != '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u067e\u0631\u062f\u0627\u062e\u062a \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6101, '\u274c \u0645\u062a\u0627...\u0644: wrong', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 1 diff: '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: wrong' != '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6101, '\u274c \u0645\u062a\u0627...\u0644: wrong', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 1 diff: '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u067e\u0631\u062f\u0627\u062e\u062a \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: wrong' != '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u067e\u0631\u062f\u0627\u062e\u062a \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6101, '\u274c \u0645\u062a\u0627...\u0644: wrong', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 1 diff: '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: wrong' != '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: Synthetic valid rejection'\n  Use -v to get more diff",
+        "AssertionError: exact rejection customer publication\nassert (6101, '\u274c \u0645\u062a\u0627...\u0644: wrong', {}) == (6101, '\u274c \u0645\u062a\u0627...ejection', {})\n  \n  At index 1 diff: '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u067e\u0631\u062f\u0627\u062e\u062a \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: wrong' != '\u274c \u0645\u062a\u0627\u0633\u0641\u0627\u0646\u0647 \u067e\u0631\u062f\u0627\u062e\u062a \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0645\u0627\u06cc\u0646\u062f\u06af\u06cc \u0634\u0645\u0627 (#1) \u0631\u062f \u0634\u062f.\\n\\n\u062f\u0644\u06cc\u0644: Synthetic valid rejection'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reason_sql_before_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_rejected]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-reason_payment_rejected]"
+      ],
+      "failure_messages": [
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: reason clear before reject before audit before publication\nassert ['reject_rese...ce', 'notice'] == ['fsm_clear',...ce', 'notice']\n  \n  At index 0 diff: 'reject_reseller_request' != 'fsm_clear'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: assert ((6102, 'rese...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff",
+        "AssertionError: assert ((6102, 'rese...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (6102, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: assert ((9001, 'wron...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff",
+        "AssertionError: assert ((9001, 'wron...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})\n  \n  At index 0 diff: (9001, 'wrong_action', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101') != (9001, 'reseller_request_admin_cancel', '\u062f\u0631\u062e\u0648\u0627\u0633\u062a #1 | \u06a9\u0627\u0631\u0628\u0631 6101')\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_menu_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 4 diff: 'edit' != 'notice'\n  Right contains one more item: 'edit'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 4 diff: 'edit' != 'notice'\n  Right contains one more item: 'edit'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 4 diff: 'edit' != 'notice'\n  Right contains one more item: 'edit'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 4 diff: 'edit' != 'notice'\n  Right contains one more item: 'edit'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "cancel_list_omission",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: coherent remaining open requests menu\nassert ('resreq_admin_cancel:2' in ['adm_reseller_requests_menu', 'adm_cat:daily'])",
+        "AssertionError: coherent remaining open requests menu\nassert ('resreq_admin_cancel:2' in ['adm_reseller_requests_menu', 'adm_cat:daily'])",
+        "AssertionError: coherent remaining open requests menu\nassert ('resreq_admin_cancel:2' in ['adm_reseller_requests_menu', 'adm_cat:daily'])",
+        "AssertionError: coherent remaining open requests menu\nassert ('resreq_admin_cancel:2' in ['adm_reseller_requests_menu', 'adm_cat:daily'])"
+      ]
+    },
+    {
+      "name": "cancel_audit_before_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_termination::test_termination[legacy-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[None-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_termination[unrelated-cancel]",
+        "tests.integration.test_composite_telegram_termination::test_nonfixed_termination"
+      ],
+      "failure_messages": [
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Use -v to get more diff",
+        "AssertionError: cancel SQL before requester clear before audit notice list\nassert ['admin_cance...tice', 'edit'] == ['admin_cance...tice', 'edit']\n  \n  At index 1 diff: 'log_admin_action' != 'fsm_clear'\n  Use -v to get more diff"
+      ]
+    }
+  ]
+}
