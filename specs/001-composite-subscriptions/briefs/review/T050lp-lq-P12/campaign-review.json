@@ -1,0 +1,486 @@
+{
+  "manifest": {
+    "thread_id": "mcp:launch:beddc6c178727c7277a5fb93420dff08d7fa808e6797cc5f2420137f768fba8e",
+    "t3": "specs/001-composite-subscriptions/briefs/review/T050le-lf/quiet_t3.sh",
+    "t3_base_dir": "/home/nojan/.t3",
+    "run_id": "831e531e1d01438d956a2eb8c7da3745",
+    "label": "B06 P12 final independent order and effect campaign",
+    "created_at": "2026-11-22T17:27:39.021119+00:00",
+    "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3Abeddc6c178727c7277a5fb93420dff08d7fa808e6797cc5f2420137f768fba8e",
+    "launch_run_id": "run:thread:mcp%3Alaunch%3Abeddc6c178727c7277a5fb93420dff08d7fa808e6797cc5f2420137f768fba8e:ordinal:7",
+    "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+    "command": [
+      ".venv/bin/python",
+      "specs/001-composite-subscriptions/briefs/review/T050lp-lq-P12/verify.py"
+    ],
+    "timeout_seconds": 1800.0,
+    "kill_grace_seconds": 15.0,
+    "source": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "ede741eb25996919d0968701c5371338ab5b47fe",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_invoice_entry_effects.py": "0384669af574528e47df42ebda4ec66a59df78997967058ed472ecedbd4c6324",
+        "specs/001-composite-subscriptions/briefs/review/T050lp-lq-P12/verify.py": "5781793107d4e3fde9d030cade0b57f4859e3e96d950622882b9303708842b57",
+        "specs/001-composite-subscriptions/briefs/review/T050lp-lq-P12/variants.py": "8ce058628e49370bd1933ad7c921c75c09f58f97daa32d7ce0333bd6a3a868f8"
+      }
+    }
+  },
+  "result": {
+    "run_id": "831e531e1d01438d956a2eb8c7da3745",
+    "started_at": "2026-11-22T17:27:39.045896+00:00",
+    "finished_at": "2026-11-22T17:29:40.775876+00:00",
+    "elapsed_seconds": 121.73,
+    "outcome": "passed",
+    "exit_code": 0,
+    "error": null,
+    "source_after": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "ede741eb25996919d0968701c5371338ab5b47fe",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_invoice_entry_effects.py": "0384669af574528e47df42ebda4ec66a59df78997967058ed472ecedbd4c6324",
+        "specs/001-composite-subscriptions/briefs/review/T050lp-lq-P12/verify.py": "5781793107d4e3fde9d030cade0b57f4859e3e96d950622882b9303708842b57",
+        "specs/001-composite-subscriptions/briefs/review/T050lp-lq-P12/variants.py": "8ce058628e49370bd1933ad7c921c75c09f58f97daa32d7ce0333bd6a3a868f8"
+      }
+    },
+    "source_changed": false
+  },
+  "log_sha256": "2ffd3a14b13a99f4146a3ae682063edf0ea56c745f55ae62024f81b8fd8df15f",
+  "independent_generated_identity_review": true,
+  "all_intended_assertion_ids_and_reasons_reviewed": true,
+  "reference_passes": 12,
+  "valid_kills": 29,
+  "production_failures": [
+    "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+    "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]",
+    "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+    "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+  ],
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite Noapay entry reached verifier status claim finalizer\nassert [('try_verify... 1), {}), ...] == []\n  \n  Left contains 7 more items, first extra item: ('try_verify_and_finalize', {'id': 2, 'invoice_token': 'synthetic-selected', 'kind': 'order', 'ref_id': 1, ...}, 'new')\n  Use -v to get more diff",
+        "AssertionError: composite Noapay entry reached verifier status claim finalizer\nassert [('try_verify... 1), {}), ...] == []\n  \n  Left contains 7 more items, first extra item: ('try_verify_and_finalize', {'id': 2, 'invoice_token': 'synthetic-selected', 'kind': 'order', 'ref_id': 1, ...}, 'new')\n  Use -v to get more diff",
+        "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "failure_messages": []
+    },
+    {
+      "name": "noapay_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite Noapay entry reached verifier status claim finalizer\nassert [('try_verify... 1), {}), ...] == []\n  \n  Left contains 7 more items, first extra item: ('try_verify_and_finalize', {'id': 2, 'invoice_token': 'synthetic-selected', 'kind': 'order', 'ref_id': 1, ...}, 'new')\n  Use -v to get more diff",
+        "AssertionError: composite Noapay entry reached verifier status claim finalizer\nassert [('try_verify... 1), {}), ...] == []\n  \n  Left contains 7 more items, first extra item: ('try_verify_and_finalize', {'id': 2, 'invoice_token': 'synthetic-selected', 'kind': 'order', 'ref_id': 1, ...}, 'new')\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "noapay_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite Noapay entry reached verifier status claim finalizer\nassert [('try_verify...pleted'), {})] == []\n  \n  Left contains 3 more items, first extra item: ('try_verify_and_finalize', {'id': 2, 'invoice_token': 'synthetic-selected', 'kind': 'order', 'ref_id': 1, ...}, 'new')\n  Use -v to get more diff",
+        "AssertionError: composite Noapay entry reached verifier status claim finalizer\nassert [('try_verify...pleted'), {})] == []\n  \n  Left contains 3 more items, first extra item: ('try_verify_and_finalize', {'id': 2, 'invoice_token': 'synthetic-selected', 'kind': 'order', 'ref_id': 1, ...}, 'new')\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "noapay_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit Noapay entry composite reason\nassert (1 == 1 and 'callback_answer' == 'callback_answer'\n +  where 1 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='unsupported', parse_mode=None, reply_markup=None, show_alert=True, delivered=True)])\n +    where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='unsupported', parse_mode=None, reply_markup=None, show_alert=True, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x73b40b8ba300>.events and 'unsupported' == 'composite_unsupported'\n  \n    callback_answer and True\n +  and   True = TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='unsupported', parse_mode=None, reply_markup=None, show_alert=True, delivered=True).show_alert\n  \n  - composite_unsupported\n  + unsupported)",
+        "AssertionError: explicit Noapay entry composite reason\nassert (1 == 1 and 'callback_answer' == 'callback_answer'\n +  where 1 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='unsupported', parse_mode=None, reply_markup=None, show_alert=True, delivered=True)])\n +    where [TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='unsupported', parse_mode=None, reply_markup=None, show_alert=True, delivered=True)] = <tests._harness.legacy_bot.TelegramLog object at 0x73b40baa6e70>.events and 'unsupported' == 'composite_unsupported'\n  \n    callback_answer and True\n +  and   True = TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text='unsupported', parse_mode=None, reply_markup=None, show_alert=True, delivered=True).show_alert\n  \n  - composite_unsupported\n  + unsupported)"
+      ]
+    },
+    {
+      "name": "noapay_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted Noapay entry must execute all actual helper effects\nassert 0 == 7\n +  where 0 = len([])"
+      ]
+    },
+    {
+      "name": "noapay_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted Noapay entry must execute all actual helper effects\nassert 0 == 7\n +  where 0 = len([])",
+        "AssertionError: permitted Noapay entry must execute all actual helper effects\nassert 0 == 7\n +  where 0 = len([])",
+        "AssertionError: permitted Noapay entry must execute all actual helper effects\nassert 0 == 5\n +  where 0 = len([])"
+      ]
+    },
+    {
+      "name": "noapay_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted Noapay entry must execute all actual helper effects\nassert 0 == 7\n +  where 0 = len([])",
+        "AssertionError: permitted Noapay entry must execute all actual helper effects\nassert 0 == 5\n +  where 0 = len([])"
+      ]
+    },
+    {
+      "name": "ipn_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "ipn_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "ipn_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit IPN composite reason\nassert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}\n +  where 403 = <Response [403 Forbidden]>.status_code\n  \n  Differing items:\n  {'detail': 'unsupported'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff)",
+        "AssertionError: explicit IPN composite reason\nassert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}\n +  where 403 = <Response [403 Forbidden]>.status_code\n  \n  Differing items:\n  {'detail': 'unsupported'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "ipn_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted signed tenant IPN\nassert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ]
+    },
+    {
+      "name": "ipn_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted signed tenant IPN\nassert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code",
+        "AssertionError: permitted signed tenant IPN\nassert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code",
+        "AssertionError: permitted signed tenant IPN\nassert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ]
+    },
+    {
+      "name": "ipn_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: permitted signed tenant IPN\nassert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code",
+        "AssertionError: permitted signed tenant IPN\nassert (403 == 200)\n +  where 403 = <Response [403 Forbidden]>.status_code"
+      ]
+    },
+    {
+      "name": "noapay_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'new' == 'completed'\n  \n  - completed\n  + new",
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'new' == 'completed'\n  \n  - completed\n  + new",
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'new' == 'completed'\n  \n  - completed\n  + new",
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'new' == 'completed'\n  \n  - completed\n  + new"
+      ]
+    },
+    {
+      "name": "noapay_order_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending",
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending",
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending"
+      ]
+    },
+    {
+      "name": "noapay_topup_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending"
+      ]
+    },
+    {
+      "name": "noapay_message",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact admin final result recipient payload\nassert ('message_answer' == 'message_answer'\n  \n    message_answer and 9001 == 9001 and 'wrong' == '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc...\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n +  where 9001 = TelegramEvent(kind='message_answer', chat_id=9001, message_id=5, text='wrong', parse_mode=None, reply_markup=None, show_alert=False, delivered=True).chat_id\n  \n  - \u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.\n  + wrong)",
+        "AssertionError: exact admin final result recipient payload\nassert ('message_answer' == 'message_answer'\n  \n    message_answer and 9001 == 9001 and 'wrong' == '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc...\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n +  where 9001 = TelegramEvent(kind='message_answer', chat_id=9001, message_id=5, text='wrong', parse_mode=None, reply_markup=None, show_alert=False, delivered=True).chat_id\n  \n  - \u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.\n  + wrong)",
+        "AssertionError: exact admin final result recipient payload\nassert ('message_answer' == 'message_answer'\n  \n    message_answer and 9001 == 9001 and 'wrong' == '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc...\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.'\n +  where 9001 = TelegramEvent(kind='message_answer', chat_id=9001, message_id=5, text='wrong', parse_mode=None, reply_markup=None, show_alert=False, delivered=True).chat_id\n  \n  - \u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f.\n  + wrong)",
+        "AssertionError: exact admin final result recipient payload\nassert ('message_answer' == 'message_answer'\n  \n    message_answer and 9001 == 9001 and 'wrong' == '\u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc...\u0631\u0628\u0631 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.'\n +  where 9001 = TelegramEvent(kind='message_answer', chat_id=9001, message_id=2, text='wrong', parse_mode=None, reply_markup=None, show_alert=False, delivered=True).chat_id\n  \n  - \u2705 \u067e\u0631\u062f\u0627\u062e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f \u0648 321 \u062a\u0648\u0645\u0627\u0646 \u0628\u0647 \u06a9\u06cc\u0641 \u067e\u0648\u0644 \u06a9\u0627\u0631\u0628\u0631 \u0627\u0636\u0627\u0641\u0647 \u0634\u062f.\n  + wrong)"
+      ]
+    },
+    {
+      "name": "noapay_remote_token",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected Noapay remote token\nassert ('remote', 's...thetic-decoy') == ('remote', 's...tic-selected')\n  \n  At index 2 diff: 'synthetic-decoy' != 'synthetic-selected'\n  Use -v to get more diff",
+        "AssertionError: exact selected Noapay remote token\nassert ('remote', 's...thetic-decoy') == ('remote', 's...tic-selected')\n  \n  At index 2 diff: 'synthetic-decoy' != 'synthetic-selected'\n  Use -v to get more diff",
+        "AssertionError: exact selected Noapay remote token\nassert ('remote', 's...thetic-decoy') == ('remote', 's...tic-selected')\n  \n  At index 2 diff: 'synthetic-decoy' != 'synthetic-selected'\n  Use -v to get more diff",
+        "AssertionError: exact selected Noapay remote token\nassert ('remote', 's...thetic-decoy') == ('remote', 's...tic-selected')\n  \n  At index 2 diff: 'synthetic-decoy' != 'synthetic-selected'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "noapay_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'pending' == 'completed'\n  \n  - completed\n  + pending",
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'pending' == 'completed'\n  \n  - completed\n  + pending",
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'pending' == 'completed'\n  \n  - completed\n  + pending",
+        "AssertionError: Noapay admin result observes completed invoice\nassert 'pending' == 'completed'\n  \n  - completed\n  + pending"
+      ]
+    },
+    {
+      "name": "noapay_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected order claim allocation owner quantity\nassert (('claim_order', (1,), {}) == ('claim_order', (1,), {})\n  \n  Use -v to get more diff and ('take_unused... 5002, 1), {}) == ('take_unused... 5001, 1), {})\n  \n  At index 1 diff: (1, 5002, 1) != (1, 5001, 1)\n  Use -v to get more diff)",
+        "AssertionError: exact selected order claim allocation owner quantity\nassert (('claim_order', (1,), {}) == ('claim_order', (1,), {})\n  \n  Use -v to get more diff and ('take_unused... 5002, 1), {}) == ('take_unused... 5001, 1), {})\n  \n  At index 1 diff: (1, 5002, 1) != (1, 5001, 1)\n  Use -v to get more diff)",
+        "AssertionError: exact selected order claim allocation owner quantity\nassert (('claim_order', (1,), {}) == ('claim_order', (1,), {})\n  \n  Use -v to get more diff and ('take_unused... 5002, 1), {}) == ('take_unused... 5001, 1), {})\n  \n  At index 1 diff: (1, 5002, 1) != (1, 5001, 1)\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "noapay_quantity",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected order claim allocation owner quantity\nassert (('claim_order', (1,), {}) == ('claim_order', (1,), {})\n  \n  Use -v to get more diff and ('take_unused... 5001, 2), {}) == ('take_unused... 5001, 1), {})\n  \n  At index 1 diff: (1, 5001, 2) != (1, 5001, 1)\n  Use -v to get more diff)",
+        "AssertionError: exact selected order claim allocation owner quantity\nassert (('claim_order', (1,), {}) == ('claim_order', (1,), {})\n  \n  Use -v to get more diff and ('take_unused... 5001, 2), {}) == ('take_unused... 5001, 1), {})\n  \n  At index 1 diff: (1, 5001, 2) != (1, 5001, 1)\n  Use -v to get more diff)",
+        "AssertionError: exact selected order claim allocation owner quantity\nassert (('claim_order', (1,), {}) == ('claim_order', (1,), {})\n  \n  Use -v to get more diff and ('take_unused... 5001, 2), {}) == ('take_unused... 5001, 1), {})\n  \n  At index 1 diff: (1, 5001, 2) != (1, 5001, 1)\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "noapay_delivery_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: actual delivery photo recipient order\nassert False\n +  where False = any(<generator object test_admin_noapay_entry.<locals>.<genexpr> at 0x79883b69e190>)",
+        "AssertionError: actual delivery photo recipient order\nassert False\n +  where False = any(<generator object test_admin_noapay_entry.<locals>.<genexpr> at 0x79883be1e330>)",
+        "AssertionError: actual delivery photo recipient order\nassert False\n +  where False = any(<generator object test_admin_noapay_entry.<locals>.<genexpr> at 0x79883b228380>)"
+      ]
+    },
+    {
+      "name": "ipn_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((1, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((1, {'payment_id': '7351', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((1, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((1, {'payment_id': '7351', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((1, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((1, {'payment_id': '7351', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((1, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((1, {'payment_id': '7351', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "ipn_payment_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 'wrong', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 'wrong', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 'wrong', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 'wrong', 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "ipn_payment_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...wrong'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': '7351', 'payment_status': 'wrong'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...wrong'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': '7351', 'payment_status': 'wrong'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...wrong'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': '7351', 'payment_status': 'wrong'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...wrong'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': '7351', 'payment_status': 'wrong'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "ipn_payment_id_type",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 7351, 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 7351, 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 7351, 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+        "AssertionError: exact selected IPN invoice metadata arguments\nassert [((2, {'payme...irmed'}), {})] == [((2, {'payme...irmed'}), {})]\n  \n  At index 0 diff: ((2, {'payment_id': 7351, 'payment_status': 'confirmed'}), {}) != ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "ipn_drop_keys",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\"}'} != {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\", \"keep\": \"preserved\", \"price_usd\": 2}'}\n  Use -v to get more diff)",
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\"}'} != {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\", \"keep\": \"preserved\", \"price_usd\": 2}'}\n  Use -v to get more diff)",
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\"}'} != {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\", \"keep\": \"preserved\", \"price_usd\": 2}'}\n  Use -v to get more diff)",
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\"}'} != {'meta': '{\"payment_id\": \"7351\", \"payment_status\": \"confirmed\", \"keep\": \"preserved\", \"price_usd\": 2}'}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "ipn_change_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'status': 'completed'} != {'status': 'new'}\n  Use -v to get more diff)",
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'status': 'completed'} != {'status': 'new'}\n  Use -v to get more diff)",
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'status': 'completed'} != {'status': 'new'}\n  Use -v to get more diff)",
+        "AssertionError: exact persisted IPN metadata retained keys status sibling\nassert ({'id': 2, 'ga...f_id': 1, ...} == {'id': 2, 'ga...f_id': 1, ...}\n  \n  Omitting 13 identical items, use -vv to show\n  Differing items:\n  {'status': 'completed'} != {'status': 'new'}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "noapay_status_before_remote",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact selected Noapay remote token\nassert ('update_noap...mpleted'), {}) == ('remote', 's...tic-selected')\n  \n  At index 0 diff: 'update_noapay_invoice_status' != 'remote'\n  Use -v to get more diff",
+        "AssertionError: exact selected Noapay remote token\nassert ('update_noap...mpleted'), {}) == ('remote', 's...tic-selected')\n  \n  At index 0 diff: 'update_noapay_invoice_status' != 'remote'\n  Use -v to get more diff",
+        "AssertionError: exact selected Noapay remote token\nassert ('update_noap...mpleted'), {}) == ('remote', 's...tic-selected')\n  \n  At index 0 diff: 'update_noapay_invoice_status' != 'remote'\n  Use -v to get more diff",
+        "AssertionError: exact selected Noapay remote token\nassert ('update_noap...mpleted'), {}) == ('remote', 's...tic-selected')\n  \n  At index 0 diff: 'update_noapay_invoice_status' != 'remote'\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "noapay_message_before_finalize",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+        "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending",
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending",
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending",
+        "AssertionError: Noapay admin result must follow actual finalizer SQL\nassert 'pending' == 'approved'\n  \n  - approved\n  + pending"
+      ]
+    }
+  ]
+}
