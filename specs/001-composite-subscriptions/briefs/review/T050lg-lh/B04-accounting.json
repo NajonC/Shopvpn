@@ -1,0 +1,111 @@
+{
+  "status": "B04_BLOCKED_T050_REMAINING",
+  "accepted_B04_families": 0,
+  "accepted_B04_boundaries": 0,
+  "accepted_B04_packets": 0,
+  "packet_commits": {},
+  "evidence_commit": "containing_commit_only_not_packet_acceptance",
+  "order": [
+    "P08",
+    "P07"
+  ],
+  "dispositions": {
+    "C12": "P08 blocked: actual dedicated compact decoder loses nonprimary allocation; no reference acceptance",
+    "C10": "P07 unstarted, C12 prerequisite unaccepted; size-risk unresolved",
+    "C11": "P07 unstarted, C12 prerequisite unaccepted"
+  },
+  "original_plan": {
+    "families": 21,
+    "primary_boundaries": 34,
+    "packets": 12,
+    "batches": 6
+  },
+  "accepted_through_B03": {
+    "families": 12,
+    "primary_boundaries": 17,
+    "packets": 6,
+    "batches": 3
+  },
+  "remaining": {
+    "families": 9,
+    "primary_boundaries": 17,
+    "packets": 6,
+    "batches": 3
+  },
+  "remaining_boundaries": {
+    "C10": [
+      "reseller_request_continue",
+      "reseller_request_bot_token",
+      "reseller_request_owner_id"
+    ],
+    "C11": [
+      "reseller_request_owner_id_confirmed",
+      "reseller_request_owner_confirm_external",
+      "reseller_request_owner_reject_external"
+    ],
+    "C12": [
+      "_finalize_dedicated_bot_reseller"
+    ],
+    "C15": [
+      "cb_resreq_reject",
+      "cb_resreq_payreject",
+      "process_resreq_reject_reason",
+      "cb_resreq_admin_cancel"
+    ],
+    "C17": [
+      "api_catalog",
+      "api_tier_quote"
+    ],
+    "C18": [
+      "api_reseller_overview"
+    ],
+    "C19": [
+      "api_delete_order_config"
+    ],
+    "C20": [
+      "cb_check_noapay_invoice"
+    ],
+    "C21": [
+      "api_nowpayments_ipn"
+    ]
+  },
+  "B04_planned": {
+    "families": 3,
+    "primary_boundaries": 7,
+    "packets": 2,
+    "batches": 1
+  },
+  "new_accepted_primary": 0,
+  "reference_passes": 0,
+  "dependency_case_recounts": 0,
+  "valid_mutation_kills": 0,
+  "accepted_complete_offlines": 0,
+  "diagnostics": {
+    "runner_id": "f7cb0e13ae8948dea0ba8d6c71112996",
+    "cases": 3,
+    "passed": 1,
+    "failed": 2,
+    "accepted_counts": 0,
+    "disposition": "entire diagnostic excluded from acceptance; requirement conflict evidence only"
+  },
+  "excluded_reference_mutation_full_campaigns": [],
+  "source_sizes": {
+    "reseller_request_continue": 10,
+    "reseller_request_bot_token": 28,
+    "reseller_request_owner_id": 67,
+    "_finalize_dedicated_bot_reseller": 185
+  },
+  "forecast": "Unchanged six-batch original forecast, both C10/C15 risks unresolved. B04 is unfinished; hypothetical later unsplit B04 acceptance leaves C15/C17-C21:6families/10boundaries/4packets/2batches, normally4future full suites plus separate closing effort. No future work authorized.",
+  "preservation": {
+    "tracked_entry_hashes_identical": true,
+    "original17_hashes_identical_untracked": true,
+    "branch": "001-composite-subscriptions-impl",
+    "entry_HEAD": "76aa0dd33495420f994dc7ab541eb06241a474c9",
+    "entry_origin_counts": "0\t34"
+  },
+  "pending_checks": [],
+  "pending_requests": [],
+  "pending_delegations": [],
+  "unfinished_scope": "All C12/C10/C11 admission/reference/mutation/full-suite acceptance remains unaccepted. Explicit owner disposition of dedicated legacy decoder conflict required; no production repair or waiver authorized.",
+  "stop": "FINAL AUTHORIZED BATCH73 STOP; no B05/batch74, other worker, closure audit or T050 completion"
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "shape": "first",
+    "actual_source_slice": "[{\"product_id\":1,\"quantity\":4},{\"product_id\":2,\"quantity\":2}",
+    "json_error": {
+      "message": "Expecting ',' delimiter",
+      "position": 60
+    },
+    "independent_intended_payload": [
+      {
+        "product_id": 1,
+        "quantity": 4
+      },
+      {
+        "product_id": 2,
+        "quantity": 2
+      }
+    ],
+    "raw_decode_for_investigation_only": true
+  },
+  {
+    "shape": "list",
+    "actual_source_slice": "[{\"product_id\":2,\"quantity\":2},{\"product_id\":1,\"quantity\":4}",
+    "json_error": {
+      "message": "Expecting ',' delimiter",
+      "position": 60
+    },
+    "independent_intended_payload": [
+      {
+        "product_id": 2,
+        "quantity": 2
+      },
+      {
+        "product_id": 1,
+        "quantity": 4
+      }
+    ],
+    "raw_decode_for_investigation_only": true
+  }
+]
