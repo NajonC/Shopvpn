@@ -1,0 +1,267 @@
+{
+  "planning_commit": "707f4e9956d9c0ca6f348cb9bd872d0302cf4198",
+  "entry": "bc420e998f2c4b84f401d4c27e79034d4229694e",
+  "source_boundaries": {
+    "api_delete_order_config": {
+      "path": "miniapp/server.py",
+      "line": 565,
+      "body_sha256": "398c966e28a817a55f31e84e0a712efc31d9082a413563a1de7466acecf79aa5",
+      "matrix": [
+        {
+          "id": "miniapp/server.py:api_delete_order_config:GAP-13",
+          "source": {
+            "path": "miniapp/server.py",
+            "function": "api_delete_order_config",
+            "line": 565,
+            "body_sha256": "398c966e28a817a55f31e84e0a712efc31d9082a413563a1de7466acecf79aa5",
+            "actual_calls_in_source_order": [
+              {
+                "line": 564,
+                "call": "app.delete('/api/orders/configs/{config_id}')"
+              },
+              {
+                "line": 565,
+                "call": "Depends(get_verified_user)"
+              },
+              {
+                "line": 571,
+                "call": "db.delete_owned_config(config_id, tg_id)"
+              },
+              {
+                "line": 573,
+                "call": "HTTPException(status_code=404, detail='\u06a9\u0627\u0646\u0641\u06cc\u06af \u06cc\u0627\u0641\u062a \u0646\u0634\u062f \u06cc\u0627 \u0645\u062a\u0639\u0644\u0642 \u0628\u0647 \u0634\u0645\u0627 \u0646\u06cc\u0633\u062a.')"
+              }
+            ]
+          },
+          "requirement": "T050 legacy deletion isolation; FR081/NG07 unsupported customer MiniApp",
+          "admission_predicate": "owned bank config/associated order/product before delete_owned_config/order hiding",
+          "direct_effects_to_observe": "owned bank-config delete_owned_config \u2192 associated-order hiding",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-13: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one customer bank DELETE family; custom MiniApp mutations and Telegram/admin-bank deletion are different callers; no broad admin-management expansion",
+          "scope": "GAP-13",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: owned bank-config delete_owned_config \u2192 associated-order hiding. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ]
+    },
+    "cb_check_noapay_invoice": {
+      "path": "handlers_admin.py",
+      "line": 2563,
+      "body_sha256": "90ddb3fcf4218ef48da0937950b2126e56135ab9565ffa032c06dd6510495234",
+      "matrix": [
+        {
+          "id": "handlers_admin.py:cb_check_noapay_invoice:GAP-14",
+          "source": {
+            "path": "handlers_admin.py",
+            "function": "cb_check_noapay_invoice",
+            "line": 2563,
+            "body_sha256": "f63e4b76439ab360e67cdae18e25e64f2dc0e8d464a07d553e6257cb5b348677",
+            "actual_calls_in_source_order": [
+              {
+                "line": 2562,
+                "call": "router.callback_query(F.data.startswith('check_noapay_invoice:'))"
+              },
+              {
+                "line": 2562,
+                "call": "F.data.startswith('check_noapay_invoice:')"
+              },
+              {
+                "line": 2564,
+                "call": "admin_only(call.from_user.id)"
+              },
+              {
+                "line": 2565,
+                "call": "call.answer()"
+              },
+              {
+                "line": 2566,
+                "call": "callback_id(call.data, 'check_noapay_invoice')"
+              },
+              {
+                "line": 2568,
+                "call": "call.answer('\u274c \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0646\u0627\u0645\u0639\u062a\u0628\u0631 \u0627\u0633\u062a.', show_alert=True)"
+              },
+              {
+                "line": 2570,
+                "call": "asyncio.to_thread(db.get_noapay_invoice, invoice_id)"
+              },
+              {
+                "line": 2572,
+                "call": "call.answer('\u0641\u0627\u06a9\u062a\u0648\u0631 \u06cc\u0627\u0641\u062a \u0646\u0634\u062f.', show_alert=True)"
+              },
+              {
+                "line": 2574,
+                "call": "call.answer('\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633\u06cc...')"
+              },
+              {
+                "line": 2575,
+                "call": "noapay_payment.try_verify_and_finalize(db, invoice)"
+              },
+              {
+                "line": 2578,
+                "call": "noapay_payment.finalize_paid_topup(db, invoice['ref_id'])"
+              },
+              {
+                "line": 2580,
+                "call": "noapay_payment.finalize_paid_order(db, bot, invoice['ref_id'])"
+              },
+              {
+                "line": 2581,
+                "call": "call.message.answer(text)"
+              },
+              {
+                "line": 2583,
+                "call": "call.message.answer('\u23f3 \u0647\u0646\u0648\u0632 \u0648\u0627\u0631\u06cc\u0632\u06cc \u0628\u0631\u0627\u06cc \u0627\u06cc\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0646\u0634\u062f\u0647.')"
+              },
+              {
+                "line": 2585,
+                "call": "call.message.answer('\u2705 \u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a \u0642\u0628\u0644\u0627\u064b \u062a\u0627\u06cc\u06cc\u062f \u0648 \u062a\u062d\u0648\u06cc\u0644 \u062f\u0627\u062f\u0647 \u0634\u062f\u0647 \u0627\u0633\u062a.')"
+              },
+              {
+                "line": 2587,
+                "call": "call.message.answer('\u274c \u0627\u0639\u062a\u0628\u0627\u0631 \u0627\u06cc\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631 \u062a\u0645\u0627\u0645 \u0634\u062f\u0647 \u06cc\u0627 \u0631\u062f \u0634\u062f\u0647 \u0627\u0633\u062a.')"
+              },
+              {
+                "line": 2588,
+                "call": "result.startswith('error:')"
+              },
+              {
+                "line": 2589,
+                "call": "call.message.answer(f'\u26a0\ufe0f \u062e\u0637\u0627 \u062f\u0631 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a: {result[6:]}')"
+              }
+            ]
+          },
+          "requirement": "T052 legacy approval/fulfillment; FR081",
+          "admission_predicate": "selected invoice order/product before this admin caller remote verification/status/claim/finalization",
+          "direct_effects_to_observe": "remote try_verify_and_finalize/status/claim \u2192 paid-order branch finalizer/messages",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-14: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one actual authorized Noapay admin-check family with reused downstream legacy evidence. USER Noapay,Aban/BluPal admin and webhook/helper tests are not this callback",
+          "scope": "GAP-14",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: remote try_verify_and_finalize/status/claim \u2192 paid-order branch finalizer/messages. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ]
+    },
+    "api_nowpayments_ipn": {
+      "path": "miniapp/server.py",
+      "line": 2611,
+      "body_sha256": "a907877c98330882ab898fd5788510834a44f7ca319a2f80e09c9a722087528c",
+      "matrix": [
+        {
+          "id": "miniapp/server.py:api_nowpayments_ipn:GAP-15",
+          "source": {
+            "path": "miniapp/server.py",
+            "function": "api_nowpayments_ipn",
+            "line": 2611,
+            "body_sha256": "a907877c98330882ab898fd5788510834a44f7ca319a2f80e09c9a722087528c",
+            "actual_calls_in_source_order": [
+              {
+                "line": 2610,
+                "call": "app.post('/api/webhooks/nowpayments')"
+              },
+              {
+                "line": 2611,
+                "call": "Depends(get_tenant)"
+              },
+              {
+                "line": 2614,
+                "call": "json.loads(await request.body() or b'{}')"
+              },
+              {
+                "line": 2614,
+                "call": "request.body()"
+              },
+              {
+                "line": 2616,
+                "call": "HTTPException(status_code=400, detail='invalid json')"
+              },
+              {
+                "line": 2617,
+                "call": "isinstance(body, dict)"
+              },
+              {
+                "line": 2618,
+                "call": "HTTPException(status_code=400, detail='invalid body')"
+              },
+              {
+                "line": 2619,
+                "call": "(await asyncio.to_thread(db.get_setting, 'nowpayments_ipn_secret', '') or '').strip()"
+              },
+              {
+                "line": 2619,
+                "call": "asyncio.to_thread(db.get_setting, 'nowpayments_ipn_secret', '')"
+              },
+              {
+                "line": 2620,
+                "call": "extra_gateway_clients.nowpayments_verify_ipn_signature(secret, body, request.headers.get('x-nowpayments-sig', ''))"
+              },
+              {
+                "line": 2621,
+                "call": "request.headers.get('x-nowpayments-sig', '')"
+              },
+              {
+                "line": 2623,
+                "call": "HTTPException(status_code=401, detail='invalid signature')"
+              },
+              {
+                "line": 2624,
+                "call": "str(body.get('order_id') or '')"
+              },
+              {
+                "line": 2624,
+                "call": "body.get('order_id')"
+              },
+              {
+                "line": 2625,
+                "call": "body.get('payment_id')"
+              },
+              {
+                "line": 2626,
+                "call": "asyncio.to_thread(db.get_extra_invoice_by_order_number, order_number)"
+              },
+              {
+                "line": 2628,
+                "call": "asyncio.to_thread(db.merge_extra_invoice_meta, invoice['id'], {'payment_id': str(payment_id), 'payment_status': str(body.get('payment_status') or '')})"
+              },
+              {
+                "line": 2630,
+                "call": "str(payment_id)"
+              },
+              {
+                "line": 2630,
+                "call": "str(body.get('payment_status') or '')"
+              },
+              {
+                "line": 2630,
+                "call": "body.get('payment_status')"
+              }
+            ]
+          },
+          "requirement": "T053 invoice side-effect boundary and T052 direct fulfillment dependency; FR081",
+          "admission_predicate": "actual selected nowpayments invoice order/product before merge_extra_invoice_meta(payment_id,payment_status),which supplies subsequent remote status check",
+          "direct_effects_to_observe": "selected nowpayments invoice merge_extra_invoice_meta(payment_id,payment_status); later _remote_state consumes stored payment_id",
+          "evidence_packets": [],
+          "disposition": "required_gap",
+          "review_complete": true,
+          "reasoned_basis": "GAP-15: actual source inspected; no invoking test/reference/mutation observation found in tests or accepted tooling. Independent caller has distinct selector/effect order; accepted shared helper or neighboring caller does not close it. Smallest corrective scope: one actual signed IPN invoice-metadata family,including incompatible selected order/product and exact legacy/unrelated topup controls; no wire/protocol or provider redesign",
+          "scope": "GAP-15",
+          "missing_assertion": "With valid unrelated preconditions and the selected fixed/composite record, explicit composite refusal/dispatch must precede: selected nowpayments invoice merge_extra_invoice_meta(payment_id,payment_status); later _remote_state consumes stored payment_id. Preserve exact permitted legacy/unrelated-composite state and attribution.",
+          "assertion_and_observation_links": []
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "tests/integration/test_composite_miniapp_mutation_guards.py": "fe0f1f8036fd7c965284275cc86598b8cc10f4ba8c45b8725576744760583ebd",
+    "tests/integration/test_composite_admin_bank_delete.py": "921b07be196506840a3ed6a1f903bbc036da6802d377a953e3ec480293a1b7c1",
+    "specs/001-composite-subscriptions/briefs/review/T050kp-kq/variants.py": "fab770792046dc7a800fae0553c7cbf497a4343bdafaa66b533a6f70b0d6c962",
+    "specs/001-composite-subscriptions/briefs/review/T050kp-kq/evidence.json": "b9d677ccc737650a11c4e804d37e55eb196a277cb8b8fa88641b9136fcf18951"
+  },
+  "review": "Read actual bank route and database delete_owned_config SQL; custom mutation and admin bank evidence cover downstream only. Selected bank route remains independent. Real auth upsert separately observed; no pre-auth closure claim. No parser or authority extension.",
+  "branch": "001-composite-subscriptions-impl",
+  "entry_origin_counts": "0\t39"
+}

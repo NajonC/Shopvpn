@@ -1,0 +1,13 @@
+[
+  {
+    "id": "fe94852db7114ab387817fad77d6ee91",
+    "disposition": "entire campaign excluded; zero count reuse",
+    "cause": "Owner test nested get_user_orders inside _get_conn holds nonreentrant database connection lock; timed out. Move observation outside connection context. No production race or timeout kill.",
+    "scratch_cleaned": true
+  },
+  {
+    "id": "cc9455f299944116bc949a68178c1dbd",
+    "disposition": "entire successful campaign superseded zero accepted count reuse",
+    "cause": "Review added independent retained sibling/other-owner SQL observable mutations; original10 kills relevant, not reused. Original5-case test unchanged."
+  }
+]

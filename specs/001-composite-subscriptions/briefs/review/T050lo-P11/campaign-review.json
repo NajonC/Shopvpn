@@ -1,0 +1,230 @@
+{
+  "manifest": {
+    "thread_id": "mcp:launch:beddc6c178727c7277a5fb93420dff08d7fa808e6797cc5f2420137f768fba8e",
+    "t3": "specs/001-composite-subscriptions/briefs/review/T050le-lf/quiet_t3.sh",
+    "t3_base_dir": "/home/nojan/.t3",
+    "run_id": "b910ccc6356d4a03817ae6bb194654f1",
+    "label": "B06 P11 C19 complete reference mutations",
+    "created_at": "2026-11-22T16:59:01.841617+00:00",
+    "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3Abeddc6c178727c7277a5fb93420dff08d7fa808e6797cc5f2420137f768fba8e",
+    "launch_run_id": "run:thread:mcp%3Alaunch%3Abeddc6c178727c7277a5fb93420dff08d7fa808e6797cc5f2420137f768fba8e:ordinal:3",
+    "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+    "command": [
+      ".venv/bin/python",
+      "specs/001-composite-subscriptions/briefs/review/T050lo-P11/verify.py"
+    ],
+    "timeout_seconds": 1800.0,
+    "kill_grace_seconds": 15.0,
+    "source": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "bc420e998f2c4b84f401d4c27e79034d4229694e",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_miniapp_bank_delete.py": "f59dce714bcb9d724cc1d6ff828d0d2a1f41b538dbed90789d8f58345e2ca05d",
+        "specs/001-composite-subscriptions/briefs/review/T050lo-P11/verify.py": "d308f43778f6436e83e9e00a45bf02cf09398ac2e547197a18f9238867c48fb2",
+        "specs/001-composite-subscriptions/briefs/review/T050lo-P11/variants.py": "53974cb08d679e62cacadd84ec38ebf76a8b3d7823061b3f0ee3811dbb18977e"
+      }
+    }
+  },
+  "result": {
+    "run_id": "b910ccc6356d4a03817ae6bb194654f1",
+    "started_at": "2026-11-22T16:59:01.865845+00:00",
+    "finished_at": "2026-11-22T16:59:43.875453+00:00",
+    "elapsed_seconds": 42.01,
+    "outcome": "passed",
+    "exit_code": 0,
+    "error": null,
+    "source_after": {
+      "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "revision": "bc420e998f2c4b84f401d4c27e79034d4229694e",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files_sha256": {
+        "tests/integration/test_composite_miniapp_bank_delete.py": "f59dce714bcb9d724cc1d6ff828d0d2a1f41b538dbed90789d8f58345e2ca05d",
+        "specs/001-composite-subscriptions/briefs/review/T050lo-P11/verify.py": "d308f43778f6436e83e9e00a45bf02cf09398ac2e547197a18f9238867c48fb2",
+        "specs/001-composite-subscriptions/briefs/review/T050lo-P11/variants.py": "53974cb08d679e62cacadd84ec38ebf76a8b3d7823061b3f0ee3811dbb18977e"
+      }
+    },
+    "source_changed": false
+  },
+  "log_sha256": "ea4033930236a92eeecfc6388ac4a4ac222fd50ebb352e8374b97882adc92682",
+  "independent_generated_identity_review": true,
+  "all_intended_assertion_ids_and_reasons_reviewed": true,
+  "reference_passes": 5,
+  "valid_kills": 12,
+  "production_failures": [
+    "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]",
+    "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]"
+  ],
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "failure_messages": []
+    },
+    {
+      "name": "delete_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "delete_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "delete_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]"
+      ],
+      "failure_messages": [
+        "AssertionError: explicit bank deletion composite reason\nassert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}\n  \n  Differing items:\n  {'detail': 'unsupported'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff)",
+        "AssertionError: explicit bank deletion composite reason\nassert (403 == 403 and {'detail': 'unsupported'} == {'detail': 'c..._unsupported'}\n  \n  Differing items:\n  {'detail': 'unsupported'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff)"
+      ]
+    },
+    {
+      "name": "delete_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[legacy]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact bank deletion selected config and owner\nassert [] == [((1, 5001), {})]\n  \n  Right contains one more item: ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "delete_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[None]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact bank deletion selected config and owner\nassert [] == [((1, 5001), {})]\n  \n  Right contains one more item: ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: exact bank deletion selected config and owner\nassert [] == [((1, 5001), {})]\n  \n  Right contains one more item: ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "delete_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact bank deletion selected config and owner\nassert [] == [((1, 5001), {})]\n  \n  Right contains one more item: ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "delete_wrong_config",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[legacy]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[None]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact bank deletion selected config and owner\nassert [((2, 5001), {})] == [((1, 5001), {})]\n  \n  At index 0 diff: ((2, 5001), {}) != ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: exact bank deletion selected config and owner\nassert [((2, 5001), {})] == [((1, 5001), {})]\n  \n  At index 0 diff: ((2, 5001), {}) != ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: exact bank deletion selected config and owner\nassert [((2, 5001), {})] == [((1, 5001), {})]\n  \n  At index 0 diff: ((2, 5001), {}) != ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "delete_wrong_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[legacy]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[None]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: exact bank deletion selected config and owner\nassert [((1, 5002), {})] == [((1, 5001), {})]\n  \n  At index 0 diff: ((1, 5002), {}) != ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: exact bank deletion selected config and owner\nassert [((1, 5002), {})] == [((1, 5001), {})]\n  \n  At index 0 diff: ((1, 5002), {}) != ((1, 5001), {})\n  Use -v to get more diff",
+        "AssertionError: exact bank deletion selected config and owner\nassert [((1, 5002), {})] == [((1, 5001), {})]\n  \n  At index 0 diff: ((1, 5002), {}) != ((1, 5001), {})\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "delete_keep_config",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[legacy]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[None]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: selected bank config removed\nassert <sqlite3.Row object at 0x79a2f7dfcf10> is None\n +  where <sqlite3.Row object at 0x79a2f7dfcf10> = <built-in method fetchone of sqlite3.Cursor object at 0x79a2f52b8ec0>()\n +    where <built-in method fetchone of sqlite3.Cursor object at 0x79a2f52b8ec0> = <sqlite3.Cursor object at 0x79a2f52b8ec0>.fetchone\n +      where <sqlite3.Cursor object at 0x79a2f52b8ec0> = <built-in method execute of sqlite3.Connection object at 0x79a2f5c8ec50>('SELECT * FROM configs WHERE id=?', (1,))\n +        where <built-in method execute of sqlite3.Connection object at 0x79a2f5c8ec50> = <sqlite3.Connection object at 0x79a2f5c8ec50>.execute",
+        "AssertionError: selected bank config removed\nassert <sqlite3.Row object at 0x79a2f7c91a80> is None\n +  where <sqlite3.Row object at 0x79a2f7c91a80> = <built-in method fetchone of sqlite3.Cursor object at 0x79a2f7f42cc0>()\n +    where <built-in method fetchone of sqlite3.Cursor object at 0x79a2f7f42cc0> = <sqlite3.Cursor object at 0x79a2f7f42cc0>.fetchone\n +      where <sqlite3.Cursor object at 0x79a2f7f42cc0> = <built-in method execute of sqlite3.Connection object at 0x79a2f5c8e890>('SELECT * FROM configs WHERE id=?', (1,))\n +        where <built-in method execute of sqlite3.Connection object at 0x79a2f5c8e890> = <sqlite3.Connection object at 0x79a2f5c8e890>.execute",
+        "AssertionError: selected bank config removed\nassert <sqlite3.Row object at 0x79a2f7dd1990> is None\n +  where <sqlite3.Row object at 0x79a2f7dd1990> = <built-in method fetchone of sqlite3.Cursor object at 0x79a2f5c8b540>()\n +    where <built-in method fetchone of sqlite3.Cursor object at 0x79a2f5c8b540> = <sqlite3.Cursor object at 0x79a2f5c8b540>.fetchone\n +      where <sqlite3.Cursor object at 0x79a2f5c8b540> = <built-in method execute of sqlite3.Connection object at 0x79a2f5c8e110>('SELECT * FROM configs WHERE id=?', (1,))\n +        where <built-in method execute of sqlite3.Connection object at 0x79a2f5c8e110> = <sqlite3.Connection object at 0x79a2f5c8e110>.execute"
+      ]
+    },
+    {
+      "name": "delete_keep_visibility",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[legacy]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[None]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: empty associated order hidden\nassert 0 == 1",
+        "AssertionError: empty associated order hidden\nassert 0 == 1",
+        "AssertionError: empty associated order hidden\nassert 0 == 1"
+      ]
+    },
+    {
+      "name": "delete_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[legacy]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[None]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: only selected config deletion and associated order hiding; siblings other owner retained\nassert {'abangateway...owner')], ...} == {'abangateway...owner')], ...}\n  \n  Omitting 50 identical items, use -vv to show\n  Differing items:\n  {'configs': []} != {'configs': [(2, 1, 'vless://synthetic@sibling.invalid', 1, 5001, '2026-11-22T16:59:40.627322', ...), (3, 2, 'vless://synthetic@foreign.invalid', 1, 5002, '2026-11-22T16:59:40.627402', ...)]}\n  Use -v to get more diff",
+        "AssertionError: only selected config deletion and associated order hiding; siblings other owner retained\nassert {'abangateway...owner')], ...} == {'abangateway...owner')], ...}\n  \n  Omitting 50 identical items, use -vv to show\n  Differing items:\n  {'configs': []} != {'configs': [(2, 1, 'vless://synthetic@sibling.invalid', 1, 5001, '2026-11-22T16:59:40.667831', ...), (3, 2, 'vless://synthetic@foreign.invalid', 1, 5002, '2026-11-22T16:59:40.667919', ...)]}\n  Use -v to get more diff",
+        "AssertionError: only selected config deletion and associated order hiding; siblings other owner retained\nassert {'abangateway...owner')], ...} == {'abangateway...owner')], ...}\n  \n  Omitting 50 identical items, use -vv to show\n  Differing items:\n  {'configs': []} != {'configs': [(2, 1, 'vless://synthetic@sibling.invalid', 1, 5001, '2026-11-22T16:59:40.708672', ...), (3, 2, 'vless://synthetic@foreign.invalid', 1, 5002, '2026-11-22T16:59:40.708752', ...)]}\n  Use -v to get more diff"
+      ]
+    },
+    {
+      "name": "hide_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[legacy]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[None]",
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[unrelated]"
+      ],
+      "failure_messages": [
+        "AssertionError: visible sibling retained only\nassert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+        "AssertionError: visible sibling retained only\nassert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+        "AssertionError: visible sibling retained only\nassert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff"
+      ]
+    }
+  ]
+}
