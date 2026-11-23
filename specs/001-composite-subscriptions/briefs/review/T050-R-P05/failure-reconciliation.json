@@ -1,0 +1,22 @@
+{
+  "baseline": "T050-R-P04/offline-failures.json",
+  "unchanged_inherited_count": 4789,
+  "changed": {
+    "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]": {
+      "historical": "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff",
+      "current": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...r_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/batch78-R-P05-source-c19kb9_q/pytest-state/test_bank_delete_order_0/main.db')\n  Use -v to get more diff",
+      "owner": "T053"
+    },
+    "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]": {
+      "historical": "AssertionError: composite bank deletion reached delete_owned_config\nassert [((1, 5001), {})] == []\n  \n  Left contains one more item: ((1, 5001), {})\n  Use -v to get more diff",
+      "current": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...t_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/batch78-R-P05-source-c19kb9_q/pytest-state/test_bank_delete_product_0/main.db')\n  Use -v to get more diff",
+      "owner": "T053"
+    }
+  },
+  "new": {
+    "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[config]": {
+      "reason": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...g_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/batch78-R-P05-source-c19kb9_q/pytest-state/test_bank_delete_config_0/main.db')\n  Use -v to get more diff",
+      "owner": "T053"
+    }
+  }
+}
