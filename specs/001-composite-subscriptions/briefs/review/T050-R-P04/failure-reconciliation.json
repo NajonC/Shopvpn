@@ -1,0 +1,29 @@
+{
+  "baseline": "specs/001-composite-subscriptions/briefs/review/T050-R-P03/offline-failures.json",
+  "inherited_unchanged_count": 4786,
+  "changed": {
+    "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]": {
+      "historical": "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('count_avai...s', (2,), {})] == []\n  \n  Left contains 2 more items, first extra item: ('count_available_configs', (1,), {})\n  Use -v to get more diff",
+      "superseding": "AssertionError: composite customer GET authenticated before refusal\nassert [((5001, 'u50...r\\');', ...])] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, '/tmp/batch77-R-P04-source-2l0bbjcw/pytest-state/test_customer_get_composite_ca0/main.db', ...EGER PRIMARY KEY\\n                , role TEXT DEFAULT 'admin');\", 'INSERT INTO \"admins\" VALUES(9001,\\'owner\\');', ...])\n  Use -v to get more diff",
+      "disposition": "R06/R07 explicitly supersede postauth oracle with before-auth refusal; historical record retained",
+      "owner_task": "T053"
+    },
+    "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]": {
+      "historical": "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('get_tier_p...2000, 2), {})] == []\n  \n  Left contains one more item: ('get_tier_price_info', (5001, 12000, 2), {})\n  Use -v to get more diff",
+      "superseding": "AssertionError: composite customer GET authenticated before refusal\nassert [((5001, 'u50...r\\');', ...])] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, '/tmp/batch77-R-P04-source-2l0bbjcw/pytest-state/test_customer_get_composite_qu0/main.db', ...EGER PRIMARY KEY\\n                , role TEXT DEFAULT 'admin');\", 'INSERT INTO \"admins\" VALUES(9001,\\'owner\\');', ...])\n  Use -v to get more diff",
+      "disposition": "R06/R07 explicitly supersede postauth oracle with before-auth refusal; historical record retained",
+      "owner_task": "T053"
+    },
+    "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]": {
+      "historical": "AssertionError: composite customer GET reached own stock/pricing/inventory export\nassert [('inventory_...ng': 7, ...})] == []\n  \n  Left contains one more item: ('inventory_export', {'id': 1, 'reseller_id': 5001, 'product_id': 1, 'qty_remaining': 7, ...})\n  Use -v to get more diff",
+      "superseding": "AssertionError: composite customer GET authenticated before refusal\nassert [((5001, 'u50...r\\');', ...])] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, '/tmp/batch77-R-P04-source-2l0bbjcw/pytest-state/test_customer_get_composite_ov0/reseller_d...EGER PRIMARY KEY\\n                , role TEXT DEFAULT 'admin');\", 'INSERT INTO \"admins\" VALUES(9001,\\'owner\\');', ...])\n  Use -v to get more diff",
+      "disposition": "R06/R07 explicitly supersede postauth oracle with before-auth refusal; historical record retained",
+      "owner_task": "T053"
+    }
+  },
+  "new": {
+    "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[True]": "AssertionError: composite signed admission authenticated before refusal\nassert [((5001, 'u50...r\\');', ...])] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, '/tmp/batch77-R-P04-source-2l0bbjcw/pytest-state/test_catalog_entire_active_sel1/main.db', ...EGER PRIMARY KEY\\n                , role TEXT DEFAULT 'admin');\", 'INSERT INTO \"admins\" VALUES(9001,\\'owner\\');', ...])\n  Use -v to get more diff",
+    "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[composite]": "AssertionError: composite signed admission authenticated before refusal\nassert [((5001, 'u50...r\\');', ...])] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, '/tmp/batch77-R-P04-source-2l0bbjcw/pytest-state/test_overview_configured_zero_1/reseller_d...EGER PRIMARY KEY\\n                , role TEXT DEFAULT 'admin');\", 'INSERT INTO \"admins\" VALUES(9001,\\'owner\\');', ...])\n  Use -v to get more diff"
+  },
+  "historical_records_rewritten": false
+}

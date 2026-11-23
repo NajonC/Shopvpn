@@ -1,0 +1,544 @@
+{
+  "run": "08a9b857ceda4cf58ca061d944397b2b",
+  "rundir": "/home/nojan/.local/state/shopvpn-verification/08a9b857ceda4cf58ca061d944397b2b",
+  "source_identity_verified": true,
+  "packet_cases": 25,
+  "unchanged_packet_controls": 13,
+  "changed_primary_negatives": 3,
+  "new_missing_selector_primaries": 2,
+  "new_permitted_security_controls": 7,
+  "production_passes": 20,
+  "changed_failure_reasons": 3,
+  "new_declared_failures": 2,
+  "reference_passes": 32,
+  "reused_native_dependency_executions": 7,
+  "valid_behavioral_kills": 44,
+  "survivors": [],
+  "excluded_campaigns": [
+    "b12c21205c7b454294d18b8261e5ff53"
+  ],
+  "excluded_accepted_counts": 0,
+  "scratch_cleaned": true,
+  "mutation_intended_oracles": {
+    "catalog_omit": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[True]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal",
+        "AssertionError: composite signed admission authenticated before refusal"
+      ]
+    },
+    "catalog_postupsert": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[True]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal",
+        "AssertionError: composite signed admission authenticated before refusal"
+      ]
+    },
+    "catalog_reason": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[True]"
+      ],
+      "assertions": [
+        "AssertionError: explicit customer GET composite refusal",
+        "AssertionError: explicit signed admission composite refusal"
+      ]
+    },
+    "catalog_late_business": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[True]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal",
+        "AssertionError: composite signed admission authenticated before refusal"
+      ]
+    },
+    "catalog_strict_legacy": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity"
+      ]
+    },
+    "catalog_strict_missing": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity",
+        "AssertionError: permitted signed admission must succeed"
+      ]
+    },
+    "catalog_strict_unrelated": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity",
+        "AssertionError: permitted signed admission must succeed"
+      ]
+    },
+    "quote_omit": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal"
+      ]
+    },
+    "quote_postupsert": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal"
+      ]
+    },
+    "quote_reason": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]"
+      ],
+      "assertions": [
+        "AssertionError: explicit customer GET composite refusal"
+      ]
+    },
+    "quote_late_business": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-quote]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal"
+      ]
+    },
+    "quote_strict_legacy": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity"
+      ]
+    },
+    "quote_strict_missing": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[quote]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity"
+      ]
+    },
+    "quote_strict_unrelated": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity"
+      ]
+    },
+    "overview_omit": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[composite]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal",
+        "AssertionError: composite signed admission authenticated before refusal"
+      ]
+    },
+    "overview_postupsert": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[composite]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal",
+        "AssertionError: composite signed admission authenticated before refusal"
+      ]
+    },
+    "overview_reason": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[composite]"
+      ],
+      "assertions": [
+        "AssertionError: explicit customer GET composite refusal",
+        "AssertionError: explicit signed admission composite refusal"
+      ]
+    },
+    "overview_late_business": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[composite]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET authenticated before refusal",
+        "AssertionError: composite signed admission authenticated before refusal",
+        "AssertionError: exact owned inventory export only",
+        "AssertionError: zero configured supply exports only different owned positive inventory"
+      ]
+    },
+    "overview_strict_legacy": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity"
+      ]
+    },
+    "overview_strict_missing": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity",
+        "AssertionError: permitted signed admission must succeed"
+      ]
+    },
+    "overview_strict_unrelated": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_foreign_overview_no_composite_disclosure"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity",
+        "AssertionError: foreign selector cannot disclose configured composite status",
+        "AssertionError: nonfixed dashboard retained",
+        "AssertionError: permitted signed admission must succeed"
+      ]
+    },
+    "catalog_first_category_only": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[True]"
+      ],
+      "assertions": [
+        "AssertionError: composite signed admission authenticated before refusal"
+      ]
+    },
+    "catalog_stock_before_preflight": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[composite-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[True]"
+      ],
+      "assertions": [
+        "AssertionError: composite customer GET reached own stock/pricing/inventory export",
+        "AssertionError: composite signed admission reached business effect",
+        "AssertionError: entire catalog stock counted once per selected product in displayed order",
+        "AssertionError: exact catalog selected stock reads"
+      ]
+    },
+    "overview_positive_inventory_only": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[composite]"
+      ],
+      "assertions": [
+        "AssertionError: composite signed admission authenticated before refusal"
+      ]
+    },
+    "overview_foreign_owner_leak": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_foreign_overview_no_composite_disclosure"
+      ],
+      "assertions": [
+        "AssertionError: foreign selector cannot disclose configured composite status"
+      ]
+    },
+    "catalog_stock_target": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: entire catalog stock counted once per selected product in displayed order",
+        "AssertionError: exact catalog selected stock reads"
+      ]
+    },
+    "catalog_id": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: entire catalog exact ordered payload",
+        "AssertionError: exact legacy catalog payload"
+      ]
+    },
+    "catalog_name": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: entire catalog exact ordered payload",
+        "AssertionError: exact legacy catalog payload"
+      ]
+    },
+    "catalog_price": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: entire catalog exact ordered payload",
+        "AssertionError: exact legacy catalog payload"
+      ]
+    },
+    "catalog_description": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: entire catalog exact ordered payload",
+        "AssertionError: exact legacy catalog payload"
+      ]
+    },
+    "catalog_auto": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]"
+      ],
+      "assertions": [
+        "AssertionError: entire catalog exact ordered payload",
+        "AssertionError: exact legacy catalog payload"
+      ]
+    },
+    "quote_quantity": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[quote]"
+      ],
+      "assertions": [
+        "AssertionError: exact quote actor unit price quantity2"
+      ]
+    },
+    "quote_price": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[quote]"
+      ],
+      "assertions": [
+        "AssertionError: exact quote actor unit price quantity2"
+      ]
+    },
+    "quote_actor": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[quote]"
+      ],
+      "assertions": [
+        "AssertionError: exact quote actor unit price quantity2"
+      ]
+    },
+    "overview_id": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: exact different owned inventory item id name quantity",
+        "AssertionError: exact owned inventory id name quantity"
+      ]
+    },
+    "overview_name": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: exact owned inventory export only",
+        "AssertionError: zero configured supply exports only different owned positive inventory"
+      ]
+    },
+    "overview_quantity": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: exact different owned inventory item id name quantity",
+        "AssertionError: exact owned inventory id name quantity"
+      ]
+    },
+    "overview_owner": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: exact owned inventory export only",
+        "AssertionError: zero configured supply exports only different owned positive inventory"
+      ]
+    },
+    "overview_supply": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: assert {'model': 'fi...duct_id': 999} == {'model': 'fi...roduct_id': 1}",
+        "AssertionError: nonfixed dashboard retained",
+        "AssertionError: zero balance configured product id retained"
+      ]
+    },
+    "overview_sales": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]"
+      ],
+      "assertions": [
+        "AssertionError: assert ({'revenue_tom...e_sold_gb': 0} == {'revenue_tom...e_sold_gb': 0}",
+        "AssertionError: assert {'revenue_tom...e_sold_gb': 0} == {'revenue_tom...e_sold_gb': 0}"
+      ]
+    },
+    "overview_credit": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: assert {'model': 'fi...roduct_id': 1} == {'model': 'fi...roduct_id': 1}",
+        "AssertionError: nonfixed dashboard retained",
+        "AssertionError: zero balance configured product id retained"
+      ]
+    },
+    "overview_log": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: generic account credit log retained",
+        "AssertionError: zero supply generic credit log retained"
+      ]
+    },
+    "auth_wrong_username": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[catalog]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[quote]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_catalog_entire_active_selection[False]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: actual authenticated owner customer identity",
+        "AssertionError: exact single nonfixed authentication arguments database",
+        "AssertionError: exact single signed authentication arguments database"
+      ]
+    },
+    "auth_wrong_db": {
+      "failed_ids": [
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[legacy-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[None-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_customer_get[unrelated-overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_nonfixed_overview",
+        "tests.integration.test_composite_miniapp_customer_gets::test_native_customer_get[overview]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[ordinary]",
+        "tests.integration.test_composite_miniapp_customer_gets::test_overview_configured_zero_balance[foreign_composite]"
+      ],
+      "assertions": [
+        "AssertionError: exact authentication database",
+        "AssertionError: exact single nonfixed authentication arguments database",
+        "AssertionError: exact single signed authentication arguments database"
+      ]
+    }
+  }
+}

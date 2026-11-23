@@ -28,7 +28,7 @@ def gets(mini,monkeypatch):
   def observe(*a,_name=name,_real=real,**kw):c.trace.append((_name,a,kw));return _real(*a,**kw)
   monkeypatch.setattr(db,name,observe)
  # Observe actual successful authentication's own existing user upsert separately.
- # Snapshot after it: no dependency override, fake auth, or production auth fix.
+ # Record real auth separately; composite refusals use pre-request SQL snapshots.
  real=database.Database.add_or_update_user
  def authenticate(db,*a,**kw):
   result=real(db,*a,**kw);c.auth.append((a,kw,db.db_path,dump(db),dump(c.main)));return result
@@ -79,14 +79,17 @@ def test_customer_get(gets,monkeypatch,entry,marker):
   code,result=_call(c.server,'GET',path,token=TENANT_TOKEN if tenant else MAIN_TOKEN,tg_id=USER)
   assert not c.native_representation_errors, 'native customer product representation at reference boundary'
   assert code!=500, 'unexpected HTTP500'
-  assert len(c.auth)==1 and c.auth[0][0]==(USER,'u5001','U'), 'actual authenticated owner customer identity'
-  assert dump(db)==c.auth[0][4], 'customer GET changed SQL after actual authentication'
-  if tenant:assert dump(tenant)==c.auth[0][3], 'overview changed tenant SQL after authentication'
-  else:assert c.auth[0][3]==c.auth[0][4]
   if marker=='composite':
+   assert c.auth==[], 'composite customer GET authenticated before refusal'
+   assert dump(db)==before and (not tenant or dump(tenant)==local_before), 'composite customer GET pre-request SQL including sqlite_sequence unchanged'
    assert c.trace==[], 'composite customer GET reached own stock/pricing/inventory export'
    assert code==403 and result=={'detail':'composite_unsupported'}, 'explicit customer GET composite refusal'
    return
+  assert len(c.auth)==1 and c.auth[0][0]==(USER,'u5001','U') and c.auth[0][1]=={}, 'actual authenticated owner customer identity'
+  assert c.auth[0][2]==(tenant.db_path if tenant else db.db_path), 'exact authentication database'
+  assert dump(db)==c.auth[0][4], 'customer GET changed SQL after actual authentication'
+  if tenant:assert dump(tenant)==c.auth[0][3], 'overview changed tenant SQL after authentication'
+  else:assert c.auth[0][3]==c.auth[0][4]
   assert code==200, 'permitted customer GET must succeed'
   if entry=='catalog':
    assert c.trace==[('count_available_configs',(c.p,),{}),('count_available_configs',(c.sibling,),{})], 'exact catalog selected stock reads'
@@ -115,6 +118,7 @@ def test_nonfixed_overview(gets,monkeypatch):
   assert not c.native_representation_errors, 'native customer product representation at reference boundary'
   assert code!=500, 'unexpected HTTP500'
   assert code==200 and result['inventory']==[] and result['supply']=={'model':'volume_credit','credit_gb':12,'fixed_product_id':None}, 'nonfixed dashboard retained'
+  assert len(c.auth)==1 and c.auth[0][:3]==((USER,'u5001','U'),{},tenant.db_path), 'exact single nonfixed authentication arguments database'
   assert result['sales']=={'revenue_toman':0,'paid_orders':0,'configs_created':0,'volume_sold_gb':0} and c.trace==[]
   assert dump(db)==c.auth[0][4] and dump(tenant)==c.auth[0][3]
  finally:tenant.close()
@@ -123,3 +127,82 @@ def test_nonfixed_overview(gets,monkeypatch):
 @pytest.mark.parametrize('entry', ['catalog', 'quote', 'overview'])
 def test_native_customer_get(gets, monkeypatch, entry):
  test_customer_get(gets, monkeypatch, entry, 'native')
+
+
+def assert_signed_admission(c,db,tenant,before,local_before,code,result,blocked):
+ assert code!=500, 'unexpected HTTP500'
+ if blocked:
+  assert c.auth==[], 'composite signed admission authenticated before refusal'
+  assert dump(db)==before and (tenant is None or dump(tenant)==local_before), 'composite signed admission pre-request SQL including sqlite_sequence unchanged'
+  assert c.trace==[], 'composite signed admission reached business effect'
+  assert code==403 and result=={'detail':'composite_unsupported'}, 'explicit signed admission composite refusal'
+ else:
+  assert code==200, 'permitted signed admission must succeed'
+  assert len(c.auth)==1 and c.auth[0][:3]==((USER,'u5001','U'),{},tenant.db_path if tenant else db.db_path), 'exact single signed authentication arguments database'
+  assert dump(db)==c.auth[0][4] and (tenant is None or dump(tenant)==c.auth[0][3]), 'permitted reads after exact real authentication'
+
+
+@pytest.mark.parametrize('composite',[False,True])
+def test_catalog_entire_active_selection(gets,monkeypatch,composite):
+ c=gets;db=c.main
+ later_cat=db.add_category('Second active category');later=db.add_product(later_cat,'Later selected',8000,description='Later description')
+ db.add_configs(later,['vless://synthetic@later.invalid'])
+ project(c,monkeypatch,'unrelated')  # inactive composite decoy remains permitted
+ actual=db.get_products
+ def selected(cat,*a,**kw):
+  rows=actual(cat,*a,**kw)
+  return [{**dict(r),'service_kind':'composite'} if composite and r['id']==later else r for r in rows]
+ monkeypatch.setattr(db,'get_products',selected)
+ c.trace.clear();c.auth.clear();before=dump(db)
+ code,result=_call(c.server,'GET','/api/catalog',token=MAIN_TOKEN,tg_id=USER)
+ assert_signed_admission(c,db,None,before,None,code,result,composite)
+ if not composite:
+  assert c.trace==[('count_available_configs',(c.p,),{}),('count_available_configs',(c.sibling,),{}),('count_available_configs',(later,),{})], 'entire catalog stock counted once per selected product in displayed order'
+  assert result==[{'id':c.cat,'name':'Active category','products':[{'id':c.p,'name':'Selected','price':12000,'description':'Selected description','stock':17,'is_auto_provision':True},{'id':c.sibling,'name':'Legacy sibling','price':7000,'description':'Sibling description','stock':2,'is_auto_provision':False}]},{'id':later_cat,'name':'Second active category','products':[{'id':later,'name':'Later selected','price':8000,'description':'Later description','stock':1,'is_auto_provision':False}]}], 'entire catalog exact ordered payload'
+
+
+@pytest.mark.parametrize('marker',['ordinary','composite','foreign_composite'])
+def test_overview_configured_zero_balance(gets,monkeypatch,marker):
+ c=gets;db=c.main;tenant=_reseller(db,c.rd);db.set_reseller_miniapp_enabled(1,True)
+ try:
+  db.set_reseller_status(USER,True);db.set_reseller_supply_model(USER,'fixed_product',c.p)
+  db.set_reseller_product_credit(USER,c.p,0);db.set_reseller_product_credit(USER,c.sibling,4)
+  db.add_or_update_user(5002,'u5002','Other');db.set_reseller_status(5002,True)
+  db.register_reseller_bot('synthetic-other-tenant-token','otherbot',5002,'Other',str(c.rd/'other.db'))
+  db.set_reseller_supply_model(5002,'fixed_product',c.decoy);db.set_reseller_product_credit(5002,c.decoy,11)
+  project(c,monkeypatch,'composite' if marker=='composite' else 'unrelated' if marker=='foreign_composite' else None)
+  c.trace.clear();c.auth.clear();before=dump(db);local_before=dump(tenant)
+  code,result=_call(c.server,'GET','/api/reseller/overview?b=1',token=TENANT_TOKEN,tg_id=USER)
+  assert_signed_admission(c,db,tenant,before,local_before,code,result,marker=='composite')
+  if marker!='composite':
+   assert len(c.trace)==1 and c.trace[0][0]=='inventory_export' and c.trace[0][1]['product_id']==c.sibling, 'zero configured supply exports only different owned positive inventory'
+   assert result['inventory']==[{'product_id':c.sibling,'name':'Legacy sibling','qty':4}], 'exact different owned inventory item id name quantity'
+   assert result['supply']=={'model':'fixed_product','credit_gb':0,'fixed_product_id':c.p}, 'zero balance configured product id retained'
+   assert result['credit_log']==[dict(x) for x in db.get_reseller_credit_log(USER,8)], 'zero supply generic credit log retained'
+ finally:tenant.close()
+
+
+@pytest.mark.parametrize('entry',['catalog','quote','overview'])
+def test_invalid_signature_no_composite_disclosure(gets,monkeypatch,entry):
+ c=gets;db=c.main;tenant=_reseller(db,c.rd) if entry=='overview' else None
+ try:
+  if tenant:
+   db.set_reseller_miniapp_enabled(1,True);db.set_reseller_supply_model(USER,'fixed_product',c.p)
+  project(c,monkeypatch,'composite');c.trace.clear();c.auth.clear();before=dump(db);local_before=dump(tenant) if tenant else None
+  path={'catalog':'/api/catalog','quote':f'/api/tier-quote?product_id={c.p}&quantity=2','overview':'/api/reseller/overview?b=1'}[entry]
+  code,result=_call(c.server,'GET',path,init_data='synthetic-invalid-signature')
+  assert code==401 and result=={'detail':'initData نامعتبر است.'}, 'invalid signature cannot disclose composite status'
+  assert c.auth==[] and c.trace==[] and dump(db)==before and (tenant is None or dump(tenant)==local_before), 'invalid signature leaves both databases and business untouched'
+ finally:
+  if tenant:tenant.close()
+
+
+def test_foreign_overview_no_composite_disclosure(gets,monkeypatch):
+ c=gets;db=c.main;tenant=_reseller(db,c.rd);db.set_reseller_miniapp_enabled(1,True)
+ try:
+  db.add_or_update_user(5002,'u5002','Other');db.set_reseller_supply_model(USER,'fixed_product',c.p)
+  project(c,monkeypatch,'composite');c.trace.clear();c.auth.clear()
+  code,result=_call(c.server,'GET','/api/reseller/overview?b=1',token=TENANT_TOKEN,tg_id=5002)
+  assert code==403 and result=={'detail':'این داشبورد فقط برای مالک نمایندگی است.'}, 'foreign selector cannot disclose configured composite status'
+  assert c.trace==[], 'foreign selector cannot export inventory'
+ finally:tenant.close()
