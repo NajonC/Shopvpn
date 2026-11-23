@@ -1,0 +1,5023 @@
+{
+  "status": "B04 batch79 accepted unsplit; bound to containing P08 commit",
+  "baseline_accounting": {
+    "families": 70,
+    "distinct_primary_callers": 126,
+    "finding_caller_associations": 139,
+    "family_caller_memberships": 136,
+    "packets": 47,
+    "batches": 24,
+    "accepted_complete_offlines": 47
+  },
+  "prior_accounting_path": "specs/001-composite-subscriptions/briefs/review/T050-R-P06/B03-accounting.json",
+  "completed_families": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "assigned_completed_families": [
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "completed_packets": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08"
+  ],
+  "completed_batches": [
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+  ],
+  "remaining": {
+    "families": 58,
+    "packets": 39,
+    "planned_batches": 20,
+    "distinct_primary_callers": 117,
+    "finding_caller_associations": 117,
+    "family_caller_memberships": 117
+  },
+  "remaining_finite_ledger": [
+    {
+      "id": "R13",
+      "title": "Dedicated stored fulfillment",
+      "findings": [
+        2
+      ],
+      "selector": "M",
+      "acceptance": "C12 already checks nonprimary before provisioning claim. Mark selected request alone before claim, directory/register/settings/grant/completion. Keep DEDICATED primary-only characterization and existing failure ordering.",
+      "callers": [
+        {
+          "caller": "_finalize_dedicated_bot_reseller",
+          "path": "handlers_user.py",
+          "line": 5380,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "_finalize_dedicated_bot_reseller(req, bot: Bot, dispatcher: Dispatcher)"
+          ],
+          "baseline_packets": [
+            "T050lg-lh-P08"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 _finalize_dedicated_bot_reseller \u2014 provisioning claim \u2192 registration/files/settings \u2192 selected fixed product credit \u2192 request completion/notification; T192 preexisting-file protection separate",
+          "first_effect": "claim_reseller_request_finalization(req.id)"
+        }
+      ],
+      "packet": "P09",
+      "positive_oracle": "From a clean synthetic path, selected claim precedes directory/registration, tenant settings, start_bot(token,path,owner,is_main_bot=False), primary credit/log and completion(req.id,owner); observe owner/requester/admin at notification. Preserve accepted primary-only compact outcome.",
+      "mutation_protocol": "M"
+    },
+    {
+      "id": "R14",
+      "title": "Web payment approval",
+      "findings": [
+        2
+      ],
+      "selector": "M",
+      "acceptance": "C04 list negative already covers web payment approval. Mark request before approve claim, audit, FSM/notice or no-bot dispatch.",
+      "callers": [
+        {
+          "caller": "api_approve_reseller_request_payment",
+          "path": "admin_panel/server.py",
+          "line": 4387,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "app.post('/api/reseller-requests/{request_id}/approve-payment')"
+          ],
+          "baseline_packets": [
+            "T050ky-kz"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "admin_panel/server.py \u00b7 api_approve_reseller_request_payment \u2014 own payment approval claim \u2192 audit \u2192 dedicated-bot FSM/notify or no-bot finalizer",
+          "first_effect": "approve_reseller_request_payment(request_id,admin.id)"
+        }
+      ],
+      "packet": "P10",
+      "positive_oracle": "Allowed POST -> approve_reseller_request_payment(rid,admin.id) -> attributed audit -> dedicated requester FSM/notice or WEB finalizer. A guarded finalizer alone must fail the earlier claim assertion.",
+      "mutation_protocol": "M"
+    },
+    {
+      "id": "R15",
+      "title": "Telegram payment approval",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "C08 own callback before claim even when finalizer is permissive. Preserve selected request/admin audit and matching requester transition.",
+      "callers": [
+        {
+          "caller": "cb_resreq_payok",
+          "path": "handlers_admin.py",
+          "line": 6125,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_payok:'))"
+          ],
+          "baseline_packets": [
+            "T050ky-kz"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "handlers_admin.py \u00b7 cb_resreq_payok \u2014 payment approval claim \u2192 audit \u2192 dedicated FSM/notification or no-bot finalizer",
+          "first_effect": "approve_reseller_request_payment(request_id,call.from_user.id)"
+        }
+      ],
+      "packet": "P10",
+      "positive_oracle": "Allowed senior payok uses callback actor and selected rid, audits after SQL, then dedicated FSM/notification or actual Telegram finalizer. Replacing web route coverage with this dispatch would miss the independent callback binding.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R16",
+      "title": "Web quotation",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Pending review to price 12000, selected panel/method/reviewer, customer payment action after audit.",
+      "callers": [
+        {
+          "caller": "api_quote_reseller_request",
+          "path": "admin_panel/server.py",
+          "line": 4339,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "app.post('/api/reseller-requests/{request_id}/quote')"
+          ],
+          "baseline_packets": [
+            "T050la-lb"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "admin_panel/server.py \u00b7 api_quote_reseller_request \u2014 quote/status persistence \u2192 attributed admin audit \u2192 actionable customer payment notification",
+          "first_effect": "quote_reseller_request for selected pending request"
+        }
+      ],
+      "packet": "P11",
+      "positive_oracle": "POST quote with selected rid, panel, 12000, enabled methods and admin ID; read persisted awaiting_payment price/methods at admin audit and at requester payment prompt. Detect wrong reviewer or publication before persistence.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R17",
+      "title": "Web termination",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Enter valid open request, reject/reason or cancel before requester FSM clear, attributed audit and notify_user. Keep awaiting_bot_info cancel path.",
+      "callers": [
+        {
+          "caller": "api_reject_reseller_request",
+          "path": "admin_panel/server.py",
+          "line": 4779,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "app.post('/api/reseller-requests/{request_id}/reject')"
+          ],
+          "baseline_packets": [
+            "T050la-lb"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "admin_panel/server.py \u00b7 api_reject_reseller_request \u2014 reject/status persistence \u2192 admin audit \u2192 notify_user",
+          "first_effect": "reject_reseller_request with selected reason and reviewer"
+        },
+        {
+          "caller": "api_cancel_reseller_request",
+          "path": "admin_panel/server.py",
+          "line": 4799,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "app.post('/api/reseller-requests/{request_id}/cancel')"
+          ],
+          "baseline_packets": [
+            "T050la-lb"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "admin_panel/server.py \u00b7 api_cancel_reseller_request \u2014 admin cancellation \u2192 affected main-bot FSM clear \u2192 audit \u2192 notify_user",
+          "first_effect": "admin_cancel_reseller_request before affected FSM clear"
+        }
+      ],
+      "packet": "P11",
+      "positive_oracle": "Web reject persists reason and rejected/payment_rejected to selected request then audit and notify selected user. Cancel awaiting_bot_info clears only selected main-bot FSM after admin_cancel before attributed log/notify. Keep open sibling and other FSM unchanged.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R18",
+      "title": "Telegram review",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Enter unclaimed then same-admin claimed request independently; no claim or panel-pick prompt, no FSM request/panel data before admission.",
+      "callers": [
+        {
+          "caller": "cb_resreq_approve",
+          "path": "handlers_admin.py",
+          "line": 5822,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_approve:'))"
+          ],
+          "baseline_packets": [
+            "T050lc-ld"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "handlers_admin.py \u00b7 cb_resreq_approve \u2014 claim_reseller_request \u2192 actionable panel-pick prompt",
+          "first_effect": "claim_reseller_request(request_id,admin) before panel prompt"
+        },
+        {
+          "caller": "cb_resreq_panel",
+          "path": "handlers_admin.py",
+          "line": 5845,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_panel:'))"
+          ],
+          "baseline_packets": [
+            "T050lc-ld"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "handlers_admin.py \u00b7 cb_resreq_panel \u2014 resreq_request_id/panel FSM data \u2192 waiting_price state \u2192 price prompt",
+          "first_effect": "FSM request_id/panel_id then waiting_price"
+        }
+      ],
+      "packet": "P12",
+      "positive_oracle": "Approve claims selected pending row with senior admin then displays panel choices for that ID. Panel callback uses same actor claimant and valid panel, writes selected request/panel and waiting_price before prompt. Change one ID in the keyboard or FSM.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R19",
+      "title": "Telegram price and method",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Resume price message and method toggle/confirm independently; before resreq_price, method selection, quote/status, clear and actionable notice.",
+      "callers": [
+        {
+          "caller": "process_resreq_price",
+          "path": "handlers_admin.py",
+          "line": 5863,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.message(AdminResellerRequestFlow.waiting_price)"
+          ],
+          "baseline_packets": [
+            "T050lc-ld"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "handlers_admin.py \u00b7 process_resreq_price \u2014 persist resreq_price \u2192 fixed-tier payment-method FSM/menu; commission/discount branches are not invented fixed selectors",
+          "first_effect": "FSM resreq_price before method menu"
+        },
+        {
+          "caller": "cb_resreq_payment_methods",
+          "path": "handlers_admin.py",
+          "line": 5959,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(AdminResellerRequestFlow.waiting_payment_methods, F.data.startswith('rrpm:'))"
+          ],
+          "baseline_packets": [
+            "T050lc-ld"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "handlers_admin.py \u00b7 cb_resreq_payment_methods \u2014 toggle persisted method selection or confirm quotation/status/audit \u2192 state clear \u2192 actionable payment notification",
+          "first_effect": "toggle resreq_pm_selected or confirmation state.clear before quote SQL"
+        }
+      ],
+      "packet": "P12",
+      "positive_oracle": "Resume waiting_price with 12000; store price before method FSM/menu. Toggle before editing markup; confirmation clears state then quotes using selected ID, price, panel, actor and method list, logs then notifies requester. Move clear before admission on confirmation and omit lookup on toggle independently.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R20",
+      "title": "Termination prompts",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Separate pending_review and awaiting_payment_review bindings before first reject FSM write or reason prompt.",
+      "callers": [
+        {
+          "caller": "cb_resreq_reject",
+          "path": "handlers_admin.py",
+          "line": 6026,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_reject:'))"
+          ],
+          "baseline_packets": [
+            "T050lk-ll-P09"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_admin.py \u00b7 cb_resreq_reject \u2014 reject request FSM data \u2192 waiting_reject_reason state \u2192 reason prompt",
+          "first_effect": "state.update_data(resreq_reject_id, rejected)"
+        },
+        {
+          "caller": "cb_resreq_payreject",
+          "path": "handlers_admin.py",
+          "line": 6080,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_payreject:'))"
+          ],
+          "baseline_packets": [
+            "T050lk-ll-P09"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_admin.py \u00b7 cb_resreq_payreject \u2014 payment-reject FSM data \u2192 waiting_reject_reason state \u2192 reason prompt",
+          "first_effect": "state.update_data(resreq_reject_id, payment_rejected)"
+        }
+      ],
+      "packet": "P13",
+      "positive_oracle": "Each callback stores (resreq_reject_id=rid,resreq_reject_status=rejected/payment_rejected), enters waiting_reject_reason then publishes reason prompt. Swap statuses with unchanged prompt count.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R21",
+      "title": "Termination decisions",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Directly resumed reason before admin state.clear and SQL; admin cancel before status and clearing affected requester, audit and publication.",
+      "callers": [
+        {
+          "caller": "process_resreq_reject_reason",
+          "path": "handlers_admin.py",
+          "line": 6094,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.message(AdminResellerRequestFlow.waiting_reject_reason)"
+          ],
+          "baseline_packets": [
+            "T050lk-ll-P09"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_admin.py \u00b7 process_resreq_reject_reason \u2014 state.clear \u2192 actual reject/status \u2192 audit \u2192 admin/customer messages/menu",
+          "first_effect": "state.clear before reject SQL"
+        },
+        {
+          "caller": "cb_resreq_admin_cancel",
+          "path": "handlers_admin.py",
+          "line": 6352,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_admin_cancel:'))"
+          ],
+          "baseline_packets": [
+            "T050lk-ll-P09"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_admin.py \u00b7 cb_resreq_admin_cancel \u2014 request cancellation \u2192 affected requester FSM clear \u2192 audit \u2192 notification",
+          "first_effect": "admin_cancel_reseller_request before requester FSM clear"
+        }
+      ],
+      "packet": "P13",
+      "positive_oracle": "Reason uses stored status, rid, actor and submitted reason; cancel uses selected rid and admin. Verify rejection after clear and cancel before clearing selected requester; mutate recipient or publish the same message before SQL.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R22",
+      "title": "Open requests keyboard",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Senior adm_reseller_requests_menu with mixed open rows. Suppress composite controls before replace_admin_view; retain actual eligible legacy cancel callback ID and count of visible rows, no SQL changes.",
+      "callers": [
+        {
+          "caller": "cb_admin_reseller_requests_menu",
+          "path": "handlers_admin.py",
+          "line": 6335,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data == 'adm_reseller_requests_menu')"
+          ],
+          "baseline_packets": [
+            "T050lk-ll-P09"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "replace_admin_view with reseller_requests_open_kb(requests)"
+        }
+      ],
+      "packet": "P14",
+      "positive_oracle": "Authorized mixed list has one actionable resreq_admin_cancel:<legacy rid> per eligible legacy row, no marked ID and explicit composite exclusion. Assert displayed count and callback recipient/admin message; mutate keyboard to use unfiltered IDs while keeping text filtered.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R23",
+      "title": "Dedicated preparation",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Owned awaiting_bot_info; enter continuation, token and owner-id states separately. Before waiting_bot_token, remote identity read, persisted token/owner and prompt to nominated owner.",
+      "callers": [
+        {
+          "caller": "reseller_request_continue",
+          "path": "handlers_user.py",
+          "line": 5264,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_continue:'))"
+          ],
+          "baseline_packets": [
+            "T050li-lj"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_continue \u2014 waiting_bot_token FSM data/state \u2192 token prompt",
+          "first_effect": "waiting token FSM data/state"
+        },
+        {
+          "caller": "reseller_request_bot_token",
+          "path": "handlers_user.py",
+          "line": 5276,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.message(ResellerRequestFlow.waiting_bot_token)"
+          ],
+          "baseline_packets": [
+            "T050li-lj"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_bot_token \u2014 remote bot identity read \u2192 stored bot token/request data \u2192 owner-confirmation FSM/prompt",
+          "first_effect": "remote bot identity lookup"
+        },
+        {
+          "caller": "reseller_request_owner_id",
+          "path": "handlers_user.py",
+          "line": 5306,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.message(ResellerRequestFlow.waiting_owner_id)"
+          ],
+          "baseline_packets": [
+            "T050li-lj"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_owner_id \u2014 stored owner id \u2192 requester FSM/confirmation or external-owner notification",
+          "first_effect": "persist selected bot owner ID"
+        }
+      ],
+      "packet": "P15",
+      "positive_oracle": "Continue sets waiting_bot_token before prompt. Token: get_me, close remote, set_reseller_request_bot(rid,TOKEN,USERNAME), FSM data/state, requester prompt. Owner entry persists nominated ID while awaiting_bot_info before self-confirmation or sending external resreq_ownerx_ok/no:<rid> to 6102.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R24",
+      "title": "Owner decisions",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Resume with matching nominated actor. Before requester clear, external markup edit, or owner reset/FSM/notice respectively. Retain actual finalizer arguments.",
+      "callers": [
+        {
+          "caller": "reseller_request_owner_id_confirmed",
+          "path": "handlers_user.py",
+          "line": 5567,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(ResellerRequestFlow.waiting_owner_id_confirm, F.data == 'resreq_ownerok')"
+          ],
+          "baseline_packets": [
+            "T050li-lj"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_owner_id_confirmed \u2014 requester state.clear \u2192 dedicated fixed-supply finalizer",
+          "first_effect": "requester state.clear"
+        },
+        {
+          "caller": "reseller_request_owner_confirm_external",
+          "path": "handlers_user.py",
+          "line": 5580,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_ownerx_ok:'))"
+          ],
+          "baseline_packets": [
+            "T050li-lj"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_owner_confirm_external \u2014 edit external confirmation markup \u2192 dedicated fixed-supply finalizer",
+          "first_effect": "external confirmation markup edit"
+        },
+        {
+          "caller": "reseller_request_owner_reject_external",
+          "path": "handlers_user.py",
+          "line": 5601,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_ownerx_no:'))"
+          ],
+          "baseline_packets": [
+            "T050li-lj"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_owner_reject_external \u2014 request owner reset \u2192 requester FSM \u2192 notification",
+          "first_effect": "reset request owner before FSM/notice"
+        }
+      ],
+      "packet": "P15",
+      "positive_oracle": "Self-confirm clears requester before claim. External accept edits nominated owner's markup before claim. Reject resets owner_telegram_id=None, edits owner view, restores requester waiting_owner_id and notifies requester; assert state at dispatch and mutate swapped recipient.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R25",
+      "title": "User menu and cancellation",
+      "findings": [
+        2
+      ],
+      "selector": "LM",
+      "acceptance": "Before positive acknowledgment, actionable menu even on direct helper invocation, or owned status=cancelled. Keep permitted awaiting_payment/awaiting_bot_info predicates of each entry.",
+      "callers": [
+        {
+          "caller": "reseller_request_pay",
+          "path": "handlers_user.py",
+          "line": 5007,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_pay:'))"
+          ],
+          "baseline_packets": [
+            "T050le-lf"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_pay \u2014 callback answer \u2192 actual selected request payment-menu publication",
+          "first_effect": "success call.answer before menu"
+        },
+        {
+          "caller": "_send_reseller_payment_menu",
+          "path": "handlers_user.py",
+          "line": 4625,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "_send_reseller_payment_menu(target, req)"
+          ],
+          "baseline_packets": [
+            "T050le-lf"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 _send_reseller_payment_menu \u2014 effective methods/tier reads \u2192 selected request actionable payment-method menu",
+          "first_effect": "effective payment-method/tier reads and actionable keyboard"
+        },
+        {
+          "caller": "reseller_request_cancel",
+          "path": "handlers_user.py",
+          "line": 5109,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('resreq_cancel:'))"
+          ],
+          "baseline_packets": [
+            "T050le-lf"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "handlers_user.py \u00b7 reseller_request_cancel \u2014 owned selected request status=cancelled \u2192 edited message/answer",
+          "first_effect": "set_reseller_request_status(request_id,'cancelled')"
+        }
+      ],
+      "packet": "P16",
+      "positive_oracle": "Payment callback\u2019s plain answer precedes permitted helper publication. Direct helper publishes effective selected methods/price for rid; cancellation updates just the owned rid then edits/answers. Mutate helper to publish sibling rid or cancel status after success.",
+      "mutation_protocol": "LM"
+    },
+    {
+      "id": "R26",
+      "title": "User payment method and phone",
+      "findings": [
+        2
+      ],
+      "selector": "L",
+      "acceptance": "Original16 covers own request marker. Select later item before method SQL/invoice, resume with valid phone before custom invoice/clear. Legacy amount 120000 and phone 09123456789 belong to selected requester.",
+      "callers": [
+        {
+          "caller": "reseller_request_choose_payment",
+          "path": "handlers_user.py",
+          "line": 5021,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('respay:'))"
+          ],
+          "baseline_packets": [
+            "T050jx-jy"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "set_reseller_request_status(req.id,'awaiting_payment',payment_method=method)"
+        },
+        {
+          "caller": "reseller_request_payment_phone",
+          "path": "handlers_user.py",
+          "line": 5085,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.message(ResellerRequestFlow.waiting_payment_phone)"
+          ],
+          "baseline_packets": [
+            "T050jx-jy"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "create_invoice_for(...,customer_phone=phone)"
+        }
+      ],
+      "packet": "P17",
+      "positive_oracle": "Original16 permitted method dispatch remains keyed to (tenant,BUYER,'reseller_request',rid,120000,label); for phone-enabled custom gateway include customer_phone='09123456789', then clear. Observe status before invoice dispatch and old FSM during invoice creation.",
+      "mutation_protocol": "L"
+    },
+    {
+      "id": "R27",
+      "title": "Receipt continuation",
+      "findings": [
+        2
+      ],
+      "selector": "L",
+      "acceptance": "Use eligible live request without conflicting state, accepted media and selected later item. Before receipt file/status and admin forwarding; retain selected file_id/type, awaiting_payment_review and exact payok/payreject controls.",
+      "callers": [
+        {
+          "caller": "reseller_request_receipt_catch",
+          "path": "handlers_user.py",
+          "line": 5127,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "router.message(F.photo | F.document)"
+          ],
+          "baseline_packets": [
+            "T050jx-jy"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "set_reseller_request_receipt(req.id,file_id,receipt_type)"
+        }
+      ],
+      "packet": "P17",
+      "positive_oracle": "Use one accepted media transport, persist file ID/type and awaiting_payment_review before forwarding to OWNER with resreq_payok/payreject:<rid>. Mutate status after forward without changing number of calls.",
+      "mutation_protocol": "L"
+    },
+    {
+      "id": "R28",
+      "title": "Extra reseller settlement",
+      "findings": [
+        2
+      ],
+      "selector": "L",
+      "acceptance": "Actual kind=reseller_request, first SQL settlement or handoff. Keep selected requester and resreq_continue ID after SQL; unrelated same-number order retained.",
+      "callers": [
+        {
+          "caller": "_finalize_reseller",
+          "path": "extra_gateway_payment.py",
+          "line": 272,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "_finalize_reseller(db, bot, invoice)"
+          ],
+          "baseline_packets": [
+            "T050ef-eg"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "complete_reseller_request_gateway_payment(request_id)"
+        },
+        {
+          "caller": "deliver",
+          "path": "extra_gateway_payment.py",
+          "line": 302,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "deliver(db, bot, invoice, notify_admins_fn=None)"
+          ],
+          "baseline_packets": [
+            "T050ef-eg"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "_finalize_reseller(db,bot,invoice)"
+        }
+      ],
+      "packet": "P18",
+      "positive_oracle": "Typed deliver calls _finalize_reseller(db,bot,invoice). Finalizer settles invoice.ref_id, selects req.user_id and tier, then sends token continuation to that user with resreq_continue:<rid>. Preserve ordinary same-number order and no wallet delta.",
+      "mutation_protocol": "L"
+    },
+    {
+      "id": "R29",
+      "title": "Web reseller settlement",
+      "findings": [
+        2
+      ],
+      "selector": "L",
+      "acceptance": "Before conditional SQL, tier access and tenant sendMessage to req.user_id; retain paid/already-settled behavior.",
+      "callers": [
+        {
+          "caller": "_complete_reseller_gateway_payment",
+          "path": "miniapp/server.py",
+          "line": 2987,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "_complete_reseller_gateway_payment(db: Database, tenant: 'Tenant', invoice)"
+          ],
+          "baseline_packets": [
+            "T050id-ie"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "complete_reseller_request_gateway_payment(request_id)"
+        }
+      ],
+      "packet": "P18",
+      "positive_oracle": "Permit awaiting_payment -> awaiting_bot_info and tenant-token sendMessage to req.user_id with resreq_continue:<rid>. Stub only HTTP; switch recipient to invoice.user_id (seed different), or send before selected SQL.",
+      "mutation_protocol": "L"
+    },
+    {
+      "id": "R30",
+      "title": "Generic and custom settlement",
+      "findings": [
+        2
+      ],
+      "selector": "L",
+      "acceptance": "Generic reseller handoff before notification; custom wrapper writes invoice completed before generic handoff on allowed path. Observe each directly with selected request.",
+      "callers": [
+        {
+          "caller": "_complete_generic_gateway_payment",
+          "path": "miniapp/server.py",
+          "line": 3020,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "_complete_generic_gateway_payment(db: Database, tenant: 'Tenant', invoice)"
+          ],
+          "baseline_packets": [
+            "T050if-ig"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "_complete_reseller_gateway_payment(db,tenant,invoice)"
+        },
+        {
+          "caller": "_complete_custom_gateway_payment",
+          "path": "miniapp/server.py",
+          "line": 2978,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "_complete_custom_gateway_payment(db: Database, tenant: 'Tenant', invoice)"
+          ],
+          "baseline_packets": [
+            "T050ih-ii"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "update_custom_gateway_invoice_status(invoice.id,'completed')"
+        }
+      ],
+      "packet": "P19",
+      "positive_oracle": "Generic return/handoff uses exact (db,tenant,invoice); custom updates selected custom invoice completed before same handoff, completed duplicate returns early. Capture status at entry and mutate to complete after handoff.",
+      "mutation_protocol": "L"
+    },
+    {
+      "id": "R31",
+      "title": "Verified reseller callbacks",
+      "findings": [
+        2
+      ],
+      "selector": "L",
+      "acceptance": "Resolve each provider invoice from payload/query ID then refuse before try_verify_and_finalize, remote verification, SQL/log or settlement. Use accepted tenant and provider lookup, assert persisted status at handoff.",
+      "callers": [
+        {
+          "caller": "api_abangateway_webhook",
+          "path": "miniapp/server.py",
+          "line": 1952,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "app.post('/api/webhooks/abangateway')"
+          ],
+          "baseline_packets": [
+            "T050hv-hw"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "Aban try_verify_and_finalize(db,invoice)"
+        },
+        {
+          "caller": "api_blupal_webhook",
+          "path": "miniapp/server.py",
+          "line": 2226,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "app.post('/api/webhooks/blupal')"
+          ],
+          "baseline_packets": [
+            "T050hx-hy"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "BluPal try_verify_and_finalize(db,invoice)"
+        }
+      ],
+      "packet": "P20",
+      "positive_oracle": "Actual Aban/BluPal look up the incoming external invoice ID; the old reference inserts its guard immediately before reseller completion, after try_verify_and_finalize and log. New trace includes verifier and log from entry. On permit verify selected invoice, log verified_now then settle matching rid and notify req.user_id.",
+      "mutation_protocol": "L"
+    },
+    {
+      "id": "R32",
+      "title": "Plisio reseller callback",
+      "findings": [
+        2
+      ],
+      "selector": "L",
+      "acceptance": "Authenticated callback with a matched txn_id. Resolve the affected invoice before the unconditional verified-event log, which currently precedes the lookup. Keep selected gateway status, committed log and reseller handoff, no unrelated mutation.",
+      "callers": [
+        {
+          "caller": "api_plisio_webhook",
+          "path": "miniapp/server.py",
+          "line": 3463,
+          "findings": [
+            2
+          ],
+          "entry": [
+            "app.post('/api/webhooks/plisio')"
+          ],
+          "baseline_packets": [
+            "T050hz-ia"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "log_webhook_event(gateway='plisio',txn_id,status,verified=True)"
+        }
+      ],
+      "packet": "P20",
+      "positive_oracle": "Plisio uses verified txn_id, logs verified status before its current lookup, updates crypto status/currency then settles and notifies. Preflight the matched protected row before that log; preserve order and data of permitted log/status/recipient. Mutate log before guard independently of status.",
+      "mutation_protocol": "L"
+    },
+    {
+      "id": "R33",
+      "title": "Bank retrieval and link lookup",
+      "findings": [
+        5
+      ],
+      "selector": "B",
+      "acceptance": "Mark owned selected configs row alone before listing ID/link or matching URL fetch. api_sub_info also selects custom service by URL: mark its custom product alone with ordinary/absent parent. No same-number catalog inference.",
+      "callers": [
+        {
+          "caller": "api_orders",
+          "path": "miniapp/server.py",
+          "line": 506,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.get('/api/orders')"
+          ],
+          "baseline_packets": [
+            "T050i"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed user upsert then link/ID list"
+        },
+        {
+          "caller": "api_sub_info",
+          "path": "miniapp/server.py",
+          "line": 1319,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.get('/api/sub-info')"
+          ],
+          "baseline_packets": [
+            "T050i"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then fetch_sub_info(link)"
+        }
+      ],
+      "packet": "P21",
+      "positive_oracle": "Owned approved order list retains exact link/config_ids and sibling visibility. In sub-info match only the requested owned URL (bank attachment or custom service); allowed fetch_sub_info(link) once. Swapping match to another owned service must fail while unrelated marked rows do not block.",
+      "mutation_protocol": "B"
+    },
+    {
+      "id": "R34",
+      "title": "Custom service reads",
+      "findings": [
+        5
+      ],
+      "selector": "C",
+      "acceptance": "Owned listing, expiring selection, owned history ID respectively. Before export/history/URL. Include selected orderless custom config, null product legal, unrelated custom/ordinary ID collision.",
+      "callers": [
+        {
+          "caller": "api_custom_configs",
+          "path": "miniapp/server.py",
+          "line": 578,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.get('/api/custom-configs')"
+          ],
+          "baseline_packets": [
+            "T050i"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then owned service payload"
+        },
+        {
+          "caller": "api_expiring",
+          "path": "miniapp/server.py",
+          "line": 1356,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.get('/api/expiring')"
+          ],
+          "baseline_packets": [
+            "T050i"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then fetch_sub_info for expiring rows"
+        },
+        {
+          "caller": "api_custom_config_history",
+          "path": "miniapp/server.py",
+          "line": 756,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.get('/api/custom-configs/{custom_config_id}/history')"
+          ],
+          "baseline_packets": [
+            "T050i"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then history read/output"
+        }
+      ],
+      "packet": "P21",
+      "positive_oracle": "Custom list returns selected subscription_url and service attributes; expiry must resolve the eligible active non-test custom row even though the union projects NULL product_id. History uses owned <id> only. Preserve signed response and fetch trace; guard before issuing any fetch for the returned set.",
+      "mutation_protocol": "C"
+    },
+    {
+      "id": "R35",
+      "title": "Custom service settings",
+      "findings": [
+        5
+      ],
+      "selector": "C",
+      "acceptance": "Per actual owned ID before provider toggle/rename or auto_renew SQL. Keep exact username, provider server, new name/state, local history and response.",
+      "callers": [
+        {
+          "caller": "api_custom_config_toggle",
+          "path": "miniapp/server.py",
+          "line": 663,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.post('/api/custom-configs/{custom_config_id}/toggle')"
+          ],
+          "baseline_packets": [
+            "T050j"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then provider.set_enabled"
+        },
+        {
+          "caller": "api_custom_config_rename",
+          "path": "miniapp/server.py",
+          "line": 682,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.post('/api/custom-configs/{custom_config_id}/rename')"
+          ],
+          "baseline_packets": [
+            "T050j"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then provider.rename_user"
+        },
+        {
+          "caller": "api_custom_config_auto_renew",
+          "path": "miniapp/server.py",
+          "line": 713,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.post('/api/custom-configs/{custom_config_id}/auto-renew')"
+          ],
+          "baseline_packets": [
+            "T050j"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then set_custom_config_auto_renew"
+        }
+      ],
+      "packet": "P22",
+      "positive_oracle": "Toggle provider.set_enabled(username,new_enabled) then persist owned flag/history. Rename provider.rename_user(old,new_label) then local name/history. Auto-renew set_custom_config_auto_renew(cc.id,tg_id,body.enabled) then auto_renew_toggle history. Change username or reverse history/state order.",
+      "mutation_protocol": "C"
+    },
+    {
+      "id": "R36",
+      "title": "Custom service removal and cut",
+      "findings": [
+        5
+      ],
+      "selector": "C",
+      "acceptance": "Before selected remote/local removal or credential/link reset; retain siblings, old owner/history and accepted remote-error behavior within original bounds.",
+      "callers": [
+        {
+          "caller": "api_delete_custom_config",
+          "path": "miniapp/server.py",
+          "line": 604,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.delete('/api/custom-configs/{custom_config_id}')"
+          ],
+          "baseline_packets": [
+            "T050j"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then selected deletion"
+        },
+        {
+          "caller": "api_custom_config_cut_access",
+          "path": "miniapp/server.py",
+          "line": 770,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.post('/api/custom-configs/{custom_config_id}/cut-access')"
+          ],
+          "baseline_packets": [
+            "T050j"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then provider.revoke_credentials"
+        }
+      ],
+      "packet": "P22",
+      "positive_oracle": "Delete selected owned service through the existing actual handler; cut calls revoke_credentials(username), stores rotated subscription URL on selected cc.id and appends cut_access. Retain original provider/local ordering and sibling URL, reject before remote.",
+      "mutation_protocol": "C"
+    },
+    {
+      "id": "R37",
+      "title": "Signed custom transfer",
+      "findings": [
+        5
+      ],
+      "selector": "C",
+      "acceptance": "Before owned recipient transfer/history/notification; use valid different recipient, observe exact selected row only.",
+      "callers": [
+        {
+          "caller": "api_custom_config_transfer",
+          "path": "miniapp/server.py",
+          "line": 725,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.post('/api/custom-configs/{custom_config_id}/transfer')"
+          ],
+          "baseline_packets": [
+            "T050j"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then transfer_custom_config(cc.id,tg_id,target_id)"
+        }
+      ],
+      "packet": "P23",
+      "positive_oracle": "Allow transfer_custom_config(cc.id,tg_id,target_id), transfer history then recipient notification through tenant bot. Freeze IDs at each effect: changing only target to another valid user must fail.",
+      "mutation_protocol": "C"
+    },
+    {
+      "id": "R38",
+      "title": "Signed renewal selection",
+      "findings": [
+        5
+      ],
+      "selector": "C",
+      "acceptance": "Before publishing available plans or starting plan checkout. Retain accepted plan/target, actor, price and permitted legacy renewal.",
+      "callers": [
+        {
+          "caller": "api_custom_config_renewal_full_plans",
+          "path": "miniapp/server.py",
+          "line": 815,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.get('/api/custom-configs/{custom_config_id}/renewal-full-plans')"
+          ],
+          "baseline_packets": [
+            "T050k"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then plan price/volume/days list"
+        },
+        {
+          "caller": "api_custom_config_renew_full",
+          "path": "miniapp/server.py",
+          "line": 840,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.post('/api/custom-configs/{custom_config_id}/renew-full')"
+          ],
+          "baseline_packets": [
+            "T050k"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then wallet debit and create_renewal_order"
+        }
+      ],
+      "packet": "P23",
+      "positive_oracle": "Plans publish prices and volume/days for active auto-provision products on selected server. Full checkout may debit min(wallet,price) then create_renewal_order(tg_id,'custom',cc.id,'full',add_volume,add_days,price,wallet_used). Mutate target ID and debit before guard.",
+      "mutation_protocol": "C"
+    },
+    {
+      "id": "R39",
+      "title": "Owner web service decisions",
+      "findings": [
+        5
+      ],
+      "selector": "C",
+      "acceptance": "Owner users permission, custom product only. Before provider delete or ownership SQL. Preserve original35/36 exact audit, recipient, retained fields/history and scheduled notification.",
+      "callers": [
+        {
+          "caller": "api_admin_custom_config_delete",
+          "path": "admin_panel/server.py",
+          "line": 2791,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.delete('/api/custom-configs/{custom_config_id}')"
+          ],
+          "baseline_packets": [
+            "T050kr-ks"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "provider deletion before local removal"
+        },
+        {
+          "caller": "api_admin_custom_config_transfer",
+          "path": "admin_panel/server.py",
+          "line": 2731,
+          "findings": [
+            5
+          ],
+          "entry": [
+            "app.post('/api/custom-configs/{custom_config_id}/transfer')"
+          ],
+          "baseline_packets": [
+            "T050kr-ks"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "transfer owned record before history/audit and scheduled notification"
+        }
+      ],
+      "packet": "P24",
+      "positive_oracle": "Owner web delete remote then local delete then audit; transfer owned ID, new owner, transfer history, attributed audit then scheduled notification. Preserve original35/36 best-effort remote/error fixture only as a dependency. Swap ordinary versus custom getter at matched numeric ID.",
+      "mutation_protocol": "C"
+    },
+    {
+      "id": "R40",
+      "title": "Direct custom renewal",
+      "findings": [
+        6
+      ],
+      "selector": "T",
+      "acceptance": "Ordinary renewal order, owned custom target marker alone then selected custom product alone. Before get_provider/remote update and apply/history. Direct pool accepted T050bh; gateway caller T050bd cannot cover this entry.",
+      "callers": [
+        {
+          "caller": "execute_renewal",
+          "path": "renewal_engine.py",
+          "line": 20,
+          "findings": [
+            6
+          ],
+          "entry": [
+            "execute_renewal(db, order)"
+          ],
+          "baseline_packets": [
+            "T050a",
+            "T050bd-be",
+            "T050bh-bi"
+          ],
+          "expected_missing_behavior_owner": "T051",
+          "first_effect": "get_provider(server), update_user(cc.username, add_volume_gb,add_days,reset_usage,preserve_remaining)"
+        }
+      ],
+      "packet": "P25",
+      "positive_oracle": "Allowed full custom renewal updates username with reset_usage=True,preserve_remaining=True, reads real returned cap, applies (cc.id,volume,days,full_reset=True,set_volume_gb=cap), adds history. Borrow accepted panel/SQL oracle, directly enter engine. Change provider username or persist before remote success.",
+      "mutation_protocol": "T"
+    },
+    {
+      "id": "R41",
+      "title": "Manual web review",
+      "findings": [
+        6
+      ],
+      "selector": "T",
+      "acceptance": "Pending ordinary custom order selects custom_product_id or renewal order selects owned target and its product. Before actual claim or reject/refund. Preserve approved composite manual workflow dispatch.",
+      "callers": [
+        {
+          "caller": "api_approve_order",
+          "path": "admin_panel/server.py",
+          "line": 2241,
+          "findings": [
+            6
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/approve')"
+          ],
+          "baseline_packets": [
+            "T050d"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "claim_order(order_id)"
+        },
+        {
+          "caller": "api_reject_order",
+          "path": "admin_panel/server.py",
+          "line": 2358,
+          "findings": [
+            6
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/reject')"
+          ],
+          "baseline_packets": [
+            "T050d"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "reject_order(order_id) and its refund"
+        }
+      ],
+      "packet": "P26",
+      "positive_oracle": "Use order.status=pending and valid review actor. Legacy allow claim_order(id), execute renewal or custom provision, approve, attributed audit and notify(order.user_id). Reject calls reject_order(id) and observes wallet/refund and status before customer notification. Wrong order with equal amount must fail.",
+      "mutation_protocol": "T"
+    },
+    {
+      "id": "R42",
+      "title": "Manual Telegram rejection",
+      "findings": [
+        6
+      ],
+      "selector": "T",
+      "acceptance": "Authorized registered reject callback; same typed selectors before reject/refund, buyer notice/admin edit. Reuse cb_order_approve custom/renewal acceptance.",
+      "callers": [
+        {
+          "caller": "cb_order_reject",
+          "path": "handlers_admin.py",
+          "line": 1977,
+          "findings": [
+            6
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('order_reject:'))"
+          ],
+          "baseline_packets": [
+            "T050d"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "reject_order(order_id)"
+        }
+      ],
+      "packet": "P26",
+      "positive_oracle": "Registered order_reject:<oid> with real pending row. Assert selected rejected status, exact wallet effect, selected buyer notification and admin result in order; preserve other order and wallet. Change only order ID or notify before refund.",
+      "mutation_protocol": "T"
+    },
+    {
+      "id": "R43",
+      "title": "Extra invoice SQL selection",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Apply typed request exclusion before ordering/limit and gateway/open filters. Visible legacy candidate fills excluded slot; exact IDs/order.",
+      "callers": [
+        {
+          "caller": "list_extra_invoices",
+          "path": "database.py",
+          "line": 5485,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "list_extra_invoices(self, limit: int=50, gateway: str=None)"
+          ],
+          "baseline_packets": [
+            "T050db-dc",
+            "T050df-dg"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "list before gateway/limit output"
+        },
+        {
+          "caller": "list_open_extra_invoices",
+          "path": "database.py",
+          "line": 5497,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "list_open_extra_invoices(self, limit: int=100)"
+          ],
+          "baseline_packets": [
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "open selection before limit, excluding tgstars"
+        }
+      ],
+      "packet": "P27",
+      "positive_oracle": "Use list_extra_invoices(limit,gateway) newest first and list_open_extra_invoices(limit) ascending, only new/pending non-tgstars. With limit 1 put protected row ahead of eligible one; filtering after limit loses eligible result.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R44",
+      "title": "Extra invoice SQL maintenance",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Mixed eligible typed rows; only selected legacy row removed/expired. Separate exact-ID DELETE from bulk expiry and terminal purge; preserve colliding wallet ref and unaffected siblings.",
+      "callers": [
+        {
+          "caller": "expire_stale_extra_invoices",
+          "path": "database.py",
+          "line": 5505,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "expire_stale_extra_invoices(self)"
+          ],
+          "baseline_packets": [
+            "T050dl-dm"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk UPDATE status and timestamp"
+        },
+        {
+          "caller": "purge_old_extra_invoices",
+          "path": "database.py",
+          "line": 5520,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "purge_old_extra_invoices(self, days: int=7)"
+          ],
+          "baseline_packets": [
+            "T050dl-dm"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk DELETE by terminal status/age"
+        },
+        {
+          "caller": "cancel_and_delete_extra_invoice",
+          "path": "database.py",
+          "line": 5516,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "cancel_and_delete_extra_invoice(self, id_: int)"
+          ],
+          "baseline_packets": [
+            "T050dd-de"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "DELETE by selected invoice ID"
+        }
+      ],
+      "packet": "P27",
+      "positive_oracle": "Use actual extra table SQL; blocked request row remains identical, allowed stale row expires, allowed terminal row is removed at cutoff and selected permitted cancel deletes precisely that ID. Mutate SELECT association to invoice.id in each UPDATE/DELETE.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R45",
+      "title": "Extra payable selection",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Selected live fixed request before returning reusable invoice, remote create or positive payable. Retain exact gateway/tenant, amount and reuse/new branch identity.",
+      "callers": [
+        {
+          "caller": "create_invoice_for",
+          "path": "extra_gateway_payment.py",
+          "line": 141,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "create_invoice_for(db, tenant_id: str, tg_id: int, gateway: str, kind: str, ref_id: int, amount_toman: int, order_name: str)"
+          ],
+          "baseline_packets": [
+            "T050cp-cq"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "reusable payable lookup/result or provider invoice creation"
+        },
+        {
+          "caller": "ref_still_payable",
+          "path": "extra_gateway_payment.py",
+          "line": 359,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "ref_still_payable(db, invoice)"
+          ],
+          "baseline_packets": [
+            "T050cr-cs"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "True for payable ref"
+        }
+      ],
+      "packet": "P28",
+      "positive_oracle": "Bind kind/ref_id to selected request, get_pending_extra_invoice_for_ref(gateway,kind,rid); existing result returns without duplicate call; new remote create persists selected gateway/user/amount/ref and URL. Direct payable allows valid unrelated request and pending wallet collision; positive authorization before admission fails.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R46",
+      "title": "Extra status and processing",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Before remote status/claim or process handoff. Keep selected invoice argument and verified_now then deliver; preserve release semantics within accepted bounds.",
+      "callers": [
+        {
+          "caller": "check_invoice",
+          "path": "extra_gateway_payment.py",
+          "line": 243,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "check_invoice(db, invoice)"
+          ],
+          "baseline_packets": [
+            "T050ct-cu"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "_remote_state(db,invoice)"
+        },
+        {
+          "caller": "process_invoice",
+          "path": "extra_gateway_payment.py",
+          "line": 332,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "process_invoice(db, bot, invoice, notify_admins_fn=None)"
+          ],
+          "baseline_packets": [
+            "T050cv-cw"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "check_invoice(db,invoice)"
+        }
+      ],
+      "packet": "P29",
+      "positive_oracle": "check_invoice paid response claims invoice.id before verified_now. process_invoice invokes check then deliver(db,bot,invoice,notifier); observe selected ID and status at handoff. A permissive downstream and a cache hit distinguish caller bypass.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R47",
+      "title": "Stars settlement",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Valid owned XTR invoice and matching amount before merge charge_id, claim then deliver. Exact persisted charge at claim; preserve siblings.",
+      "callers": [
+        {
+          "caller": "process_stars_payment",
+          "path": "extra_gateway_payment.py",
+          "line": 371,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "process_stars_payment(db, bot, invoice_id: int, user_id: int, total_amount: int, currency: str, charge_id: str, notify_admins_fn=None)"
+          ],
+          "baseline_packets": [
+            "T050cf-cg"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "merge_extra_invoice_meta(invoice_id,{'charge_id':charge_id})"
+        }
+      ],
+      "packet": "P29",
+      "positive_oracle": "Valid XTR: merge charge_id, claim same invoice, re-read then typed deliver. Assert selected charge at claim and actual claim before delivery. Change only charge ID, or move merge after claim preserving call count.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R48",
+      "title": "Stars registered entries",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Valid xg payload before positive authorization or charge dispatch. Observe through permitted downstream with exact actor, amount, currency, Telegram charge ID, notifier and result recipient.",
+      "callers": [
+        {
+          "caller": "stars_pre_checkout",
+          "path": "extra_gateway_user.py",
+          "line": 69,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.pre_checkout_query(F.invoice_payload.startswith('xg:'))"
+          ],
+          "baseline_packets": [
+            "T050cj-ck"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "query.answer(ok=True)"
+        },
+        {
+          "caller": "stars_successful_payment",
+          "path": "extra_gateway_user.py",
+          "line": 87,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.message(F.successful_payment)"
+          ],
+          "baseline_packets": [
+            "T050cj-ck"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "process_stars_payment with selected owner, XTR amount and charge ID"
+        }
+      ],
+      "packet": "P30",
+      "positive_oracle": "Use xg:<invoice_id>, owned pending tgstars, XTR and exact payable_amount. Precheckout answers ok=True only on allowed ref; composite answer explicitly refuses. Successful input passes invoice ID, payer, amount, currency, telegram_payment_charge_id and notifier to processor before responding to payer.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R49",
+      "title": "Customer extra status",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Before positive acknowledgment/remote handoff; permitted status uses selected invoice and correct user message.",
+      "callers": [
+        {
+          "caller": "cb_check_extra_gateway",
+          "path": "extra_gateway_user.py",
+          "line": 101,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('xgw_check:'))"
+          ],
+          "baseline_packets": [
+            "T050ch-ci"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "positive callback acknowledgment before process_invoice"
+        }
+      ],
+      "packet": "P30",
+      "positive_oracle": "Owned xgw_check:<iid> publishes progress only on allow, processes exact invoice with notifier and returns result to caller. Mutate progress acknowledgment before guard even if downstream refuses.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R50",
+      "title": "Extra invoice poll",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Bound one real tick; mixed selected open rows, permissive downstream; protect bookkeeping/dispatch, process and send only eligible invoice to invoice.user_id. Reuse accepted clock/cache/housekeeping dependence.",
+      "callers": [
+        {
+          "caller": "poll_loop",
+          "path": "extra_gateway_payment.py",
+          "line": 392,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "poll_loop(bot, db, interval: int=15)"
+          ],
+          "baseline_packets": [
+            "T050cx-cy",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "housekeeping then open selection, cache insert and process_invoice for selected invoice"
+        }
+      ],
+      "packet": "P31",
+      "positive_oracle": "One deterministic tick includes real expire/purge(7), list_open(100), per-ID cache, allowed process and send_message(invoice.user_id,text). Record exact eligible ID at cache/processor before send. Wrong recipient or poisoning protected cache entry must be detectable.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R51",
+      "title": "Extra admin listing",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Use actual loader and registered listing. Direct SQL handles affected rows; the listing independently admits before invoking housekeeping and publishing the keyboard.",
+      "callers": [
+        {
+          "caller": "_load_invoices",
+          "path": "extra_gateway_admin.py",
+          "line": 89,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "_load_invoices(gateway: str)"
+          ],
+          "baseline_packets": [
+            "T050db-dc"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "expire then purge(7) then list(50,key)"
+        },
+        {
+          "caller": "_show_invoices",
+          "path": "extra_gateway_admin.py",
+          "line": 94,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "_show_invoices(call: CallbackQuery, key: str)"
+          ],
+          "baseline_packets": [
+            "T050db-dc"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "loader then replace_admin_view with invoice controls"
+        }
+      ],
+      "packet": "P32",
+      "positive_oracle": "Use registered adm_xgw_payments:<key>. Existing mixed-list preflight explicitly alerts before housekeeping, renders only allowed controls; typed marked request must preserve that observation, including when it is outside the visible page but in global housekeeping. Direct loader relies on real protected SQL. All-legacy order is expire, purge(7), list(50,key), render.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R52",
+      "title": "Extra admin decisions",
+      "findings": [
+        7
+      ],
+      "selector": "X",
+      "acceptance": "Authorized selected invoice; before actionable render, selected delete/refresh or acknowledgment/remote verification respectively. Preserve actual notifier/admin recipient.",
+      "callers": [
+        {
+          "caller": "cb_view_xgw_invoice",
+          "path": "extra_gateway_admin.py",
+          "line": 236,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('view_xgw_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "replace_admin_view with selected amount/controls"
+        },
+        {
+          "caller": "cb_cancel_xgw_invoice",
+          "path": "extra_gateway_admin.py",
+          "line": 296,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('cancel_xgw_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "cancel_and_delete_extra_invoice before success acknowledgment"
+        },
+        {
+          "caller": "cb_check_xgw_invoice",
+          "path": "extra_gateway_admin.py",
+          "line": 274,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_xgw_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050dv-dw"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "positive acknowledgment before process_invoice"
+        }
+      ],
+      "packet": "P32",
+      "positive_oracle": "View selected invoice with actionable view/check/cancel controls, cancel selected ID then alert and refresh key, verify acknowledges then calls process_invoice(db,bot,invoice). Keep wallet collision. Mutate selected keyboard ID, actor/result recipient or delete-before-refusal.",
+      "mutation_protocol": "X"
+    },
+    {
+      "id": "R53",
+      "title": "Signed provider invoice creation",
+      "findings": [
+        7
+      ],
+      "selector": "O",
+      "acceptance": "One valid joined pending order per independent binding. Preserve selected amount/user/order/tenant/gateway and returned invoice URL, real signed pre-upsert entry. Use one representative missing typed selector per binding plus both resolver mechanisms in packet.",
+      "callers": [
+        {
+          "caller": "api_order_crypto_invoice",
+          "path": "miniapp/server.py",
+          "line": 1848,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/crypto-invoice')"
+          ],
+          "baseline_packets": [
+            "T050h"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then crypto method validation/creation",
+          "selected_binding": "custom order product"
+        },
+        {
+          "caller": "api_order_abangateway_invoice",
+          "path": "miniapp/server.py",
+          "line": 1910,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/abangateway-invoice')"
+          ],
+          "baseline_packets": [
+            "T050h"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then Aban creation",
+          "selected_binding": "custom renewal target"
+        },
+        {
+          "caller": "api_order_blupal_invoice",
+          "path": "miniapp/server.py",
+          "line": 2184,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/blupal-invoice')"
+          ],
+          "baseline_packets": [
+            "T050h"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then BluPal creation",
+          "selected_binding": "pool renewal target product"
+        },
+        {
+          "caller": "api_order_noapay_invoice",
+          "path": "miniapp/server.py",
+          "line": 2454,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/noapay-invoice')"
+          ],
+          "baseline_packets": [
+            "T050h"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then Noapay creation",
+          "selected_binding": "custom renewal target product"
+        }
+      ],
+      "packet": "P33",
+      "positive_oracle": "For each actual signed provider route use real joined actor, enabled method, pending owned order. Preserve _require_payment_method_allowed(db,order.final_price,method,order.product_id,order=order) where present and actual create helper with tenant, tg_id, 'order', oid, final_price, label. Capture one permitted dispatch and returned fields per binding.",
+      "mutation_protocol": "O"
+    },
+    {
+      "id": "R54",
+      "title": "Signed keyed and card creation",
+      "findings": [
+        7
+      ],
+      "selector": "O",
+      "acceptance": "Before auth write and keyed dispatch or amount reservation. Keep valid enabled method and accepted exact payable/reference. One key per handler.",
+      "callers": [
+        {
+          "caller": "api_order_extra_gateway_invoice",
+          "path": "miniapp/server.py",
+          "line": 2564,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/extra-invoice/{gateway}')"
+          ],
+          "baseline_packets": [
+            "T050h"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then selected extra gateway dispatch",
+          "selected_binding": "custom order product"
+        },
+        {
+          "caller": "api_order_custom_gateway_invoice",
+          "path": "miniapp/server.py",
+          "line": 3183,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/custom-invoice/{gateway_key}')"
+          ],
+          "baseline_packets": [
+            "T050h"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then custom gateway dispatch",
+          "selected_binding": "custom renewal target"
+        },
+        {
+          "caller": "api_order_card_auto_invoice",
+          "path": "miniapp/server.py",
+          "line": 3310,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/orders/{order_id}/card-auto-invoice')"
+          ],
+          "baseline_packets": [
+            "T050h"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then card amount reservation",
+          "selected_binding": "pool renewal target"
+        }
+      ],
+      "packet": "P33",
+      "positive_oracle": "Extra uses registry gateway, custom uses gateway_key and card reserves amount for kind='order',ref_id=oid,user=tg_id. Retain native returned invoice details, including card payable amount. Bypass one independently registered operation in signed dependency while retaining resolver for others.",
+      "mutation_protocol": "O"
+    },
+    {
+      "id": "R55",
+      "title": "Card status maintenance",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "Owned selected invoice before global stale expiry, then re-read same invoice and return status-specific callback to owner. Ordinary stock product alone is missing from the custom-product getter.",
+      "callers": [
+        {
+          "caller": "cb_check_card_auto",
+          "path": "handlers_user.py",
+          "line": 334,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_c2c:'))"
+          ],
+          "baseline_packets": [
+            "T050at"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "expire_stale_card_to_card_invoices before status re-read"
+        }
+      ],
+      "packet": "P34",
+      "positive_oracle": "Owned card status binds selected invoice ID, runs expiry then re-reads same ID and reports completed/manual_review/pending. Keep valid wallet amount collision and sibling flags; positive status published before expiry re-read fails.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R56",
+      "title": "Customer provider status",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "Owned invoice, independently bound each. These three issue positive check acknowledgment before verifier. Retain T050au\u2013aw custom-product negatives. Their GUARD restricts blocked_order to is_custom_config and uses get_custom_config_product only. Include ordinary stock product (as well as card-auto) and ordinary stock order alone because the accepted status fixtures create custom orders; downstream paid-order tests cannot observe the earlier acknowledgment.",
+      "callers": [
+        {
+          "caller": "cb_check_abangateway",
+          "path": "handlers_user.py",
+          "line": 923,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_aban:'))"
+          ],
+          "baseline_packets": [
+            "T050au"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "positive callback acknowledgment before Aban verification"
+        },
+        {
+          "caller": "cb_check_blupal",
+          "path": "handlers_user.py",
+          "line": 960,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_blupal:'))"
+          ],
+          "baseline_packets": [
+            "T050av"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "positive callback acknowledgment before BluPal verification"
+        },
+        {
+          "caller": "cb_check_noapay",
+          "path": "handlers_user.py",
+          "line": 997,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_noapay:'))"
+          ],
+          "baseline_packets": [
+            "T050aw"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "positive callback acknowledgment before Noapay verification"
+        }
+      ],
+      "packet": "P35",
+      "positive_oracle": "Each remote status entry answers progress then verifies its own invoice, selects permitted topup/order result and publishes to caller. Use matching external token/ID and verify ref_id distinct from invoice.id. A marked reseller ref cannot reach ordinary finalize_paid_order through the non-topup branch.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R57",
+      "title": "Admin Aban and BluPal verify",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "Use prior catalog/custom and pool product controls. Add pool target discriminator itself, owned custom renewal target/product and fixed request before acknowledging or verifying.",
+      "callers": [
+        {
+          "caller": "cb_check_abangateway_invoice",
+          "path": "handlers_admin.py",
+          "line": 2194,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_abangateway_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050bn-bo",
+            "T050br-bs"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "positive acknowledgment before Aban verifier/status claim"
+        },
+        {
+          "caller": "cb_check_blupal_invoice",
+          "path": "handlers_admin.py",
+          "line": 2370,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_blupal_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050bp-bq",
+            "T050bt-bu"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "positive acknowledgment before BluPal verifier/status claim"
+        }
+      ],
+      "packet": "P36",
+      "positive_oracle": "Retain accepted Aban/BluPal permitted remote/claim/SQL/result path. Guard before admin progress message even for an otherwise correct negative verifier. Use marked pool config with unmarked product, or owned custom target in different table even if pool has matching ID.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R58",
+      "title": "Admin Noapay verify",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "P12 order/catalog only. Add custom product, renewal target/product and fixed request before checking acknowledgment; same-number order must never reach finalize_paid_order on refused request.",
+      "callers": [
+        {
+          "caller": "cb_check_noapay_invoice",
+          "path": "handlers_admin.py",
+          "line": 2563,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('check_noapay_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050lp-lq-P12"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "accepted_control": "handlers_admin.py \u00b7 cb_check_noapay_invoice \u2014 remote try_verify_and_finalize/status/claim \u2192 paid-order branch finalizer/messages",
+          "first_effect": "positive acknowledgment before Noapay verifier/status claim"
+        }
+      ],
+      "packet": "P36",
+      "positive_oracle": "Keep R04 native paid path and P12 topup wallet +321. Prevent progress alert, verification, completion/write and wrong-order fulfillment on typed request. Mutate only kind dispatch to ordinary order while preserving invoice ID/status.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R59",
+      "title": "Signed IPN typed selection",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "Independent valid HMAC-SHA512 in selected tenant. Before merging payment_id/payment_status; subsequent remote lookup consumes ID. Retain untouched metadata keys and exact string payment ID.",
+      "callers": [
+        {
+          "caller": "api_nowpayments_ipn",
+          "path": "miniapp/server.py",
+          "line": 2611,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/webhooks/nowpayments')"
+          ],
+          "baseline_packets": [
+            "T050lp-lq-P12"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "accepted_control": "miniapp/server.py \u00b7 api_nowpayments_ipn \u2014 selected nowpayments invoice merge_extra_invoice_meta(payment_id,payment_status); later _remote_state consumes stored payment_id",
+          "first_effect": "merge_extra_invoice_meta in selected tenant"
+        }
+      ],
+      "packet": "P37",
+      "positive_oracle": "Use correct tenant, independent signature, matching order_number and gateway. Allowed updates only payment_id/payment_status strings on selected row; 'keep' and price_usd survive. Wrong tenant, merge before refusal or loss of other metadata fails.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R60",
+      "title": "Signed Noapay notification",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "Use actual selected invoice and valid authentication before verify/log/handoff. Distinguish typed request from same-number order.",
+      "callers": [
+        {
+          "caller": "api_noapay_webhook",
+          "path": "miniapp/server.py",
+          "line": 2636,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/webhooks/noapay')"
+          ],
+          "baseline_packets": [
+            "T050fv-fw"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "try_verify_and_finalize before verified log/settlement"
+        }
+      ],
+      "packet": "P37",
+      "positive_oracle": "Valid raw signature, invoice token lookup, then verify, log result and re-fetch before generic completion. Assert no logs or remote/status on selected protected ref; keep legacy verified result, txn and recipient. Drop re-fetch or advance log.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R61",
+      "title": "Matched SMS and signed card status",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "Valid token, units and amount-matched candidate before match/status/log/settlement. Signed owned status before auth write/expiry; retain exact amount/status.",
+      "callers": [
+        {
+          "caller": "api_sms_forwarder_webhook",
+          "path": "miniapp/server.py",
+          "line": 3351,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/webhooks/sms-forwarder')"
+          ],
+          "baseline_packets": [
+            "T050fz-ga"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "match_and_complete before matched-event log"
+        },
+        {
+          "caller": "api_card_auto_invoice_status",
+          "path": "miniapp/server.py",
+          "line": 3340,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.get('/api/card-auto-invoice/{invoice_id}/status')"
+          ],
+          "baseline_packets": [
+            "T050i"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "signed upsert then stale expiry"
+        }
+      ],
+      "packet": "P38",
+      "positive_oracle": "SMS uses verified token and unit-normalized matched amount, before expiry/match_and_complete, matched log and generic settlement. Bind selected candidate, not invoice of same displayed amount in another tenant. Signed status returns only selected status and amount_toman after expiry/re-read.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R62",
+      "title": "Custom webhook and return",
+      "findings": [
+        7
+      ],
+      "selector": "V",
+      "acceptance": "Bind configured gateway and actual invoice in each validation path. Before verification, log/status/redirect or custom completion; legacy return and webhook retain their distinct response and ordering.",
+      "callers": [
+        {
+          "caller": "api_custom_gateway_webhook",
+          "path": "miniapp/server.py",
+          "line": 3224,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.post('/api/webhooks/custom/{gateway_key}')"
+          ],
+          "baseline_packets": [
+            "T050gb-gc"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "verified webhook log before status/settlement"
+        },
+        {
+          "caller": "api_custom_gateway_return",
+          "path": "miniapp/server.py",
+          "line": 3397,
+          "findings": [
+            7
+          ],
+          "entry": [
+            "app.get('/api/pay/custom/{gateway_key}/return')"
+          ],
+          "baseline_packets": [
+            "T050gd-ge"
+          ],
+          "expected_missing_behavior_owner": "T053",
+          "first_effect": "compute send amount/remote verify before HTML/result"
+        }
+      ],
+      "packet": "P39",
+      "positive_oracle": "Custom webhook matches configured gateway ID/txn or gateway_ref, logs verified status and hands selected invoice to wrapper. Return resolves gateway+txn, computes send amount, verifies exact amount/order/gateway_ref/query/tenant then status and HTML. Change gateway ID or move log/remote before guard.",
+      "mutation_protocol": "V"
+    },
+    {
+      "id": "R63",
+      "title": "crypto database maintenance",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Real crypto table. Expire new/pending with non-null expires_at in the past; purge completed/expired/cancelled/error/mismatch older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps.",
+      "callers": [
+        {
+          "caller": "expire_stale_crypto_invoices",
+          "path": "database.py",
+          "line": 5126,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "expire_stale_crypto_invoices(self)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk eligible expiry UPDATE"
+        },
+        {
+          "caller": "purge_old_crypto_invoices",
+          "path": "database.py",
+          "line": 5143,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "purge_old_crypto_invoices(self, days: int=7)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk terminal-age DELETE"
+        },
+        {
+          "caller": "cancel_and_delete_crypto_invoice",
+          "path": "database.py",
+          "line": 5138,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "cancel_and_delete_crypto_invoice(self, invoice_id: int)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected invoice ID DELETE"
+        }
+      ],
+      "packet": "P40",
+      "positive_oracle": "Real crypto table. Expire new/pending with non-null expires_at in the past; purge completed/expired/cancelled/error/mismatch older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps. On direct bulk calls retain the exact protected row including updated_at. Mutate only the scope of the WHERE clause, keeping the date/status constraint active.",
+      "mutation_protocol": "H"
+    },
+    {
+      "id": "R64",
+      "title": "crypto admin operations",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs.",
+      "callers": [
+        {
+          "caller": "cb_admin_crypto_payments",
+          "path": "handlers_admin.py",
+          "line": 2039,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data == 'adm_crypto_payments')"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "global expiry then purge(days=7), list(50) and render"
+        },
+        {
+          "caller": "cb_view_crypto_invoice",
+          "path": "handlers_admin.py",
+          "line": 2056,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('view_crypto_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected payment data and action controls in replace_admin_view"
+        },
+        {
+          "caller": "cb_cancel_crypto_invoice",
+          "path": "handlers_admin.py",
+          "line": 2101,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('cancel_crypto_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "cancel_and_delete selected invoice then success acknowledgment and refresh"
+        }
+      ],
+      "packet": "P41",
+      "positive_oracle": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs. Use list limit 50 and cutoff seven days. For an allowed view, assert selected amount, owner/ref and status-appropriate keyboard IDs before the final call.answer(). Keep the older composite row intact even if the cancelled legacy invoice belongs to another user.",
+      "mutation_protocol": "H"
+    },
+    {
+      "id": "R65",
+      "title": "abangateway database maintenance",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Real abangateway table. Expire new/pending with non-null expires_at in the past; purge completed/expired/cancelled/error older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps.",
+      "callers": [
+        {
+          "caller": "expire_stale_abangateway_invoices",
+          "path": "database.py",
+          "line": 5205,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "expire_stale_abangateway_invoices(self)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk eligible expiry UPDATE"
+        },
+        {
+          "caller": "purge_old_abangateway_invoices",
+          "path": "database.py",
+          "line": 5220,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "purge_old_abangateway_invoices(self, days: int=7)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk terminal-age DELETE"
+        },
+        {
+          "caller": "cancel_and_delete_abangateway_invoice",
+          "path": "database.py",
+          "line": 5215,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "cancel_and_delete_abangateway_invoice(self, id_: int)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected invoice ID DELETE"
+        }
+      ],
+      "packet": "P42",
+      "positive_oracle": "Real abangateway table. Expire new/pending with non-null expires_at in the past; purge completed/expired/cancelled/error older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps. On direct bulk calls retain the exact protected row including updated_at. Mutate only the scope of the WHERE clause, keeping the date/status constraint active.",
+      "mutation_protocol": "H"
+    },
+    {
+      "id": "R66",
+      "title": "abangateway admin operations",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs.",
+      "callers": [
+        {
+          "caller": "cb_admin_abangateway_payments",
+          "path": "handlers_admin.py",
+          "line": 2135,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data == 'adm_abangateway_payments')"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "global expiry then purge(days=7), list(50) and render"
+        },
+        {
+          "caller": "cb_view_abangateway_invoice",
+          "path": "handlers_admin.py",
+          "line": 2152,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('view_abangateway_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected payment data and action controls in replace_admin_view"
+        },
+        {
+          "caller": "cb_cancel_abangateway_invoice",
+          "path": "handlers_admin.py",
+          "line": 2223,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('cancel_abangateway_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "cancel_and_delete selected invoice then success acknowledgment and refresh"
+        }
+      ],
+      "packet": "P43",
+      "positive_oracle": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs. Use list limit 50 and cutoff seven days. For an allowed view, assert selected amount, owner/ref and status-appropriate keyboard IDs before the final call.answer(). Keep the older composite row intact even if the cancelled legacy invoice belongs to another user.",
+      "mutation_protocol": "H"
+    },
+    {
+      "id": "R67",
+      "title": "blupal database maintenance",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Real blupal table. Expire new/pending with created_at older than one hour; purge completed/expired/cancelled/error older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps.",
+      "callers": [
+        {
+          "caller": "expire_stale_blupal_invoices",
+          "path": "database.py",
+          "line": 5293,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "expire_stale_blupal_invoices(self, hours: int=1)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk eligible expiry UPDATE"
+        },
+        {
+          "caller": "purge_old_blupal_invoices",
+          "path": "database.py",
+          "line": 5309,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "purge_old_blupal_invoices(self, days: int=7)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk terminal-age DELETE"
+        },
+        {
+          "caller": "cancel_and_delete_blupal_invoice",
+          "path": "database.py",
+          "line": 5304,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "cancel_and_delete_blupal_invoice(self, id_: int)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected invoice ID DELETE"
+        }
+      ],
+      "packet": "P44",
+      "positive_oracle": "Real blupal table. Expire new/pending with created_at older than one hour; purge completed/expired/cancelled/error older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps. On direct bulk calls retain the exact protected row including updated_at. Mutate only the scope of the WHERE clause, keeping the date/status constraint active.",
+      "mutation_protocol": "H"
+    },
+    {
+      "id": "R68",
+      "title": "blupal admin operations",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs.",
+      "callers": [
+        {
+          "caller": "cb_admin_blupal_payments",
+          "path": "handlers_admin.py",
+          "line": 2312,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data == 'adm_blupal_payments')"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "global expiry then purge(days=7), list(50) and render"
+        },
+        {
+          "caller": "cb_view_blupal_invoice",
+          "path": "handlers_admin.py",
+          "line": 2329,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('view_blupal_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected payment data and action controls in replace_admin_view"
+        },
+        {
+          "caller": "cb_cancel_blupal_invoice",
+          "path": "handlers_admin.py",
+          "line": 2399,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('cancel_blupal_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "cancel_and_delete selected invoice then success acknowledgment and refresh"
+        }
+      ],
+      "packet": "P45",
+      "positive_oracle": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs. Use list limit 50 and cutoff seven days. For an allowed view, assert selected amount, owner/ref and status-appropriate keyboard IDs before the final call.answer(). Keep the older composite row intact even if the cancelled legacy invoice belongs to another user.",
+      "mutation_protocol": "H"
+    },
+    {
+      "id": "R69",
+      "title": "noapay database maintenance",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Real noapay table. Expire new/pending/opened with created_at older than 65 minutes; purge completed/expired/rejected older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps.",
+      "callers": [
+        {
+          "caller": "expire_stale_noapay_invoices",
+          "path": "database.py",
+          "line": 5371,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "expire_stale_noapay_invoices(self)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk eligible expiry UPDATE"
+        },
+        {
+          "caller": "purge_old_noapay_invoices",
+          "path": "database.py",
+          "line": 5387,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "purge_old_noapay_invoices(self, days: int=7)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "bulk terminal-age DELETE"
+        },
+        {
+          "caller": "cancel_and_delete_noapay_invoice",
+          "path": "database.py",
+          "line": 5382,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "cancel_and_delete_noapay_invoice(self, id_: int)"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected invoice ID DELETE"
+        }
+      ],
+      "packet": "P46",
+      "positive_oracle": "Real noapay table. Expire new/pending/opened with created_at older than 65 minutes; purge completed/expired/rejected older than seven days by COALESCE(updated_at,created_at); cancel by selected invoice ID. Pair eligible composite and ordinary rows per predicate. Assert exact remaining rows and timestamps. On direct bulk calls retain the exact protected row including updated_at. Mutate only the scope of the WHERE clause, keeping the date/status constraint active.",
+      "mutation_protocol": "H"
+    },
+    {
+      "id": "R70",
+      "title": "noapay admin operations",
+      "findings": [
+        8
+      ],
+      "selector": "H",
+      "acceptance": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs.",
+      "callers": [
+        {
+          "caller": "cb_admin_noapay_payments",
+          "path": "handlers_admin.py",
+          "line": 2503,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data == 'adm_noapay_payments')"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "global expiry then purge(days=7), list(50) and render"
+        },
+        {
+          "caller": "cb_view_noapay_invoice",
+          "path": "handlers_admin.py",
+          "line": 2520,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('view_noapay_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "selected payment data and action controls in replace_admin_view"
+        },
+        {
+          "caller": "cb_cancel_noapay_invoice",
+          "path": "handlers_admin.py",
+          "line": 2592,
+          "findings": [
+            8
+          ],
+          "entry": [
+            "router.callback_query(F.data.startswith('cancel_noapay_invoice:'))"
+          ],
+          "baseline_packets": [
+            "T050cz-da",
+            "T050ex-ey"
+          ],
+          "expected_missing_behavior_owner": "T052",
+          "first_effect": "cancel_and_delete selected invoice then success acknowledgment and refresh"
+        }
+      ],
+      "packet": "P47",
+      "positive_oracle": "Registered authorized list invokes expire/purge before display; render eligible legacy controls only. Direct view refuses before publishing selected data/actions. Refuse selected cancellation before SQL or success alert; permitted delete then acknowledge then maintenance/refresh even with unrelated eligible composite. Check order via snapshots at answer/edit and exact invoice IDs. Use list limit 50 and cutoff seven days. For an allowed view, assert selected amount, owner/ref and status-appropriate keyboard IDs before the final call.answer(). Keep the older composite row intact even if the cancelled legacy invoice belongs to another user.",
+      "mutation_protocol": "H"
+    }
+  ],
+  "remaining_callers": [
+    [
+      "admin_panel/server.py",
+      "api_admin_custom_config_delete"
+    ],
+    [
+      "admin_panel/server.py",
+      "api_admin_custom_config_transfer"
+    ],
+    [
+      "admin_panel/server.py",
+      "api_approve_order"
+    ],
+    [
+      "admin_panel/server.py",
+      "api_approve_reseller_request_payment"
+    ],
+    [
+      "admin_panel/server.py",
+      "api_cancel_reseller_request"
+    ],
+    [
+      "admin_panel/server.py",
+      "api_quote_reseller_request"
+    ],
+    [
+      "admin_panel/server.py",
+      "api_reject_order"
+    ],
+    [
+      "admin_panel/server.py",
+      "api_reject_reseller_request"
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_abangateway_invoice"
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_blupal_invoice"
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_crypto_invoice"
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_extra_invoice"
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_noapay_invoice"
+    ],
+    [
+      "database.py",
+      "expire_stale_abangateway_invoices"
+    ],
+    [
+      "database.py",
+      "expire_stale_blupal_invoices"
+    ],
+    [
+      "database.py",
+      "expire_stale_crypto_invoices"
+    ],
+    [
+      "database.py",
+      "expire_stale_extra_invoices"
+    ],
+    [
+      "database.py",
+      "expire_stale_noapay_invoices"
+    ],
+    [
+      "database.py",
+      "list_extra_invoices"
+    ],
+    [
+      "database.py",
+      "list_open_extra_invoices"
+    ],
+    [
+      "database.py",
+      "purge_old_abangateway_invoices"
+    ],
+    [
+      "database.py",
+      "purge_old_blupal_invoices"
+    ],
+    [
+      "database.py",
+      "purge_old_crypto_invoices"
+    ],
+    [
+      "database.py",
+      "purge_old_extra_invoices"
+    ],
+    [
+      "database.py",
+      "purge_old_noapay_invoices"
+    ],
+    [
+      "extra_gateway_admin.py",
+      "_load_invoices"
+    ],
+    [
+      "extra_gateway_admin.py",
+      "_show_invoices"
+    ],
+    [
+      "extra_gateway_admin.py",
+      "cb_cancel_xgw_invoice"
+    ],
+    [
+      "extra_gateway_admin.py",
+      "cb_check_xgw_invoice"
+    ],
+    [
+      "extra_gateway_admin.py",
+      "cb_view_xgw_invoice"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "_finalize_reseller"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "check_invoice"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "create_invoice_for"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "deliver"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "poll_loop"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "process_invoice"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "process_stars_payment"
+    ],
+    [
+      "extra_gateway_payment.py",
+      "ref_still_payable"
+    ],
+    [
+      "extra_gateway_user.py",
+      "cb_check_extra_gateway"
+    ],
+    [
+      "extra_gateway_user.py",
+      "stars_pre_checkout"
+    ],
+    [
+      "extra_gateway_user.py",
+      "stars_successful_payment"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_abangateway_payments"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_blupal_payments"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_crypto_payments"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_noapay_payments"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_reseller_requests_menu"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_abangateway_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_blupal_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_crypto_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_noapay_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_check_abangateway_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_check_blupal_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_check_noapay_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_order_reject"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_admin_cancel"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_approve"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_panel"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_payment_methods"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_payok"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_payreject"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_reject"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_abangateway_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_blupal_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_crypto_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_noapay_invoice"
+    ],
+    [
+      "handlers_admin.py",
+      "process_resreq_price"
+    ],
+    [
+      "handlers_admin.py",
+      "process_resreq_reject_reason"
+    ],
+    [
+      "handlers_user.py",
+      "_finalize_dedicated_bot_reseller"
+    ],
+    [
+      "handlers_user.py",
+      "_send_reseller_payment_menu"
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_abangateway"
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_blupal"
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_card_auto"
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_noapay"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_bot_token"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_cancel"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_choose_payment"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_continue"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_confirm_external"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_id"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_id_confirmed"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_reject_external"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_pay"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_payment_phone"
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_receipt_catch"
+    ],
+    [
+      "miniapp/server.py",
+      "_complete_custom_gateway_payment"
+    ],
+    [
+      "miniapp/server.py",
+      "_complete_generic_gateway_payment"
+    ],
+    [
+      "miniapp/server.py",
+      "_complete_reseller_gateway_payment"
+    ],
+    [
+      "miniapp/server.py",
+      "api_abangateway_webhook"
+    ],
+    [
+      "miniapp/server.py",
+      "api_blupal_webhook"
+    ],
+    [
+      "miniapp/server.py",
+      "api_card_auto_invoice_status"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_auto_renew"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_cut_access"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_history"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_rename"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_renew_full"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_renewal_full_plans"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_toggle"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_transfer"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_configs"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_gateway_return"
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_gateway_webhook"
+    ],
+    [
+      "miniapp/server.py",
+      "api_delete_custom_config"
+    ],
+    [
+      "miniapp/server.py",
+      "api_expiring"
+    ],
+    [
+      "miniapp/server.py",
+      "api_noapay_webhook"
+    ],
+    [
+      "miniapp/server.py",
+      "api_nowpayments_ipn"
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_abangateway_invoice"
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_blupal_invoice"
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_card_auto_invoice"
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_crypto_invoice"
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_custom_gateway_invoice"
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_extra_gateway_invoice"
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_noapay_invoice"
+    ],
+    [
+      "miniapp/server.py",
+      "api_orders"
+    ],
+    [
+      "miniapp/server.py",
+      "api_plisio_webhook"
+    ],
+    [
+      "miniapp/server.py",
+      "api_sms_forwarder_webhook"
+    ],
+    [
+      "miniapp/server.py",
+      "api_sub_info"
+    ],
+    [
+      "renewal_engine.py",
+      "execute_renewal"
+    ]
+  ],
+  "finding_associations_remaining": [
+    [
+      "admin_panel/server.py",
+      "api_admin_custom_config_delete",
+      5
+    ],
+    [
+      "admin_panel/server.py",
+      "api_admin_custom_config_transfer",
+      5
+    ],
+    [
+      "admin_panel/server.py",
+      "api_approve_order",
+      6
+    ],
+    [
+      "admin_panel/server.py",
+      "api_approve_reseller_request_payment",
+      2
+    ],
+    [
+      "admin_panel/server.py",
+      "api_cancel_reseller_request",
+      2
+    ],
+    [
+      "admin_panel/server.py",
+      "api_quote_reseller_request",
+      2
+    ],
+    [
+      "admin_panel/server.py",
+      "api_reject_order",
+      6
+    ],
+    [
+      "admin_panel/server.py",
+      "api_reject_reseller_request",
+      2
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_abangateway_invoice",
+      8
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_blupal_invoice",
+      8
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_crypto_invoice",
+      8
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_extra_invoice",
+      7
+    ],
+    [
+      "database.py",
+      "cancel_and_delete_noapay_invoice",
+      8
+    ],
+    [
+      "database.py",
+      "expire_stale_abangateway_invoices",
+      8
+    ],
+    [
+      "database.py",
+      "expire_stale_blupal_invoices",
+      8
+    ],
+    [
+      "database.py",
+      "expire_stale_crypto_invoices",
+      8
+    ],
+    [
+      "database.py",
+      "expire_stale_extra_invoices",
+      7
+    ],
+    [
+      "database.py",
+      "expire_stale_noapay_invoices",
+      8
+    ],
+    [
+      "database.py",
+      "list_extra_invoices",
+      7
+    ],
+    [
+      "database.py",
+      "list_open_extra_invoices",
+      7
+    ],
+    [
+      "database.py",
+      "purge_old_abangateway_invoices",
+      8
+    ],
+    [
+      "database.py",
+      "purge_old_blupal_invoices",
+      8
+    ],
+    [
+      "database.py",
+      "purge_old_crypto_invoices",
+      8
+    ],
+    [
+      "database.py",
+      "purge_old_extra_invoices",
+      7
+    ],
+    [
+      "database.py",
+      "purge_old_noapay_invoices",
+      8
+    ],
+    [
+      "extra_gateway_admin.py",
+      "_load_invoices",
+      7
+    ],
+    [
+      "extra_gateway_admin.py",
+      "_show_invoices",
+      7
+    ],
+    [
+      "extra_gateway_admin.py",
+      "cb_cancel_xgw_invoice",
+      7
+    ],
+    [
+      "extra_gateway_admin.py",
+      "cb_check_xgw_invoice",
+      7
+    ],
+    [
+      "extra_gateway_admin.py",
+      "cb_view_xgw_invoice",
+      7
+    ],
+    [
+      "extra_gateway_payment.py",
+      "_finalize_reseller",
+      2
+    ],
+    [
+      "extra_gateway_payment.py",
+      "check_invoice",
+      7
+    ],
+    [
+      "extra_gateway_payment.py",
+      "create_invoice_for",
+      7
+    ],
+    [
+      "extra_gateway_payment.py",
+      "deliver",
+      2
+    ],
+    [
+      "extra_gateway_payment.py",
+      "poll_loop",
+      7
+    ],
+    [
+      "extra_gateway_payment.py",
+      "process_invoice",
+      7
+    ],
+    [
+      "extra_gateway_payment.py",
+      "process_stars_payment",
+      7
+    ],
+    [
+      "extra_gateway_payment.py",
+      "ref_still_payable",
+      7
+    ],
+    [
+      "extra_gateway_user.py",
+      "cb_check_extra_gateway",
+      7
+    ],
+    [
+      "extra_gateway_user.py",
+      "stars_pre_checkout",
+      7
+    ],
+    [
+      "extra_gateway_user.py",
+      "stars_successful_payment",
+      7
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_abangateway_payments",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_blupal_payments",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_crypto_payments",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_noapay_payments",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_admin_reseller_requests_menu",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_abangateway_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_blupal_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_crypto_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_cancel_noapay_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_check_abangateway_invoice",
+      7
+    ],
+    [
+      "handlers_admin.py",
+      "cb_check_blupal_invoice",
+      7
+    ],
+    [
+      "handlers_admin.py",
+      "cb_check_noapay_invoice",
+      7
+    ],
+    [
+      "handlers_admin.py",
+      "cb_order_reject",
+      6
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_admin_cancel",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_approve",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_panel",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_payment_methods",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_payok",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_payreject",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_resreq_reject",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_abangateway_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_blupal_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_crypto_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "cb_view_noapay_invoice",
+      8
+    ],
+    [
+      "handlers_admin.py",
+      "process_resreq_price",
+      2
+    ],
+    [
+      "handlers_admin.py",
+      "process_resreq_reject_reason",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "_finalize_dedicated_bot_reseller",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "_send_reseller_payment_menu",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_abangateway",
+      7
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_blupal",
+      7
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_card_auto",
+      7
+    ],
+    [
+      "handlers_user.py",
+      "cb_check_noapay",
+      7
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_bot_token",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_cancel",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_choose_payment",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_continue",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_confirm_external",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_id",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_id_confirmed",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_owner_reject_external",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_pay",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_payment_phone",
+      2
+    ],
+    [
+      "handlers_user.py",
+      "reseller_request_receipt_catch",
+      2
+    ],
+    [
+      "miniapp/server.py",
+      "_complete_custom_gateway_payment",
+      2
+    ],
+    [
+      "miniapp/server.py",
+      "_complete_generic_gateway_payment",
+      2
+    ],
+    [
+      "miniapp/server.py",
+      "_complete_reseller_gateway_payment",
+      2
+    ],
+    [
+      "miniapp/server.py",
+      "api_abangateway_webhook",
+      2
+    ],
+    [
+      "miniapp/server.py",
+      "api_blupal_webhook",
+      2
+    ],
+    [
+      "miniapp/server.py",
+      "api_card_auto_invoice_status",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_auto_renew",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_cut_access",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_history",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_rename",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_renew_full",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_renewal_full_plans",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_toggle",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_config_transfer",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_configs",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_gateway_return",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_custom_gateway_webhook",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_delete_custom_config",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_expiring",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_noapay_webhook",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_nowpayments_ipn",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_abangateway_invoice",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_blupal_invoice",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_card_auto_invoice",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_crypto_invoice",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_custom_gateway_invoice",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_extra_gateway_invoice",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_order_noapay_invoice",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_orders",
+      5
+    ],
+    [
+      "miniapp/server.py",
+      "api_plisio_webhook",
+      2
+    ],
+    [
+      "miniapp/server.py",
+      "api_sms_forwarder_webhook",
+      7
+    ],
+    [
+      "miniapp/server.py",
+      "api_sub_info",
+      5
+    ],
+    [
+      "renewal_engine.py",
+      "execute_renewal",
+      6
+    ]
+  ],
+  "family_memberships_remaining": [
+    [
+      "R13",
+      "handlers_user.py",
+      "_finalize_dedicated_bot_reseller"
+    ],
+    [
+      "R14",
+      "admin_panel/server.py",
+      "api_approve_reseller_request_payment"
+    ],
+    [
+      "R15",
+      "handlers_admin.py",
+      "cb_resreq_payok"
+    ],
+    [
+      "R16",
+      "admin_panel/server.py",
+      "api_quote_reseller_request"
+    ],
+    [
+      "R17",
+      "admin_panel/server.py",
+      "api_cancel_reseller_request"
+    ],
+    [
+      "R17",
+      "admin_panel/server.py",
+      "api_reject_reseller_request"
+    ],
+    [
+      "R18",
+      "handlers_admin.py",
+      "cb_resreq_approve"
+    ],
+    [
+      "R18",
+      "handlers_admin.py",
+      "cb_resreq_panel"
+    ],
+    [
+      "R19",
+      "handlers_admin.py",
+      "cb_resreq_payment_methods"
+    ],
+    [
+      "R19",
+      "handlers_admin.py",
+      "process_resreq_price"
+    ],
+    [
+      "R20",
+      "handlers_admin.py",
+      "cb_resreq_payreject"
+    ],
+    [
+      "R20",
+      "handlers_admin.py",
+      "cb_resreq_reject"
+    ],
+    [
+      "R21",
+      "handlers_admin.py",
+      "cb_resreq_admin_cancel"
+    ],
+    [
+      "R21",
+      "handlers_admin.py",
+      "process_resreq_reject_reason"
+    ],
+    [
+      "R22",
+      "handlers_admin.py",
+      "cb_admin_reseller_requests_menu"
+    ],
+    [
+      "R23",
+      "handlers_user.py",
+      "reseller_request_bot_token"
+    ],
+    [
+      "R23",
+      "handlers_user.py",
+      "reseller_request_continue"
+    ],
+    [
+      "R23",
+      "handlers_user.py",
+      "reseller_request_owner_id"
+    ],
+    [
+      "R24",
+      "handlers_user.py",
+      "reseller_request_owner_confirm_external"
+    ],
+    [
+      "R24",
+      "handlers_user.py",
+      "reseller_request_owner_id_confirmed"
+    ],
+    [
+      "R24",
+      "handlers_user.py",
+      "reseller_request_owner_reject_external"
+    ],
+    [
+      "R25",
+      "handlers_user.py",
+      "_send_reseller_payment_menu"
+    ],
+    [
+      "R25",
+      "handlers_user.py",
+      "reseller_request_cancel"
+    ],
+    [
+      "R25",
+      "handlers_user.py",
+      "reseller_request_pay"
+    ],
+    [
+      "R26",
+      "handlers_user.py",
+      "reseller_request_choose_payment"
+    ],
+    [
+      "R26",
+      "handlers_user.py",
+      "reseller_request_payment_phone"
+    ],
+    [
+      "R27",
+      "handlers_user.py",
+      "reseller_request_receipt_catch"
+    ],
+    [
+      "R28",
+      "extra_gateway_payment.py",
+      "_finalize_reseller"
+    ],
+    [
+      "R28",
+      "extra_gateway_payment.py",
+      "deliver"
+    ],
+    [
+      "R29",
+      "miniapp/server.py",
+      "_complete_reseller_gateway_payment"
+    ],
+    [
+      "R30",
+      "miniapp/server.py",
+      "_complete_custom_gateway_payment"
+    ],
+    [
+      "R30",
+      "miniapp/server.py",
+      "_complete_generic_gateway_payment"
+    ],
+    [
+      "R31",
+      "miniapp/server.py",
+      "api_abangateway_webhook"
+    ],
+    [
+      "R31",
+      "miniapp/server.py",
+      "api_blupal_webhook"
+    ],
+    [
+      "R32",
+      "miniapp/server.py",
+      "api_plisio_webhook"
+    ],
+    [
+      "R33",
+      "miniapp/server.py",
+      "api_orders"
+    ],
+    [
+      "R33",
+      "miniapp/server.py",
+      "api_sub_info"
+    ],
+    [
+      "R34",
+      "miniapp/server.py",
+      "api_custom_config_history"
+    ],
+    [
+      "R34",
+      "miniapp/server.py",
+      "api_custom_configs"
+    ],
+    [
+      "R34",
+      "miniapp/server.py",
+      "api_expiring"
+    ],
+    [
+      "R35",
+      "miniapp/server.py",
+      "api_custom_config_auto_renew"
+    ],
+    [
+      "R35",
+      "miniapp/server.py",
+      "api_custom_config_rename"
+    ],
+    [
+      "R35",
+      "miniapp/server.py",
+      "api_custom_config_toggle"
+    ],
+    [
+      "R36",
+      "miniapp/server.py",
+      "api_custom_config_cut_access"
+    ],
+    [
+      "R36",
+      "miniapp/server.py",
+      "api_delete_custom_config"
+    ],
+    [
+      "R37",
+      "miniapp/server.py",
+      "api_custom_config_transfer"
+    ],
+    [
+      "R38",
+      "miniapp/server.py",
+      "api_custom_config_renew_full"
+    ],
+    [
+      "R38",
+      "miniapp/server.py",
+      "api_custom_config_renewal_full_plans"
+    ],
+    [
+      "R39",
+      "admin_panel/server.py",
+      "api_admin_custom_config_delete"
+    ],
+    [
+      "R39",
+      "admin_panel/server.py",
+      "api_admin_custom_config_transfer"
+    ],
+    [
+      "R40",
+      "renewal_engine.py",
+      "execute_renewal"
+    ],
+    [
+      "R41",
+      "admin_panel/server.py",
+      "api_approve_order"
+    ],
+    [
+      "R41",
+      "admin_panel/server.py",
+      "api_reject_order"
+    ],
+    [
+      "R42",
+      "handlers_admin.py",
+      "cb_order_reject"
+    ],
+    [
+      "R43",
+      "database.py",
+      "list_extra_invoices"
+    ],
+    [
+      "R43",
+      "database.py",
+      "list_open_extra_invoices"
+    ],
+    [
+      "R44",
+      "database.py",
+      "cancel_and_delete_extra_invoice"
+    ],
+    [
+      "R44",
+      "database.py",
+      "expire_stale_extra_invoices"
+    ],
+    [
+      "R44",
+      "database.py",
+      "purge_old_extra_invoices"
+    ],
+    [
+      "R45",
+      "extra_gateway_payment.py",
+      "create_invoice_for"
+    ],
+    [
+      "R45",
+      "extra_gateway_payment.py",
+      "ref_still_payable"
+    ],
+    [
+      "R46",
+      "extra_gateway_payment.py",
+      "check_invoice"
+    ],
+    [
+      "R46",
+      "extra_gateway_payment.py",
+      "process_invoice"
+    ],
+    [
+      "R47",
+      "extra_gateway_payment.py",
+      "process_stars_payment"
+    ],
+    [
+      "R48",
+      "extra_gateway_user.py",
+      "stars_pre_checkout"
+    ],
+    [
+      "R48",
+      "extra_gateway_user.py",
+      "stars_successful_payment"
+    ],
+    [
+      "R49",
+      "extra_gateway_user.py",
+      "cb_check_extra_gateway"
+    ],
+    [
+      "R50",
+      "extra_gateway_payment.py",
+      "poll_loop"
+    ],
+    [
+      "R51",
+      "extra_gateway_admin.py",
+      "_load_invoices"
+    ],
+    [
+      "R51",
+      "extra_gateway_admin.py",
+      "_show_invoices"
+    ],
+    [
+      "R52",
+      "extra_gateway_admin.py",
+      "cb_cancel_xgw_invoice"
+    ],
+    [
+      "R52",
+      "extra_gateway_admin.py",
+      "cb_check_xgw_invoice"
+    ],
+    [
+      "R52",
+      "extra_gateway_admin.py",
+      "cb_view_xgw_invoice"
+    ],
+    [
+      "R53",
+      "miniapp/server.py",
+      "api_order_abangateway_invoice"
+    ],
+    [
+      "R53",
+      "miniapp/server.py",
+      "api_order_blupal_invoice"
+    ],
+    [
+      "R53",
+      "miniapp/server.py",
+      "api_order_crypto_invoice"
+    ],
+    [
+      "R53",
+      "miniapp/server.py",
+      "api_order_noapay_invoice"
+    ],
+    [
+      "R54",
+      "miniapp/server.py",
+      "api_order_card_auto_invoice"
+    ],
+    [
+      "R54",
+      "miniapp/server.py",
+      "api_order_custom_gateway_invoice"
+    ],
+    [
+      "R54",
+      "miniapp/server.py",
+      "api_order_extra_gateway_invoice"
+    ],
+    [
+      "R55",
+      "handlers_user.py",
+      "cb_check_card_auto"
+    ],
+    [
+      "R56",
+      "handlers_user.py",
+      "cb_check_abangateway"
+    ],
+    [
+      "R56",
+      "handlers_user.py",
+      "cb_check_blupal"
+    ],
+    [
+      "R56",
+      "handlers_user.py",
+      "cb_check_noapay"
+    ],
+    [
+      "R57",
+      "handlers_admin.py",
+      "cb_check_abangateway_invoice"
+    ],
+    [
+      "R57",
+      "handlers_admin.py",
+      "cb_check_blupal_invoice"
+    ],
+    [
+      "R58",
+      "handlers_admin.py",
+      "cb_check_noapay_invoice"
+    ],
+    [
+      "R59",
+      "miniapp/server.py",
+      "api_nowpayments_ipn"
+    ],
+    [
+      "R60",
+      "miniapp/server.py",
+      "api_noapay_webhook"
+    ],
+    [
+      "R61",
+      "miniapp/server.py",
+      "api_card_auto_invoice_status"
+    ],
+    [
+      "R61",
+      "miniapp/server.py",
+      "api_sms_forwarder_webhook"
+    ],
+    [
+      "R62",
+      "miniapp/server.py",
+      "api_custom_gateway_return"
+    ],
+    [
+      "R62",
+      "miniapp/server.py",
+      "api_custom_gateway_webhook"
+    ],
+    [
+      "R63",
+      "database.py",
+      "cancel_and_delete_crypto_invoice"
+    ],
+    [
+      "R63",
+      "database.py",
+      "expire_stale_crypto_invoices"
+    ],
+    [
+      "R63",
+      "database.py",
+      "purge_old_crypto_invoices"
+    ],
+    [
+      "R64",
+      "handlers_admin.py",
+      "cb_admin_crypto_payments"
+    ],
+    [
+      "R64",
+      "handlers_admin.py",
+      "cb_cancel_crypto_invoice"
+    ],
+    [
+      "R64",
+      "handlers_admin.py",
+      "cb_view_crypto_invoice"
+    ],
+    [
+      "R65",
+      "database.py",
+      "cancel_and_delete_abangateway_invoice"
+    ],
+    [
+      "R65",
+      "database.py",
+      "expire_stale_abangateway_invoices"
+    ],
+    [
+      "R65",
+      "database.py",
+      "purge_old_abangateway_invoices"
+    ],
+    [
+      "R66",
+      "handlers_admin.py",
+      "cb_admin_abangateway_payments"
+    ],
+    [
+      "R66",
+      "handlers_admin.py",
+      "cb_cancel_abangateway_invoice"
+    ],
+    [
+      "R66",
+      "handlers_admin.py",
+      "cb_view_abangateway_invoice"
+    ],
+    [
+      "R67",
+      "database.py",
+      "cancel_and_delete_blupal_invoice"
+    ],
+    [
+      "R67",
+      "database.py",
+      "expire_stale_blupal_invoices"
+    ],
+    [
+      "R67",
+      "database.py",
+      "purge_old_blupal_invoices"
+    ],
+    [
+      "R68",
+      "handlers_admin.py",
+      "cb_admin_blupal_payments"
+    ],
+    [
+      "R68",
+      "handlers_admin.py",
+      "cb_cancel_blupal_invoice"
+    ],
+    [
+      "R68",
+      "handlers_admin.py",
+      "cb_view_blupal_invoice"
+    ],
+    [
+      "R69",
+      "database.py",
+      "cancel_and_delete_noapay_invoice"
+    ],
+    [
+      "R69",
+      "database.py",
+      "expire_stale_noapay_invoices"
+    ],
+    [
+      "R69",
+      "database.py",
+      "purge_old_noapay_invoices"
+    ],
+    [
+      "R70",
+      "handlers_admin.py",
+      "cb_admin_noapay_payments"
+    ],
+    [
+      "R70",
+      "handlers_admin.py",
+      "cb_cancel_noapay_invoice"
+    ],
+    [
+      "R70",
+      "handlers_admin.py",
+      "cb_view_noapay_invoice"
+    ]
+  ],
+  "counts_derivation": "Filter only R10/R11/R12 from structured B03 remaining ledger; derive sets(path,caller),(path,caller,finding),(family,path,caller); derive packet/batch membership from authoritative structured plan. No blind caller subtraction.",
+  "forecast": {
+    "total_lower_likely_upper_batches": [
+      24,
+      24,
+      25
+    ],
+    "remaining_lower_likely_upper_batches": [
+      20,
+      20,
+      21
+    ],
+    "likely_total_packets": 47,
+    "upper_total_packets": 50,
+    "likely_remaining_packets": 39,
+    "upper_remaining_packets": 42,
+    "reason": "B04 unsplit exactly two accepted full suites. Three excluded P07 campaigns add attempts only, not families/packets/suites. Conditional P15 six resumed dedicated entries/P33 seven signed creation bindings/P35 three remote-status namespace bodies retain three possible extra packets, yielding25upper batches. Separate closure/final verification additional; forecast not authorization."
+  },
+  "runs": [
+    {
+      "run_id": "c242272b151b4161b0080d2dc49e17bd",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/c242272b151b4161b0080d2dc49e17bd",
+      "manifest": {
+        "thread_id": "mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "t3": "/tmp/batch79-t3-routing/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "c242272b151b4161b0080d2dc49e17bd",
+        "label": "batch79 P07 R10 reference and mutation",
+        "created_at": "2026-11-23T14:23:08.547898+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:1",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          ".venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "c99a3355e8b069cb88a40a19785eb89f1e2f0049fdbe8f1378c21884bbeda7f5",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "de6f51e0a38326f7fb3cb15adebf84acb503e5e1aac6704a57496a53590ae6e1",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "c8775059bc2c8702fa503722f3fa1f3b7012042a68456e66e4b42f84dc9fada1",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "33334340b2ddddecad44d305725ce102b4f149e1eb6e9857399232917800f836"
+          }
+        }
+      },
+      "result": {
+        "run_id": "c242272b151b4161b0080d2dc49e17bd",
+        "started_at": "2026-11-23T14:23:08.572834+00:00",
+        "finished_at": "2026-11-23T14:23:23.588355+00:00",
+        "elapsed_seconds": 15.016,
+        "outcome": "failed",
+        "exit_code": 1,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "c99a3355e8b069cb88a40a19785eb89f1e2f0049fdbe8f1378c21884bbeda7f5",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "de6f51e0a38326f7fb3cb15adebf84acb503e5e1aac6704a57496a53590ae6e1",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "c8775059bc2c8702fa503722f3fa1f3b7012042a68456e66e4b42f84dc9fada1",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "33334340b2ddddecad44d305725ce102b4f149e1eb6e9857399232917800f836"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-11-23T14:23:48.051546+00:00",
+        "note": "Reviewed own target/source_changed=false. Incomplete scratch reference JSON delimiter bug; whole campaign excluded zero counts; saved evidence/tools/disposition, no production/test changes."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-11-23T14:23:24.144118+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"messageId\":\"message:mcp:client%3A8866e66c-ae56-4580-a554-e1e998ba5aaa:thread-send:e575e5cf-9de0-412c-b0d8-1afc50a97eb7\",\"runId\":\"run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:2\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/c242272b151b4161b0080d2dc49e17bd/check.log",
+      "log_sha256": "35ea06d7748f26ae3a2d36dd673194de1c02c27394878b7fea039acb64497c24",
+      "disposition": "whole incomplete campaign excluded zero counts"
+    },
+    {
+      "run_id": "195d59107209408994c3854b285dd878",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/195d59107209408994c3854b285dd878",
+      "manifest": {
+        "thread_id": "mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "t3": "/tmp/batch79-t3-routing/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "195d59107209408994c3854b285dd878",
+        "label": "batch79 P07 R10 repaired compact reference campaign",
+        "created_at": "2026-11-23T14:23:49.920398+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:2",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          ".venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "c99a3355e8b069cb88a40a19785eb89f1e2f0049fdbe8f1378c21884bbeda7f5",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "de6f51e0a38326f7fb3cb15adebf84acb503e5e1aac6704a57496a53590ae6e1",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "2d967f3ea188728ac8a5e3dec062994218dff76150b02a8dfe17e8cfd8f55d50",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "33334340b2ddddecad44d305725ce102b4f149e1eb6e9857399232917800f836"
+          }
+        }
+      },
+      "result": {
+        "run_id": "195d59107209408994c3854b285dd878",
+        "started_at": "2026-11-23T14:23:49.943469+00:00",
+        "finished_at": "2026-11-23T14:28:30.891055+00:00",
+        "elapsed_seconds": 280.948,
+        "outcome": "failed",
+        "exit_code": 1,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "c99a3355e8b069cb88a40a19785eb89f1e2f0049fdbe8f1378c21884bbeda7f5",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "de6f51e0a38326f7fb3cb15adebf84acb503e5e1aac6704a57496a53590ae6e1",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "2d967f3ea188728ac8a5e3dec062994218dff76150b02a8dfe17e8cfd8f55d50",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "33334340b2ddddecad44d305725ce102b4f149e1eb6e9857399232917800f836"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-11-23T14:29:02.679583+00:00",
+        "note": "Whole campaign excluded zero counts: early-switch observer nested DB lock timed out, not kill. source_changed=false. Tools/input/evidence saved. Repair independent SQLite boundary read with immediate ordering assertion before real switch."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-11-23T14:28:31.403228+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"messageId\":\"message:mcp:client%3A4e098eb8-7e9f-489e-9a3c-7538024c6ecc:thread-send:b2959faf-309c-491c-89b7-c67244ed03f2\",\"runId\":\"run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:3\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/195d59107209408994c3854b285dd878/check.log",
+      "log_sha256": "2ead3fe0086aa45618c81344daca9fce9880ff3a22e6d2ed847443af6545ceb6",
+      "disposition": "whole incomplete campaign excluded zero counts"
+    },
+    {
+      "run_id": "f2e80794cfe740c48e4e49df0e76e2b6",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/f2e80794cfe740c48e4e49df0e76e2b6",
+      "manifest": {
+        "thread_id": "mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "t3": "/tmp/batch79-t3-routing/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "f2e80794cfe740c48e4e49df0e76e2b6",
+        "label": "batch79 P07 R10 independent committed-state campaign",
+        "created_at": "2026-11-23T14:29:04.548478+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:3",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          ".venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "5fda9631a587bc8d7fbab9e543798dfc957505164bd06a70f51446c21384045d",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "c7a0b241581cac994d5a8accda72d29e3a0512722ee8060af33c2e999b66576d",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "9d5ea6951e9328512a80ceb135ddf0c8e4b1c758aa31393c07f1fe446c6d83fc",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "33334340b2ddddecad44d305725ce102b4f149e1eb6e9857399232917800f836"
+          }
+        }
+      },
+      "result": {
+        "run_id": "f2e80794cfe740c48e4e49df0e76e2b6",
+        "started_at": "2026-11-23T14:29:04.573017+00:00",
+        "finished_at": "2026-11-23T14:29:42.376183+00:00",
+        "elapsed_seconds": 37.803,
+        "outcome": "failed",
+        "exit_code": 1,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "5fda9631a587bc8d7fbab9e543798dfc957505164bd06a70f51446c21384045d",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "c7a0b241581cac994d5a8accda72d29e3a0512722ee8060af33c2e999b66576d",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "9d5ea6951e9328512a80ceb135ddf0c8e4b1c758aa31393c07f1fe446c6d83fc",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "33334340b2ddddecad44d305725ce102b4f149e1eb6e9857399232917800f836"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-11-23T14:30:05.534707+00:00",
+        "note": "Reviewed source_changed=false, whole incomplete campaign zero counts; strengthened boundary assertion catches wrong status earlier than old expected map. Updated exact intended reason map only, input tests unchanged; saved original records."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-11-23T14:29:42.887230+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"messageId\":\"message:mcp:client%3A342115f3-1a81-4d98-83c9-f868b2225dde:thread-send:b014e3a8-26a7-49e0-9d93-a2d2ca3a952d\",\"runId\":\"run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:4\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/f2e80794cfe740c48e4e49df0e76e2b6/check.log",
+      "log_sha256": "e2fa96a2a12a125baf17df9e0ac5da2b13d09ac75b2febd91afbd2582ef72431",
+      "disposition": "whole incomplete campaign excluded zero counts"
+    },
+    {
+      "run_id": "2d189e06e7a8484a9a2f937cf1bb998e",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/2d189e06e7a8484a9a2f937cf1bb998e",
+      "manifest": {
+        "thread_id": "mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "t3": "/tmp/batch79-t3-routing/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "2d189e06e7a8484a9a2f937cf1bb998e",
+        "label": "batch79 P07 R10 exact boundary-reason campaign",
+        "created_at": "2026-11-23T14:30:06.070227+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:4",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          ".venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "5fda9631a587bc8d7fbab9e543798dfc957505164bd06a70f51446c21384045d",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "c7a0b241581cac994d5a8accda72d29e3a0512722ee8060af33c2e999b66576d",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "9d5ea6951e9328512a80ceb135ddf0c8e4b1c758aa31393c07f1fe446c6d83fc",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "5d948df770833cdded019fdee217161805f788f775e9b4b32a38f3bbf0f7f3e2"
+          }
+        }
+      },
+      "result": {
+        "run_id": "2d189e06e7a8484a9a2f937cf1bb998e",
+        "started_at": "2026-11-23T14:30:06.093243+00:00",
+        "finished_at": "2026-11-23T14:31:32.945648+00:00",
+        "elapsed_seconds": 86.852,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "5fda9631a587bc8d7fbab9e543798dfc957505164bd06a70f51446c21384045d",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "c7a0b241581cac994d5a8accda72d29e3a0512722ee8060af33c2e999b66576d",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/variants.py": "9d5ea6951e9328512a80ceb135ddf0c8e4b1c758aa31393c07f1fe446c6d83fc",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/verify.py": "5d948df770833cdded019fdee217161805f788f775e9b4b32a38f3bbf0f7f3e2"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-11-23T14:32:06.608185+00:00",
+        "note": "Reviewed own routing/source_changed=false;140reference=8new+132reused directSQL dependencies;22intended ID/assertion behavioral kills,zero errors/skips/timeouts;all pins/logs and generated identities verified,scratch cleaned. Three incomplete campaigns excluded zero counts. Full suite pending."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-11-23T14:31:33.460626+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"messageId\":\"message:mcp:client%3A9805672c-e35c-4c52-9b62-187b27c1d4a6:thread-send:6b494ae0-f41a-4897-96e6-14d3915e1c09\",\"runId\":\"run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:5\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/2d189e06e7a8484a9a2f937cf1bb998e/check.log",
+      "log_sha256": "d65998f7219c8e7da7c5a73cfe0a6c028b2c0b98ed0935b26c2e5f186726b1e7",
+      "disposition": "accepted complete"
+    },
+    {
+      "run_id": "f87927def32a46fda491e0fdb9cd8c73",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/f87927def32a46fda491e0fdb9cd8c73",
+      "manifest": {
+        "thread_id": "mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "t3": "/tmp/batch79-t3-routing/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "f87927def32a46fda491e0fdb9cd8c73",
+        "label": "batch79 P07 complete five-suite offline",
+        "created_at": "2026-11-23T14:32:07.157747+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:5",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          ".venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P07/full.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "5fda9631a587bc8d7fbab9e543798dfc957505164bd06a70f51446c21384045d",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "c7a0b241581cac994d5a8accda72d29e3a0512722ee8060af33c2e999b66576d",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/full.py": "d169bacf2e48d7492b30e70675f84370b37de530923536a688eee590d8a767a2",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/full-config.json": "098483336e4762b01fbca75ff33f2deb756d72de95d23b2ec41a8519f53b7bbf",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/expected_failures.json": "9ae5cd8852077ac8bed33651c52b2922654bfa697a2f5ff008652cbd611268b8"
+          }
+        }
+      },
+      "result": {
+        "run_id": "f87927def32a46fda491e0fdb9cd8c73",
+        "started_at": "2026-11-23T14:32:07.182207+00:00",
+        "finished_at": "2026-11-23T14:50:16.249186+00:00",
+        "elapsed_seconds": 1089.067,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "5abb2ef9481bcab6c5a078d524c7f4e83465b554",
+          "tracked_diff_sha256": "5fda9631a587bc8d7fbab9e543798dfc957505164bd06a70f51446c21384045d",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_request_sql.py": "c7a0b241581cac994d5a8accda72d29e3a0512722ee8060af33c2e999b66576d",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/full.py": "d169bacf2e48d7492b30e70675f84370b37de530923536a688eee590d8a767a2",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/full-config.json": "098483336e4762b01fbca75ff33f2deb756d72de95d23b2ec41a8519f53b7bbf",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P07/expected_failures.json": "9ae5cd8852077ac8bed33651c52b2922654bfa697a2f5ff008652cbd611268b8"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-11-23T14:50:50.949101+00:00",
+        "note": "Accepted P07 complete20491=15696pass+4795exactdeclared(4793unchanged+2new),588char53factorypass;zero reasonchanges/errors/skips/regressions;complete disjoint XML membership and all pins verified,source_changed=false,scratch cleaned."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-11-23T14:50:16.860537+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"messageId\":\"message:mcp:client%3A006331e6-39bc-4076-bb5f-8b94ffff0c26:thread-send:b83b8bf7-1559-46fd-9c3c-e68b15d48acc\",\"runId\":\"run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:6\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/f87927def32a46fda491e0fdb9cd8c73/check.log",
+      "log_sha256": "81f664da535a2c865a19ab5d042960c01aa5b9ed1a44394f5f9dd78390e3e9cd",
+      "disposition": "accepted complete"
+    },
+    {
+      "run_id": "a3a83b1067154715b7e1dedc4e662e5f",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/a3a83b1067154715b7e1dedc4e662e5f",
+      "manifest": {
+        "thread_id": "mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "t3": "/tmp/batch79-t3-routing/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "a3a83b1067154715b7e1dedc4e662e5f",
+        "label": "batch79 P08 R11 R12 reference and mutation",
+        "created_at": "2026-11-23T14:55:00.582089+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:6",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          ".venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P08/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "73b525524c366202358f1b2064eaf3d6d552aa00",
+          "tracked_diff_sha256": "9da493ee898927bb5bbf6706389d3ca789961597119445a329ffb0cfb1bb2f33",
+          "files_sha256": {
+            "tests/integration/test_composite_stored_request_discriminators.py": "bcb74284a65aa718df866dc0c9aa9c621640d584c0daab9eeb21108f8cff77d3",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/variants.py": "a372160293168887eeab5befc66af231c0ee171b652832ac771b95eaa89f6dce",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/verify.py": "6def0ea65153c6eaa9a47cc4da85d547fa2bc06ce4fb6d3c59f18631aca192a8"
+          }
+        }
+      },
+      "result": {
+        "run_id": "a3a83b1067154715b7e1dedc4e662e5f",
+        "started_at": "2026-11-23T14:55:00.610944+00:00",
+        "finished_at": "2026-11-23T14:57:43.047894+00:00",
+        "elapsed_seconds": 162.437,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "73b525524c366202358f1b2064eaf3d6d552aa00",
+          "tracked_diff_sha256": "9da493ee898927bb5bbf6706389d3ca789961597119445a329ffb0cfb1bb2f33",
+          "files_sha256": {
+            "tests/integration/test_composite_stored_request_discriminators.py": "bcb74284a65aa718df866dc0c9aa9c621640d584c0daab9eeb21108f8cff77d3",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/variants.py": "a372160293168887eeab5befc66af231c0ee171b652832ac771b95eaa89f6dce",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/verify.py": "6def0ea65153c6eaa9a47cc4da85d547fa2bc06ce4fb6d3c59f18631aca192a8"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-11-23T14:58:20.376208+00:00",
+        "note": "Reviewed25reference=9new+16precisely reused no-bot controls,39intended behavioral kills;independent request/later Telegram omit/late/reason observations;zero errors/skips/Row regressions/timeouts. All source/log/generated pins verified,source_changed=false,scratch cleaned. Full pending."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-11-23T14:57:43.559283+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"messageId\":\"message:mcp:client%3A08b67877-8e8d-4d26-bccc-bc0b17987246:thread-send:2352ceec-c624-4db5-8fb0-0988595a6128\",\"runId\":\"run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:7\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/a3a83b1067154715b7e1dedc4e662e5f/check.log",
+      "log_sha256": "80819eb6c198f87fca8657b9fcc3ff65be6aa71f3daaaf0f9fc238b267abbddc",
+      "disposition": "accepted complete"
+    },
+    {
+      "run_id": "8794ce4c73af4996ac12a2b3a77f46d3",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/8794ce4c73af4996ac12a2b3a77f46d3",
+      "manifest": {
+        "thread_id": "mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "t3": "/tmp/batch79-t3-routing/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "8794ce4c73af4996ac12a2b3a77f46d3",
+        "label": "batch79 P08 complete five-suite offline",
+        "created_at": "2026-11-23T14:58:20.933854+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:7",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          ".venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P08/full.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "73b525524c366202358f1b2064eaf3d6d552aa00",
+          "tracked_diff_sha256": "9da493ee898927bb5bbf6706389d3ca789961597119445a329ffb0cfb1bb2f33",
+          "files_sha256": {
+            "tests/integration/test_composite_stored_request_discriminators.py": "bcb74284a65aa718df866dc0c9aa9c621640d584c0daab9eeb21108f8cff77d3",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/full.py": "8eff89299dff6a446a215f806cca0a694727ddfe00d04e0248da76183ec3e045",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/full-config.json": "d1a270fb4d193e5f02e1028ac24444434b27359a63291eb77a7f585e25db2b7a",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/expected_failures.json": "30a23e9b12aaf8b928b7f7bd1159b521bc8a5440471ff61ac6f850207d47712b"
+          }
+        }
+      },
+      "result": {
+        "run_id": "8794ce4c73af4996ac12a2b3a77f46d3",
+        "started_at": "2026-11-23T14:58:20.957349+00:00",
+        "finished_at": "2026-11-23T15:16:20.107454+00:00",
+        "elapsed_seconds": 1079.15,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "73b525524c366202358f1b2064eaf3d6d552aa00",
+          "tracked_diff_sha256": "9da493ee898927bb5bbf6706389d3ca789961597119445a329ffb0cfb1bb2f33",
+          "files_sha256": {
+            "tests/integration/test_composite_stored_request_discriminators.py": "bcb74284a65aa718df866dc0c9aa9c621640d584c0daab9eeb21108f8cff77d3",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/full.py": "8eff89299dff6a446a215f806cca0a694727ddfe00d04e0248da76183ec3e045",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/full-config.json": "d1a270fb4d193e5f02e1028ac24444434b27359a63291eb77a7f585e25db2b7a",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P08/expected_failures.json": "30a23e9b12aaf8b928b7f7bd1159b521bc8a5440471ff61ac6f850207d47712b"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-11-23T15:17:30.126054+00:00",
+        "note": "Accepted P08 full20500=15702pass+4798exactdeclared(4795inherited+3new),588characterization53factorypass;zero unexpected failures/reasonchanges/errors/skips/regressions;complete disjoint XML membership and all pins verified,source_changed=false,scratch cleaned."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-11-23T15:16:20.778870+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7\",\"messageId\":\"message:mcp:client%3Acbb66047-93ca-4fa2-990b-5db442f64507:thread-send:5ef7f474-0488-4323-9aa6-ebfd5c657b12\",\"runId\":\"run:thread:mcp%3Alaunch%3A2a583d0f94d4fb5d63c9c662066d90b6f9fbe76060c1417d7beb722e763a40b7:ordinal:8\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/8794ce4c73af4996ac12a2b3a77f46d3/check.log",
+      "log_sha256": "b02ccd06a7e699c3079d4af0f47fe43289813c356bdf42dae5522e8268bc70b4",
+      "disposition": "accepted complete"
+    }
+  ],
+  "packet_order": [
+    "P07 R10 singleton",
+    "P08 R11+R12"
+  ],
+  "packet_commits": {
+    "P07": "73b525524c366202358f1b2064eaf3d6d552aa00",
+    "P08": "containing commit"
+  },
+  "test_accounting": {
+    "new_primary_selector_cases": 5,
+    "new_test_cases": 17,
+    "new_negative_cases": 5,
+    "new_positive_controls": 12,
+    "changed_historical_cases": 0,
+    "P07_reference_executions": 140,
+    "P07_new_cases": 8,
+    "P07_reused_dependency_executions": 132,
+    "P07_behavioral_kills": 22,
+    "P08_reference_executions": 25,
+    "P08_new_cases": 9,
+    "P08_reused_dependency_executions": 16,
+    "P08_behavioral_kills": 39,
+    "batch_reference_executions": 165,
+    "batch_reused_dependency_executions": 148,
+    "batch_behavioral_kills": 61,
+    "native_reference_regressions": 0,
+    "excluded_whole_campaigns": 3,
+    "excluded_acceptance_counts": 0,
+    "accepted_complete_offlines": 2,
+    "latest_cases": 20500,
+    "latest_passes": 15702,
+    "latest_declared_failures": 4798,
+    "relative_B03_unchanged_failures": 4793,
+    "relative_B03_changed_reasons": 0,
+    "relative_B03_new_failures": 5
+  },
+  "original17_excluded_untracked_preserved": {
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/build_audit_records.py": "1e4a4f586908862ab51f218f08f895fb7e6f19d4b337bde4b8f50d54ce88cc72",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/collect_suite.py": "844525791bbf0976ab6d49992a92ffc6fde401cb1c0ba842436cb9bbc35b1955",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/compare.py": "adb9abeac737dbeff39af8033547e3a20de5ea30e651895234744b2715a55f1e",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/development-diagnostic.json": "97f1ad3e836112aac7470300e60274d19ecbf76181219f86f50a9d137c8020c5",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/full.py": "769ed9f7c9d103210650c84b9db4f5709d84167aecdd85a7ddaa1e99de8b376a",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/history/pre-GAP01-correction.tar.gz": "96b6306d181e6443e1a4017f550c28a8bef96e4e5c1995290ad277220683dd73",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/offline.py": "6e79103a32f4a95ab4cdc286818d85896ec6ea3946008c5cf3eb577756b64e8b",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/evidence-v1-excluded.json": "9fa8acc6759acd9caf3d2ab6ebde0c0e282302caa7217ea7d2f03db3f1ef30a9",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/evidence-v2-superseded.json": "3af56214a345e205ea2463d77f0bae284e2890192c7636baf4166f56262af32a",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-config-v1-excluded.json": "56cae3521fbbb2c06fbbd1e3b9027577bf55f5e4bad722cab68f059c8bf00065",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-inputs-v1-excluded.json": "1531581c50caf0f3edfb1103c8168b1d11733e367e0af7c2eb2a9d689ceeb69f",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-run-v1-excluded.json": "a8c9b94c65026626581655708d38c5e0d8a010df20240d75f6586c99c4a1998f",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-v1-excluded.py": "faebbb15e643938a27e1b88415a4a31192bcfd8dcca2f1f09baea5594a043755",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/variants-v1-excluded.py": "6818bedea8057e7dd320384e02392599fdaced0e425fbc584fb3056edd748cd4",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/variants-v2-superseded.py": "4463d4bf70ce322c25f41d5fe45e7b1efa8a8af7a7be6844ee28438e38626d61",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/verify-v1-excluded.py": "a668b5ae257d6e4689eb014d256e4262e8e46d078458412c84cfcc8c80475d53",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/verify-v2-superseded.py": "a668b5ae257d6e4689eb014d256e4262e8e46d078458412c84cfcc8c80475d53"
+  },
+  "history": "Original36/GAP01/C01-C21 bounds/history retained; no prior record rewritten. Historical offline not counted as new.",
+  "bounds": "Reference/harness repair only. Actual compact WEB/DEDICATED primary-only characterization and missing second allocation/log/completion-notification concern retained. Composite any-position refusal remains required. Auth-order R06-R08 and later associations remain required/unwaived. T014/T016 races unfixed/unwaived. Ordinary composite manual payment/full renewal, unrelated topups, invite-only rewards/relationships, nonfixed/freeform unchanged. T192/T211-T214, broader web/payment/G-P/live/release separate. Offline lifts no release gate. R08/R09 now accepted within precise scopes;other pending R-plan families remain. R10/R11/R12 now accepted only within assigned selectors and caller effects. No production or parser repair. T050/T051\u2013T053 remain unchecked.",
+  "pending": [],
+  "unfinished_assigned": [],
+  "splits": [],
+  "no_authorization_for_later_worker": true
+}
