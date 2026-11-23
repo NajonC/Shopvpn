@@ -1,5 +1,5 @@
 """C20/C21 independent registered admin verification and signed tenant IPN effects."""
-import asyncio,hashlib,hmac,json
+import asyncio,hashlib,hmac,json,sqlite3
 from types import SimpleNamespace
 import httpx,pytest
 from tests._harness.legacy_bot import use_synthetic_bot_settings
@@ -22,6 +22,10 @@ def seed(db,mp,marker):
  originals={n:getattr(db,n) for n in ['get_order','get_product']}
  def convert(row,kind):
   if row is None:return None
+  if marker=='native':
+   assert isinstance(row,sqlite3.Row), 'native invoice row representation at reference boundary'
+   assert 'service_kind' not in row.keys(), 'native invoice row unmarked'
+   return row
   r=dict(row);r.pop('service_kind',None)
   if kind:r['service_kind']=kind
   return r
@@ -104,13 +108,25 @@ def test_signed_nowpayments_ipn(mini,monkeypatch,marker):
   original=database.Database.merge_extra_invoice_meta
   def observe(self,*a,**kw):
    assert self.db_path==db.db_path,'correct selected tenant merge'
+   if marker=='native':
+    # Production has no admission lookup; inspect native rows on this actual
+    # reopened instance at the real merge boundary as well as reference getters.
+    native_order=original_order(self,c.oid)
+    native_getters.extend([('get_order',self,native_order),('get_product',self,original_product(self,native_order['product_id']))])
    trace.append((a,kw));return original(self,*a,**kw)
   monkeypatch.setattr(database.Database,'merge_extra_invoice_meta',observe)
+  native_getters=[]
   original_order=database.Database.get_order;original_product=database.Database.get_product
   for name in ['get_order','get_product']:
    actual=getattr(db,name)
    def projected(self,i,_name=name,_actual=actual):
-    if self.db_path==db.db_path:return _actual(i)
+    if self.db_path==db.db_path:
+     if marker=='native':
+      row=(original_order if _name=='get_order' else original_product)(self,i)
+      native_getters.append((_name,self,row))
+      assert 'service_kind' not in row.keys(), 'native IPN row unmarked'
+      return row
+     return _actual(i)
     return (original_order if _name=='get_order' else original_product)(self,i)
    monkeypatch.setattr(database.Database,name,projected)
   body={'order_id':'selected','payment_id':7351,'payment_status':'confirmed'}
@@ -118,7 +134,13 @@ def test_signed_nowpayments_ipn(mini,monkeypatch,marker):
   async def invoke():
    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=mini.server.app,raise_app_exceptions=False),base_url='http://miniapp.test') as client:
     return await client.post('/api/webhooks/nowpayments?b=1',json=body,headers={'x-nowpayments-sig':sig})
-  r=asyncio.run(invoke());assert r.status_code!=500,'unexpected HTTP500'
+  r=asyncio.run(invoke())
+  if marker=='native':
+   assert {n for n,instance,row in native_getters}=={'get_order','get_product'}, 'native IPN both actual getter boundaries observed'
+   for name,instance,row in native_getters:
+    assert instance is not db and instance.db_path==db.db_path, 'native IPN actual reopened tenant instance'
+    assert isinstance(row,sqlite3.Row), 'native IPN '+name+' representation at reference boundary'
+  assert r.status_code!=500,'unexpected HTTP500'
   assert dump(main)==main_before,'IPN main store unchanged'
   if marker in ('order','product'):
    assert trace==[],'composite IPN reached metadata merge'
@@ -131,3 +153,10 @@ def test_signed_nowpayments_ipn(mini,monkeypatch,marker):
   expected['updated_at']=after['updated_at']
   assert after==expected and dict(db.get_extra_invoice(other))==sibling,'exact persisted IPN metadata retained keys status sibling'
  finally:db.close()
+
+
+def test_native_admin_noapay_entry(mini,monkeypatch):
+ test_admin_noapay_entry(mini,monkeypatch,"native")
+
+def test_native_signed_nowpayments_ipn(mini,monkeypatch):
+ test_signed_nowpayments_ipn(mini,monkeypatch,"native")

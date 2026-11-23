@@ -1,0 +1,306 @@
+{
+  "noapay_omit": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]"
+    ],
+    "intended_assertions": [
+      "AssertionError: composite Noapay entry reached verifier status claim finalizer"
+    ]
+  },
+  "noapay_late": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]"
+    ],
+    "intended_assertions": [
+      "AssertionError: composite Noapay entry reached verifier status claim finalizer"
+    ]
+  },
+  "noapay_reason": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[order]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[product]"
+    ],
+    "intended_assertions": [
+      "AssertionError: explicit Noapay entry composite reason"
+    ]
+  },
+  "noapay_strict_legacy": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]"
+    ],
+    "intended_assertions": [
+      "AssertionError: permitted Noapay entry must execute all actual helper effects"
+    ]
+  },
+  "noapay_strict_missing": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: permitted Noapay entry must execute all actual helper effects"
+    ]
+  },
+  "noapay_strict_unrelated": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+    ],
+    "intended_assertions": [
+      "AssertionError: permitted Noapay entry must execute all actual helper effects"
+    ]
+  },
+  "ipn_omit": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+    ],
+    "intended_assertions": [
+      "AssertionError: composite IPN reached metadata merge"
+    ]
+  },
+  "ipn_late": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+    ],
+    "intended_assertions": [
+      "AssertionError: composite IPN reached metadata merge"
+    ]
+  },
+  "ipn_reason": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]"
+    ],
+    "intended_assertions": [
+      "AssertionError: explicit IPN composite reason"
+    ]
+  },
+  "ipn_strict_legacy": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]"
+    ],
+    "intended_assertions": [
+      "AssertionError: permitted signed tenant IPN"
+    ]
+  },
+  "ipn_strict_missing": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_signed_nowpayments_ipn"
+    ],
+    "intended_assertions": [
+      "AssertionError: permitted signed tenant IPN"
+    ]
+  },
+  "ipn_strict_unrelated": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]"
+    ],
+    "intended_assertions": [
+      "AssertionError: permitted signed tenant IPN"
+    ]
+  },
+  "noapay_invoice": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: Noapay admin result observes completed invoice"
+    ]
+  },
+  "noapay_order_ref": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: Noapay admin result must follow actual finalizer SQL"
+    ]
+  },
+  "noapay_topup_ref": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]"
+    ],
+    "intended_assertions": [
+      "AssertionError: Noapay admin result must follow actual finalizer SQL"
+    ]
+  },
+  "noapay_message": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact admin final result recipient payload"
+    ]
+  },
+  "noapay_remote_token": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected Noapay remote token"
+    ]
+  },
+  "noapay_status": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: Noapay admin result observes completed invoice"
+    ]
+  },
+  "noapay_owner": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected order claim allocation owner quantity"
+    ]
+  },
+  "noapay_quantity": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected order claim allocation owner quantity"
+    ]
+  },
+  "noapay_delivery_recipient": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: actual delivery photo recipient order"
+    ]
+  },
+  "ipn_invoice": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_signed_nowpayments_ipn"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected IPN invoice metadata arguments"
+    ]
+  },
+  "ipn_payment_id": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_signed_nowpayments_ipn"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected IPN invoice metadata arguments"
+    ]
+  },
+  "ipn_payment_status": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_signed_nowpayments_ipn"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected IPN invoice metadata arguments"
+    ]
+  },
+  "ipn_payment_id_type": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_signed_nowpayments_ipn"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected IPN invoice metadata arguments"
+    ]
+  },
+  "ipn_drop_keys": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_signed_nowpayments_ipn"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact persisted IPN metadata retained keys status sibling"
+    ]
+  },
+  "ipn_change_status": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_signed_nowpayments_ipn"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact persisted IPN metadata retained keys status sibling"
+    ]
+  },
+  "noapay_status_before_remote": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: exact selected Noapay remote token"
+    ]
+  },
+  "noapay_message_before_finalize": {
+    "intended_failed_ids": [
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[legacy]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[None]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_admin_noapay_entry[topup_unrelated]",
+      "tests.integration.test_composite_invoice_entry_effects::test_native_admin_noapay_entry"
+    ],
+    "intended_assertions": [
+      "AssertionError: Noapay admin result must follow actual finalizer SQL"
+    ]
+  }
+}
