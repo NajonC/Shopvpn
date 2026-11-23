@@ -1,6 +1,7 @@
 """B05 P09 C15: four independently dispatched termination boundaries, real SQL/FSM."""
 import asyncio
 import copy
+import sqlite3
 from types import SimpleNamespace
 import pytest
 from aiogram.fsm.context import FSMContext
@@ -62,7 +63,18 @@ def test_termination(termination,monkeypatch,entry,marker):
         if reason_entry:return await c.router.propagate_event('message',message,**common)
         callback={'reject':'resreq_reject','payreject':'resreq_payreject','cancel':'resreq_admin_cancel'}[entry]
         return await c.router.propagate_event('callback_query',FakeCallbackQuery(c.log,FakeUser(9001),f'{callback}:{rid}',message),**common)
-    project(c,monkeypatch,marker);before=dump(c.db);snap=c.snapshot()
+    if marker == 'native':
+        real = c.db.get_product
+        def native(pid):
+            row = real(pid)
+            assert isinstance(row, sqlite3.Row), 'native product representation at termination boundary'
+            assert 'service_kind' not in row.keys(), 'native product is unmarked'
+            return row
+        monkeypatch.setattr(c.db, 'get_product', native)
+        native(c.p)
+    else:
+        project(c,monkeypatch,marker)
+    before=dump(c.db);snap=c.snapshot()
     asyncio.run(scenario())
     if marker=='composite':
         assert all(t[0]=='prompt' and 'composite' in t[2].lower() for t in c.trace), 'composite termination reached own FSM/SQL/audit/prompt/notice'
@@ -128,3 +140,8 @@ def test_nonfixed_termination(termination,monkeypatch):
     def volume(c,shape):return real(c,shape,volume=True)
     monkeypatch.setitem(test_termination.__globals__,'stored',volume)
     test_termination(termination,monkeypatch,'cancel','unrelated')
+
+
+@pytest.mark.parametrize('entry', ['reject', 'payreject', 'reason_payment_rejected', 'cancel'])
+def test_native_termination(termination, monkeypatch, entry):
+    test_termination(termination, monkeypatch, entry, 'native')
