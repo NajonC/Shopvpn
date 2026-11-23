@@ -1,0 +1,284 @@
+{
+  "status": "B01 accepted unsplit; batch76 only",
+  "baseline_accounting": {
+    "families": 70,
+    "distinct_primary_callers": 126,
+    "finding_caller_associations": 139,
+    "family_caller_memberships": 136,
+    "packets": 47,
+    "batches": 24,
+    "accepted_complete_offlines": 47
+  },
+  "completed_families": [
+    "R01",
+    "R02",
+    "R03"
+  ],
+  "completed_packets": [
+    "P01",
+    "P02"
+  ],
+  "completed_batches": [
+    "B01"
+  ],
+  "remaining": {
+    "families": 67,
+    "packets": 45,
+    "planned_batches": 23,
+    "distinct_primary_callers": 126,
+    "finding_caller_associations": 131,
+    "family_caller_memberships": 128
+  },
+  "completed_memberships": {
+    "distinct_callers": 8,
+    "finding_caller_associations": 8,
+    "family_caller_memberships": 8
+  },
+  "completed_callers_revisited": [
+    {
+      "path": "handlers_admin.py",
+      "caller": "cb_resreq_admin_cancel",
+      "remaining_families": [
+        "R21"
+      ]
+    },
+    {
+      "path": "handlers_admin.py",
+      "caller": "cb_resreq_payreject",
+      "remaining_families": [
+        "R20"
+      ]
+    },
+    {
+      "path": "handlers_admin.py",
+      "caller": "cb_resreq_reject",
+      "remaining_families": [
+        "R20"
+      ]
+    },
+    {
+      "path": "handlers_admin.py",
+      "caller": "process_resreq_reject_reason",
+      "remaining_families": [
+        "R21"
+      ]
+    },
+    {
+      "path": "miniapp/server.py",
+      "caller": "api_catalog",
+      "remaining_families": [
+        "R06"
+      ]
+    },
+    {
+      "path": "miniapp/server.py",
+      "caller": "api_delete_order_config",
+      "remaining_families": [
+        "R08"
+      ]
+    },
+    {
+      "path": "miniapp/server.py",
+      "caller": "api_reseller_overview",
+      "remaining_families": [
+        "R07"
+      ]
+    },
+    {
+      "path": "miniapp/server.py",
+      "caller": "api_tier_quote",
+      "remaining_families": [
+        "R06"
+      ]
+    }
+  ],
+  "finding_associations_remaining": {
+    "1": 1,
+    "2": 39,
+    "3": 4,
+    "4": 2,
+    "5": 16,
+    "6": 4,
+    "7": 39,
+    "8": 24,
+    "9": 2
+  },
+  "forecast": {
+    "total_lower_likely_upper_batches": [
+      24,
+      24,
+      25
+    ],
+    "remaining_lower_likely_upper_batches": [
+      23,
+      23,
+      24
+    ],
+    "holds": true,
+    "reason": "B01 accepted without split in two complete suites. Failed campaigns add attempts, no accepted packet/suite/batch. Conditional P15/P33/P35 splits unchanged; 47 lower/likely or50 upper accepted packets (45/48 remaining) imply24/25 total batches. Final closure review and separate final verification remain additional and unauthorized. Forecast is not authorization.",
+    "conditional_splits": [
+      "P15 six resumed dedicated entries",
+      "P33 seven signed creation bindings",
+      "P35 three remote status bodies with separate namespace controls"
+    ]
+  },
+  "runs": [
+    {
+      "run": "a829c71e2a49417b888b3b0f410aedc9",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/a829c71e2a49417b888b3b0f410aedc9",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/a829c71e2a49417b888b3b0f410aedc9/check.log",
+      "command": [
+        ".venv/bin/python",
+        "specs/001-composite-subscriptions/briefs/review/T050-R-P01/verify.py"
+      ],
+      "timeout": 1800.0,
+      "grace": 15.0,
+      "result": "passed",
+      "acknowledged": true,
+      "disposition": "accepted complete"
+    },
+    {
+      "run": "4025880b696b462f987e2bfe710d68b8",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/4025880b696b462f987e2bfe710d68b8",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/4025880b696b462f987e2bfe710d68b8/check.log",
+      "command": [
+        ".venv/bin/python",
+        "specs/001-composite-subscriptions/briefs/review/T050-R-P01/full.py"
+      ],
+      "timeout": 1800.0,
+      "grace": 15.0,
+      "result": "passed",
+      "acknowledged": true,
+      "disposition": "accepted complete"
+    },
+    {
+      "run": "137a4b84692d41ebb422e643011293c4",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/137a4b84692d41ebb422e643011293c4",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/137a4b84692d41ebb422e643011293c4/check.log",
+      "command": [
+        ".venv/bin/python",
+        "specs/001-composite-subscriptions/briefs/review/T050-R-P02/verify.py"
+      ],
+      "timeout": 1800.0,
+      "grace": 15.0,
+      "result": "failed",
+      "acknowledged": true,
+      "disposition": "wholly excluded incomplete zero count"
+    },
+    {
+      "run": "9fb60c01d1434e668d17547115cae3d5",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/9fb60c01d1434e668d17547115cae3d5",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/9fb60c01d1434e668d17547115cae3d5/check.log",
+      "command": [
+        ".venv/bin/python",
+        "specs/001-composite-subscriptions/briefs/review/T050-R-P02/verify.py"
+      ],
+      "timeout": 1800.0,
+      "grace": 15.0,
+      "result": "failed",
+      "acknowledged": true,
+      "disposition": "wholly excluded incomplete zero count"
+    },
+    {
+      "run": "bc9af2f081474bbca24bd8a59b34eb92",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/bc9af2f081474bbca24bd8a59b34eb92",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/bc9af2f081474bbca24bd8a59b34eb92/check.log",
+      "command": [
+        ".venv/bin/python",
+        "specs/001-composite-subscriptions/briefs/review/T050-R-P02/verify.py"
+      ],
+      "timeout": 1800.0,
+      "grace": 15.0,
+      "result": "passed",
+      "acknowledged": true,
+      "disposition": "accepted complete"
+    },
+    {
+      "run": "c4ff8c598b334437ab19d475ae7d0a6c",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/c4ff8c598b334437ab19d475ae7d0a6c",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/c4ff8c598b334437ab19d475ae7d0a6c/check.log",
+      "command": [
+        ".venv/bin/python",
+        "specs/001-composite-subscriptions/briefs/review/T050-R-P02/full.py"
+      ],
+      "timeout": 1800.0,
+      "grace": 15.0,
+      "result": "passed",
+      "acknowledged": true,
+      "disposition": "accepted complete"
+    }
+  ],
+  "full_offlines": [
+    {
+      "run": "4025880b696b462f987e2bfe710d68b8",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/4025880b696b462f987e2bfe710d68b8",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/4025880b696b462f987e2bfe710d68b8/check.log",
+      "timeout": 1800,
+      "grace": 15,
+      "reviewed_complete_membership": 20461,
+      "passes": 15672,
+      "inherited_failures": 4789,
+      "new_failures": 0,
+      "changed_reasons": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_verified": true,
+      "diagnostics": "/home/nojan/.local/state/batch76-R-P01-offline-evidence-xgm6q5iy",
+      "scratch_cleaned": true
+    },
+    {
+      "run": "c4ff8c598b334437ab19d475ae7d0a6c",
+      "rundir": "/home/nojan/.local/state/shopvpn-verification/c4ff8c598b334437ab19d475ae7d0a6c",
+      "logpath": "/home/nojan/.local/state/shopvpn-verification/c4ff8c598b334437ab19d475ae7d0a6c/check.log",
+      "timeout": 1800,
+      "grace": 15,
+      "reviewed_complete_membership": 20465,
+      "passes": 15676,
+      "inherited_failures": 4789,
+      "new_failures": 0,
+      "changed_reasons": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_verified": true,
+      "diagnostics": "/home/nojan/.local/state/batch76-R-P02-offline-evidence-1el6own7",
+      "scratch_cleaned": true
+    }
+  ],
+  "test_accounting": {
+    "new_primary_native_cases": 8,
+    "reused_packet_dependency_cases": 39,
+    "reference_passes": 47,
+    "valid_behavioral_kills": 100,
+    "separate_row_reference_regressions": 9,
+    "fixture_substitution_probes": 4,
+    "fixture_substitution_assertion_failures": 9,
+    "inherited_full_failures": 4789,
+    "new_full_failures": 0,
+    "changed_full_reasons": 0,
+    "excluded_campaign_accepted_counts": 0
+  },
+  "original17_excluded_untracked_preserved": {
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/build_audit_records.py": "1e4a4f586908862ab51f218f08f895fb7e6f19d4b337bde4b8f50d54ce88cc72",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/collect_suite.py": "844525791bbf0976ab6d49992a92ffc6fde401cb1c0ba842436cb9bbc35b1955",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/compare.py": "adb9abeac737dbeff39af8033547e3a20de5ea30e651895234744b2715a55f1e",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/development-diagnostic.json": "97f1ad3e836112aac7470300e60274d19ecbf76181219f86f50a9d137c8020c5",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/full.py": "769ed9f7c9d103210650c84b9db4f5709d84167aecdd85a7ddaa1e99de8b376a",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/history/pre-GAP01-correction.tar.gz": "96b6306d181e6443e1a4017f550c28a8bef96e4e5c1995290ad277220683dd73",
+    "specs/001-composite-subscriptions/briefs/review/T050-closure/offline.py": "6e79103a32f4a95ab4cdc286818d85896ec6ea3946008c5cf3eb577756b64e8b",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/evidence-v1-excluded.json": "9fa8acc6759acd9caf3d2ab6ebde0c0e282302caa7217ea7d2f03db3f1ef30a9",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/evidence-v2-superseded.json": "3af56214a345e205ea2463d77f0bae284e2890192c7636baf4166f56262af32a",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-config-v1-excluded.json": "56cae3521fbbb2c06fbbd1e3b9027577bf55f5e4bad722cab68f059c8bf00065",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-inputs-v1-excluded.json": "1531581c50caf0f3edfb1103c8168b1d11733e367e0af7c2eb2a9d689ceeb69f",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-run-v1-excluded.json": "a8c9b94c65026626581655708d38c5e0d8a010df20240d75f6586c99c4a1998f",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/full-v1-excluded.py": "faebbb15e643938a27e1b88415a4a31192bcfd8dcca2f1f09baea5594a043755",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/variants-v1-excluded.py": "6818bedea8057e7dd320384e02392599fdaced0e425fbc584fb3056edd748cd4",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/variants-v2-superseded.py": "4463d4bf70ce322c25f41d5fe45e7b1efa8a8af7a7be6844ee28438e38626d61",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/verify-v1-excluded.py": "a668b5ae257d6e4689eb014d256e4262e8e46d078458412c84cfcc8c80475d53",
+    "specs/001-composite-subscriptions/briefs/review/T050ku-kv/verify-v2-superseded.py": "a668b5ae257d6e4689eb014d256e4262e8e46d078458412c84cfcc8c80475d53"
+  },
+  "history": "Original36/GAP01/C01-C21 bounds/history retained; no prior record rewritten. Historical offline not counted as new.",
+  "bounds": "Reference/harness repair only. Actual compact WEB/DEDICATED primary-only characterization and missing second allocation/log/completion-notification concern retained. Composite any-position refusal remains required. Auth-order R06-R08 and later associations remain required/unwaived. T014/T016 races unfixed/unwaived. Ordinary composite manual payment/full renewal, unrelated topups, invite-only rewards/relationships, nonfixed/freeform unchanged. T192/T211-T214, broader web/payment/G-P/live/release separate. Offline lifts no release gate.",
+  "pending": [],
+  "unfinished_assigned": [],
+  "splits": []
+}

@@ -1,5 +1,6 @@
 """C19: signed MiniApp bank DELETE admission before actual destructive SQL."""
 import pytest
+import sqlite3
 from tests._harness.legacy_bot import use_synthetic_bot_settings
 use_synthetic_bot_settings()
 from tests.characterization.test_unsupported_surfaces import mini,_call,MAIN_TOKEN
@@ -21,13 +22,18 @@ def test_bank_delete(mini,monkeypatch,marker):
  sibling,sibling_order=assigned(pid,USER,'vless://synthetic@sibling.invalid')
  foreign,foreign_order=assigned(decoy,5002,'vless://synthetic@foreign.invalid')
  original_order=db.get_order;original_product=db.get_product
- def convert(row,kind):
+ c.native_representation_errors=[]
+ def convert(row,kind,representation):
   if row is None:return None
+  if marker == 'native':
+   if not isinstance(row, sqlite3.Row):c.native_representation_errors.append(representation)
+   assert 'service_kind' not in row.keys(), 'native bank row unmarked'
+   return row
   r=dict(row);r.pop('service_kind',None)
   if kind:r['service_kind']=kind
   return r
- monkeypatch.setattr(db,'get_order',lambda i:convert(original_order(i),'composite' if marker=='order' and i==oid else 'legacy' if marker=='legacy' else None))
- monkeypatch.setattr(db,'get_product',lambda i:convert(original_product(i),'composite' if (marker=='product' and i==pid) or (marker=='unrelated' and i==decoy) else 'legacy' if marker=='legacy' else None))
+ monkeypatch.setattr(db,'get_order',lambda i:convert(original_order(i),'composite' if marker=='order' and i==oid else 'legacy' if marker=='legacy' else None, 'order'))
+ monkeypatch.setattr(db,'get_product',lambda i:convert(original_product(i),'composite' if (marker=='product' and i==pid) or (marker=='unrelated' and i==decoy) else 'legacy' if marker=='legacy' else None, 'product'))
  real_delete=db.delete_owned_config
  def delete(*a,**kw):trace.append((a,kw));return real_delete(*a,**kw)
  monkeypatch.setattr(db,'delete_owned_config',delete)
@@ -37,6 +43,7 @@ def test_bank_delete(mini,monkeypatch,marker):
  monkeypatch.setattr(database.Database,'add_or_update_user',authenticate)
  before=dump(db)
  code,result=_call(c.server,'DELETE',f'/api/orders/configs/{cfg}',token=MAIN_TOKEN,tg_id=USER)
+ assert not c.native_representation_errors, 'native bank representation at reference boundary'
  assert code!=500,'unexpected HTTP500'
  assert len(auth)==1 and auth[0][0]==(USER,'u5001','U'),'actual signed authenticated owner'
  if marker in ('order','product'):
@@ -64,3 +71,7 @@ def test_bank_delete(mini,monkeypatch,marker):
    rows.append(tuple(r))
   expected['orders']=rows
   assert after==expected,'only selected config deletion and associated order hiding; siblings other owner retained'
+
+
+def test_native_bank_delete(mini, monkeypatch):
+ test_bank_delete(mini, monkeypatch, 'native')

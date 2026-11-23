@@ -1,5 +1,6 @@
 """B05 P10 C17/C18: actual signed customer GET routing and real synthetic reads."""
 import pytest
+import sqlite3
 from tests._harness.legacy_bot import use_synthetic_bot_settings
 use_synthetic_bot_settings()
 from tests.characterization.test_unsupported_surfaces import mini,_call,_reseller,MAIN_TOKEN,TENANT_TOKEN
@@ -35,9 +36,14 @@ def gets(mini,monkeypatch):
  return c
 
 def project(c,monkeypatch,marker):
+ c.native_representation_errors=[]
  real=c.main.get_product;products=c.main.get_products;inventory=c.main.get_reseller_product_inventory
  def convert(row):
   if row is None:return None
+  if marker == 'native':
+   if not isinstance(row, sqlite3.Row):c.native_representation_errors.append('product')
+   assert 'service_kind' not in row.keys(), 'native customer product unmarked'
+   return row
   v=dict(row);v.pop('service_kind',None)
   if v['id']==c.p and marker in ('legacy','composite'):v['service_kind']=marker
   if v['id']==c.decoy and marker=='unrelated':v['service_kind']='composite'
@@ -52,7 +58,7 @@ def project(c,monkeypatch,marker):
   rows=[]
   for r in inventory(uid):
    v=dict(r);p=convert(real(v['product_id']))
-   if 'service_kind' in p:v['service_kind']=p['service_kind']
+   if 'service_kind' in p.keys():v['service_kind']=p['service_kind']
    rows.append(Inventory(v))
   return rows
  monkeypatch.setattr(c.main,'get_reseller_product_inventory',selected)
@@ -71,6 +77,7 @@ def test_customer_get(gets,monkeypatch,entry,marker):
  path={'catalog':'/api/catalog','quote':f'/api/tier-quote?product_id={c.p}&quantity=2','overview':'/api/reseller/overview?b=1'}[entry]
  try:
   code,result=_call(c.server,'GET',path,token=TENANT_TOKEN if tenant else MAIN_TOKEN,tg_id=USER)
+  assert not c.native_representation_errors, 'native customer product representation at reference boundary'
   assert code!=500, 'unexpected HTTP500'
   assert len(c.auth)==1 and c.auth[0][0]==(USER,'u5001','U'), 'actual authenticated owner customer identity'
   assert dump(db)==c.auth[0][4], 'customer GET changed SQL after actual authentication'
@@ -105,8 +112,14 @@ def test_nonfixed_overview(gets,monkeypatch):
  project(c,monkeypatch,'unrelated');c.auth.clear();c.trace.clear()
  try:
   code,result=_call(c.server,'GET','/api/reseller/overview?b=1',token=TENANT_TOKEN,tg_id=USER)
+  assert not c.native_representation_errors, 'native customer product representation at reference boundary'
   assert code!=500, 'unexpected HTTP500'
   assert code==200 and result['inventory']==[] and result['supply']=={'model':'volume_credit','credit_gb':12,'fixed_product_id':None}, 'nonfixed dashboard retained'
   assert result['sales']=={'revenue_toman':0,'paid_orders':0,'configs_created':0,'volume_sold_gb':0} and c.trace==[]
   assert dump(db)==c.auth[0][4] and dump(tenant)==c.auth[0][3]
  finally:tenant.close()
+
+
+@pytest.mark.parametrize('entry', ['catalog', 'quote', 'overview'])
+def test_native_customer_get(gets, monkeypatch, entry):
+ test_customer_get(gets, monkeypatch, entry, 'native')
