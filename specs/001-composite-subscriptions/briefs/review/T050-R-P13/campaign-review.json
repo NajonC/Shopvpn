@@ -1,0 +1,834 @@
+{
+  "run_id": "c841acddc709413f95f127b791122502",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 67,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 45,
+  "valid_behavioral_kills": 65,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "reject_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reject_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reject_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reject_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reject_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reject]": "AssertionError: explicit termination composite refusal"
+      }
+    },
+    {
+      "name": "reject_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reject]": "AssertionError: explicit termination composite refusal"
+      }
+    },
+    {
+      "name": "reject_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "reject_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]": "AssertionError: reject data before state before prompt",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "reject_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "payreject_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "payreject_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "payreject_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "payreject_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "payreject_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-payreject]": "AssertionError: explicit termination composite refusal"
+      }
+    },
+    {
+      "name": "payreject_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-payreject]": "AssertionError: explicit termination composite refusal"
+      }
+    },
+    {
+      "name": "payreject_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "payreject_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]": "AssertionError: reject data before state before prompt",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "payreject_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "reason_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reason_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reason_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reason_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reason_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reason_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-reason_payment_rejected]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "reason_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "reason_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "reason_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "cancel_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "cancel_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "cancel_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "cancel_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]": "AssertionError: composite termination reached own FSM/SQL/audit/prompt/notice"
+      }
+    },
+    {
+      "name": "cancel_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[request-cancel]": "AssertionError: explicit termination composite refusal"
+      }
+    },
+    {
+      "name": "cancel_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[later-cancel]": "AssertionError: explicit termination composite refusal"
+      }
+    },
+    {
+      "name": "cancel_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "cancel_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "cancel_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "reject_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]": "AssertionError: exact reject entry selector/status"
+      }
+    },
+    {
+      "name": "reject_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]": "AssertionError: exact reject entry selector/status"
+      }
+    },
+    {
+      "name": "payreject_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]": "AssertionError: exact reject entry selector/status"
+      }
+    },
+    {
+      "name": "payreject_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]": "AssertionError: exact reject entry selector/status",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]": "AssertionError: exact reject entry selector/status"
+      }
+    },
+    {
+      "name": "reason_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "reason_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "reason_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "reason_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "reason_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication"
+      }
+    },
+    {
+      "name": "reason_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: exact rejection customer publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: exact rejection customer publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact rejection customer publication"
+      }
+    },
+    {
+      "name": "cancel_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "cancel_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: exact termination status reason reviewer target",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: exact termination status reason reviewer target"
+      }
+    },
+    {
+      "name": "cancel_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list"
+      }
+    },
+    {
+      "name": "cancel_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: exact cancel recipient notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: exact cancel recipient notice",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: exact cancel recipient notice"
+      }
+    },
+    {
+      "name": "cancel_fsm_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: termination sibling FSM retained",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: termination sibling FSM retained",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: termination sibling FSM retained"
+      }
+    },
+    {
+      "name": "reject_prompt_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reject]": "AssertionError: reject data before state before prompt",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reject]": "AssertionError: reject data before state before prompt",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "payreject_prompt_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-payreject]": "AssertionError: reject data before state before prompt",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-payreject]": "AssertionError: reject data before state before prompt",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-payreject]": "AssertionError: reject data before state before prompt"
+      }
+    },
+    {
+      "name": "reason_notice_before_sql",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication"
+      }
+    },
+    {
+      "name": "cancel_notice_before_sql",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list"
+      }
+    },
+    {
+      "name": "reason_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: assert ((6102, 'rese...jection'), {}) == ((9001, 'rese...jection'), {})"
+      }
+    },
+    {
+      "name": "reason_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: assert ((9001, 'wron...jection'), {}) == ((9001, 'rese...jection'), {})"
+      }
+    },
+    {
+      "name": "reason_menu_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication"
+      }
+    },
+    {
+      "name": "reason_publication_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: exact rejection customer publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: exact rejection customer publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: exact rejection customer publication"
+      }
+    },
+    {
+      "name": "reason_sql_before_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-reason_payment_rejected]": "AssertionError: reason clear before reject before audit before publication"
+      }
+    },
+    {
+      "name": "cancel_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: assert ((6102, 'rese...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: assert ((6102, 'rese...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: assert ((6102, 'rese...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})"
+      }
+    },
+    {
+      "name": "cancel_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: assert ((9001, 'wron...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: assert ((9001, 'wron...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: assert ((9001, 'wron...\u0628\u0631 6101'), {}) == ((9001, 'rese...\u0628\u0631 6101'), {})"
+      }
+    },
+    {
+      "name": "cancel_menu_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list"
+      }
+    },
+    {
+      "name": "cancel_list_omission",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: coherent remaining open requests menu",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: coherent remaining open requests menu",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: coherent remaining open requests menu"
+      }
+    },
+    {
+      "name": "cancel_audit_before_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_stored_termination::test_stored_termination[legacy-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[None-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list",
+        "tests.integration.test_composite_stored_termination::test_stored_termination[unrelated-cancel]": "AssertionError: cancel SQL before requester clear before audit notice list"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/c841acddc709413f95f127b791122502/check.log",
+  "log_sha256": "a86747591bf934d86239d3afbfc8377e186d4fda3e6ac1292c07a9616467daf7"
+}
