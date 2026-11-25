@@ -1,0 +1,612 @@
+{
+  "run_id": "d07c77eff1774fd8a5ef2e1799ec2c89",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 46,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 153,
+  "valid_behavioral_kills": 44,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]": "AssertionError: composite later payment reached SQL/invoice/file/forward",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]": "AssertionError: composite later payment reached SQL/invoice/file/forward",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "choose_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "choose_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "choose_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "choose_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-choose]": "AssertionError: explicit later payment composite reason"
+      }
+    },
+    {
+      "name": "choose_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "choose_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "choose_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "choose_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "phone_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "phone_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "phone_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "phone_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-phone]": "AssertionError: explicit later payment composite reason"
+      }
+    },
+    {
+      "name": "phone_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "phone_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "phone_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "phone_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "receipt_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "receipt_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "receipt_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]": "AssertionError: composite later payment reached SQL/invoice/file/forward"
+      }
+    },
+    {
+      "name": "receipt_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[later-receipt]": "AssertionError: explicit later payment composite reason"
+      }
+    },
+    {
+      "name": "receipt_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "receipt_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: permitted payment remains allowed",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "receipt_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "receipt_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]": "AssertionError: permitted payment remains allowed"
+      }
+    },
+    {
+      "name": "choose_sql_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: selected payment sibling retained",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: selected payment sibling retained",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: selected payment sibling retained",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: selected payment sibling retained"
+      }
+    },
+    {
+      "name": "choose_sql_method",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: exact selected payment method SQL",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: exact selected payment method SQL",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: exact selected payment method SQL",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: exact selected payment method SQL"
+      }
+    },
+    {
+      "name": "choose_invoice_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "choose_invoice_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "choose_invoice_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "choose_invoice_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "choose_invoice_tenant",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "choose_invoice_label",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-choose]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-choose]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "phone_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "phone_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "phone_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "phone_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: exact tenant requester kind rid amount label phone",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]": "AssertionError: exact tenant requester kind rid amount label phone"
+      }
+    },
+    {
+      "name": "phone_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]": "AssertionError: phone clear follows invoice",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: phone clear follows invoice",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: phone clear follows invoice",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]": "AssertionError: phone clear follows invoice"
+      }
+    },
+    {
+      "name": "receipt_file",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]": "AssertionError: exact selected receipt file/type target",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: exact selected receipt file/type target",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: exact selected receipt file/type target",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]": "AssertionError: exact selected receipt file/type target"
+      }
+    },
+    {
+      "name": "receipt_type",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]": "AssertionError: exact selected receipt file/type target",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: exact selected receipt file/type target",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: exact selected receipt file/type target",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]": "AssertionError: exact selected receipt file/type target"
+      }
+    },
+    {
+      "name": "receipt_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]": "AssertionError: selected payment sibling retained",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: selected payment sibling retained",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: selected payment sibling retained",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]": "AssertionError: selected payment sibling retained"
+      }
+    },
+    {
+      "name": "receipt_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]": "AssertionError: exact receipt recipient payload",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: exact receipt recipient payload",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: exact receipt recipient payload",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]": "AssertionError: exact receipt recipient payload"
+      }
+    },
+    {
+      "name": "receipt_controls",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]": "AssertionError: exact selected receipt controls",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: exact selected receipt controls",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: exact selected receipt controls",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]": "AssertionError: exact selected receipt controls"
+      }
+    },
+    {
+      "name": "phone_clear_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-phone]": "AssertionError: old FSM retained during invoice creation",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-phone]": "AssertionError: old FSM retained during invoice creation",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-phone]": "AssertionError: old FSM retained during invoice creation",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-phone]": "AssertionError: old FSM retained during invoice creation"
+      }
+    },
+    {
+      "name": "receipt_status_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[legacy-receipt]": "AssertionError: receipt status persisted before forwarding",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[None-receipt]": "AssertionError: receipt status persisted before forwarding",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[unrelated-receipt]": "AssertionError: receipt status persisted before forwarding",
+        "tests.integration.test_composite_reseller_payment_later::test_payment_later[nonfixed-receipt]": "AssertionError: receipt status persisted before forwarding"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/d07c77eff1774fd8a5ef2e1799ec2c89/check.log",
+  "log_sha256": "76c3ad6c28339ea46dda44ee07d2c13e56a460586b6434df4fa0547012ec9c4c"
+}
