@@ -1,0 +1,1270 @@
+{
+  "run_id": "aef96827b6994434966053119264cfdd",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 95,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 70,
+  "valid_behavioral_kills": 93,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "continue_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "continue_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "continue_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "continue_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "continue_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-continue]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "continue_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-continue]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "continue_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]": "AssertionError: continue exact FSM-before-prompt order"
+      }
+    },
+    {
+      "name": "continue_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]": "AssertionError: continue exact FSM-before-prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]": "AssertionError: continue exact FSM-before-prompt order"
+      }
+    },
+    {
+      "name": "continue_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]": "AssertionError: continue exact FSM-before-prompt order"
+      }
+    },
+    {
+      "name": "continue_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]": "AssertionError: continue exact FSM-before-prompt order"
+      }
+    },
+    {
+      "name": "token_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "token_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "token_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "token_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "token_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-token]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "token_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-token]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "token_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: token identity/write/FSM/prompt order"
+      }
+    },
+    {
+      "name": "token_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: token identity/write/FSM/prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: token identity/write/FSM/prompt order"
+      }
+    },
+    {
+      "name": "token_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: token identity/write/FSM/prompt order"
+      }
+    },
+    {
+      "name": "token_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: token identity/write/FSM/prompt order"
+      }
+    },
+    {
+      "name": "owner_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "owner_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "owner_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "owner_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "owner_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_self]": "AssertionError: explicit stored preparation composite reason",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-owner_external]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "owner_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_self]": "AssertionError: explicit stored preparation composite reason",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-owner_external]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "owner_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]": "AssertionError: exact nominated owner persistence"
+      }
+    },
+    {
+      "name": "owner_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]": "AssertionError: exact nominated owner persistence"
+      }
+    },
+    {
+      "name": "owner_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]": "AssertionError: exact nominated owner persistence"
+      }
+    },
+    {
+      "name": "owner_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]": "AssertionError: exact nominated owner persistence"
+      }
+    },
+    {
+      "name": "selfok_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "selfok_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "selfok_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "selfok_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "selfok_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-selfok]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "selfok_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-selfok]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "selfok_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "selfok_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "selfok_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "selfok_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "externalok_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalok_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalok_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalok_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalok_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalok]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "externalok_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalok]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "externalok_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "externalok_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "externalok_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "externalok_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "externalno_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalno_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalno_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalno_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]": "AssertionError: composite stored preparation reached FSM/remote/write/markup/finalizer"
+      }
+    },
+    {
+      "name": "externalno_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[request-externalno]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "externalno_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[later-externalno]": "AssertionError: explicit stored preparation composite reason"
+      }
+    },
+    {
+      "name": "externalno_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]": "AssertionError: external reject write/edit/FSM/notice order"
+      }
+    },
+    {
+      "name": "externalno_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]": "AssertionError: external reject write/edit/FSM/notice order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]": "AssertionError: external reject write/edit/FSM/notice order"
+      }
+    },
+    {
+      "name": "externalno_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]": "AssertionError: external reject write/edit/FSM/notice order"
+      }
+    },
+    {
+      "name": "externalno_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]": "AssertionError: external reject write/edit/FSM/notice order"
+      }
+    },
+    {
+      "name": "continue_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ing_bot_token'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ing_bot_token'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ing_bot_token'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ing_bot_token'"
+      }
+    },
+    {
+      "name": "continue_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]": "AssertionError: assert ('ResellerRequ...ting_owner_id' == 'ResellerRequ...ing_bot_token'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]": "AssertionError: assert ('ResellerRequ...ting_owner_id' == 'ResellerRequ...ing_bot_token'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]": "AssertionError: assert ('ResellerRequ...ting_owner_id' == 'ResellerRequ...ing_bot_token'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]": "AssertionError: assert ('ResellerRequ...ting_owner_id' == 'ResellerRequ...ing_bot_token'"
+      }
+    },
+    {
+      "name": "continue_prompt",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]": "AssertionError: assert (6101, 'wrong prompt', {}) == (6101, '\ud83e\udd16 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]": "AssertionError: assert (6101, 'wrong prompt', {}) == (6101, '\ud83e\udd16 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]": "AssertionError: assert (6101, 'wrong prompt', {}) == (6101, '\ud83e\udd16 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]": "AssertionError: assert (6101, 'wrong prompt', {}) == (6101, '\ud83e\udd16 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})"
+      }
+    },
+    {
+      "name": "token_username",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: exact stored token username request"
+      }
+    },
+    {
+      "name": "token_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: exact stored token username request"
+      }
+    },
+    {
+      "name": "token_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: exact stored token username request",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: exact stored token username request"
+      }
+    },
+    {
+      "name": "token_fsm",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: assert {'resreq_requ...ong_username'} == {'resreq_requ...edicated_bot'}",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: assert {'resreq_requ...ong_username'} == {'resreq_requ...edicated_bot'}",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: assert {'resreq_requ...ong_username'} == {'resreq_requ...edicated_bot'}",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: assert {'resreq_requ...ong_username'} == {'resreq_requ...edicated_bot'}"
+      }
+    },
+    {
+      "name": "token_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: assert 'ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: assert 'ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: assert 'ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: assert 'ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'"
+      }
+    },
+    {
+      "name": "token_prompt",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: assert (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {}) == (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: assert (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {}) == (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: assert (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {}) == (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: assert (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {}) == (6101, '\u2705 \u062a\u0648\u06a9...\u0627\u0644 \u06a9\u0646\u06cc\u062f:', {})"
+      }
+    },
+    {
+      "name": "owner_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]": "AssertionError: exact nominated owner persistence"
+      }
+    },
+    {
+      "name": "owner_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]": "AssertionError: exact nominated owner persistence"
+      }
+    },
+    {
+      "name": "owner_fsm",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: assert {'resreq_requ...ner_id': 9001} == {'resreq_requ...ner_id': 6101}",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: assert {'resreq_requ...ner_id': 9001} == {'resreq_requ...ner_id': 6101}",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: assert {'resreq_requ...ner_id': 9001} == {'resreq_requ...ner_id': 6101}",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: assert {'resreq_requ...ner_id': 9001} == {'resreq_requ...ner_id': 6101}"
+      }
+    },
+    {
+      "name": "owner_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: assert 'ResellerRequ...ting_owner_id' == 'ResellerRequ...er_id_confirm'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: assert 'ResellerRequ...ting_owner_id' == 'ResellerRequ...er_id_confirm'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: assert 'ResellerRequ...ting_owner_id' == 'ResellerRequ...er_id_confirm'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: assert 'ResellerRequ...ting_owner_id' == 'ResellerRequ...er_id_confirm'"
+      }
+    },
+    {
+      "name": "owner_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]": "assert (9001 == 6102)",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]": "assert (9001 == 6102)",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]": "assert (9001 == 6102)",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]": "assert (9001 == 6102)"
+      }
+    },
+    {
+      "name": "owner_self_callback",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: assert [['resreq_cancel:999']] == [['resreq_own..._ownerretry']]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: assert [['resreq_cancel:999']] == [['resreq_own..._ownerretry']]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: assert [['resreq_cancel:999']] == [['resreq_own..._ownerretry']]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: assert [['resreq_cancel:999']] == [['resreq_own..._ownerretry']]"
+      }
+    },
+    {
+      "name": "owner_prompt",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: assert (6101 == 6101 and '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f' == '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: assert (6101 == 6101 and '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f' == '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: assert (6101 == 6101 and '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f' == '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: assert (6101 == 6101 and '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f' == '\u0622\u06cc\u062f\u06cc \u0639\u062f\u062f\u06cc \u0648\u0627...\u0645\u06cc\\u200c\u06a9\u0646\u06cc\u062f\u061f'"
+      }
+    },
+    {
+      "name": "owner_callback",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]": "AssertionError: assert (6102 == 6102 and [['resreq_own...nerx_no:999']] == [['resreq_own...ownerx_no:1']]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]": "AssertionError: assert (6102 == 6102 and [['resreq_own...nerx_no:999']] == [['resreq_own...ownerx_no:1']]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]": "AssertionError: assert (6102 == 6102 and [['resreq_own...nerx_no:999']] == [['resreq_own...ownerx_no:1']]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]": "AssertionError: assert (6102 == 6102 and [['resreq_own...nerx_no:999']] == [['resreq_own...ownerx_no:1']]"
+      }
+    },
+    {
+      "name": "selfok_no_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "externalok_no_markup",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]": "AssertionError: dedicated decision clear or markup before finalizer",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]": "AssertionError: dedicated decision clear or markup before finalizer"
+      }
+    },
+    {
+      "name": "externalno_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]": "AssertionError: assert ('set_reselle...am_id': 9001}) == ('set_reselle...am_id': None})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]": "AssertionError: assert ('set_reselle...am_id': 9001}) == ('set_reselle...am_id': None})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]": "AssertionError: assert ('set_reselle...am_id': 9001}) == ('set_reselle...am_id': None})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]": "AssertionError: assert ('set_reselle...am_id': 9001}) == ('set_reselle...am_id': None})"
+      }
+    },
+    {
+      "name": "externalno_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]": "AssertionError: assert ('set_reselle...am_id': None}) == ('set_reselle...am_id': None})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]": "AssertionError: assert ('set_reselle...am_id': None}) == ('set_reselle...am_id': None})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]": "AssertionError: assert ('set_reselle...am_id': None}) == ('set_reselle...am_id': None})",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]": "AssertionError: assert ('set_reselle...am_id': None}) == ('set_reselle...am_id': None})"
+      }
+    },
+    {
+      "name": "externalno_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]": "AssertionError: assert ('ResellerRequ...ing_bot_token' == 'ResellerRequ...ting_owner_id'"
+      }
+    },
+    {
+      "name": "externalno_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]": "assert (9001 == 6102)",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]": "assert (9001 == 6102)",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]": "assert (9001 == 6102)",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]": "assert (9001 == 6102)"
+      }
+    },
+    {
+      "name": "continue_prompt_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-continue]": "AssertionError: continue exact FSM-before-prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-continue]": "AssertionError: continue exact FSM-before-prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-continue]": "AssertionError: continue exact FSM-before-prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-continue]": "AssertionError: continue exact FSM-before-prompt order"
+      }
+    },
+    {
+      "name": "token_fsm_before_write",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-token]": "AssertionError: token identity/write/FSM/prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-token]": "AssertionError: token identity/write/FSM/prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-token]": "AssertionError: token identity/write/FSM/prompt order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-token]": "AssertionError: token identity/write/FSM/prompt order"
+      }
+    },
+    {
+      "name": "owner_notice_before_write",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-owner_external]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_self]": "AssertionError: exact nominated owner persistence",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-owner_external]": "AssertionError: exact nominated owner persistence"
+      }
+    },
+    {
+      "name": "externalno_edit_before_write",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalno]": "AssertionError: external reject write/edit/FSM/notice order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalno]": "AssertionError: external reject write/edit/FSM/notice order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalno]": "AssertionError: external reject write/edit/FSM/notice order",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalno]": "AssertionError: external reject write/edit/FSM/notice order"
+      }
+    },
+    {
+      "name": "selfok_finalizer_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering"
+      }
+    },
+    {
+      "name": "selfok_finalizer_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering"
+      }
+    },
+    {
+      "name": "selfok_finalizer_dispatcher",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-selfok]": "AssertionError: exact dedicated finalizer arguments state ordering"
+      }
+    },
+    {
+      "name": "externalok_finalizer_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering"
+      }
+    },
+    {
+      "name": "externalok_finalizer_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering"
+      }
+    },
+    {
+      "name": "externalok_finalizer_dispatcher",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[legacy-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[None-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[unrelated-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering",
+        "tests.integration.test_composite_dedicated_selectors::test_dedicated_selectors[nonfixed-externalok]": "AssertionError: exact dedicated finalizer arguments state ordering"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/aef96827b6994434966053119264cfdd/check.log",
+  "log_sha256": "2d8df984f38d1c438c72984d908e0a7e7c7543bc529a62263744345f6b99aadc"
+}
