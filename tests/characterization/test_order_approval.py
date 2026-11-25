@@ -230,12 +230,13 @@ def hold_first_two(monkeypatch, db, name):
     lock, count = threading.Lock(), 0
     def held(*args, **kwargs):
         nonlocal count
+        result = real(*args, **kwargs)
         with lock:
             count += 1
             wait = count <= 2
         if wait:
             barrier.wait()
-        return real(*args, **kwargs)
+        return result
     monkeypatch.setattr(db, name, held)
 
 
