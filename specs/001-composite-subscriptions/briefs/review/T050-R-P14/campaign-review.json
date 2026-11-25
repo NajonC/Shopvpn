@@ -1,0 +1,248 @@
+{
+  "run_id": "0d7a2fd8f13549c9b382b5a240b6b646",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 17,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 25,
+  "valid_behavioral_kills": 15,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: explicit composite open-row exclusion",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: explicit composite open-row exclusion"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "menu_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: explicit composite open-row exclusion",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: explicit composite open-row exclusion"
+      }
+    },
+    {
+      "name": "menu_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: explicit composite open-row exclusion"
+      }
+    },
+    {
+      "name": "menu_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: explicit composite open-row exclusion"
+      }
+    },
+    {
+      "name": "menu_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: composite exclusion before replace_admin_view publication",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: composite exclusion before replace_admin_view publication"
+      }
+    },
+    {
+      "name": "menu_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: explicit composite open-row exclusion",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: explicit composite open-row exclusion"
+      }
+    },
+    {
+      "name": "menu_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: ordinary mixed open menu permitted"
+      }
+    },
+    {
+      "name": "menu_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: ordinary mixed open menu permitted",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]": "AssertionError: ordinary mixed open menu permitted",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: ordinary mixed open menu permitted"
+      }
+    },
+    {
+      "name": "menu_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: ordinary mixed open menu permitted"
+      }
+    },
+    {
+      "name": "menu_keyboard_unfiltered",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact eligible rows before actionable keyboard"
+      }
+    },
+    {
+      "name": "menu_keyboard_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: exact eligible rows before actionable keyboard"
+      }
+    },
+    {
+      "name": "menu_count",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact eligible open-row displayed count and text",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact eligible open-row displayed count and text",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: exact eligible open-row displayed count and text",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]": "AssertionError: exact eligible open-row displayed count and text",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: exact eligible open-row displayed count and text"
+      }
+    },
+    {
+      "name": "menu_volume_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]": "AssertionError: exact eligible rows before actionable keyboard",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: exact eligible rows before actionable keyboard"
+      }
+    },
+    {
+      "name": "menu_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: exact admin recipient and existing message identity"
+      }
+    },
+    {
+      "name": "menu_message_identity",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]": "AssertionError: exact admin recipient and existing message identity",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: exact admin recipient and existing message identity"
+      }
+    },
+    {
+      "name": "menu_acknowledge_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[request]": "AssertionError: exact refusal/render/acknowledgment order and counts",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[later]": "AssertionError: exact refusal/render/acknowledgment order and counts",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[legacy]": "AssertionError: exact refusal/render/acknowledgment order and counts",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[None]": "AssertionError: exact refusal/render/acknowledgment order and counts",
+        "tests.integration.test_composite_open_request_selectors::test_open_request_selectors[unrelated]": "AssertionError: exact refusal/render/acknowledgment order and counts"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/0d7a2fd8f13549c9b382b5a240b6b646/check.log",
+  "log_sha256": "4b4eb0ae38ca8b23854778a3c4ba487b328b61dd4c1e45d6b84e1a2108bdecaf"
+}
