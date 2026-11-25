@@ -1,0 +1,237 @@
+{
+  "cases": 20782,
+  "passes": 15909,
+  "declared_failures": 4873,
+  "inherited_failures": 4868,
+  "new_failures": 5,
+  "characterization_passes": 588,
+  "provider_factory_passes": 53,
+  "ids_sha256": "d9ae00d7b2ce84d5473bda68ce59b4e7327c4c8a37dec805425a8c66632ab068",
+  "same_original_partitions": true,
+  "unchanged_canonicalizer_sha256": "2176cc6ac328ee5b90712f37faeabd12ec56a5051542eab713a5dbc3a3d54ca1",
+  "errors": 0,
+  "skips": 0,
+  "unexpected": [],
+  "lost": [],
+  "canonical_reason_changes": {},
+  "named_case_seconds": "0.311",
+  "raw_firstline_variations": {
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-order-dict-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc69aa98e0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a880b6f8740>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-order-dict-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc6b00b4a0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a880b457440>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-order-dict-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc6e54b950>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a88061c42f0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-order-sqlite-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc6d7d13a0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a8805fa2600>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-order-sqlite-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc6e54a840>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a88061c7c50>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-order-sqlite-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc69adab40>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a880b3d0530>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-product-dict-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc6e54a270>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a88062392b0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-product-dict-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc6e200e90>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a880b3d3560>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-product-dict-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc68ef00b0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a8805ff8980>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-product-sqlite-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc69136270>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a880a44c080>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-product-sqlite-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc69b74fb0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a8805fcc230>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[success-product-sqlite-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x77dc69b77bf0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7a8805f82bd0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-order-dict-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc68fa6e70>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806bf7440>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-order-dict-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6e4918e0>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806b47ad0>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-order-dict-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc68fa6840>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806b89d30>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-order-sqlite-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6db940e0>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a880b444740>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-order-sqlite-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc691691c0>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806b8b590>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-order-sqlite-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6d3b1b20>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8805f50e00>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-product-dict-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc69b4b620>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806b89310>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-product-dict-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc69abef90>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a880b5a8e00>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-product-dict-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6df4f4d0>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a880b445d30>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-product-sqlite-abangateway_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6dbe22d0>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a880a383fe0>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-product-sqlite-blupal_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6e489040>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806b37080>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_gateway_stock_guards::test_composite_stock_refused_before_claim[delivery-product-sqlite-noapay_payment]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6dbe0920>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a880a40a930>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_manual_catalog_guards::test_composite_manual_catalog[success-order-stock-dict]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6d79d490>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806b37650>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_manual_catalog_guards::test_composite_manual_catalog[success-order-stock-sqlite]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6e470e60>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a880b456bd0>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_manual_catalog_guards::test_composite_manual_catalog[success-product-stock-dict]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6d005880>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a880b3b6c60>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_manual_catalog_guards::test_composite_manual_catalog[success-product-stock-sqlite]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x77dc6d0051c0>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x7a8806cc4ec0>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-order-dict-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x79568451fbc0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8acc1940>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-order-dict-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x795684715220>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8ab5bef0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-order-sqlite-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x795684abe540>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8abd2570>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-order-sqlite-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x795684332060>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8aa68d10>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-product-dict-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x795684356ba0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8aa9b0e0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-product-dict-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7956843550d0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8a967da0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-product-sqlite-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x795684f451c0>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8aa9b530>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[success-product-sqlite-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x7956844b0d40>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...atabase.Database object at 0x788a8a966b10>}, 'approved'), ('reward_referrer_if_first_purchase', (5101, 1000), {}), ...])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-order-dict-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x795684387e60>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a67f2c0>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-order-dict-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x79567ff112e0>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a6feb10>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-order-sqlite-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x79567ff5b020>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a5be420>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-order-sqlite-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x795684114740>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a48b920>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-product-dict-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x795684114b90>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a639a90>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-product-dict-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x79567fe7e510>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a48bb60>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-product-sqlite-zarinpal]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x79567fe7df70>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a35bf80>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_extra_stock_fulfillment::test_composite_stock_refused_before_claim[delivery-product-sqlite-tgstars]": [
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x79567fea2090>}, 'approved')])",
+      "AssertionError: assert (not [('claim_order', (1,), {}), ('take_unused_configs', (1, 5101, 2), {}), ('approve_order', (1, [1, 2]), {}), ('check_low...nvalid/stock-1'], {'final_price': 900, 'order_id': 1, 'db': <database.Database object at 0x788a8a3d4980>}, 'approved')])"
+    ],
+    "tests.integration.test_composite_ai_service_guards::test_composite_ai_service_shortcut_refused[get_service_history-dict]": [
+      "AssertionError: assert {'ok': True, ...5 21:15:19'}]} == {'ok': False,..._unsupported'}",
+      "AssertionError: assert {'ok': True, ...5 22:50:01'}]} == {'ok': False,..._unsupported'}"
+    ],
+    "tests.integration.test_composite_ai_service_guards::test_composite_ai_service_shortcut_refused[get_service_history-sqlite]": [
+      "AssertionError: assert {'ok': True, ...5 21:15:19'}]} == {'ok': False,..._unsupported'}",
+      "AssertionError: assert {'ok': True, ...5 22:50:01'}]} == {'ok': False,..._unsupported'}"
+    ]
+  },
+  "diagnostic_hashes": {
+    "part0.log": "5f252d88aa98d459d15e3eed6813f8e1871644cc5367cb8d35e2459dfa7ddf66",
+    "part5.xml": "63d81e9a3fcf8ca351f201a182af8df7e7337e898129a896ed73c03f0366c2ae",
+    "observations.json": "9d137eceec3b4ba348390e19559ad1662dd81f7aef62fe1b43ab6a4f72a1b476",
+    "part7.xml": "81bb19676b3a00895607614d4d4c60b8730aab38882e9270b7d2bb6ddee8d481",
+    "part4.args": "4800d3a77320e0925b5ff250ffa778812651d0213cd6403916f4e1bd24a973c7",
+    "part7.args": "2329a927c4a91fe8639fa5f936599f76425b1963354e74d626a761fc39b6a8d9",
+    "part2.log": "77d88af8159bd7c4503823cfec10aa1305825173b52b2b4d7cee9938e7922006",
+    "execution.json": "7908560ccdc7bff976c0572c7ad2ececd3feac11a39c280748cdbfa265708bfc",
+    "part0.xml": "ca81b043c6ee710b414d95da6a348bb022e1fb25bc4400fbee0a2cd3a5715d87",
+    "part3.xml": "2c2dc691ba0fda73abc7c29d3acfe418f753150f8527a46b5117c5f8462e0013",
+    "part3.log": "4e741b34dcf22c5cb8aa95b56a707be9d1d95207ca8b7c17f215a9cd9c0f312e",
+    "part6.log": "cc232f2e1dc2f6ebdb158b70f3968a56b9e3ec4c6c6110999554804746b49525",
+    "part5.log": "438874751b7570bb27cb835b517bbd3d6b4ab4f2e47bdca934bcfa1a5d70a229",
+    "part4.xml": "9a57b12f54504b27ad0196823b1cbfebfc0cac5a699b57e168e6878feb86f62f",
+    "part2.args": "2b1b50f56b68ed1a59a13118cc97eb8719a1511eccf6e15d7382b6c30d69e0b2",
+    "part1.xml": "fd76f78a463edbf08138c503bbb7dbabbfbf3c1a9cc2de1f2f6bc7c4ef788db4",
+    "part6.xml": "2fb767c1bc9e67509cf2df85cfacffaafdacfc14831913bf938fc7228320bf60",
+    "named-case-thread-stacks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "part6.args": "885684444e99bb62a0d26058d482daaecca9d3e128922f5db4d747c573bad444",
+    "part0.args": "22fae9e93c386602912e4c768ee1193c4f7271bfc4db595871202e1fde37d017",
+    "part1.args": "632490ec76e8bd321346b602f484d74188b9e3d046aeadd90dc3ab3e89bf063d",
+    "collection.json": "9fbd1d13c446c09c580cf88bbe7dede2fc00206b0e5545b5c16e3bfae70ada57",
+    "part1.log": "14725323988c1e72ae0d264b4ff3c43a58ea49f160b2ebf6d62edc647fe860a6",
+    "part4.log": "64c8d35c12e7e75bd901c3b89484cda31b8eef0922eafd8bd17df74dd6255509",
+    "part3.args": "7ccf86c3cb9ed4c05bbd24e99f056668e6c43cb087c5bb161ddc9356a08adc59",
+    "observed-failures.json": "95214ec3d69ede7afa28336723a4644c9bb65c17b0e31975f50e31bbfacb2e7c",
+    "collection.log": "b48ebf6a8f3b691177e737c4a1c7bbdd4f543992f80681846a0a8ea3d8126cee",
+    "part2.xml": "8606c18d60caa35f5c89d48fbe823d102c27ba8c1d22dcda31b39261bcb2ee75",
+    "part7.log": "a65a0417b49eb37a3fd1fb737cd4b92132558317b6e70cbd831b81e6262d5e75",
+    "part5.args": "41bc6e76790bddf5a5e4fa386ea39c5095a2e81729666d5cc1c45bc363cb995e"
+  },
+  "original_timeout_cause": "still unestablished;passing current run does not prove a fix"
+}

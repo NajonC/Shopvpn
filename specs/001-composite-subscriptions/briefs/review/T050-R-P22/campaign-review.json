@@ -1,0 +1,1566 @@
+{
+  "run_id": "7ae10255635447959057f2db5ad5b014",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 99,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 156,
+  "valid_behavioral_kills": 97,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "toggle_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "toggle_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "toggle_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: explicit selected custom mutation reason"
+      }
+    },
+    {
+      "name": "toggle_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "toggle_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "toggle_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "toggle_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "toggle_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "toggle_wrong_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "toggle_wrong_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "toggle_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "toggle_local_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: exact selected local user/ID/value after provider"
+      }
+    },
+    {
+      "name": "toggle_local_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: exact selected local user/ID/value after provider"
+      }
+    },
+    {
+      "name": "toggle_remote_username",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: exact selected provider username/state/name before persistence"
+      }
+    },
+    {
+      "name": "toggle_server",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: exact selected provider/server before local write"
+      }
+    },
+    {
+      "name": "toggle_history_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: selected persistence precedes selected history"
+      }
+    },
+    {
+      "name": "toggle_history_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: unrelated sibling owner/history/URL unchanged"
+      }
+    },
+    {
+      "name": "toggle_history_event",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: history sees selected persisted state and exact event/detail"
+      }
+    },
+    {
+      "name": "toggle_state_before_provider",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]": "AssertionError: failed provider preserves local state/history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: exact selected provider/server before local write"
+      }
+    },
+    {
+      "name": "rename_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "rename_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "rename_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: explicit selected custom mutation reason"
+      }
+    },
+    {
+      "name": "rename_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "rename_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "rename_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "rename_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "rename_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "rename_wrong_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "rename_wrong_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "rename_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "rename_local_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: exact selected local user/ID/value after provider"
+      }
+    },
+    {
+      "name": "rename_local_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: unrelated sibling owner/history/URL unchanged"
+      }
+    },
+    {
+      "name": "rename_remote_username",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: exact selected provider username/state/name before persistence"
+      }
+    },
+    {
+      "name": "rename_server",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: exact selected provider/server before local write"
+      }
+    },
+    {
+      "name": "rename_history_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: selected persistence precedes selected history"
+      }
+    },
+    {
+      "name": "rename_history_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: unrelated sibling owner/history/URL unchanged"
+      }
+    },
+    {
+      "name": "rename_history_event",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: history sees selected persisted state and exact event/detail"
+      }
+    },
+    {
+      "name": "rename_state_before_provider",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: exact selected provider/server before local write"
+      }
+    },
+    {
+      "name": "auto-renew_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "auto-renew_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "auto-renew_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: explicit selected custom mutation reason"
+      }
+    },
+    {
+      "name": "auto-renew_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "auto-renew_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "auto-renew_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "auto-renew_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "auto-renew_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "auto-renew_wrong_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "auto-renew_wrong_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "auto-renew_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "auto-renew_local_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: exact selected local user/ID/value after provider"
+      }
+    },
+    {
+      "name": "auto-renew_local_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: exact selected local user/ID/value after provider"
+      }
+    },
+    {
+      "name": "auto-renew_history_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: selected persistence precedes selected history"
+      }
+    },
+    {
+      "name": "auto-renew_history_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: unrelated sibling owner/history/URL unchanged"
+      }
+    },
+    {
+      "name": "auto-renew_history_event",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: history sees selected persisted state and exact event/detail"
+      }
+    },
+    {
+      "name": "delete_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "delete_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "delete_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: explicit selected custom mutation reason"
+      }
+    },
+    {
+      "name": "delete_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "delete_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "delete_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "delete_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "delete_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "delete_wrong_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "delete_wrong_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "delete_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "delete_local_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]": "AssertionError: exact selected owned deletion after remote",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]": "AssertionError: exact selected owned deletion after remote",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: exact selected owned deletion after remote",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]": "AssertionError: exact selected owned deletion after remote",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]": "AssertionError: exact selected owned deletion after remote",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]": "AssertionError: exact selected owned deletion after remote",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]": "AssertionError: exact selected owned deletion after remote"
+      }
+    },
+    {
+      "name": "delete_local_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]": "AssertionError: unrelated sibling owner/history/URL unchanged"
+      }
+    },
+    {
+      "name": "delete_remote_username",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]": "AssertionError: exact selected provider username/state/name before persistence"
+      }
+    },
+    {
+      "name": "delete_server",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]": "AssertionError: exact selected provider/server before local write"
+      }
+    },
+    {
+      "name": "delete_local_before_remote",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-legacy]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-absent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-unrelated]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-null_product]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-collision]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-parent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]": "AssertionError: exact selected provider/server before local write"
+      }
+    },
+    {
+      "name": "cut-access_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "cut-access_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "cut-access_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: explicit selected custom mutation reason"
+      }
+    },
+    {
+      "name": "cut-access_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "cut-access_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: permitted selected mutation remains allowed",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-remote_error]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "cut-access_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "cut-access_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "cut-access_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "cut-access_wrong_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "cut-access_wrong_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "cut-access_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary"
+      }
+    },
+    {
+      "name": "cut-access_local_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged"
+      }
+    },
+    {
+      "name": "cut-access_remote_username",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-remote_error]": "AssertionError: exact selected provider username/state/name before persistence"
+      }
+    },
+    {
+      "name": "cut-access_server",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: exact selected provider/server before local write",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-remote_error]": "AssertionError: exact selected provider/server before local write"
+      }
+    },
+    {
+      "name": "cut-access_history_before_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: selected persistence precedes selected history",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: selected persistence precedes selected history"
+      }
+    },
+    {
+      "name": "cut-access_history_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: unrelated sibling owner/history/URL unchanged",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: unrelated sibling owner/history/URL unchanged"
+      }
+    },
+    {
+      "name": "cut-access_history_event",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: history sees selected persisted state and exact event/detail",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: history sees selected persisted state and exact event/detail"
+      }
+    },
+    {
+      "name": "toggle_remote_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-remote_error]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: exact selected provider username/state/name before persistence"
+      }
+    },
+    {
+      "name": "rename_remote_value",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: exact selected provider username/state/name before persistence",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: exact selected provider username/state/name before persistence"
+      }
+    },
+    {
+      "name": "auto-renew_wrong_enabled",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: exact selected local user/ID/value after provider"
+      }
+    },
+    {
+      "name": "cut-access_wrong_URL",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: exact selected local user/ID/value after provider",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: exact selected local user/ID/value after provider"
+      }
+    },
+    {
+      "name": "toggle_response",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-legacy]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-absent]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-unrelated]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-null_product]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-collision]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-parent]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-toggle_on]": "AssertionError: exact selected local final state/history/response"
+      }
+    },
+    {
+      "name": "rename_response",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-legacy]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-absent]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-unrelated]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-null_product]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-collision]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-parent]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: exact selected local final state/history/response"
+      }
+    },
+    {
+      "name": "auto-renew_response",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-legacy]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-absent]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-unrelated]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-null_product]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-collision]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-parent]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-auto_off]": "AssertionError: exact selected local final state/history/response"
+      }
+    },
+    {
+      "name": "cut-access_response",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-legacy]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-absent]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-unrelated]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-null_product]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-collision]": "AssertionError: exact selected local final state/history/response",
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-parent]": "AssertionError: exact selected local final state/history/response"
+      }
+    },
+    {
+      "name": "delete_wrong_error_bound",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-remote_error]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    },
+    {
+      "name": "rename_wrong_error_bound",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-remote_error]": "AssertionError: permitted selected mutation remains allowed"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/7ae10255635447959057f2db5ad5b014/check.log",
+  "log_sha256": "9095f51255310e8ad8b23b9ce0db3fa26959d2002ff73cd58dcd85f4800032cc"
+}

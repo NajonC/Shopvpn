@@ -1,0 +1,24 @@
+{
+  "owner_reply": "yes i approve your recommendation.",
+  "scope": "Narrow test-only deterministic scheduling-helper repair, then resume existing B11/batch86.",
+  "file": "tests/characterization/test_order_approval.py",
+  "helper": "hold_first_two",
+  "proposal": "/home/nojan/.local/state/shopvpn-supervision/batches81-90/batch86-T015-scheduling-proposal.patch",
+  "before_sha256": "ddb22753d2afafdb991db3e1f21106719485313645983e1da982afac4f7a1f13",
+  "proposed_sha256": "9d9c8616487535b60528642b4b2fb64d6e269046aab80bd95343fa4322ac15ec",
+  "change": "Capture the real get_order result before the barrier; after both initial reads complete, release both callers and return their captured results.",
+  "constraints": [
+    "Keep every existing assertion unchanged.",
+    "No production/composite implementation code/specification/contract/skill changes.",
+    "Validate the three affected concurrent-approval cases and appropriate critical behavior checks, then complete required offline acceptance.",
+    "No waiver, declared-map addition or retry-until-green for unexpected failures.",
+    "Preserve prior evidence and failed/offline intervention records byte-identically.",
+    "Only this historical helper is an approved preservation exception; all other preexisting files and17exclusions retain their original bounds."
+  ],
+  "affected_cases": [
+    "test_concurrent_approvals_settle_once",
+    "test_web_concurrent_approvals_settle_once",
+    "test_telegram_and_web_approvals_settle_once"
+  ],
+  "recorded_utc": "2026-11-25T20:46:09.437001+00:00"
+}
