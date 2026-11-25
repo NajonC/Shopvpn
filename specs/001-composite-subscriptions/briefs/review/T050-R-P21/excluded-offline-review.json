@@ -1,0 +1,17 @@
+{
+  "run_id": "3bea0e2ce266424592b8457fe9d332a0",
+  "accepted_offlines": 0,
+  "accepted_reference": 0,
+  "accepted_kills": 0,
+  "cases": 20741,
+  "failures": 4869,
+  "unexpected": {
+    "tests.characterization.test_order_approval::test_concurrent_approvals_settle_once": "AssertionError: assert 1 == 2\n +  where 1 = <built-in method count of list object at 0x77539eb24bc0>('claim_order')\n +    where <built-in method count of list object at 0x77539eb24bc0> = ['claim_order', 'take_unused_configs', 'approve_order', 'log_admin_action', 'reward_referrer_if_first_purchase'].count\n +      where ['claim_order', 'take_unused_configs', 'approve_order', 'log_admin_action', 'reward_referrer_if_first_purchase'] = names([('claim_order', 0), ('take_unused_configs', 0), ('approve_order', 0), ('log_admin_action', 0), ('reward_referrer_if_first_purchase', 0)])"
+  },
+  "lost": [],
+  "source_changed": false,
+  "scratch_cleaned": true,
+  "diagnostics": "/home/nojan/.local/state/batch86-R-P21-offline-evidence-rg34l5za",
+  "original_full_inputs": "/home/nojan/.local/state/shopvpn-batch86/resumed/excluded-offline/3bea0e2ce266424592b8457fe9d332a0/full-inputs.json",
+  "investigation": "T015 hold_first_two barriers BEFORE real get_order reads, not after snapshot. First caller can claim before second reads; early status guard then returns ALREADY before claim. All state/settlement assertions passed; only expected claim count2 versus actual1 failed. Production/legacy tests unchanged. No waiver; one bounded complete replacement, repeating failure blocks acceptance. T014/T016 remain untouched/unwaived."
+}

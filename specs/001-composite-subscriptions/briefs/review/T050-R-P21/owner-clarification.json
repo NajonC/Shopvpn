@@ -1,0 +1,20 @@
+{
+  "owner_reply": "yeah lets go with your recommendation.",
+  "accepted_recommendation": "For these signed own-service aggregate GETs, preserve the previously accepted whole-request HTTP403 behavior when the actual selected owned export includes an unsupported composite.",
+  "affected_endpoints": [
+    "/api/orders",
+    "/api/custom-configs",
+    "/api/expiring"
+  ],
+  "required_behavior": [
+    "Validate the real signature/ownership preconditions, then explicitly refuse the whole selected mixed request with HTTP403 and detail containing case-insensitive composite.",
+    "Refuse before auth UPSERT, expiration or other DB writes (including users sequence), external subscription/provider fetches, or export of service metadata.",
+    "Keep permitted siblings unchanged in storage; valid separately selected legacy-only requests retain existing permitted responses and effects.",
+    "Only actual relevant owned/eligible selected records determine refusal; unrelated composite rows elsewhere do not block valid legacy-only retrieval.",
+    "No partial-list success, new envelope, sentinel row, exclusion header or public return-type change for these three mixed aggregate requests.",
+    "This scoped clarification resolves the generic mixed-list sentence for these three HTTP aggregates only; it does not change other accepted filtered-list/keyboard/bulk-SQL contracts."
+  ],
+  "scope": "Resume existing B11/batch86 worker, P21 R33/R34 then P22 R35/R36. No new worker, production/specification/contract/skill changes, prior acceptance reopening, batch skipping or ledger advancement until accepted settlement. Existing overall81-90 authorization and final stop after90 stand.",
+  "recorded_utc": "2026-11-25T18:14:27.263404+00:00",
+  "initial_blocker_index_sha256": "c38985108cb2eaf2c88cd41b007a447b6a8496ed19cc0fd1e0ac0348a150fa69"
+}

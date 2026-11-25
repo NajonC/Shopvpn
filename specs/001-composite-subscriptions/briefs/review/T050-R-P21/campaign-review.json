@@ -1,0 +1,728 @@
+{
+  "run_id": "a29d1fba4c8b42349b583643f6314b64",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 50,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 134,
+  "valid_behavioral_kills": 48,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "orders_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "orders_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "orders_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-composite]": "AssertionError: explicit selected composite read reason",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-mixed]": "AssertionError: explicit selected composite read reason"
+      }
+    },
+    {
+      "name": "orders_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "orders_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-absent]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-unrelated]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "sub_bank_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "sub_bank_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "sub_bank_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]": "AssertionError: explicit selected composite read reason",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]": "AssertionError: explicit selected composite read reason"
+      }
+    },
+    {
+      "name": "sub_bank_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "sub_bank_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "sub_custom_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "customs_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "customs_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "customs_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]": "AssertionError: explicit selected composite read reason",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]": "AssertionError: explicit selected composite read reason"
+      }
+    },
+    {
+      "name": "customs_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "customs_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-absent]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-unrelated]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-parent]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "expiring_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "expiring_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "expiring_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]": "AssertionError: explicit selected composite read reason",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]": "AssertionError: explicit selected composite read reason"
+      }
+    },
+    {
+      "name": "expiring_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "expiring_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-absent]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-parent]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "history_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "history_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "history_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]": "AssertionError: explicit selected composite read reason"
+      }
+    },
+    {
+      "name": "history_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-legacy]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "history_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-legacy]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-absent]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-unrelated]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-null_product]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-collision]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-parent]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "sub_custom_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "sub_custom_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "customs_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "customs_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "expiring_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]": "AssertionError: permitted selected read remains allowed",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "expiring_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "history_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-collision]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "history_reject_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-null_product]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "sub_bank_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "sub_custom_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "expiring_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]": "AssertionError: permitted selected read remains allowed"
+      }
+    },
+    {
+      "name": "expiring_null_projection",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "sub_bank_fetch_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]": "AssertionError: one exact signed upsert before publication"
+      }
+    },
+    {
+      "name": "expiring_fetch_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-parent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-composite]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-absent]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-parent]": "AssertionError: one exact signed upsert before publication",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-mixed]": "AssertionError: selected composite read crossed auth/history/fetch/export boundary"
+      }
+    },
+    {
+      "name": "bank_link",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]": "AssertionError: exact selected bank export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-absent]": "AssertionError: exact selected bank export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-unrelated]": "AssertionError: exact selected bank export"
+      }
+    },
+    {
+      "name": "bank_ids",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-legacy]": "AssertionError: exact selected bank export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-absent]": "AssertionError: exact selected bank export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[orders-unrelated]": "AssertionError: exact selected bank export"
+      }
+    },
+    {
+      "name": "custom_url",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-absent]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-unrelated]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-parent]": "AssertionError: exact selected custom export"
+      }
+    },
+    {
+      "name": "custom_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-legacy]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-absent]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-unrelated]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-null_product]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-collision]": "AssertionError: exact selected custom export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[customs-parent]": "AssertionError: exact selected custom export"
+      }
+    },
+    {
+      "name": "expiry_url",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-legacy]": "AssertionError: exact selected eligible custom expiry export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-absent]": "AssertionError: exact selected eligible custom expiry export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-unrelated]": "AssertionError: exact selected eligible custom expiry export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-null_product]": "AssertionError: exact selected eligible custom expiry export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-collision]": "AssertionError: exact selected eligible custom expiry export",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[expiring-parent]": "AssertionError: exact selected eligible custom expiry export"
+      }
+    },
+    {
+      "name": "history_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-legacy]": "AssertionError: exact selected owned history",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-absent]": "AssertionError: exact selected owned history",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-unrelated]": "AssertionError: exact selected owned history",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-null_product]": "AssertionError: exact selected owned history",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-collision]": "AssertionError: exact selected owned history",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[history-parent]": "AssertionError: exact selected owned history"
+      }
+    },
+    {
+      "name": "sub_bank_wrong_fetch",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]": "AssertionError: exact requested owned URL result",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]": "AssertionError: exact requested owned URL result"
+      }
+    },
+    {
+      "name": "sub_bank_duplicate_fetch",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-legacy]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-absent]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_bank-unrelated]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-legacy]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-absent]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-unrelated]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-null_product]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-collision]": "AssertionError: fetch exactly selected URL once after admission",
+        "tests.integration.test_composite_selected_service_reads::test_selected_reads[sub_custom-parent]": "AssertionError: fetch exactly selected URL once after admission"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/a29d1fba4c8b42349b583643f6314b64/check.log",
+  "log_sha256": "6214b28e781e4822daa2a889c6d44491de35acaa323aab1d339ac42cd2289489"
+}
