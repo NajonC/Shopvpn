@@ -1,0 +1,904 @@
+{
+  "run_id": "d80c74b9bb9f4833bafe32840dabc816",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 74,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 45,
+  "valid_behavioral_kills": 72,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]": "AssertionError: composite stored review reached own claim/quote/audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]": "AssertionError: composite stored review reached own claim/quote/audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]": "AssertionError: composite stored review reached own claim/quote/audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "approve_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]": "AssertionError: composite stored review reached own claim/quote/audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "approve_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "approve_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "approve_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]": "AssertionError: composite stored review reached own claim/quote/audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "approve_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-approve]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "approve_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-approve]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "approve_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "approve_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]": "AssertionError: ordinary stored review permitted",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "approve_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "panel_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "panel_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "panel_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "panel_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "panel_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-panel]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "panel_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-panel]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "panel_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "panel_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]": "AssertionError: ordinary stored review permitted",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "panel_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "price_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "price_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "price_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "price_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "price_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-price]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "price_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-price]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "price_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-price]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "price_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-price]": "AssertionError: ordinary stored review permitted",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "price_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "toggle_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "toggle_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "toggle_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "toggle_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "toggle_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "toggle_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "toggle_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-toggle]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "toggle_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-toggle]": "AssertionError: ordinary stored review permitted",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "toggle_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "toggle_lookup_bypass",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-toggle]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "confirm_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]": "AssertionError: composite stored review reached own claim/quote/audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "confirm_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "confirm_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]": "AssertionError: composite stored review reached own claim/quote/audit"
+      }
+    },
+    {
+      "name": "confirm_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]": "AssertionError: composite stored review changed SQL/FSM before admission",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]": "AssertionError: composite stored review changed SQL/FSM before admission"
+      }
+    },
+    {
+      "name": "confirm_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[request-confirm]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "confirm_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[later-confirm]": "AssertionError: explicit composite refusal reason"
+      }
+    },
+    {
+      "name": "confirm_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "confirm_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: ordinary stored review permitted",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "confirm_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: ordinary stored review permitted"
+      }
+    },
+    {
+      "name": "approve_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]": "AssertionError: exact claim target actor",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]": "AssertionError: exact claim target actor",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]": "AssertionError: exact claim target actor"
+      }
+    },
+    {
+      "name": "approve_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]": "AssertionError: review sibling retained",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]": "AssertionError: review sibling retained",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]": "AssertionError: review sibling retained"
+      }
+    },
+    {
+      "name": "approve_panel_callback",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]": "AssertionError: exact panel pick request panel",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]": "AssertionError: exact panel pick request panel",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]": "AssertionError: exact panel pick request panel"
+      }
+    },
+    {
+      "name": "panel_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]": "AssertionError: exact panel request and panel FSM",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]": "AssertionError: exact panel request and panel FSM",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]": "AssertionError: exact panel request and panel FSM"
+      }
+    },
+    {
+      "name": "panel_panel",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]": "AssertionError: exact panel request and panel FSM",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]": "AssertionError: exact panel request and panel FSM",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]": "AssertionError: exact panel request and panel FSM"
+      }
+    },
+    {
+      "name": "panel_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]": "AssertionError: exact panel request and panel FSM",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]": "AssertionError: exact panel request and panel FSM",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]": "AssertionError: exact panel request and panel FSM"
+      }
+    },
+    {
+      "name": "price_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-price]": "AssertionError: exact stored price request panel",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-price]": "AssertionError: exact stored price request panel",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]": "AssertionError: exact stored price request panel"
+      }
+    },
+    {
+      "name": "toggle_selection",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-toggle]": "AssertionError: exact toggle method persistence",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-toggle]": "AssertionError: exact toggle method persistence",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]": "AssertionError: exact toggle method persistence"
+      }
+    },
+    {
+      "name": "confirm_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: review sibling retained",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: review sibling retained",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: review sibling retained"
+      }
+    },
+    {
+      "name": "confirm_price",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: exact quote request price panel actor methods"
+      }
+    },
+    {
+      "name": "confirm_panel",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: exact quote request price panel actor methods"
+      }
+    },
+    {
+      "name": "confirm_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: exact quote request price panel actor methods"
+      }
+    },
+    {
+      "name": "confirm_methods",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: exact quote request price panel actor methods",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: exact quote request price panel actor methods"
+      }
+    },
+    {
+      "name": "confirm_clear",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: confirmation clears before audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: confirmation clears before audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: confirmation clears before audit"
+      }
+    },
+    {
+      "name": "confirm_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: selected quote audit before customer publication"
+      }
+    },
+    {
+      "name": "confirm_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: selected quote audit before customer publication"
+      }
+    },
+    {
+      "name": "confirm_audit_detail",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: selected quote audit before customer publication"
+      }
+    },
+    {
+      "name": "confirm_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: exact quotation recipient",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: exact quotation recipient",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: exact quotation recipient"
+      }
+    },
+    {
+      "name": "confirm_callback",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: exact quotation payment callback price",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: exact quotation payment callback price",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: exact quotation payment callback price"
+      }
+    },
+    {
+      "name": "panel_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-panel]": "AssertionError: panel FSM before price prompt",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-panel]": "AssertionError: panel FSM before price prompt",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-panel]": "AssertionError: panel FSM before price prompt"
+      }
+    },
+    {
+      "name": "toggle_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-toggle]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-toggle]": "AssertionError: toggle persists before markup",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-toggle]": "AssertionError: toggle persists before markup",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-toggle]": "AssertionError: toggle persists before markup"
+      }
+    },
+    {
+      "name": "approve_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-approve]": "AssertionError: claim before panel prompt",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-approve]": "AssertionError: claim before panel prompt",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-approve]": "AssertionError: claim before panel prompt"
+      }
+    },
+    {
+      "name": "price_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-price]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-price]": "AssertionError: price FSM before methods prompt",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-price]": "AssertionError: price FSM before methods prompt",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-price]": "AssertionError: price FSM before methods prompt"
+      }
+    },
+    {
+      "name": "confirm_audit_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: selected quote persisted before audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: selected quote persisted before audit",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: selected quote persisted before audit"
+      }
+    },
+    {
+      "name": "confirm_notice_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: selected quote audit before customer publication",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: selected quote audit before customer publication"
+      }
+    },
+    {
+      "name": "confirm_clear_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[legacy-confirm]": "AssertionError: FSM clear before quote persistence",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[None-confirm]": "AssertionError: FSM clear before quote persistence",
+        "tests.integration.test_composite_telegram_stored_review::test_stored_review_boundary[unrelated-confirm]": "AssertionError: FSM clear before quote persistence"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/d80c74b9bb9f4833bafe32840dabc816/check.log",
+  "log_sha256": "787411328b8d950cc1549694f87f983812f89f045e21e4631ae5690a3aed25b5"
+}
