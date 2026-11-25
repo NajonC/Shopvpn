@@ -1,0 +1,926 @@
+{
+  "run_id": "7681878be60745e8a588f617fbdb37f7",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 62,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 257,
+  "valid_behavioral_kills": 60,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]": "AssertionError: composite later callback reached verification/log/status/settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]": "AssertionError: composite later callback reached verification/log/status/settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "abangateway_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "abangateway_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "abangateway_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "abangateway_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]": "AssertionError: explicit later callback composite reason"
+      }
+    },
+    {
+      "name": "abangateway_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "abangateway_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: permitted callback remains allowed",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "abangateway_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "abangateway_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "abangateway_skip_handoff",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "abangateway_wrong_handoff",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "abangateway_wrong_lookup",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]": "AssertionError: composite later callback reached verification/log/status/settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "abangateway_skip_log",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: provider completion and committed log precede actual handoff"
+      }
+    },
+    {
+      "name": "abangateway_log_gateway",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "abangateway_log_txn",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "abangateway_log_verified",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "abangateway_log_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "abangateway_wrong_verify_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: provider completion and committed log precede actual handoff"
+      }
+    },
+    {
+      "name": "abangateway_log_before_verify",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: permitted log has exact provider status before settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: permitted log has exact provider status before settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: permitted log has exact provider status before settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: permitted log has exact provider status before settlement"
+      }
+    },
+    {
+      "name": "blupal_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "blupal_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "blupal_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "blupal_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]": "AssertionError: explicit later callback composite reason"
+      }
+    },
+    {
+      "name": "blupal_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "blupal_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: permitted callback remains allowed",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "blupal_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "blupal_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "blupal_skip_handoff",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "blupal_wrong_handoff",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "blupal_wrong_lookup",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-blupal]": "AssertionError: composite later callback reached verification/log/status/settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "blupal_skip_log",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: provider completion and committed log precede actual handoff"
+      }
+    },
+    {
+      "name": "blupal_log_gateway",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "blupal_log_txn",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "blupal_log_verified",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "blupal_log_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "blupal_wrong_verify_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: provider completion and committed log precede actual handoff"
+      }
+    },
+    {
+      "name": "blupal_log_before_verify",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: permitted log has exact provider status before settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: permitted log has exact provider status before settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: permitted log has exact provider status before settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: permitted log has exact provider status before settlement"
+      }
+    },
+    {
+      "name": "plisio_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "plisio_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "plisio_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]": "AssertionError: composite later callback reached verification/log/status/settlement",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "plisio_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]": "AssertionError: explicit later callback composite reason"
+      }
+    },
+    {
+      "name": "plisio_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "plisio_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: permitted callback remains allowed",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "plisio_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "plisio_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: permitted callback remains allowed"
+      }
+    },
+    {
+      "name": "plisio_skip_handoff",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "plisio_wrong_handoff",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "plisio_wrong_lookup",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact selected callback invoice tenant handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact selected callback invoice tenant handoff"
+      }
+    },
+    {
+      "name": "plisio_skip_log",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: provider completion and committed log precede actual handoff"
+      }
+    },
+    {
+      "name": "plisio_log_gateway",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "plisio_log_txn",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "plisio_log_verified",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "plisio_log_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact persisted verified callback log data",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact persisted verified callback log data"
+      }
+    },
+    {
+      "name": "plisio_log_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]": "AssertionError: composite later callback reached verification/log/status/settlement"
+      }
+    },
+    {
+      "name": "plisio_wrong_currency",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact selected callback currency",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact selected callback currency",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact selected callback currency",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact selected callback currency"
+      }
+    },
+    {
+      "name": "plisio_skip_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: provider completion and committed log precede actual handoff",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: provider completion and committed log precede actual handoff"
+      }
+    },
+    {
+      "name": "plisio_lookup_before_log",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: permitted Plisio log precedes current lookup",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: permitted Plisio log precedes current lookup",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: permitted Plisio log precedes current lookup",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: permitted Plisio log precedes current lookup"
+      }
+    },
+    {
+      "name": "shared_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact callback requester token and continuation"
+      }
+    },
+    {
+      "name": "shared_token",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact callback requester token and continuation"
+      }
+    },
+    {
+      "name": "shared_continuation",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: exact callback requester token and continuation",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: exact callback requester token and continuation"
+      }
+    },
+    {
+      "name": "shared_notice_before_sql",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-abangateway]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-blupal]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[legacy-plisio]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-abangateway]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-blupal]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[None-plisio]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-abangateway]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-blupal]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[unrelated-plisio]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-abangateway]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-blupal]": "AssertionError: callback selected SQL and log committed before notice",
+        "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[nonfixed-plisio]": "AssertionError: callback selected SQL and log committed before notice"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/7681878be60745e8a588f617fbdb37f7/check.log",
+  "log_sha256": "f97f3dc3dbe4a563ecd85a431d10cbebe756d0b73c93bd39dc4f3d94caa448a5"
+}

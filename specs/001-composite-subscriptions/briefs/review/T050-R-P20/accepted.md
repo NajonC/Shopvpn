@@ -1,0 +1,1 @@
+P20 R31/R32 accepted unsplit, bound to containing commit. Campaign7681878be60745e8a588f617fbdb37f7;completeoffline94792a11d8a14c49a23be498e646cb5a.15newcases/257reference(242reused)/60validkills;20702=15843pass+4859declared. See brief,campaign-review/full-run-review. No production/historical test edits. Batch85 packet work complete; accounting/report remains.
