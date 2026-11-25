@@ -1,0 +1,868 @@
+{
+  "run_id": "de931355f2f14fadb317029a0278570b",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 67,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 31,
+  "valid_behavioral_kills": 65,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "quote_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "quote_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "quote_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "quote_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "quote_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-request]": "AssertionError: explicit stored decision composite refusal"
+      }
+    },
+    {
+      "name": "quote_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-later]": "AssertionError: explicit stored decision composite refusal"
+      }
+    },
+    {
+      "name": "quote_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "quote_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: permitted request decision",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "quote_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "quote_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_request_decisions::test_web_request_decision[nonfixed-quote]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_request_decisions::test_web_request_decision[nonfixed-quote]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "reject_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "reject_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "reject_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "reject_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "reject_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-request]": "AssertionError: explicit stored decision composite refusal"
+      }
+    },
+    {
+      "name": "reject_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-later]": "AssertionError: explicit stored decision composite refusal"
+      }
+    },
+    {
+      "name": "reject_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: permitted request decision",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "reject_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: permitted request decision",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "reject_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "reject_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_request_decisions::test_web_request_decision[nonfixed-reject]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_request_decisions::test_web_request_decision[nonfixed-reject]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "cancel_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "cancel_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "cancel_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "cancel_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]": "AssertionError: composite stored decision reached own persistence/FSM/audit/notice"
+      }
+    },
+    {
+      "name": "cancel_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-request]": "AssertionError: explicit stored decision composite refusal"
+      }
+    },
+    {
+      "name": "cancel_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-later]": "AssertionError: explicit stored decision composite refusal"
+      }
+    },
+    {
+      "name": "cancel_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "cancel_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: permitted request decision",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "cancel_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "cancel_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_request_decisions::test_web_request_decision[nonfixed-cancel]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_request_decisions::test_web_request_decision[nonfixed-cancel]": "AssertionError: permitted request decision"
+      }
+    },
+    {
+      "name": "C03_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: sibling retained",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: sibling retained",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: sibling retained"
+      }
+    },
+    {
+      "name": "C03_price",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C03_panel",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C03_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C03_methods",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C03_callback",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact actionable quote callback",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact actionable quote callback",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact actionable quote callback"
+      }
+    },
+    {
+      "name": "C03_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision recipient",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision recipient",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision recipient"
+      }
+    },
+    {
+      "name": "C03_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C03_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C03_audit_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C03_audit_before_persistence",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: decision must persist before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: decision must persist before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: decision must persist before audit"
+      }
+    },
+    {
+      "name": "C03_notice_before_audit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-legacy]": "AssertionError: notice must observe persisted decision audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-None]": "AssertionError: notice must observe persisted decision audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[quote-unrelated]": "AssertionError: notice must observe persisted decision audit"
+      }
+    },
+    {
+      "name": "C16reject_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: sibling retained",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: sibling retained",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: sibling retained",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: sibling retained"
+      }
+    },
+    {
+      "name": "C16reject_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C16reject_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C16reject_reject_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C16reject_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: exact decision recipient",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: exact decision recipient",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: exact decision recipient",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: exact decision recipient"
+      }
+    },
+    {
+      "name": "C16reject_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C16reject_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C16reject_audit_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C16reject_audit_before_persistence",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: decision must persist before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: decision must persist before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: decision must persist before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: decision must persist before audit"
+      }
+    },
+    {
+      "name": "C16reject_notice_before_audit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-legacy]": "AssertionError: notice must observe persisted decision audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-None]": "AssertionError: notice must observe persisted decision audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[reject-unrelated]": "AssertionError: notice must observe persisted decision audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[payreject-legacy]": "AssertionError: notice must observe persisted decision audit"
+      }
+    },
+    {
+      "name": "C16cancel_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: sibling retained",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: sibling retained",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: sibling retained"
+      }
+    },
+    {
+      "name": "C16cancel_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact decision target price panel methods reason actor",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact decision target price panel methods reason actor"
+      }
+    },
+    {
+      "name": "C16cancel_fsm_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact requester FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact requester FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact requester FSM clear"
+      }
+    },
+    {
+      "name": "C16cancel_fsm_state",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact requester FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact requester FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact requester FSM clear"
+      }
+    },
+    {
+      "name": "C16cancel_fsm_data",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact requester FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact requester FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact requester FSM clear"
+      }
+    },
+    {
+      "name": "C16cancel_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact decision recipient",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact decision recipient",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact decision recipient"
+      }
+    },
+    {
+      "name": "C16cancel_fsm_before_cancel",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: cancellation must persist before FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: cancellation must persist before FSM clear",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: cancellation must persist before FSM clear"
+      }
+    },
+    {
+      "name": "C16cancel_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C16cancel_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C16cancel_audit_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: exact decision audit actor action request reason",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: exact decision audit actor action request reason"
+      }
+    },
+    {
+      "name": "C16cancel_audit_before_persistence",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: decision must persist before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: decision must persist before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: decision must persist before audit"
+      }
+    },
+    {
+      "name": "C16cancel_notice_before_audit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: notice must observe persisted decision audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: notice must observe persisted decision audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: notice must observe persisted decision audit"
+      }
+    },
+    {
+      "name": "C16cancel_audit_before_fsm",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-legacy]": "AssertionError: FSM must clear before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-None]": "AssertionError: FSM must clear before audit",
+        "tests.integration.test_composite_web_stored_decisions::test_web_stored_decision[cancel-unrelated]": "AssertionError: FSM must clear before audit"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/de931355f2f14fadb317029a0278570b/check.log",
+  "log_sha256": "131ffdf74f40c582fe75bba51ad32f1df26b613dbd0916d4dd174c80adf5ee6d"
+}

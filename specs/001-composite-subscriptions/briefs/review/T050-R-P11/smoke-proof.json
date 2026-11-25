@@ -1,0 +1,76 @@
+{
+  "receipt": "actual own-thread callback in ordinal2 after ordinal1 ended",
+  "zero_acceptance_counts": true,
+  "run_dir": "/home/nojan/.local/state/shopvpn-verification/e9a5abc587c74617954c3dc1d4212548",
+  "records": {
+    "reviewed.json": {
+      "at": "2026-11-24T22:22:53.991314+00:00",
+      "note": "Actual callback received in own worker ordinal2 after launching ordinal1 ended. Reviewed manifest/result/check.log/notification: correct own literal target, CLI/base, HEAD and input hashes; exit0 routing marker; source_changed=false, delivery queued once. Smoke only, zero packet acceptance counts."
+    },
+    "worker.json": {
+      "pid": 10535
+    },
+    "notification.json": {
+      "status": "delivered",
+      "attempts": [
+        {
+          "at": "2026-11-24T22:22:13.097476+00:00",
+          "attempt": 1,
+          "exit_code": 0,
+          "stdout": "{\"threadId\":\"mcp:launch:835147cbb00068d4e96950b3a0baae88de6aeee8e51b2467ebd3a34d3376cdf2\",\"link\":\"https://app.t3.codes/threads/8e15b42f-ad9d-4fab-b29d-bd2b6638abd6/mcp%3Alaunch%3A835147cbb00068d4e96950b3a0baae88de6aeee8e51b2467ebd3a34d3376cdf2\",\"messageId\":\"message:mcp:client%3A7e11c673-d212-4a73-bc01-97578e5889d4:thread-send:b8b1c437-b761-48ad-b20d-c5d2c487a118\",\"runId\":\"run:thread:mcp%3Alaunch%3A835147cbb00068d4e96950b3a0baae88de6aeee8e51b2467ebd3a34d3376cdf2:ordinal:2\",\"status\":\"queued\",\"delivery\":\"queued\"}\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "started.json": {
+      "at": "2026-11-24T22:22:12.046479+00:00",
+      "pid": 10535
+    },
+    "result.json": {
+      "run_id": "e9a5abc587c74617954c3dc1d4212548",
+      "started_at": "2026-11-24T22:22:12.046479+00:00",
+      "finished_at": "2026-11-24T22:22:12.065403+00:00",
+      "elapsed_seconds": 0.019,
+      "outcome": "passed",
+      "exit_code": 0,
+      "error": null,
+      "source_after": {
+        "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "revision": "2e209483ca3144942372582a9f7b83fe3cb717de",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "files_sha256": {
+          "/home/nojan/.local/state/shopvpn-batch81/entry.json": "c48e27f8786c2216161e677fd57618ec0cbe1405cfa23a9143af153f4382d66c",
+          ".agents/skills/speckit-delegate/scripts/verification_runner.py": "84c5cce405cb55c3e55979d3c1d11ad0c50ee9855dd1b000efb27ce82b9b97aa"
+        }
+      },
+      "source_changed": false
+    },
+    "manifest.json": {
+      "thread_id": "mcp:launch:835147cbb00068d4e96950b3a0baae88de6aeee8e51b2467ebd3a34d3376cdf2",
+      "t3": "/home/nojan/.t3/wsl-runtime/sha256-b46a4919aa31babac22d6741a6f5e1f75b0c20d1eaad8dcaaf60d783b7d06bf4/t3",
+      "t3_base_dir": "/home/nojan/.t3",
+      "run_id": "e9a5abc587c74617954c3dc1d4212548",
+      "label": "batch81 WSL notification routing smoke only",
+      "created_at": "2026-11-24T22:22:12.008651+00:00",
+      "thread_link": "https://app.t3.codes/threads/8e15b42f-ad9d-4fab-b29d-bd2b6638abd6/mcp%3Alaunch%3A835147cbb00068d4e96950b3a0baae88de6aeee8e51b2467ebd3a34d3376cdf2",
+      "launch_run_id": "run:thread:mcp%3Alaunch%3A835147cbb00068d4e96950b3a0baae88de6aeee8e51b2467ebd3a34d3376cdf2:ordinal:1",
+      "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+      "command": [
+        "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+        "-c",
+        "print(\"BATCH81_WSL_ROUTING_VALIDATION_SMOKE_ONLY\")"
+      ],
+      "timeout_seconds": 1800.0,
+      "kill_grace_seconds": 15.0,
+      "source": {
+        "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "revision": "2e209483ca3144942372582a9f7b83fe3cb717de",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "files_sha256": {
+          "/home/nojan/.local/state/shopvpn-batch81/entry.json": "c48e27f8786c2216161e677fd57618ec0cbe1405cfa23a9143af153f4382d66c",
+          ".agents/skills/speckit-delegate/scripts/verification_runner.py": "84c5cce405cb55c3e55979d3c1d11ad0c50ee9855dd1b000efb27ce82b9b97aa"
+        }
+      }
+    }
+  }
+}
