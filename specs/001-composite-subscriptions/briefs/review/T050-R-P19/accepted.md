@@ -1,0 +1,1 @@
+P19 R30 singleton accepted, bound to containing commit. Campaign e88bdd6412a648e9b2e1f05017cfcae4; complete offline33489cbf661543c284a6c5890ff75fc2.10newcases/146reference(136reused)/30validkills;20687=15831pass+4856declared. See brief, campaign-review/full-run-review and excluded-campaigns. No production changes, no historical test changed. P20remaining.

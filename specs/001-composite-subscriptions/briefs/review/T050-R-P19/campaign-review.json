@@ -1,0 +1,420 @@
+{
+  "run_id": "e88bdd6412a648e9b2e1f05017cfcae4",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 32,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 146,
+  "valid_behavioral_kills": 30,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]": "AssertionError: composite later wrapper reached status/handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]": "AssertionError: composite later wrapper reached status/handoff"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "generic_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]": "AssertionError: composite later wrapper reached status/handoff"
+      }
+    },
+    {
+      "name": "generic_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]": "AssertionError: composite later wrapper reached status/handoff"
+      }
+    },
+    {
+      "name": "generic_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]": "AssertionError: composite later wrapper reached status/handoff"
+      }
+    },
+    {
+      "name": "generic_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]": "AssertionError: explicit later wrapper composite reason"
+      }
+    },
+    {
+      "name": "generic_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "generic_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]": "AssertionError: permitted wrapper remains allowed",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "generic_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "generic_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "generic_skip_dispatch",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "generic_wrong_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "generic_wrong_db",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "generic_wrong_tenant",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "custom_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]": "AssertionError: composite later wrapper reached status/handoff"
+      }
+    },
+    {
+      "name": "custom_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]": "AssertionError: composite later wrapper reached status/handoff"
+      }
+    },
+    {
+      "name": "custom_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]": "AssertionError: composite later wrapper reached status/handoff"
+      }
+    },
+    {
+      "name": "custom_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]": "AssertionError: explicit later wrapper composite reason"
+      }
+    },
+    {
+      "name": "custom_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "custom_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: permitted wrapper remains allowed",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "custom_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "custom_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: permitted wrapper remains allowed"
+      }
+    },
+    {
+      "name": "custom_skip_dispatch",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "custom_wrong_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "custom_wrong_db",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "custom_wrong_tenant",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: exact wrapper db tenant invoice handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: exact wrapper db tenant invoice handoff"
+      }
+    },
+    {
+      "name": "generic_result",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-generic]": "AssertionError: exact wrapper result",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-generic]": "AssertionError: exact wrapper result",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-generic]": "AssertionError: exact wrapper result",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-generic]": "AssertionError: exact wrapper result"
+      }
+    },
+    {
+      "name": "custom_skip_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: selected custom invoice completed at actual handoff"
+      }
+    },
+    {
+      "name": "custom_wrong_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: selected custom invoice completed at actual handoff"
+      }
+    },
+    {
+      "name": "custom_wrong_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: selected custom invoice completed at actual handoff"
+      }
+    },
+    {
+      "name": "custom_repeat_gate",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: completed custom duplicate has no effects",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: completed custom duplicate has no effects",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: completed custom duplicate has no effects",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: completed custom duplicate has no effects"
+      }
+    },
+    {
+      "name": "custom_status_after_handoff",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[legacy-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[None-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[unrelated-custom]": "AssertionError: selected custom invoice completed at actual handoff",
+        "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[nonfixed-custom]": "AssertionError: selected custom invoice completed at actual handoff"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/e88bdd6412a648e9b2e1f05017cfcae4/check.log",
+  "log_sha256": "050195bbb1249a757ae35fc8634f328a0a9b04a440d98abc58728dc75c4099d8"
+}
