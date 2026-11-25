@@ -1,0 +1,582 @@
+{
+  "run_id": "bce5b135501f4b0986b08ef3d56e85d5",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 45,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 40,
+  "valid_behavioral_kills": 43,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "pay_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "pay_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "pay_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "pay_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "pay_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-request-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "pay_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-later-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "pay_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]": "AssertionError: exact pay acknowledgment target"
+      }
+    },
+    {
+      "name": "pay_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]": "AssertionError: exact pay acknowledgment target",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]": "AssertionError: exact pay acknowledgment target"
+      }
+    },
+    {
+      "name": "pay_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]": "AssertionError: exact pay acknowledgment target"
+      }
+    },
+    {
+      "name": "pay_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]": "AssertionError: exact pay acknowledgment target"
+      }
+    },
+    {
+      "name": "menu_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "menu_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "menu_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "menu_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "menu_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-request-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "menu_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-later-awaiting_payment]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "menu_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]": "AssertionError: assert (0 == 2)"
+      }
+    },
+    {
+      "name": "menu_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]": "AssertionError: assert (0 == 2)",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: assert (0 == 2)"
+      }
+    },
+    {
+      "name": "menu_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: assert (0 == 2)"
+      }
+    },
+    {
+      "name": "menu_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]": "AssertionError: assert (0 == 1)"
+      }
+    },
+    {
+      "name": "cancel_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "cancel_request_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "cancel_later_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "cancel_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]": "AssertionError: composite user caller reached own status or payment reads"
+      }
+    },
+    {
+      "name": "cancel_reason_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-request-awaiting_bot_info]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "cancel_reason_later",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-later-awaiting_bot_info]": "AssertionError: explicit composite reason before success answer/publication"
+      }
+    },
+    {
+      "name": "cancel_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]": "AssertionError: exact selected cancellation target status"
+      }
+    },
+    {
+      "name": "cancel_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]": "AssertionError: exact selected cancellation target status"
+      }
+    },
+    {
+      "name": "cancel_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]": "AssertionError: exact selected cancellation target status"
+      }
+    },
+    {
+      "name": "cancel_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]": "AssertionError: exact selected cancellation target status"
+      }
+    },
+    {
+      "name": "menu_price",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]": "AssertionError: exact menu recipient tier price payload",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]": "AssertionError: exact menu recipient tier price payload",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: exact menu recipient tier price payload",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]": "AssertionError: exact menu recipient tier price payload"
+      }
+    },
+    {
+      "name": "menu_tier",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]": "AssertionError: exact selected tier read",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]": "AssertionError: exact selected tier read",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: exact selected tier read"
+      }
+    },
+    {
+      "name": "menu_methods",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]": "AssertionError: exact allowed payment choices",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]": "AssertionError: exact allowed payment choices",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: exact allowed payment choices",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]": "AssertionError: exact allowed payment choices"
+      }
+    },
+    {
+      "name": "menu_no_publication",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]": "AssertionError: answer then menu publication",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]": "AssertionError: answer then menu publication",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: answer then menu publication",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]": "AssertionError: answer then menu publication"
+      }
+    },
+    {
+      "name": "cancel_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]": "AssertionError: exact selected cancellation target status"
+      }
+    },
+    {
+      "name": "cancel_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]": "AssertionError: exact selected cancellation target status",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]": "AssertionError: exact selected cancellation target status"
+      }
+    },
+    {
+      "name": "cancel_message",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]": "AssertionError: exact cancellation message recipient",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]": "AssertionError: exact cancellation message recipient",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]": "AssertionError: exact cancellation message recipient",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]": "AssertionError: exact cancellation message recipient",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]": "AssertionError: exact cancellation message recipient",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]": "AssertionError: exact cancellation message recipient"
+      }
+    },
+    {
+      "name": "cancel_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_bot_info]": "AssertionError: cancelled status committed before edit",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-None-awaiting_bot_info]": "AssertionError: cancelled status committed before edit",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-unrelated-awaiting_bot_info]": "AssertionError: cancelled status committed before edit",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_bot_info]": "AssertionError: cancelled status committed before edit",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-legacy-awaiting_payment]": "AssertionError: cancelled status committed before edit",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[cancel-nonfixed-awaiting_payment]": "AssertionError: cancelled status committed before edit"
+      }
+    },
+    {
+      "name": "menu_read_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]": "AssertionError: assert (2 == 2 and 'get_reseller_tier' == 'get_effectiv...yment_methods'",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]": "AssertionError: assert (2 == 2 and 'get_reseller_tier' == 'get_effectiv...yment_methods'",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: assert (2 == 2 and 'get_reseller_tier' == 'get_effectiv...yment_methods'"
+      }
+    },
+    {
+      "name": "pay_answer_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff"
+      }
+    },
+    {
+      "name": "pay_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff"
+      }
+    },
+    {
+      "name": "pay_no_dispatch",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-legacy-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-None-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-unrelated-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[pay-nonfixed-awaiting_payment]": "AssertionError: exact pay selected request target snapshot before handoff"
+      }
+    },
+    {
+      "name": "menu_selected_request",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-legacy-awaiting_payment]": "AssertionError: exact selected request methods read",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-None-awaiting_payment]": "AssertionError: exact selected request methods read",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-unrelated-awaiting_payment]": "AssertionError: exact selected request methods read",
+        "tests.integration.test_composite_reseller_user_selectors::test_user_selectors[menu-nonfixed-awaiting_payment]": "AssertionError: exact selected request methods read"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/bce5b135501f4b0986b08ef3d56e85d5/check.log",
+  "log_sha256": "2e7e0c4b268c63f5c9187dff6af213e28ef1f4874eaa4979fd0eddaa44ad8f69"
+}
