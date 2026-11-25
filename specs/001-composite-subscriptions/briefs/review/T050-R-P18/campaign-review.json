@@ -1,0 +1,582 @@
+{
+  "run_id": "16cd4ab966dc42359115d64c3c2bc276",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 44,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 191,
+  "valid_behavioral_kills": 42,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "extra_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "extra_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "extra_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "extra_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-extra]": "AssertionError: explicit later settlement composite reason"
+      }
+    },
+    {
+      "name": "extra_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: selected settlement SQL committed before notice"
+      }
+    },
+    {
+      "name": "extra_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: selected settlement SQL committed before notice"
+      }
+    },
+    {
+      "name": "extra_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: selected settlement SQL committed before notice"
+      }
+    },
+    {
+      "name": "extra_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: selected settlement SQL committed before notice"
+      }
+    },
+    {
+      "name": "deliver_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "deliver_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "deliver_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "deliver_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-deliver]": "AssertionError: explicit later settlement composite reason"
+      }
+    },
+    {
+      "name": "deliver_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]": "AssertionError: exact typed selected invoice handoff before effects"
+      }
+    },
+    {
+      "name": "deliver_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]": "AssertionError: exact typed selected invoice handoff before effects"
+      }
+    },
+    {
+      "name": "deliver_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]": "AssertionError: exact typed selected invoice handoff before effects"
+      }
+    },
+    {
+      "name": "deliver_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]": "AssertionError: exact typed selected invoice handoff before effects"
+      }
+    },
+    {
+      "name": "web_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "web_primary_only",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "web_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]": "AssertionError: composite later settlement reached SQL/tier/notice/handoff"
+      }
+    },
+    {
+      "name": "web_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]": "AssertionError: explicit later settlement composite reason"
+      }
+    },
+    {
+      "name": "web_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: permitted settlement remains allowed"
+      }
+    },
+    {
+      "name": "web_strict_missing",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: permitted settlement remains allowed",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: permitted settlement remains allowed"
+      }
+    },
+    {
+      "name": "web_strict_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: permitted settlement remains allowed"
+      }
+    },
+    {
+      "name": "web_strict_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: permitted settlement remains allowed"
+      }
+    },
+    {
+      "name": "extra_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: unrelated colliding order and sibling retained",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: unrelated colliding order and sibling retained",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: unrelated colliding order and sibling retained",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: unrelated colliding order and sibling retained"
+      }
+    },
+    {
+      "name": "extra_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: exact selected extra requester and payload",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: exact selected extra requester and payload",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: exact selected extra requester and payload",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: exact selected extra requester and payload"
+      }
+    },
+    {
+      "name": "extra_callback",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: exact selected extra continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: exact selected extra continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: exact selected extra continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: exact selected extra continuation"
+      }
+    },
+    {
+      "name": "extra_label",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: exact selected extra requester and payload",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: exact selected extra requester and payload",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: exact selected extra requester and payload",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: exact selected extra requester and payload"
+      }
+    },
+    {
+      "name": "extra_tier_lookup",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: selected tier access follows committed SQL",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: selected tier access follows committed SQL",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: selected tier access follows committed SQL",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: selected tier access follows committed SQL"
+      }
+    },
+    {
+      "name": "extra_repeat",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: already-settled return preserved",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: already-settled return preserved",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: already-settled return preserved",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: already-settled return preserved"
+      }
+    },
+    {
+      "name": "deliver_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]": "AssertionError: exact typed selected invoice handoff before effects"
+      }
+    },
+    {
+      "name": "deliver_omit_dispatch",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]": "AssertionError: exact typed selected invoice handoff before effects"
+      }
+    },
+    {
+      "name": "web_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: unrelated colliding order and sibling retained",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: unrelated colliding order and sibling retained",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: unrelated colliding order and sibling retained",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: unrelated colliding order and sibling retained"
+      }
+    },
+    {
+      "name": "web_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: exact tenant token selected requester and continuation"
+      }
+    },
+    {
+      "name": "web_token",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: exact tenant token selected requester and continuation"
+      }
+    },
+    {
+      "name": "web_callback",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: exact tenant token selected requester and continuation",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: exact tenant token selected requester and continuation"
+      }
+    },
+    {
+      "name": "web_tier_lookup",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: selected tier access follows committed SQL",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: selected tier access follows committed SQL",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: selected tier access follows committed SQL",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: selected tier access follows committed SQL"
+      }
+    },
+    {
+      "name": "deliver_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-deliver]": "AssertionError: exact typed selected invoice handoff before effects",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-deliver]": "AssertionError: exact typed selected invoice handoff before effects"
+      }
+    },
+    {
+      "name": "web_repeat",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: already-settled return preserved",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: already-settled return preserved",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: already-settled return preserved",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: already-settled return preserved"
+      }
+    },
+    {
+      "name": "extra_notice_before_sql",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: selected settlement SQL committed before notice"
+      }
+    },
+    {
+      "name": "web_notice_before_sql",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: selected settlement SQL committed before notice",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: selected settlement SQL committed before notice"
+      }
+    },
+    {
+      "name": "sql_tier_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-extra]": "AssertionError: exact selected SQL tier target and owner",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[legacy-web]": "AssertionError: exact selected SQL tier target and owner",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-extra]": "AssertionError: exact selected SQL tier target and owner",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[None-web]": "AssertionError: exact selected SQL tier target and owner",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-extra]": "AssertionError: exact selected SQL tier target and owner",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[unrelated-web]": "AssertionError: exact selected SQL tier target and owner",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-extra]": "AssertionError: exact selected SQL tier target and owner",
+        "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[nonfixed-web]": "AssertionError: exact selected SQL tier target and owner"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/16cd4ab966dc42359115d64c3c2bc276/check.log",
+  "log_sha256": "43adc54a5bdc3e87ac5875cca4cfe7d2b475152658a69a0368854d351b986d49"
+}
