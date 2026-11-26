@@ -1,0 +1,1120 @@
+{
+  "run_id": "5efb2b0a685c414a94392cae3c82de01",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 67,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 230,
+  "valid_behavioral_kills": 65,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T053",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "transfer_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "transfer_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "transfer_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: explicit selected transfer/renewal reason"
+      }
+    },
+    {
+      "name": "transfer_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "transfer_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "transfer_strict_null_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "transfer_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "transfer_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "transfer_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "transfer_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "transfer_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "plans_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "plans_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "plans_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: explicit selected transfer/renewal reason"
+      }
+    },
+    {
+      "name": "plans_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "plans_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "plans_strict_null_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "plans_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "plans_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "plans_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "plans_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "checkout_postupsert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "checkout_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: explicit selected transfer/renewal reason"
+      }
+    },
+    {
+      "name": "checkout_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_strict_null_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "checkout_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary"
+      }
+    },
+    {
+      "name": "transfer_row",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: sibling owner/history retained"
+      }
+    },
+    {
+      "name": "transfer_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "transfer_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: exact selected transfer ID/actor/recipient",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: exact selected transfer ID/actor/recipient",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: exact selected transfer ID/actor/recipient",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: exact selected transfer ID/actor/recipient",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: exact selected transfer ID/actor/recipient",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: exact selected transfer ID/actor/recipient"
+      }
+    },
+    {
+      "name": "transfer_history_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: sibling owner/history retained"
+      }
+    },
+    {
+      "name": "transfer_history_detail",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: history observes exact committed transfer",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: history observes exact committed transfer",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: history observes exact committed transfer",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: history observes exact committed transfer",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: history observes exact committed transfer",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: history observes exact committed transfer"
+      }
+    },
+    {
+      "name": "transfer_history_before_transfer",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: transfer then history then recipient publication"
+      }
+    },
+    {
+      "name": "transfer_notice_before_history",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: transfer then history then recipient publication",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: transfer then history then recipient publication"
+      }
+    },
+    {
+      "name": "transfer_notice_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: exact tenant recipient notification after history"
+      }
+    },
+    {
+      "name": "transfer_notice_tenant",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: exact tenant recipient notification after history"
+      }
+    },
+    {
+      "name": "transfer_notice_text",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: exact tenant recipient notification after history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: exact tenant recipient notification after history"
+      }
+    },
+    {
+      "name": "transfer_response",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-legacy]": "AssertionError: exact transfer response and retained fields/history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-absent]": "AssertionError: exact transfer response and retained fields/history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-unrelated]": "AssertionError: exact transfer response and retained fields/history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-null_product]": "AssertionError: exact transfer response and retained fields/history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-collision]": "AssertionError: exact transfer response and retained fields/history",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-parent]": "AssertionError: exact transfer response and retained fields/history"
+      }
+    },
+    {
+      "name": "plans_price",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: exact active auto plans on selected server"
+      }
+    },
+    {
+      "name": "plans_volume",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: exact active auto plans on selected server"
+      }
+    },
+    {
+      "name": "plans_days",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: exact active auto plans on selected server"
+      }
+    },
+    {
+      "name": "plans_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: exact active auto plans on selected server"
+      }
+    },
+    {
+      "name": "plans_server",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: exact active auto plans on selected server"
+      }
+    },
+    {
+      "name": "plans_inactive",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: exact active auto plans on selected server"
+      }
+    },
+    {
+      "name": "plans_nonauto",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-legacy]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-absent]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-unrelated]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-null_product]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-collision]": "AssertionError: exact active auto plans on selected server",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-parent]": "AssertionError: exact active auto plans on selected server"
+      }
+    },
+    {
+      "name": "checkout_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: sibling owner/history retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: sibling owner/history retained"
+      }
+    },
+    {
+      "name": "checkout_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: permitted selected transfer/renewal remains allowed",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: permitted selected transfer/renewal remains allowed"
+      }
+    },
+    {
+      "name": "checkout_mode",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact persisted selected renewal order"
+      }
+    },
+    {
+      "name": "checkout_volume",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact persisted selected renewal order"
+      }
+    },
+    {
+      "name": "checkout_days",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact persisted selected renewal order"
+      }
+    },
+    {
+      "name": "checkout_price",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact persisted selected renewal order"
+      }
+    },
+    {
+      "name": "checkout_wallet",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact persisted selected renewal order"
+      }
+    },
+    {
+      "name": "checkout_debit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: other owner wallet retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: other owner wallet retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: other owner wallet retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: other owner wallet retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: other owner wallet retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: other owner wallet retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: other owner wallet retained",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: other owner wallet retained"
+      }
+    },
+    {
+      "name": "checkout_debit_sign",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact actor and min wallet debit before order"
+      }
+    },
+    {
+      "name": "checkout_debit_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact actor and min wallet debit before order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact actor and min wallet debit before order"
+      }
+    },
+    {
+      "name": "checkout_order_before_debit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: wallet debit precedes selected order checkout"
+      }
+    },
+    {
+      "name": "checkout_publication_before_order",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-zero_wallet]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: wallet debit precedes selected order checkout",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: wallet debit precedes selected order checkout"
+      }
+    },
+    {
+      "name": "checkout_min_wallet",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact persisted selected renewal order"
+      }
+    },
+    {
+      "name": "checkout_no_wallet",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-legacy]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-absent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-unrelated]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-null_product]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-collision]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-parent]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-equal_wallet]": "AssertionError: exact persisted selected renewal order",
+        "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-excess_wallet]": "AssertionError: exact persisted selected renewal order"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/5efb2b0a685c414a94392cae3c82de01/check.log",
+  "log_sha256": "82f5e7696c6ecf9b1d093b88419c9fd51166238ed53ba5c3d613e54f119244f2"
+}
