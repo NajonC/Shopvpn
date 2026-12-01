@@ -1,0 +1,696 @@
+{
+  "run_id": "b3d9cdc9dac64ee894984a0e976cb502",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 44,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 54,
+  "valid_behavioral_kills": 42,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "delete_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary"
+      }
+    },
+    {
+      "name": "delete_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: explicit selected web decision refusal"
+      }
+    },
+    {
+      "name": "delete_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "delete_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "delete_strict_null_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "delete_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "delete_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary"
+      }
+    },
+    {
+      "name": "delete_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "delete_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "delete_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary"
+      }
+    },
+    {
+      "name": "transfer_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary"
+      }
+    },
+    {
+      "name": "transfer_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: explicit selected web decision refusal"
+      }
+    },
+    {
+      "name": "transfer_strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "transfer_strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "transfer_strict_null_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "transfer_wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "transfer_effect_before_guard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary"
+      }
+    },
+    {
+      "name": "transfer_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "transfer_selected_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "transfer_selected_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-composite]": "AssertionError: selected custom web decision crossed provider/owned SQL/history/audit/schedule boundary"
+      }
+    },
+    {
+      "name": "delete_provider_server",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web exact selected provider server and username before local removal"
+      }
+    },
+    {
+      "name": "delete_username",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web exact selected provider server and username before local removal",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web exact selected provider server and username before local removal"
+      }
+    },
+    {
+      "name": "delete_local_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web sibling owner fields and history retained"
+      }
+    },
+    {
+      "name": "delete_local_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web exact selected owned deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web exact selected owned deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web exact selected owned deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web exact selected owned deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web exact selected owned deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web exact selected owned deletion"
+      }
+    },
+    {
+      "name": "delete_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web audit observes selected local deletion"
+      }
+    },
+    {
+      "name": "delete_audit_action",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web audit observes selected local deletion"
+      }
+    },
+    {
+      "name": "delete_audit_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web audit observes selected local deletion",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web audit observes selected local deletion"
+      }
+    },
+    {
+      "name": "transfer_local_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web sibling owner fields and history retained"
+      }
+    },
+    {
+      "name": "transfer_local_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: permitted selected web decision remains allowed",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: permitted selected web decision remains allowed"
+      }
+    },
+    {
+      "name": "transfer_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web exact selected transfer ID owner and valid recipient",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web exact selected transfer ID owner and valid recipient",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web exact selected transfer ID owner and valid recipient",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web exact selected transfer ID owner and valid recipient",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web exact selected transfer ID owner and valid recipient",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web exact selected transfer ID owner and valid recipient"
+      }
+    },
+    {
+      "name": "transfer_history_ID",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web sibling owner fields and history retained",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web sibling owner fields and history retained"
+      }
+    },
+    {
+      "name": "transfer_history_detail",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web history observes committed exact transfer",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web history observes committed exact transfer",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web history observes committed exact transfer",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web history observes committed exact transfer",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web history observes committed exact transfer",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web history observes committed exact transfer"
+      }
+    },
+    {
+      "name": "transfer_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web attributed audit observes selected transfer history"
+      }
+    },
+    {
+      "name": "transfer_audit_owner",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web attributed audit observes selected transfer history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web attributed audit observes selected transfer history"
+      }
+    },
+    {
+      "name": "transfer_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web exact recipient scheduling after history"
+      }
+    },
+    {
+      "name": "transfer_text",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web exact recipient scheduling after history",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web exact recipient scheduling after history"
+      }
+    },
+    {
+      "name": "delete_audit_before_local",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web delete remote then owned local then audit"
+      }
+    },
+    {
+      "name": "delete_local_before_remote",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-legacy]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-absent]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-unrelated]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-null_product]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-collision]": "AssertionError: web delete remote then owned local then audit",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[delete-parent]": "AssertionError: web delete remote then owned local then audit"
+      }
+    },
+    {
+      "name": "transfer_audit_before_local",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification"
+      }
+    },
+    {
+      "name": "transfer_audit_before_history",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification"
+      }
+    },
+    {
+      "name": "transfer_schedule_before_audit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification"
+      }
+    },
+    {
+      "name": "transfer_history_before_transfer",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-legacy]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-absent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-unrelated]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-null_product]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-collision]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification",
+        "tests.integration.test_composite_selected_web_service_decisions::test_selected_web_decisions[transfer-parent]": "AssertionError: web transfer owned SQL then history then audit then scheduled notification"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/b3d9cdc9dac64ee894984a0e976cb502/check.log",
+  "log_sha256": "b1d53b057382aa30c7afa28166670dcbb77250bdb600734ada718b85a7866646"
+}
