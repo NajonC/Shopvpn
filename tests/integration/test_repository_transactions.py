@@ -46,6 +46,7 @@ Until T033 exists, every test fails because the module is still empty.
 """
 
 import asyncio
+import multiprocessing
 from contextlib import closing
 import sqlite3
 import threading
@@ -194,7 +195,7 @@ def failing_commit_connect(applies):
 # Child-process targets (module level so the spawn harness can pickle them).
 
 
-def _increment(context, count):
+def _increment(context, count, round_barrier):
     async def main():
         repo = repository.Repository(context.lab_root / "main.db", crash=context.crash)
 
@@ -216,6 +217,8 @@ def _increment(context, count):
         try:
             for _ in range(count):
                 pragmas = await repo.run(work)
+                # COMMIT has finished: do not reacquire before the peer finishes this round.
+                round_barrier.wait()
         finally:
             await repo.close()
         return pragmas
@@ -276,7 +279,8 @@ def _open_outside_lab(context):
 
 
 def test_two_writer_processes_lose_no_update(wal_db):
-    results = run_processes(_increment, count=2, lab_root=wal_db.parent, args=(100,))
+    round_barrier = multiprocessing.get_context("spawn").Barrier(2)
+    results = run_processes(_increment, count=2, lab_root=wal_db.parent, args=(100, round_barrier))
 
     for result in results:
         assert (result.exit_code, result.error_type, result.crashed_at) == (0, None, None)

@@ -1,0 +1,25 @@
+--- verify.before.py
++++ verify.py
+@@ -20,7 +20,7 @@
+     assert asserts(old)==asserts(new)
+     paths=['composite/__init__.py',SOURCE,'tests/__init__.py','tests/conftest.py','tests/integration/__init__.py',TEST,'tests/_harness/__init__.py','tests/_harness/network_guard.py','tests/_harness/multiprocess.py','tests/_harness/clock.py','tests/_harness/crash.py']
+     pins={p:sha(ROOT/p) for p in paths};pins.update({str(p.relative_to(ROOT)):sha(p) for p in HERE.glob('*') if p.is_file() and p.name in ['verify.py','capture.py','owner-authorization.json','test_repository_transactions.before.txt']})
+-    logs=STATE/'validation-v2';logs.mkdir(exist_ok=False)
++    logs=STATE/'validation-v3';logs.mkdir(exist_ok=False)
+     evidence={'inputs':pins,'interpreter':sys.executable,'interpreter_sha256':sha(Path(sys.executable).resolve()),'freeze':subprocess.check_output([sys.executable,'-m','pip','freeze','--all'],text=True),'records':[],'assertion_ASTs_unchanged':True,'production_change':False,'R_family_primary_packet_credit':0}
+     with tempfile.TemporaryDirectory(prefix='batch87-approved-barrier-') as directory:
+         owned=Path(directory);source=owned/'source';source.mkdir();observer=owned/'observer';observer.mkdir();shutil.copyfile(HERE/'capture.py',observer/'repair_capture_observer.py');evidence['scratch']=str(owned)
+@@ -36,10 +36,11 @@
+             else:
+                 assert proc.returncode==1 and len(cases)==1 and len(failures)==1,(name,proc.stdout,proc.stderr)
+                 message=next(iter(failures.values()))
++                assertion_message=message.removeprefix('AssertionError: ')
+                 if name=='non_atomic_lost_updates':
+                     actual=json.loads(observation.read_text());assert len(actual['children'])==2 and all(c['exit_code']==0 and c['error_type'] is None and len(c['reached'])==200 and c['value']==['wal',1,2,1000] for c in actual['children']),actual
+-                    assert 0<actual['counter']<200 and actual['effects']==200 and message.startswith('assert ') and '== 200' in message,(actual,message)
+-                elif name=='deferred_begin':assert message.startswith('assert (True, True) == (True, False)'),message
++                    assert 0<actual['counter']<200 and actual['effects']==200 and assertion_message.startswith('assert ') and '== 200' in message,(actual,message)
++                elif name=='deferred_begin':assert assertion_message.startswith('assert (True, True) == (True, False)'),message
+                 else:assert 'DID NOT RAISE' in message and 'RepositoryBusy' in message,message
+             evidence['records'].append({'name':name,'disposition':'passed_original31' if name=='native' else 'killed_behavior','command':cmd,'cwd':str(source),'generated_source_sha256':sha(source/SOURCE),'original_test_sha256':sha(source/TEST),'collected_ids':[c.get('classname')+'::'+c.get('name') for c in cases],'failures':failures,'log':str(log),'log_sha256':sha(log),'xml':str(xml),'xml_sha256':sha(xml),'observation':str(observation) if observation.exists() else None})
+             (HERE/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');print(name,evidence['records'][-1]['disposition'],flush=True)

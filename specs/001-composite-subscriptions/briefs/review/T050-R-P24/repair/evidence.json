@@ -1,0 +1,189 @@
+{
+  "inputs": {
+    "composite/__init__.py": "9eb9e40ae86625c117462b55150018e0f4a2b80926890031d4e85631a87db322",
+    "composite/repository.py": "4445b04ad2fb0fbbacf9bd3cc42686564ebd97efc64b1e4d7e039950bf887420",
+    "tests/__init__.py": "a8040ff4989da9a3c896e9266dc516c0b35c22b83957acf257c1386d30533ca4",
+    "tests/conftest.py": "91c607f6382776e2fa9fc85f77e795181446af05f0c58669c9f1be6137c9b780",
+    "tests/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/integration/test_repository_transactions.py": "5bb356a26b2469423101be685573151fd34cb1f1c498a4a803bbc445e056d613",
+    "tests/_harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/_harness/network_guard.py": "20442c1623ba0e697edcca9e496ae32586f2c915de71c7a51ad3a0f7d89bf8ac",
+    "tests/_harness/multiprocess.py": "aa60c251840c7bbe4a2cbca538ecd2f955d7e4871576e56990e632de1540b1ce",
+    "tests/_harness/clock.py": "548ead598b7c91403299499d3cf393f9fd2a6d1ef8bc4844d9d860e599b7b1d7",
+    "tests/_harness/crash.py": "2d12e26d9507a1f506634443410a28e9d23005d3c63ef9fe31b52995021902f6",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P24/repair/owner-authorization.json": "4e405d9333bac692ab97b762d83bf8fca83e052b073e97d172a87803a75a708a",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P24/repair/verify.py": "61b12206d4142c54fde8cfee319ab91b8ac1765492dba6eeb668bfdd3445aad5",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P24/repair/capture.py": "e7c10eb7fc80bfd8b45c236a3ff0108f2acf7fa81174fba2fe8daced7cd6deee",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P24/repair/test_repository_transactions.before.txt": "2133affb0ec1e14427244fa52a84cdf431378101a6b3f0082a9ae7730545b29e"
+  },
+  "interpreter": "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+  "interpreter_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+  "freeze": "aiodns==4.0.4\naiofiles==25.1.0\naiogram==3.31.0\naiohappyeyeballs==2.7.1\naiohttp==3.14.5\naiosignal==1.4.0\nannotated-doc==0.0.5\nannotated-types==0.8.0\nanyio==4.15.1\nasyncssh==2.24.1\nattrs==26.1.0\ncertifi==2026.10.23\ncffi==2.1.1\ncharset-normalizer==3.5.2\nclick==8.5.0\ncryptography==50.0.2\ndistro==1.9.0\nfastapi==0.162.0\nfrozenlist==1.8.0\ngoogle-auth==2.62.0\ngoogle-genai==2.33.0\nh11==0.16.0\nhttp_ece==1.2.1\nhttpcore==1.0.9\nhttpx==0.28.1\nidna==3.20\niniconfig==2.3.1\nmagic-filter==1.0.12\nmultidict==7.2.1\nopentelemetry-api==1.45.1\npackaging==26.3\npillow==13.0.0\npip==26.3\npluggy==1.7.0\npropcache==0.5.4\npsutil==7.2.2\npy-vapid==1.9.6\npyasn1==0.6.4\npyasn1_modules==0.4.2\npycares==5.2.1\npycparser==3.12\npydantic==2.13.5\npydantic_core==2.46.5\nPygments==2.21.0\nPyJWT==2.15.1\npytest==9.1.1\npytest-asyncio==1.4.1\npython-dotenv==1.2.4\npython-multipart==0.0.32\npywebpush==2.5.0\nqrcode==8.2\nrequests==2.34.2\nsniffio==1.3.1\nstarlette==1.10.0\ntenacity==9.1.4\ntyping-inspection==0.4.4\ntyping_extensions==4.16.0\nurllib3==2.8.0\nuvicorn==0.54.0\nwebsockets==17.3\nyarl==1.25.1\n",
+  "records": [
+    {
+      "name": "native",
+      "disposition": "passed_original31",
+      "command": [
+        "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/integration/test_repository_transactions.py",
+        "--network=deny",
+        "-p",
+        "repair_capture_observer",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "--tb=line",
+        "--basetemp=/tmp/batch87-approved-barrier-ythbsgyi/pytest-native",
+        "--junitxml=/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/native.xml"
+      ],
+      "cwd": "/tmp/batch87-approved-barrier-ythbsgyi/source",
+      "generated_source_sha256": "4445b04ad2fb0fbbacf9bd3cc42686564ebd97efc64b1e4d7e039950bf887420",
+      "original_test_sha256": "5bb356a26b2469423101be685573151fd34cb1f1c498a4a803bbc445e056d613",
+      "collected_ids": [
+        "tests.integration.test_repository_transactions::test_two_writer_processes_lose_no_update",
+        "tests.integration.test_repository_transactions::test_two_writer_processes_apply_each_effect_once",
+        "tests.integration.test_repository_transactions::test_child_process_connections_pass_through_the_network_guard",
+        "tests.integration.test_repository_transactions::test_process_crash_before_commit_leaves_nothing_and_a_restart_applies_once",
+        "tests.integration.test_repository_transactions::test_process_crash_after_commit_is_found_by_the_effect_key_not_repeated",
+        "tests.integration.test_repository_transactions::test_hook_points_bracket_the_commit",
+        "tests.integration.test_repository_transactions::test_in_process_crash_before_commit_rolls_back_and_frees_the_connection",
+        "tests.integration.test_repository_transactions::test_in_process_crash_after_commit_keeps_the_commit",
+        "tests.integration.test_repository_transactions::test_pragmas_are_read_back_on_the_dedicated_connection",
+        "tests.integration.test_repository_transactions::test_a_pragma_that_does_not_read_back_is_refused",
+        "tests.integration.test_repository_transactions::test_constructor_touches_no_file",
+        "tests.integration.test_repository_transactions::test_write_lock_is_taken_before_work_runs",
+        "tests.integration.test_repository_transactions::test_foreign_keys_are_enforced_and_the_whole_command_rolls_back",
+        "tests.integration.test_repository_transactions::test_an_error_from_work_rolls_back_and_propagates_unchanged",
+        "tests.integration.test_repository_transactions::test_work_that_ends_the_transaction_itself_is_refused[COMMIT]",
+        "tests.integration.test_repository_transactions::test_work_that_ends_the_transaction_itself_is_refused[ROLLBACK]",
+        "tests.integration.test_repository_transactions::test_async_work_is_refused_and_nothing_is_written",
+        "tests.integration.test_repository_transactions::test_work_runs_on_one_worker_thread_one_command_at_a_time",
+        "tests.integration.test_repository_transactions::test_blocking_work_does_not_block_the_event_loop",
+        "tests.integration.test_repository_transactions::test_busy_overload_surfaces_as_a_typed_error_without_running_work",
+        "tests.integration.test_repository_transactions::test_busy_retries_wait_out_a_short_lock",
+        "tests.integration.test_repository_transactions::test_indeterminate_commit_that_landed_is_found_not_retried",
+        "tests.integration.test_repository_transactions::test_indeterminate_commit_that_did_not_land_is_discarded_never_committed_later",
+        "tests.integration.test_repository_transactions::test_query_effect_reads_by_unique_key_or_primary_key",
+        "tests.integration.test_repository_transactions::test_query_effect_refuses_names_that_are_not_plain_unique_keys[effects-note]",
+        "tests.integration.test_repository_transactions::test_query_effect_refuses_names_that_are_not_plain_unique_keys[effects-amount]",
+        "tests.integration.test_repository_transactions::test_query_effect_refuses_names_that_are_not_plain_unique_keys[nothing_here-effect_key]",
+        "tests.integration.test_repository_transactions::test_query_effect_refuses_names_that_are_not_plain_unique_keys[effects; DROP TABLE accounts-effect_key]",
+        "tests.integration.test_repository_transactions::test_query_effect_refuses_names_that_are_not_plain_unique_keys[effects-effect_key = effect_key OR 1]",
+        "tests.integration.test_repository_transactions::test_query_effect_refuses_names_that_are_not_plain_unique_keys[odd-name-k]",
+        "tests.integration.test_repository_transactions::test_query_effect_refuses_names_that_are_not_plain_unique_keys[odd_columns-odd key]"
+      ],
+      "failures": {},
+      "log": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/native.log",
+      "log_sha256": "47235e1fd419552db8f75b2fb03da6170d51df9f4c24bf7dfd14fff8602c2726",
+      "xml": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/native.xml",
+      "xml_sha256": "8128af4d8fcd107fd43ac003eab0b8c9d7115df721410e9c27ef71e7a3b40bf6",
+      "observation": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/native-observed.json"
+    },
+    {
+      "name": "non_atomic_lost_updates",
+      "disposition": "killed_behavior",
+      "command": [
+        "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/integration/test_repository_transactions.py::test_two_writer_processes_lose_no_update",
+        "--network=deny",
+        "-p",
+        "repair_capture_observer",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "--tb=line",
+        "--basetemp=/tmp/batch87-approved-barrier-ythbsgyi/pytest-non_atomic_lost_updates",
+        "--junitxml=/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/non_atomic_lost_updates.xml"
+      ],
+      "cwd": "/tmp/batch87-approved-barrier-ythbsgyi/source",
+      "generated_source_sha256": "e9c022dfb9e4cdde9fab94eaf091f7d971d374947c172ee82dfe52a72e33e575",
+      "original_test_sha256": "5bb356a26b2469423101be685573151fd34cb1f1c498a4a803bbc445e056d613",
+      "collected_ids": [
+        "tests.integration.test_repository_transactions::test_two_writer_processes_lose_no_update"
+      ],
+      "failures": {
+        "tests.integration.test_repository_transactions::test_two_writer_processes_lose_no_update": "AssertionError: assert 100 == 200\n +  where 100 = scalar(PosixPath('/tmp/batch87-approved-barrier-ythbsgyi/pytest-non_atomic_lost_updates/test_two_writer_processes_lose0/main.db'), 'SELECT n FROM counter WHERE id = 1')"
+      },
+      "log": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/non_atomic_lost_updates.log",
+      "log_sha256": "bed2313e30252cc797a2368996b9d228669c4f0b2b7f4ded8c084358128f35f0",
+      "xml": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/non_atomic_lost_updates.xml",
+      "xml_sha256": "2ea990380a9eec4cd78c12b93ffb49d65079d7feec6e48b15e886ecadaf7c204",
+      "observation": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/non_atomic_lost_updates-observed.json"
+    },
+    {
+      "name": "deferred_begin",
+      "disposition": "killed_behavior",
+      "command": [
+        "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/integration/test_repository_transactions.py::test_write_lock_is_taken_before_work_runs",
+        "--network=deny",
+        "-p",
+        "repair_capture_observer",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "--tb=line",
+        "--basetemp=/tmp/batch87-approved-barrier-ythbsgyi/pytest-deferred_begin",
+        "--junitxml=/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/deferred_begin.xml"
+      ],
+      "cwd": "/tmp/batch87-approved-barrier-ythbsgyi/source",
+      "generated_source_sha256": "cc603591239677cec9111011188b26f70fa5c8dabae8506c0a6b01e96a4a473f",
+      "original_test_sha256": "5bb356a26b2469423101be685573151fd34cb1f1c498a4a803bbc445e056d613",
+      "collected_ids": [
+        "tests.integration.test_repository_transactions::test_write_lock_is_taken_before_work_runs"
+      ],
+      "failures": {
+        "tests.integration.test_repository_transactions::test_write_lock_is_taken_before_work_runs": "assert (True, True) == (True, False)\n  \n  At index 1 diff: True != False\n  Use -v to get more diff"
+      },
+      "log": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/deferred_begin.log",
+      "log_sha256": "1da1618fbe8489381080790ac78604128b94ed621c56a69a33adf44e21f044bd",
+      "xml": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/deferred_begin.xml",
+      "xml_sha256": "6dc0bc2a42c4f28ea23d9a878e41fff498cce0cab50b60f51f8fcc5c8b3b185f",
+      "observation": null
+    },
+    {
+      "name": "silent_busy",
+      "disposition": "killed_behavior",
+      "command": [
+        "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/integration/test_repository_transactions.py::test_busy_overload_surfaces_as_a_typed_error_without_running_work",
+        "--network=deny",
+        "-p",
+        "repair_capture_observer",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "--tb=line",
+        "--basetemp=/tmp/batch87-approved-barrier-ythbsgyi/pytest-silent_busy",
+        "--junitxml=/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/silent_busy.xml"
+      ],
+      "cwd": "/tmp/batch87-approved-barrier-ythbsgyi/source",
+      "generated_source_sha256": "fa046773a3d60febb375fef62678f4c2b6669f7f85cfc2f85bbded88c4eea572",
+      "original_test_sha256": "5bb356a26b2469423101be685573151fd34cb1f1c498a4a803bbc445e056d613",
+      "collected_ids": [
+        "tests.integration.test_repository_transactions::test_busy_overload_surfaces_as_a_typed_error_without_running_work"
+      ],
+      "failures": {
+        "tests.integration.test_repository_transactions::test_busy_overload_surfaces_as_a_typed_error_without_running_work": "Failed: DID NOT RAISE RepositoryBusy"
+      },
+      "log": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/silent_busy.log",
+      "log_sha256": "1c202eafcebbf9015c7795d5ac1eeab72fb87445b23c9afcdbeb324ee831cf41",
+      "xml": "/home/nojan/.local/state/shopvpn-batch87-barrier-repair-20261201/validation-v3/silent_busy.xml",
+      "xml_sha256": "b608afffdef4e28cfabfc401133cdb9f4bccebe5d11d61c9cbccee743b6dd1aa",
+      "observation": null
+    }
+  ],
+  "assertion_ASTs_unchanged": true,
+  "production_change": false,
+  "R_family_primary_packet_credit": 0,
+  "scratch": "/tmp/batch87-approved-barrier-ythbsgyi",
+  "scratch_cleaned": true
+}

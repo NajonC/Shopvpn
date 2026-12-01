@@ -1,0 +1,50 @@
+{
+  "run_id": "e346c3aff7f94388b816f69590b1ab32",
+  "status": "accepted auxiliary approved barrier repair validation",
+  "original_cases_passed": 31,
+  "valid_behavioral_kills": 3,
+  "R_family_primary_packet_credit": 0,
+  "scratch_cleaned": true,
+  "source_changed": false,
+  "source_test_observer_XML_log_identities_independently_verified": true,
+  "all_assertion_ASTs_preserved": true,
+  "production_timeouts_retry_limits_unchanged": true,
+  "original_RepositoryBusy_cause": "UNKNOWN; this successful validation is not proof of the original cause or production fix",
+  "supervisor_change": "Only owner-approved verifier prefix normalization and freshv3output;no behavioral tests executed by supervisor",
+  "records": [
+    {
+      "name": "native",
+      "cases": 31,
+      "failures": {},
+      "counter": 200,
+      "effects": 200
+    },
+    {
+      "name": "non_atomic_lost_updates",
+      "cases": 1,
+      "failures": {
+        "tests.integration.test_repository_transactions::test_two_writer_processes_lose_no_update": "AssertionError: assert 100 == 200\n +  where 100 = scalar(PosixPath('/tmp/batch87-approved-barrier-ythbsgyi/pytest-non_atomic_lost_updates/test_two_writer_processes_lose0/main.db'), 'SELECT n FROM counter WHERE id = 1')"
+      },
+      "counter": 100,
+      "effects": 200
+    },
+    {
+      "name": "deferred_begin",
+      "cases": 1,
+      "failures": {
+        "tests.integration.test_repository_transactions::test_write_lock_is_taken_before_work_runs": "assert (True, True) == (True, False)\n  \n  At index 1 diff: True != False\n  Use -v to get more diff"
+      },
+      "counter": null,
+      "effects": null
+    },
+    {
+      "name": "silent_busy",
+      "cases": 1,
+      "failures": {
+        "tests.integration.test_repository_transactions::test_busy_overload_surfaces_as_a_typed_error_without_running_work": "Failed: DID NOT RAISE RepositoryBusy"
+      },
+      "counter": null,
+      "effects": null
+    }
+  ]
+}

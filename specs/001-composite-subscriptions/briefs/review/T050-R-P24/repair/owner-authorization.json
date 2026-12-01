@@ -1,0 +1,8 @@
+{
+  "source": "direct user instruction in this worker after one bounded diagnostic",
+  "text": "I approve applying the proposed test-only barrier change. Keep production code, all existing assertions, timeouts and retry limits unchanged. Validate that the test still detects lost updates and preserves the existing overload checks, then complete P24\u2019s full offline acceptance. Commit the repair separately. If everything passes, finish batch87 and have the supervisor continue sequentially through batch90, then stop. If another unexpected failure occurs, preserve the evidence and report it\u2014don\u2019t repeatedly retry or weaken checks.",
+  "approved_before_sha256": "2133affb0ec1e14427244fa52a84cdf431378101a6b3f0082a9ae7730545b29e",
+  "approved_after_sha256": "5bb356a26b2469423101be685573151fd34cb1f1c498a4a803bbc445e056d613",
+  "patch_sha256": "526cf0a2d22b10fb681a48d7f73aa5b6aefdb1ba46ad3087eeba4886cddddec8",
+  "scope": "sole owner work, no delegation, no production/assertion/timeout/retry changes; supervisor alone continues88\u201390 only after acceptance"
+}
