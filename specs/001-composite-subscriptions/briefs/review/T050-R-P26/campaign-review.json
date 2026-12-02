@@ -1,0 +1,966 @@
+{
+  "run_id": "d612432e57714bacaa99b553e009a6c1",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 60,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 36,
+  "valid_behavioral_kills": 58,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "approve_omit_new_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_omit_custom_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_omit_custom_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_omit_pool_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_omit_pool_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]": "AssertionError: permitted authenticated manual decision"
+      }
+    },
+    {
+      "name": "approve_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]": "AssertionError: explicit authenticated selected refusal"
+      }
+    },
+    {
+      "name": "approve_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]": "AssertionError: permitted authenticated manual decision"
+      }
+    },
+    {
+      "name": "approve_wrong_new_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]": "AssertionError: permitted authenticated manual decision"
+      }
+    },
+    {
+      "name": "approve_wrong_custom_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_wrong_pool_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_wrong_custom_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_wrong_pool_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "approve_claim_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]": "AssertionError: equal amount sibling order and wallet preserved"
+      }
+    },
+    {
+      "name": "approve_custom_approve_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]": "AssertionError: equal amount sibling order and wallet preserved"
+      }
+    },
+    {
+      "name": "approve_renewal_approve_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]": "AssertionError: equal amount sibling order and wallet preserved"
+      }
+    },
+    {
+      "name": "approve_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]": "AssertionError: exact selected approval notice after persisted audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]": "AssertionError: exact selected approval notice after persisted audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]": "AssertionError: exact selected approval notice after persisted audit"
+      }
+    },
+    {
+      "name": "approve_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]": "AssertionError: exact attributed approval audit target",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]": "AssertionError: exact attributed approval audit target",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]": "AssertionError: exact attributed approval audit target"
+      }
+    },
+    {
+      "name": "approve_skip_renewal",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_legacy]": "AssertionError: exact selected approval notice after persisted audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-pool_legacy]": "AssertionError: exact selected approval notice after persisted audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-custom_null]": "AssertionError: exact selected approval notice after persisted audit"
+      }
+    },
+    {
+      "name": "approve_custom_name",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_legacy]": "AssertionError: web exact custom provision arguments",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_absent]": "AssertionError: web exact custom provision arguments",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_collision]": "AssertionError: web exact custom provision arguments",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[approve-new_unrelated]": "AssertionError: web exact custom provision arguments"
+      }
+    },
+    {
+      "name": "reject_omit_new_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_omit_custom_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_omit_custom_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_omit_pool_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_omit_pool_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: permitted authenticated manual decision"
+      }
+    },
+    {
+      "name": "reject_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]": "AssertionError: explicit authenticated selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]": "AssertionError: explicit authenticated selected refusal"
+      }
+    },
+    {
+      "name": "reject_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: permitted authenticated manual decision",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: permitted authenticated manual decision"
+      }
+    },
+    {
+      "name": "reject_wrong_new_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: permitted authenticated manual decision"
+      }
+    },
+    {
+      "name": "reject_wrong_custom_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_wrong_pool_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_wrong_custom_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_wrong_pool_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "reject_reject_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: equal amount sibling order and wallet preserved"
+      }
+    },
+    {
+      "name": "reject_early_notice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: reject selected status/refund before attributed audit"
+      }
+    },
+    {
+      "name": "reject_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: web selected notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: web selected notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: web selected notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: web selected notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: web selected notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: web selected notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: web selected notice after refund and audit"
+      }
+    },
+    {
+      "name": "reject_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: exact attributed rejection audit"
+      }
+    },
+    {
+      "name": "telegram_omit_new_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_omit_custom_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_omit_custom_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_omit_pool_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_omit_pool_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: reject selected status/refund before attributed audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: reject selected status/refund before attributed audit"
+      }
+    },
+    {
+      "name": "telegram_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]": "AssertionError: explicit registered selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]": "AssertionError: explicit registered selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]": "AssertionError: explicit registered selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]": "AssertionError: explicit registered selected refusal",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]": "AssertionError: explicit registered selected refusal"
+      }
+    },
+    {
+      "name": "telegram_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: exact selected decision status and terms",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: exact selected decision status and terms",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: exact selected decision status and terms",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: exact selected decision status and terms",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: exact selected decision status and terms",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: exact selected decision status and terms",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: exact selected decision status and terms"
+      }
+    },
+    {
+      "name": "telegram_wrong_new_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: exact selected decision status and terms"
+      }
+    },
+    {
+      "name": "telegram_wrong_custom_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_wrong_pool_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_wrong_custom_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_wrong_pool_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_target]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_product]": "AssertionError: selected manual review crossed own claim/reject/refund/publication boundary"
+      }
+    },
+    {
+      "name": "telegram_reject_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: equal amount sibling order and wallet preserved"
+      }
+    },
+    {
+      "name": "telegram_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: telegram selected buyer notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: telegram selected buyer notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: telegram selected buyer notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: telegram selected buyer notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: telegram selected buyer notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: telegram selected buyer notice after refund and audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: telegram selected buyer notice after refund and audit"
+      }
+    },
+    {
+      "name": "telegram_audit_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: exact attributed rejection audit",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: exact attributed rejection audit"
+      }
+    },
+    {
+      "name": "telegram_caption",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: telegram exact selected admin result",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: telegram exact selected admin result",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: telegram exact selected admin result",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: telegram exact selected admin result",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: telegram exact selected admin result",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: telegram exact selected admin result",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: telegram exact selected admin result"
+      }
+    },
+    {
+      "name": "reject_refund_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: exact selected refund and sibling wallet"
+      }
+    },
+    {
+      "name": "reject_refund_buyer",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_absent]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-pool_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-custom_null]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_collision]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[reject-new_unrelated]": "AssertionError: equal amount sibling order and wallet preserved"
+      }
+    },
+    {
+      "name": "telegram_refund_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: exact selected refund and sibling wallet",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: exact selected refund and sibling wallet"
+      }
+    },
+    {
+      "name": "telegram_refund_buyer",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_absent]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-pool_legacy]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-custom_null]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_collision]": "AssertionError: equal amount sibling order and wallet preserved",
+        "tests.integration.test_composite_selected_manual_review::test_selected_manual_review[telegram-new_unrelated]": "AssertionError: equal amount sibling order and wallet preserved"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/d612432e57714bacaa99b553e009a6c1/check.log",
+  "log_sha256": "b39119979acbb9ea2b6e956ae65922e6063f402bb81a2635d664cea6695a9325"
+}
