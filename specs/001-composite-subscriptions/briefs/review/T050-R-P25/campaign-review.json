@@ -1,0 +1,314 @@
+{
+  "run_id": "2577259e62134282a8e8d660c004eb81",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 20,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 21,
+  "valid_behavioral_kills": 18,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T051",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]": "AssertionError: direct selected renewal crossed provider/local/history boundary",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]": "AssertionError: direct selected renewal crossed provider/local/history boundary"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "omit_target",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]": "AssertionError: direct selected renewal crossed provider/local/history boundary"
+      }
+    },
+    {
+      "name": "omit_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]": "AssertionError: direct selected renewal crossed provider/local/history boundary"
+      }
+    },
+    {
+      "name": "late",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]": "AssertionError: direct selected renewal crossed provider/local/history boundary",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]": "AssertionError: direct selected renewal crossed provider/local/history boundary",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: direct remote before local ordering"
+      }
+    },
+    {
+      "name": "reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]": "AssertionError: explicit direct selected renewal refusal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]": "AssertionError: explicit direct selected renewal refusal"
+      }
+    },
+    {
+      "name": "wrong_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]": "AssertionError: direct selected renewal crossed provider/local/history boundary"
+      }
+    },
+    {
+      "name": "wrong_product",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]": "AssertionError: direct selected renewal crossed provider/local/history boundary",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal"
+      }
+    },
+    {
+      "name": "strict_legacy",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal"
+      }
+    },
+    {
+      "name": "strict_null",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal"
+      }
+    },
+    {
+      "name": "strict_absent",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "renewal_engine.RenewalError: Unsupported composite direct custom renewal"
+      }
+    },
+    {
+      "name": "wrong_name",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct remote/readback/apply sequence"
+      }
+    },
+    {
+      "name": "wrong_volume",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct remote/readback/apply sequence"
+      }
+    },
+    {
+      "name": "wrong_days",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct remote/readback/apply sequence"
+      }
+    },
+    {
+      "name": "no_reset",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct remote/readback/apply sequence"
+      }
+    },
+    {
+      "name": "no_preserve",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct remote/readback/apply sequence",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct remote/readback/apply sequence"
+      }
+    },
+    {
+      "name": "cap",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct apply arguments before local effects"
+      }
+    },
+    {
+      "name": "local_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct apply arguments before local effects"
+      }
+    },
+    {
+      "name": "local_reset",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: exact direct apply arguments before local effects",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: exact direct apply arguments before local effects"
+      }
+    },
+    {
+      "name": "early_persist",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[legacy]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[absent]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[null_product]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[unrelated]": "AssertionError: direct remote before local ordering",
+        "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[collision]": "AssertionError: direct remote before local ordering"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/2577259e62134282a8e8d660c004eb81/check.log",
+  "log_sha256": "07cac1e11733decf64a630c7fb128920a46bbefb07c264ac069916e60f02d1bb"
+}

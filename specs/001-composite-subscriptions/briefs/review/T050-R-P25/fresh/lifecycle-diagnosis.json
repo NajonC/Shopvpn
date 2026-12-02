@@ -1,0 +1,10 @@
+{
+  "old_attempt_preserved_zero_credit": true,
+  "runner_unmodified_sha256": "84c5cce405cb55c3e55979d3c1d11ad0c50ee9855dd1b000efb27ce82b9b97aa",
+  "verified_reviewed_input_count": 1396,
+  "interpreter_dependencies_unchanged": true,
+  "containment_evidence": "journal scope stopping at10:15:12.876956Z; checkSIGTERM finish10:15:12.908901Z; current setsid probe remains Codexscope KillModecontrol-group",
+  "causality_limit": "Old process cgroup and signal sender not captured; exact sender/root trigger UNKNOWN. Lifecycle explanation strongly supported, not forensic proof.",
+  "correction": "Launch installed runner under batch-owned transient user service in app.slice, outside Codexscope; hold service until worker exits via pidfd readiness. No installedskill/test/production/deadline changes.",
+  "fresh_tool_changes": "Full.py clone only ROOT one parent deeper and unique diagnostic prefixes; new output location preserves old full-inputs/blocker records unchanged."
+}

@@ -1,0 +1,58 @@
+"""R40 fresh synthetic campaigns with pinned generated-source/XML membership."""
+from pathlib import Path
+import ast,hashlib,json,os,shutil,subprocess,sys,tempfile
+import xml.etree.ElementTree as ET
+from variants import variants,SOURCES,EXPECT
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[4]
+PACKET='tests/integration/test_composite_selected_direct_renewal.py'
+DEPS=['tests/integration/test_composite_legacy_guards.py','tests/integration/test_composite_gateway_pool_renewal_guards.py::test_composite_pool_engine_refused_before_sql']
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+    baseline=[(ROOT/p).read_text() for p in SOURCES];v=list(variants(*baseline));assert len({n for n,*_ in v})==len(v) and len({tuple(texts) for _,*texts in v})==len(v)
+    for name,*texts in v:
+        assert texts!=baseline
+        for s in texts:ast.parse(s)
+    paths=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')+[PACKET]
+    pins={p:sha(ROOT/p) for p in set(paths) if p and Path(p).suffix=='.py' and (ROOT/p).is_file()}
+    pins.update({str(p.relative_to(ROOT)):sha(p) for p in HERE.glob('*.py')})
+    pins.update({p:sha(ROOT/p) for p in ['requirements.txt','requirements-dev.txt']})
+    logs=Path(tempfile.mkdtemp(prefix='batch88-P25-campaign-',dir=Path.home()/'.local/state'))
+    evidence={'inputs':pins,'interpreter':sys.executable,'interpreter_sha256':sha(Path(sys.executable).resolve()),'dependencies':subprocess.check_output([sys.executable,'-m','pip','freeze','--all'],text=True),'logs':str(logs),'records':[]}
+    with tempfile.TemporaryDirectory(prefix='batch88-P25-source-') as directory:
+        owned=Path(directory);scratch=owned/'source';scratch.mkdir();evidence['scratch']=str(owned)
+        for rel in set(paths):
+            p=Path(rel)
+            if not rel or p.suffix!='.py' or (len(p.parts)>1 and p.parts[0] not in {'tests','composite','panel_providers','admin_panel','miniapp'}):continue
+            dest=scratch/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/p,dest)
+        for p in ['miniapp/static','admin_panel/static']:(scratch/p).mkdir(parents=True,exist_ok=True)
+        env=dict(os.environ,PYTHONPATH=str(scratch),PYTHONDONTWRITEBYTECODE='1',PYTHON_DOTENV_DISABLED='1');membership=None
+        for name,*texts in [('production',*baseline)]+v:
+            for p,s in zip(SOURCES,texts):(scratch/p).write_text(s)
+            generated=logs/name;generated.mkdir();
+            for p,s in zip(SOURCES,texts):(generated/Path(p).name).write_text(s)
+            xml=logs/(name+'.xml');cmd=[sys.executable,'-m','pytest',PACKET,*(DEPS if name=='reference' else []),'--network=deny','-q','--tb=line','-p','no:cacheprovider',f'--basetemp={owned}/pytest-state',f'--junitxml={xml}']
+            proc=subprocess.run(cmd,cwd=scratch,env=env,capture_output=True,text=True,timeout=180)
+            (logs/(name+'.log')).write_text(proc.stdout+'\n'+proc.stderr)
+            tree=ET.parse(xml);cases=list(tree.iter('testcase'));failed=[c for c in cases if c.find('failure') is not None]
+            ids=[c.get('classname')+'::'+c.get('name') for c in cases];packet_ids=[x for x in ids if 'test_composite_selected_direct_renewal::' in x]
+            assert len(packet_ids)==7 and len(set(ids))==len(ids) and not list(tree.iter('error')) and not list(tree.iter('skipped')),(name,proc.stdout,proc.stderr)
+            if membership is None:membership=packet_ids
+            assert packet_ids==membership
+            failed_ids=[c.get('classname')+'::'+c.get('name') for c in failed];messages=[c.find('failure').get('message','') for c in failed]
+            if name=='production':
+                expected={x for x in packet_ids if x.endswith(('[target]','[product]'))}
+                assert proc.returncode==1 and set(failed_ids)==expected,(name,proc.stdout,proc.stderr)
+                assert all('direct selected renewal crossed provider/local/history boundary' in m for m in messages),(name,messages)
+                (HERE/'production-failures.json').write_text(json.dumps(dict(zip(failed_ids,messages)),indent=2)+'\n')
+            elif name=='reference':assert proc.returncode==0 and not failed and len(cases)==21,(name,proc.stdout,proc.stderr)
+            else:
+                assert proc.returncode==1 and failed and all(m.startswith(('AssertionError:','assert ','renewal_engine.RenewalError:')) and 'assert 500' not in m for m in messages),(name,proc.stdout,proc.stderr)
+                expected=EXPECT[name];expected=expected if isinstance(expected,list) else [expected]
+                for mode,reason in expected:
+                    case=f'test_selected_direct_renewal[{mode}]'
+                    assert any(case in i and reason in msg for i,msg in zip(failed_ids,messages)),(name,failed_ids,messages)
+            evidence['records'].append({'name':name,'disposition':'declared_missing_T051' if name=='production' else 'passed' if name=='reference' else 'killed','command':cmd,'cwd':str(scratch),'generated_sources_sha256':{p:hashlib.sha256(s.encode()).hexdigest() for p,s in zip(SOURCES,texts)},'test_sha256':sha(scratch/PACKET),'collected_ids':ids,'failed_ids':failed_ids,'failure_messages':messages,'logpath':str(logs/(name+'.log')),'log_sha256':sha(logs/(name+'.log'))})
+            (HERE/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');print(name,evidence['records'][-1]['disposition'],len(cases),flush=True)
+        assert all(sha(ROOT/p)==v for p,v in pins.items())
+    evidence['scratch_cleaned']=not owned.exists();(HERE/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
+if __name__=='__main__':main()
