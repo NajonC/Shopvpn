@@ -1,0 +1,780 @@
+{
+  "run_id": "f3dcc0c6383e4027a27241b9fc5c7654",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 55,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 18,
+  "valid_behavioral_kills": 53,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "pre_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "pre_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "pre_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "pre_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: explicit selected registered composite refusal"
+      }
+    },
+    {
+      "name": "pre_lookup_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "success_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "success_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "success_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "success_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: explicit selected registered composite refusal"
+      }
+    },
+    {
+      "name": "success_lookup_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: registered selected invoice lookup uses payload id not reference or sibling",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: registered selected invoice lookup uses payload id not reference or sibling",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: registered selected invoice lookup uses payload id not reference or sibling",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: registered selected invoice lookup uses payload id not reference or sibling",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: registered selected invoice lookup uses payload id not reference or sibling"
+      }
+    },
+    {
+      "name": "callback_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "callback_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "callback_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "callback_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: explicit selected registered composite refusal"
+      }
+    },
+    {
+      "name": "callback_lookup_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "pre_late_positive",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_payable_binding",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_skip_payable",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "pre_refuse_allowed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-legacy]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_order]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-wallet_collision]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-unrelated_request]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-nonfixed]": "AssertionError: permitted precheckout exact selected payable lookup then positive payer authorization"
+      }
+    },
+    {
+      "name": "success_late_processor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "success_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_payer",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_currency",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_charge",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_notifier",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_result",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "success_early_reply",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-legacy]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_order]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-wallet_collision]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-unrelated_request]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-nonfixed]": "AssertionError: permitted successful payment exact invoice payer amount currency charge notifier before payer result"
+      }
+    },
+    {
+      "name": "callback_late_progress",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "callback_late_processor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor"
+      }
+    },
+    {
+      "name": "callback_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_notifier",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_progress",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_result",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    },
+    {
+      "name": "callback_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-legacy]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_order]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-wallet_collision]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-unrelated_request]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result",
+        "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-nonfixed]": "AssertionError: permitted callback progress exact selected invoice notifier then caller result"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/f3dcc0c6383e4027a27241b9fc5c7654/check.log",
+  "log_sha256": "bf437df88158f8289b2b4a0807b5cab01e45c0e98d07f0a4c7235237844e673b"
+}
