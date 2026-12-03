@@ -1,0 +1,17 @@
+{
+  "run_id": "7343f736429d492a90024eb4b258d074",
+  "disposition": "excluded whole incomplete campaign",
+  "accepted_reference_executions": 0,
+  "accepted_mutation_kills": 0,
+  "cause": "Expected mutation assertion mapping named later claim-arguments assertion; actual wrong sibling claim first trips substantive sibling-byte preservation assertion. Tests/source/reference unchanged. Correct exact mapping to first relevant behavioral assertion for all wrong-sibling mutations.",
+  "actual_failed_mutation": "check_claim_sibling",
+  "failures": {
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff",
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff",
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff",
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff",
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff"
+  },
+  "logs": "/home/nojan/.local/state/batch90-P29-campaign-rkno4qik",
+  "original_test_sha256": "0c51f45c005a2bd0fc0dc1b084f60c514b991c83864d66119b642539d84c83c7"
+}

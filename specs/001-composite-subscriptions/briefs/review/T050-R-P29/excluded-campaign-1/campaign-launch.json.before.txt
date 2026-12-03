@@ -1,0 +1,41 @@
+{
+  "nofile": [
+    1048576,
+    1048576
+  ],
+  "command": [
+    "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+    "/home/nojan/projects/shopvpn-develop/Shopvpn/.agents/skills/speckit-delegate/scripts/verification_runner.py",
+    "start",
+    "--label",
+    "batch90 P29 production reference mutations",
+    "--thread",
+    "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+    "--t3",
+    "/home/nojan/.local/state/shopvpn-batch90-20261203/t3-quiet",
+    "--t3-base-dir",
+    "/home/nojan/.t3",
+    "--timeout",
+    "1800",
+    "--kill-grace",
+    "15",
+    "--source-file",
+    "tests/integration/test_composite_selected_extra_settlement.py",
+    "--source-file",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py",
+    "--source-file",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P29/variants.py",
+    "--",
+    "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py"
+  ],
+  "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+  "launcher_pid": 72506,
+  "launcher_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/shopvpn-batch90-p29-campaign.service\n",
+  "launcher_sha256": "d4060e9b87b14f711448c92f3cf5c2a06fba52b2b2c625fcc5a92cd21320bc71",
+  "started_utc": "2026-12-03T11:02:04.701728+00:00",
+  "run_id": "7343f736429d492a90024eb4b258d074",
+  "run_dir": "/home/nojan/.local/state/shopvpn-verification/7343f736429d492a90024eb4b258d074",
+  "worker_pid": 72530,
+  "worker_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/shopvpn-batch90-p29-campaign.service\n"
+}

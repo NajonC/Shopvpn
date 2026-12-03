@@ -1,0 +1,690 @@
+{
+  "run_id": "1924059e02f94f38afcd51ab9a86ece7",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 50,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 20,
+  "valid_behavioral_kills": 48,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "check_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "check_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "check_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "check_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "check_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-legacy]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-legacy]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "check_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "check_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "check_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "check_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: explicit selected fixed-request settlement refusal",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "process_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "process_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "process_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "process_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "process_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "process_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "process_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "process_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "process_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "stars_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "stars_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "stars_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "stars_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "stars_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "stars_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "stars_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "stars_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "stars_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "check_late_remote",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "check_late_cache",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal"
+      }
+    },
+    {
+      "name": "process_late_check",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "stars_late_merge",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary"
+      }
+    },
+    {
+      "name": "check_claim_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained"
+      }
+    },
+    {
+      "name": "check_skip_claim",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now"
+      }
+    },
+    {
+      "name": "check_remote_binding",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]": "AssertionError: selected paid check remote arguments then exact invoice claim before verified_now"
+      }
+    },
+    {
+      "name": "check_result",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "process_check_binding",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained"
+      }
+    },
+    {
+      "name": "process_deliver_binding",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery"
+      }
+    },
+    {
+      "name": "process_notifier",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery"
+      }
+    },
+    {
+      "name": "process_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]": "AssertionError: process exact original invoice notifier and claimed persisted status at delivery"
+      }
+    },
+    {
+      "name": "process_result",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-legacy]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_order]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-wallet_collision]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-unrelated_request]": "AssertionError: permitted selected settlement result and interface",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-nonfixed]": "AssertionError: permitted selected settlement result and interface"
+      }
+    },
+    {
+      "name": "stars_charge",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: Stars claim observes exact selected persisted charge and pending state"
+      }
+    },
+    {
+      "name": "stars_merge_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained"
+      }
+    },
+    {
+      "name": "stars_claim_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: settlement sibling and colliding wallet invoice bytes retained"
+      }
+    },
+    {
+      "name": "stars_notifier",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: Stars delivery observes actual selected claim and reread"
+      }
+    },
+    {
+      "name": "stars_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: Stars delivery observes actual selected claim and reread"
+      }
+    },
+    {
+      "name": "stars_merge_after_claim",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: Stars claim observes exact selected persisted charge and pending state",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: Stars claim observes exact selected persisted charge and pending state"
+      }
+    },
+    {
+      "name": "stars_reread_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: Stars delivery observes actual selected claim and reread"
+      }
+    },
+    {
+      "name": "stars_delivery_before_claim",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-legacy]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_order]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-wallet_collision]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-unrelated_request]": "AssertionError: Stars delivery observes actual selected claim and reread",
+        "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-nonfixed]": "AssertionError: Stars delivery observes actual selected claim and reread"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/1924059e02f94f38afcd51ab9a86ece7/check.log",
+  "log_sha256": "2d0eab41200b341aa6db9910544ea64e93be2c4934eebb0f150c17985a738f95"
+}

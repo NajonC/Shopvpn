@@ -1,0 +1,41 @@
+production declared_missing_T052 20
+reference passed 20
+check_omit killed 20
+check_invoice_namespace killed 20
+check_wrong_ref killed 20
+check_order_namespace killed 20
+check_strict killed 20
+check_kind_collision killed 20
+check_unrelated killed 20
+check_nonfixed killed 20
+check_reason killed 20
+process_omit killed 20
+process_invoice_namespace killed 20
+process_wrong_ref killed 20
+process_order_namespace killed 20
+process_strict killed 20
+process_kind_collision killed 20
+process_unrelated killed 20
+process_nonfixed killed 20
+process_reason killed 20
+stars_omit killed 20
+stars_invoice_namespace killed 20
+stars_wrong_ref killed 20
+stars_order_namespace killed 20
+stars_strict killed 20
+stars_kind_collision killed 20
+stars_unrelated killed 20
+stars_nonfixed killed 20
+stars_reason killed 20
+check_late_remote killed 20
+check_late_cache killed 20
+process_late_check killed 20
+stars_late_merge killed 20
+Traceback (most recent call last):
+  File "/home/nojan/projects/shopvpn-develop/Shopvpn/specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py", line 58, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/nojan/projects/shopvpn-develop/Shopvpn/specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py", line 53, in main
+    assert any(case in i and reason in msg for i,msg in zip(failed_ids,messages)),(name,failed_ids,messages)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('check_claim_sibling', ['tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-legacy]', 'tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_order]', 'tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-wallet_collision]', 'tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-unrelated_request]', 'tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-nonfixed]'], ["AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff", "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff", "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff", "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff", "AssertionError: settlement sibling and colliding wallet invoice bytes retained\nassert {'id': 101, '...f_id': 2, ...} == {'id': 101, '...f_id': 2, ...}\n  \n  Omitting 12 identical items, use -vv to show\n  Differing items:\n  {'updated_at': '2026-12-03T12:00:00'} != {'updated_at': '2026-12-01T00:00:00'}\n  {'status': 'completed'} != {'status': 'pending'}\n  Use -v to get more diff"])
