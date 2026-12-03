@@ -1,0 +1,189 @@
+{
+  "run_id": "cd5d082465084ee889798d2e830b766f",
+  "original_run_id": "309c3e7ed653424e860730cc6a7a2e89",
+  "exact_original_snapshot_inputs": true,
+  "source_changed": false,
+  "runtime_stable": true,
+  "runtime_identity_sha256": "c17ac9c51b1edbbc0dc888df4c0b490aa59f0e44e0cddaa6d1e0f8cf2e9c1c10",
+  "runtime_begin_end_current_equal": true,
+  "snapshot_cleaned": true,
+  "new_unique_credit": 0,
+  "runner_manifest_sha256": "01443bdb1ef8f08e006bec0c907c6f3518e73456a19689b0bb50c140f2766342",
+  "runner_result_sha256": "4ce9ba30910f0a6f20c7a5fc376dcfbf38bd1ec81cf76d6aa07b368a9fe82449",
+  "runner_log_sha256": "4e5a548c39e85ca440ca360323fd4972c323183723a28e98329ab3b9b46ee7b5",
+  "production_passes": 5,
+  "declared_missing": 1,
+  "reference_case_executions": 6,
+  "valid_mutation_execution_count": 24,
+  "mutation_assertions": [
+    {
+      "mutation": "omit",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "invoice_namespace",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "wrong_ref",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "order_namespace",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "strict",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "kind_collision",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[wallet_collision]"
+      ]
+    },
+    {
+      "mutation": "unrelated",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[unrelated_request]"
+      ]
+    },
+    {
+      "mutation": "nonfixed",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[nonfixed]"
+      ]
+    },
+    {
+      "mutation": "reason",
+      "required_assertion": "explicit selected poll refusal before protected cache insertion",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "late_cache",
+      "required_assertion": "explicit selected poll refusal before protected cache insertion",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "late_processor",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "poison_protected_cache",
+      "required_assertion": "explicit selected poll refusal before protected cache insertion",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "stop_batch",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "refusal_recipient",
+      "required_assertion": "explicit selected poll refusal before protected cache insertion",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[protected]"
+      ]
+    },
+    {
+      "mutation": "processor_invoice",
+      "required_assertion": "selected poll admission before processor and bounded continuation",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "processor_bot",
+      "required_assertion": "selected poll exact invoice cache before processor then exact buyer send and final cache",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "success_recipient",
+      "required_assertion": "selected poll exact invoice cache before processor then exact buyer send and final cache",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "success_text",
+      "required_assertion": "selected poll exact invoice cache before processor then exact buyer send and final cache",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "cache_ref_namespace",
+      "required_assertion": "selected poll exact invoice cache before processor then exact buyer send and final cache",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "cache_wrong_clock",
+      "required_assertion": "selected poll exact invoice cache before processor then exact buyer send and final cache",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "omit_expire",
+      "required_assertion": "bounded poll real housekeeping changes only exact eligible stale and terminal rows",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "purge_age",
+      "required_assertion": "bounded poll real expire purge7 list100 order and exact SQL outcomes",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "list_limit",
+      "required_assertion": "bounded poll real expire purge7 list100 order and exact SQL outcomes",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    },
+    {
+      "mutation": "cache_after_processor",
+      "required_assertion": "selected poll exact invoice cache before processor then exact buyer send and final cache",
+      "intended_failed_ids": [
+        "tests.integration.test_composite_selected_extra_poll::test_selected_extra_poll[legacy]"
+      ]
+    }
+  ],
+  "exact_old_generated_variants_and_case_failure_membership": true
+}

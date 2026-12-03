@@ -1,0 +1,23 @@
+# B16 current-runtime applicability — authorized four checks only
+
+Pending: P31 campaign, P31 completeoffline, P32 campaign, P32 completeoffline inthatorder. Existing priorruntime4runs andpacket/interventionrecords stay immutable andvalidwithoriginalbounds. No additional unique families/cases/reference/mutation/suiteobligations. No acceptancewithunverifiedcurrentruntime. No92/laterpacket/closureaudit/T050completion.
+
+Actual/recommendedcodex/gpt-6.1-sol/high full-access/default, freshnative/ownliteralCLIbindingchecked; T3executedModelnullUNKNOWN. Prerequisites pass26/26, noextensionshooks. SameROOT/currentbranch, no coderremainder/delegation. Entryaebc82663a821d4a02dd38e484b4fe062a831843,88ahead0behind,tracked/indexclean,exact17exclusionshashmatch.
+
+Read-only runtime identity captures actual6aadb2...interpreter,630non-generatedstdlibfiles/hash,linkedruntime libraries,Python/stdlib/libc/OpenSSL/SQLite dpkg versions andfreshpipfreeze before/aftereachcheck+final. Excludeonlygenerated__pycache__/pyc/pyo. Twoentryobservations identical; fullbaseline retained ownedstate. CurrentPythonpackages0.18. Updateinitiatorunknown. No package/install/config/dependency/skill/runner/source/test changes.
+
+snapshot_runner exports exact ORIGINAL input manifest hashes into unique ownedsource-onlyscratch, with original byte-identical verify.py/full.py/variants.py/tests. Supplies only original read-only gitls-files/revisionmetadata to unchanged tool atitsrecordedrevision, since source-onlyscratch containsno.git. Allactualpytest/subprocesses/networkdenial unchanged. P31snapshotexcludeslaterP32tests andmustreproduce20955collection;P32mustreproduce20986. Originaltooloutputswriteonlysnapshotthennewadditivedestination, neveroldpaths. Separatewrapperruntimeobservationsandnewsource/logdestinationsareonlyexecutionadaptations. Originalgeneratedvariantsmustmatcholdsavedhashes,productionfailIDs/canonicalreasons/referencecases/mutationIDs/intendedassertionsidentical. Old/newactualexecutioncountsseparatefromuniqueobligations.
+
+Installedrunner1800/grace15/actualownliteralCLIpreflight/currentquietwrapper;uniquetransientservicesoutsideCodexscope/allactualpytestpartitionsNOFILE1048576both/ownedexplicitbasetemp/networkdeny. Inputs frozenwhilechecksrun. Endturnforbackgroundcheck, ownnotificationsonly; reviewallmanifest/result/log/XML/source/runtimebeforeack. Runtimechange/newunexpectedfailure/survivor=>reportblocker,noautomaticretry/waiver. Alloriginalpreservation/history/exclusions/oldunknowncauses/descriptorconcern/reconstructiondisclosure/releasegatesstand.
+
+Runtimeprobe preflight corrected a built-in zlib lacking __file__ before behavior execution; binaryhash coversbuiltin, versions/locationrecorded. Beforebytesretained. Zero behavior/newcoveragecredit;no checkfailed/launchedforthispreflight.
+
+P31currentcampaign pending cd5d082465084ee889798d2e830b766f at /home/nojan/.local/state/shopvpn-verification/cd5d082465084ee889798d2e830b766f;1800/grace15/ownrouting,inputs frozen.
+
+P31currentcampaign cd5d082465084ee889798d2e830b766f reviewedacknowledged: exactoriginal5/1,6reference24mutationexecutions,0newuniquecredit; runtimebegin/end/review equalbaseline. P31currentfull pending 5125b0993cf84be18fa33cb342cc30bd at /home/nojan/.local/state/shopvpn-verification/5125b0993cf84be18fa33cb342cc30bd;1800/grace15,inputs frozen.
+
+P31currentfull5125b0993cf84be18fa33cb342cc30bd reviewedacknowledged: exactoriginal20955=16043pass+4912declared,identical8partitions/canonicalfailures/588char53factory,actualall8NOFILE1048576/runtimeidentitystable. P32currentcampaign pending e5bd2625dbb949ccbe65f3fad0116fd4 at /home/nojan/.local/state/shopvpn-verification/e5bd2625dbb949ccbe65f3fad0116fd4;1800/grace15,inputs frozen.
+
+P32currentcampaign e5bd2625dbb949ccbe65f3fad0116fd4 reviewedacknowledged:exactoriginal25/6,31reference78mutationexecutions,0newuniquecredit,runtimebaselineunchanged. FinalauthorizedP32currentfull pending 11faca31b4644b1db1b27f8c3636d057 at /home/nojan/.local/state/shopvpn-verification/11faca31b4644b1db1b27f8c3636d057;1800/grace15,inputs frozen.
+
+AllFOURcurrentchecks accepted:cd5d082465084ee889798d2e830b766f/5125b0993cf84be18fa33cb342cc30bd/e5bd2625dbb949ccbe65f3fad0116fd4/11faca31b4644b1db1b27f8c3636d057. Exactoldsnapshots/generatedvariants/casefailureIDs/assertions/collections/8partitions/canonicalreasons reproduced;runtimebegin/end/review/final allc17ac9c51b1edbbc0dc888df4c0b490aa59f0e44e0cddaa6d1e0f8cf2e9c1c10. Allreviewedacknowledged/scratchcleaned/services terminal.0newuniquecredit. Priorrecords unchanged;finalB16accounting follows, HARDSTOP91.
