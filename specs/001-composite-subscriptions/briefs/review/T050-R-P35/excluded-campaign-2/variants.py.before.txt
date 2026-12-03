@@ -1,0 +1,72 @@
+"""R56 source-derived registered caller reference; independent selector/order mutations."""
+from pathlib import Path
+import importlib.util,ast
+SOURCES=['handlers_user.py'];EXPECT={}
+p=Path(__file__).resolve().parent.parent/'T050-R-P34/variants.py';spec=importlib.util.spec_from_file_location('p34',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+HELPER=m.HELPER.replace('_p34_blocked_invoice','_p35_blocked_invoice');once=m.once;change=m.change
+ACK='        await call.answer("در حال بررسی وضعیت پرداخت...")'
+GUARD='''        if await asyncio.to_thread(_p35_blocked_invoice, db, invoice_row):
+            await call.answer("composite_unsupported", show_alert=True)
+            return
+'''
+BOUND='selected provider admission before progress verifier status and fulfillment'
+POS='selected provider '
+def variants(source):
+ ref=HELPER+source
+ for provider in ('abangateway','blupal','noapay'):ref=change(ref,'cb_check_'+provider,lambda s:once(s,ACK,GUARD+ACK))
+ yield 'reference',ref
+ for provider in ('abangateway','blupal','noapay'):
+  func='cb_check_'+provider
+  def emit(key,a,b,mode,reason=BOUND,where=func):
+   text=change(ref,where,lambda s:once(s,a,b));assert text!=ref;ast.parse(text);name=provider+'_'+key;EXPECT[name]=[(provider,mode,reason)];return name,text
+  yield emit('omit_binding',GUARD,'','stock_product')
+  yield emit('late',GUARD+ACK,ACK+'\n'+GUARD,'stock_product')
+  yield emit('late_verify',GUARD+ACK,f'        result = await {provider}_payment.try_verify_and_finalize(db, invoice_row)\n'+GUARD+ACK,'stock_product')
+  yield emit('reason','"composite_unsupported"','"unavailable"','stock_product','explicit selected provider refusal')
+  yield emit('alert','"composite_unsupported", show_alert=True','"composite_unsupported", show_alert=False','stock_product','explicit selected provider refusal')
+  yield emit('strict','if await asyncio.to_thread(_p35_blocked_invoice, db, invoice_row):','if True:','stock_paid',POS+'exact invoice id kind ref owner amount status siblings')
+  for key,a,b,mode in [
+   ('stock_order','            rows.append(order)','            rows.append(None)','stock_order'),
+   ('stock_product','rows.append(db.get_product(order["product_id"]))','rows.append(None)','stock_product'),
+   ('custom_target','                rows.append(target)\n','                rows.append(None)\n','custom_target'),
+   ('custom_product','rows.append(db.get_custom_config_product(target["product_id"]))','rows.append(None)','custom_product'),
+   ('pool_target','                    rows.append(target)\n','                    rows.append(None)\n','pool_target'),
+   ('pool_product','rows.append(db.get_product(target["product_id"]))','rows.append(None)','pool_product'),
+   ('request_target','            rows.append(request)','            rows.append(None)','request_target'),
+   ('request_product','rows.append(db.get_product(request["supply_product_id"]))','rows.append(None)','request_product'),
+   ('stock_namespace','db.get_product(order["product_id"])','db.get_custom_config_product(order["product_id"])','stock_product'),
+   ('custom_namespace','db.get_custom_config_product(target["product_id"])','db.get_product(target["product_id"])','custom_product'),
+   ('pool_namespace','db.get_product(target["product_id"])','db.get_custom_config_product(target["product_id"])','pool_product'),
+   ('custom_target_namespace','db.get_custom_config_owned(order["renewal_target_id"], invoice["user_id"])','db.get_config_by_id(order["renewal_target_id"])','custom_target'),
+   ('pool_target_namespace','db.get_config_by_id(order["renewal_target_id"])','(lambda t: dict(t, assigned_user_id=t["user_id"]) if t is not None else None)(db.get_custom_config_owned(order["renewal_target_id"], invoice["user_id"]))','pool_target'),
+   ('request_namespace','request = db.get_reseller_request(invoice["ref_id"])','request = (lambda r: dict(r, supply_model="fixed_product", supply_product_id=r["product_id"]) if r is not None else None)(db.get_order(invoice["ref_id"]))','request_product'),
+   ('ref_invoice_id','invoice["ref_id"]','invoice["id"]','stock_product')]:
+   if key=='custom_target':a='                target = db.get_custom_config_owned(order["renewal_target_id"], invoice["user_id"])\n'+a;b='                target = db.get_custom_config_owned(order["renewal_target_id"], invoice["user_id"])\n'+b
+   # Shared resolver faults scoped to one binding, retaining the full helper for all other callers.
+   helper=change(HELPER,'_p35_blocked_invoice',lambda s,a=a,b=b:s.replace(a,b) if key=='ref_invoice_id' else once(s,a,b))
+   private=helper.replace('_p35_blocked_invoice','_p35_mutant')
+   text=private+change(ref,func,lambda s:once(s,'_p35_blocked_invoice, db, invoice_row','_p35_mutant, db, invoice_row'))
+   name=provider+'_'+key;EXPECT[name]=[(provider,mode,BOUND)];
+   if key=='custom_namespace':EXPECT[name].append((provider,'custom_collision',POS+'publication order'))
+   if key=='pool_namespace':EXPECT[name].append((provider,'pool_collision',POS+'publication order'))
+   yield name,text
+  for key,a,b,mode in [
+   ('request_kind_as_order','if invoice["kind"] == "order":','if invoice["kind"] in ("order", "reseller_request"):', 'request_product'),
+   ('wallet_strict','if invoice["kind"] == "order":','if invoice["kind"] in ("order", "wallet_topup"):','wallet_collision'),
+   ('request_collision','elif invoice["kind"] == "reseller_request":','elif invoice["kind"] == "reseller_request":\n        if composite(db.get_order(invoice["ref_id"])): return True','request_collision'),
+   ('nonfixed_strict',' and request["supply_model"] == "fixed_product"','','nonfixed')]:
+   helper=change(HELPER,'_p35_blocked_invoice',lambda s,a=a,b=b:once(s,a,b)).replace('_p35_blocked_invoice','_p35_mutant')
+   text=helper+change(ref,func,lambda s:once(s,'_p35_blocked_invoice, db, invoice_row','_p35_mutant, db, invoice_row'));name=provider+'_'+key;EXPECT[name]=[(provider,mode,BOUND if key=='request_kind_as_order' else POS+('exact invoice id kind ref owner amount status siblings' if key=='wallet_strict' else 'publication order'))];yield name,text
+  yield emit('wrong_invoice',f'db.get_{provider}_invoice, invoice_db_id',f'db.get_{provider}_invoice, invoice_db_id-1','stock_product')
+  yield emit('wrong_verifier_input',f'try_verify_and_finalize(db, invoice_row)',f'try_verify_and_finalize(db, db.get_{provider}_invoice(invoice_db_id-1))','stock_paid',POS+'exact invoice id kind ref owner amount status siblings')
+  yield emit('wrong_order_ref','db, bot, invoice_row["ref_id"], notify_admins_fn','db, bot, invoice_row["ref_id"]+1, notify_admins_fn','stock_paid',POS+'exact finalizer reference')
+  yield emit('wrong_topup_ref','finalize_paid_topup(db, invoice_row["ref_id"])','finalize_paid_topup(db, invoice_row["ref_id"]+1)','topup_paid',POS+'exact finalizer reference')
+  yield emit('kind_dispatch','if invoice_row["kind"] == "wallet_topup":','if False:','topup_paid',POS+'publication order')
+  yield emit('wrong_bot','db, bot, invoice_row["ref_id"], notify_admins_fn','db, None, invoice_row["ref_id"], notify_admins_fn','stock_paid',POS+'bot notifier binding')
+  yield emit('wrong_notifier','notify_admins_fn=_notify_admins_of_order','notify_admins_fn=None','stock_paid',POS+'bot notifier binding')
+  yield emit('wrong_result','await call.message.answer(text)','await call.message.answer("wrong")','stock_paid',POS+'exact result recipient')
+  yield emit('wrong_recipient','await call.message.answer(text)','call.message.chat.id += 1\n        await call.message.answer(text)','stock_paid',POS+'exact result recipient')
+  text=change(ref,func,lambda s:once(once(s,'        # result == \"verified_now\"','        await call.message.answer(\"✅ این سفارش قبلاً بررسی و تحویل داده شده است.\")\n        # result == \"verified_now\"'),'        await call.message.answer(text)','        pass'));name=provider+'_publish_before_finalizer';EXPECT[name]=[(provider,'stock_paid',POS+'publication order')];yield name,text
+  verify=f'        result = await {provider}_payment.try_verify_and_finalize(db, invoice_row)'
+  yield emit('verify_before_progress',ACK+'\n'+verify,verify+'\n'+ACK,'stock_paid',POS+'publication order')
+  yield emit('invoice_amount',ACK,ACK+f'\n        with db._get_conn() as conn: conn.execute("UPDATE {provider}_invoices SET amount_toman=999 WHERE id=?", (invoice_db_id,))','stock_paid',POS+'exact invoice id kind ref owner amount status siblings')
