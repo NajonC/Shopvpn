@@ -1,0 +1,56 @@
+{
+  "files": {
+    "specs/001-composite-subscriptions/briefs/review/T050bn-bo/variants.py": "2b5d8a5f9688c2fb6f1617e94c1f7101bcfd8d39885355fc6c3620e5a0ecda87",
+    "specs/001-composite-subscriptions/briefs/review/T050bn-bo/evidence.json": "3d3d4e0c2f6ad4502f8bfcd191c1744b0bdc9e6fd4b2261bed989f17e9038aa6",
+    "specs/001-composite-subscriptions/briefs/review/T050br-bs/variants.py": "500b425602d3204ba302b7f642e987a66be2616229c7799a54291c5259b4bcb9",
+    "specs/001-composite-subscriptions/briefs/review/T050br-bs/evidence.json": "52bfa0f9fe7871b50bb99bced23c7152c6da595896cd469a51b2ff2a35174311",
+    "specs/001-composite-subscriptions/briefs/review/T050bp-bq/variants.py": "f57c5718cafbebf71e89e647a1ad047e8a638f4d80128d42a45d1ee61f8db2e0",
+    "specs/001-composite-subscriptions/briefs/review/T050bp-bq/evidence.json": "5ea98c5e1b68ce7960f4e4edc05e169e4eee96e87c8de97d42e3395857d89af5",
+    "specs/001-composite-subscriptions/briefs/review/T050bt-bu/variants.py": "44ad98233d46cda3138d90132c2b7102b4439c3c529ef9ed21ee8fce9579d913",
+    "specs/001-composite-subscriptions/briefs/review/T050bt-bu/evidence.json": "4aaccd520700ac8af6d7ef566b41195959627096fcdab5d04fb500246ed461f2",
+    "specs/001-composite-subscriptions/briefs/review/T050lp-lq-P12/variants.py": "8ce058628e49370bd1933ad7c921c75c09f58f97daa32d7ce0333bd6a3a868f8",
+    "specs/001-composite-subscriptions/briefs/review/T050lp-lq-P12/evidence.json": "f79c327ef7b58a25b314de1e84c10fe4bc5a1b57035615e6d4b836f04f7a5f29",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P03/variants.py": "154c286bcc563ca50802250da10b476cb11580bc8f0a12a073f1b71f0795e272",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P03/evidence.json": "c608476e1cc3dc3ace97bca6f62fe98db4772e9700922f4d4e3bd367fb0df4b5",
+    "tests/integration/test_composite_admin_abangateway_status_guards.py": "7285d1fea867db8b57ee8974bf249d21b4d29ca0bd2f6f31d3066fdf617d3923",
+    "tests/integration/test_composite_admin_blupal_status_guards.py": "e18ff4d00e936896173868061405acd3a7083ea2c7f7efd3d2e79a3d408b8a07",
+    "tests/integration/test_composite_admin_aban_catalog_status_guards.py": "fd7b80b4a6590e9f539d9ca0fa5148c232a935746b81da5d2aa6e50170c304d2",
+    "tests/integration/test_composite_admin_blupal_catalog_status_guards.py": "fbd18f94f3032168a27bbdc2b888628b4bb8a0b3970ff04a0ee7f45344d20b21",
+    "tests/integration/test_composite_invoice_entry_effects.py": "57e8bfbc286afbd28477e28c00711f181cc2ef892c1c57eedb8d1b6dc0f9efbc"
+  },
+  "reuse_bounds": {
+    "Aban_BluPal": "actual accepted custom purchase/order/custom product, catalog order/product, pool renewal product mechanisms preserved; no new primaries repeated",
+    "Noapay_P12_R04": "order/catalog only, native actual paid stock allocation and topup321 paths retained as dependency executions; no IPN scope added",
+    "P35_P34": "source-derived typed resolver and mutation tooling only; customer/card caller observations give no admin credit"
+  },
+  "new_selectors": {
+    "abangateway": [
+      "pool_target",
+      "custom_target",
+      "custom_product",
+      "request_target",
+      "request_product"
+    ],
+    "blupal": [
+      "pool_target",
+      "custom_target",
+      "custom_product",
+      "request_target",
+      "request_product"
+    ],
+    "noapay": [
+      "custom_purchase",
+      "custom_target",
+      "custom_product",
+      "pool_target",
+      "pool_product",
+      "request_target",
+      "request_product"
+    ]
+  },
+  "new_cases": 45,
+  "new_negative_cases": 17,
+  "dependency_primary_credit": 0,
+  "no_artificial_fault_or_representation_crossproduct": true,
+  "production_scope": "test-only; T052 expected missing; no source implementation"
+}
