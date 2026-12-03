@@ -1,0 +1,802 @@
+{
+  "run_id": "c0c9ee2b34a74429bc047ef738bc0c8a",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 61,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 30,
+  "valid_behavioral_kills": 59,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "list_gateway_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_gateway_invoice_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_gateway_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_gateway_product_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_gateway_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_gateway_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_gateway_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-legacy]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_gateway_late_limit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_invoice_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_product_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-legacy]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_late_limit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_invoice_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_product_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_late_limit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "expire_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "expire_invoice_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "expire_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "expire_product_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "expire_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "expire_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "expire_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-legacy]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "expire_late_write",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "purge_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_invoice_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_product_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-legacy]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_late_write",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "cancel_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_invoice_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_order]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_product_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-wallet_collision]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-legacy]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_order]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_late_delete",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "cancel_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-protected]": "AssertionError: explicit selected fixed-request cancellation refusal"
+      }
+    },
+    {
+      "name": "cancel_selected_delete_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-legacy]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_order]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-wallet_collision]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[cancel-unrelated_request]": "AssertionError: selected fixed-request cancellation before DELETE preserves exact ID siblings and wallet collision"
+      }
+    },
+    {
+      "name": "list_gateway_positive_50",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-legacy]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-wallet_collision]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_gateway-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "list_all_positive_51",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-legacy]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-wallet_collision]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[list_all-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_positive_52",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_positive_53",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]": "AssertionError: selected fixed-request SQL exclusion before limit/order/gateway/open selection"
+      }
+    },
+    {
+      "name": "open_eligibility_status",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-protected]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-legacy]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_order]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-wallet_collision]": "AssertionError: exact allowed invoice selection and ordering",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[open-unrelated_request]": "AssertionError: exact allowed invoice selection and ordering"
+      }
+    },
+    {
+      "name": "expire_positive_55",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-legacy]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    },
+    {
+      "name": "purge_positive_56",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-legacy]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "purge_positive_57",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-protected]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-legacy]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_order]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-wallet_collision]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[purge-unrelated_request]": "AssertionError: selected fixed-request purge preserves protected bytes and exact terminal cutoff/coalesce selection"
+      }
+    },
+    {
+      "name": "expire_timestamp",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-legacy]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-protected]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-legacy]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_order]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-wallet_collision]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp",
+        "tests.integration.test_composite_selected_extra_request_sql::test_selected_extra_request_sql[expire-unrelated_request]": "AssertionError: selected fixed-request bulk expiry preserves protected bytes and exact eligible status/timestamp"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/c0c9ee2b34a74429bc047ef738bc0c8a/check.log",
+  "log_sha256": "f2f5d8983436c416954db6a7253b7add76f8bc317aa3c02b750b00d69ed59b84"
+}
