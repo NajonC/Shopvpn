@@ -1,0 +1,640 @@
+{
+  "run_id": "0204624c853d48faa4ee7e8739556f42",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 40,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 18,
+  "valid_behavioral_kills": 38,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "create_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary"
+      }
+    },
+    {
+      "name": "create_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary"
+      }
+    },
+    {
+      "name": "create_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]": "AssertionError: permitted selected fixed-request invoice remains admitted"
+      }
+    },
+    {
+      "name": "create_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]": "AssertionError: permitted selected fixed-request invoice remains admitted"
+      }
+    },
+    {
+      "name": "create_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]": "AssertionError: permitted selected fixed-request invoice remains admitted"
+      }
+    },
+    {
+      "name": "create_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]": "AssertionError: permitted selected fixed-request invoice remains admitted"
+      }
+    },
+    {
+      "name": "create_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: permitted selected fixed-request invoice remains admitted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]": "AssertionError: permitted selected fixed-request invoice remains admitted"
+      }
+    },
+    {
+      "name": "payable_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]": "AssertionError: selected fixed-request payable admission before True",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_order]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-legacy]": "AssertionError: selected fixed-request payable admission before True",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_order]": "AssertionError: selected fixed-request payable admission before True",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_request]": "AssertionError: selected fixed-request payable admission before True",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-nonfixed]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_request]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-nonfixed]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "create_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]": "AssertionError: explicit selected fixed-request invoice refusal",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]": "AssertionError: explicit selected fixed-request invoice refusal"
+      }
+    },
+    {
+      "name": "create_late_lookup",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary"
+      }
+    },
+    {
+      "name": "create_late_remote",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-protected]": "AssertionError: selected fixed-request invoice crossed lookup/remote/persistence/publication boundary"
+      }
+    },
+    {
+      "name": "create_lookup_gateway",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]": "AssertionError: exact gateway kind reference lookup before creation or publication"
+      }
+    },
+    {
+      "name": "create_lookup_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]": "AssertionError: exact gateway kind reference lookup before creation or publication"
+      }
+    },
+    {
+      "name": "create_lookup_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]": "AssertionError: exact gateway kind reference lookup before creation or publication",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]": "AssertionError: exact gateway kind reference lookup before creation or publication"
+      }
+    },
+    {
+      "name": "create_duplicate",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: repeat returns same exact selected pending invoice",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: repeat returns same exact selected pending invoice",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: repeat returns same exact selected pending invoice",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: repeat returns same exact selected pending invoice",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: repeat returns same exact selected pending invoice",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-legacy]": "AssertionError: exact selected pending invoice reused without remote or persistence",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_order]": "AssertionError: exact selected pending invoice reused without remote or persistence",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-wallet_collision]": "AssertionError: exact selected pending invoice reused without remote or persistence",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-unrelated_request]": "AssertionError: exact selected pending invoice reused without remote or persistence",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_reuse-nonfixed]": "AssertionError: exact selected pending invoice reused without remote or persistence"
+      }
+    },
+    {
+      "name": "create_tenant",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected tenant gateway amount description order-number provider call"
+      }
+    },
+    {
+      "name": "create_remote_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected tenant gateway amount description order-number provider call"
+      }
+    },
+    {
+      "name": "create_remote_number",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected tenant gateway amount description order-number provider call",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected tenant gateway amount description order-number provider call"
+      }
+    },
+    {
+      "name": "create_store_gateway",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_kind",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_buyer",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_payable",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_remote",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_url",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_store_meta",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: exact selected invoice persistence arguments after remote success",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: exact selected invoice persistence arguments after remote success"
+      }
+    },
+    {
+      "name": "create_publication_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-legacy]": "AssertionError: one selected new invoice persisted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_order]": "AssertionError: one selected new invoice persisted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-wallet_collision]": "AssertionError: one selected new invoice persisted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-unrelated_request]": "AssertionError: one selected new invoice persisted",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[create_new-nonfixed]": "AssertionError: one selected new invoice persisted"
+      }
+    },
+    {
+      "name": "payable_late_true",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_early_claim",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-legacy]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]": "AssertionError: selected payable predicate has no claim/refund/invoice/publication effects",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-legacy]": "AssertionError: selected payable predicate has no claim/refund/invoice/publication effects",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_order]": "AssertionError: selected payable predicate has no claim/refund/invoice/publication effects",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]": "AssertionError: selected payable predicate has no claim/refund/invoice/publication effects",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-unrelated_request]": "AssertionError: selected payable predicate has no claim/refund/invoice/publication effects",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-nonfixed]": "AssertionError: selected payable predicate has no claim/refund/invoice/publication effects"
+      }
+    },
+    {
+      "name": "payable_invoice_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-protected]": "AssertionError: selected fixed-request payable admission before True",
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    },
+    {
+      "name": "payable_wallet_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_payable::test_selected_extra_payable[payable-wallet_collision]": "AssertionError: selected fixed-request payable admission before True"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/0204624c853d48faa4ee7e8739556f42/check.log",
+  "log_sha256": "13e48c48abcc372fb3fe75197575465033088bb487f249f53dd2915e532e5e5d"
+}
