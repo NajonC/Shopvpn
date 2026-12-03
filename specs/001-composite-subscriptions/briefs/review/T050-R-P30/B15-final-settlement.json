@@ -1,0 +1,481 @@
+{
+  "status": "all_assigned_batch90_work_accepted_and_settled",
+  "runs": [
+    {
+      "run_id": "7343f736429d492a90024eb4b258d074",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/7343f736429d492a90024eb4b258d074",
+      "manifest": {
+        "thread_id": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "t3": "/home/nojan/.local/state/shopvpn-batch90-20261203/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "7343f736429d492a90024eb4b258d074",
+        "label": "batch90 P29 production reference mutations",
+        "created_at": "2026-12-03T11:02:05.252513+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:20",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "bd15385aad16464ae94523464732d5cc256b47d2",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_settlement.py": "0c51f45c005a2bd0fc0dc1b084f60c514b991c83864d66119b642539d84c83c7",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py": "5e49d20bb49f3377c3467bbb5765edc81dd66b093de6b94eabeb5576917d1864",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/variants.py": "810b02fee77319ee436927565a22a5ed11f23f8ab5f5549a4e6484e718547378"
+          }
+        }
+      },
+      "result": {
+        "run_id": "7343f736429d492a90024eb4b258d074",
+        "started_at": "2026-12-03T11:02:05.273371+00:00",
+        "finished_at": "2026-12-03T11:03:51.962701+00:00",
+        "elapsed_seconds": 106.271,
+        "outcome": "failed",
+        "exit_code": 1,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "bd15385aad16464ae94523464732d5cc256b47d2",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_settlement.py": "0c51f45c005a2bd0fc0dc1b084f60c514b991c83864d66119b642539d84c83c7",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py": "5e49d20bb49f3377c3467bbb5765edc81dd66b093de6b94eabeb5576917d1864",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/variants.py": "810b02fee77319ee436927565a22a5ed11f23f8ab5f5549a4e6484e718547378"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-12-03T11:04:28.942462+00:00",
+        "note": "Reviewed immutable manifests/logs/generated mutant and XML. Whole incomplete campaign excluded zero credit. Wrong-sibling mutation tripped earlier substantive sibling preservation assertion; exact EXPECT mapping corrected only, tests/source/reference unchanged."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-12-03T11:03:52.522358+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"messageId\":\"message:mcp:client%3A2b83fff7-25eb-4ea1-9c01-1e00b4747325:thread-send:2673fdf7-0fd2-4e69-9296-0ac92fffe0b6\",\"runId\":\"run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:21\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "raw_hashes": {
+        "manifest.json": "1f3fb985acc23e662cfc39c20b9e65d579031af2b4308b0fe9c007f9a1b35f46",
+        "result.json": "e5e09c0bd91a52d942d302bd67054d11c6ad4affd2953f604c2dc59d53fb28e7",
+        "check.log": "a003dd4d41db74f806e35803fa4f6e52df6f19b94e84bda804a31a9d102cf747",
+        "reviewed.json": "2c2730bf228d95d32dc95b08a5fcdc42741cb89b7b1d420b4716abf389d1c230",
+        "notification.json": "9a5de9e863e3aec853453af1cdc4481cbdf58a47013a49a37b9ce420a40bef74"
+      },
+      "disposition": "Whole incomplete campaign excluded0credit: wrong-sibling mutation first failed substantive sibling preservation assertion, mapping named later assertion. Corrected EXPECT only, test/source/reference unchanged. Preserved before bytes. No unresolved behavior survivor."
+    },
+    {
+      "run_id": "1924059e02f94f38afcd51ab9a86ece7",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/1924059e02f94f38afcd51ab9a86ece7",
+      "manifest": {
+        "thread_id": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "t3": "/home/nojan/.local/state/shopvpn-batch90-20261203/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "1924059e02f94f38afcd51ab9a86ece7",
+        "label": "batch90 P29 production reference mutations",
+        "created_at": "2026-12-03T11:04:29.542463+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:21",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "bd15385aad16464ae94523464732d5cc256b47d2",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_settlement.py": "0c51f45c005a2bd0fc0dc1b084f60c514b991c83864d66119b642539d84c83c7",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py": "5e49d20bb49f3377c3467bbb5765edc81dd66b093de6b94eabeb5576917d1864",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/variants.py": "120a1cae80ecb3bc7d6d841994f3457e6ec3a06b62b75a38deb01c2f1e727b62"
+          }
+        }
+      },
+      "result": {
+        "run_id": "1924059e02f94f38afcd51ab9a86ece7",
+        "started_at": "2026-12-03T11:04:29.564231+00:00",
+        "finished_at": "2026-12-03T11:07:04.676727+00:00",
+        "elapsed_seconds": 155.113,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "bd15385aad16464ae94523464732d5cc256b47d2",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_settlement.py": "0c51f45c005a2bd0fc0dc1b084f60c514b991c83864d66119b642539d84c83c7",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/verify.py": "5e49d20bb49f3377c3467bbb5765edc81dd66b093de6b94eabeb5576917d1864",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/variants.py": "120a1cae80ecb3bc7d6d841994f3457e6ec3a06b62b75a38deb01c2f1e727b62"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-12-03T11:07:44.315625+00:00",
+        "note": "Reviewed manifest/result/log, unchanged pins/current freeze, all saved generated sources/XML exact membership, expected assertion per48mutants.20reference pass;16production pass4exactT052; whole earlier campaign excluded0credit."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-12-03T11:07:05.197805+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"messageId\":\"message:mcp:client%3A1a92832d-db7c-4c3a-b0a6-8e79a7e2b2a1:thread-send:6b8860ac-336d-45f3-b5f9-f9a01c4e3472\",\"runId\":\"run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:22\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "raw_hashes": {
+        "manifest.json": "2d41c6f24ef814af431aded91968d7e426d6e39db64fb137a8168b025a602308",
+        "result.json": "81374eb2a246a87b54fec7c460c829bef5864d0f7cc3eceffcd0b12d7c6fb085",
+        "check.log": "2d0eab41200b341aa6db9910544ea64e93be2c4934eebb0f150c17985a738f95",
+        "reviewed.json": "058c6dde47fbf2096cad313cb42d0c7e5581aae6bc5d40cdd97938181cc736ac",
+        "notification.json": "6ed832443b36e31572a7b91c585e383f893cf534041d1ceb26d0a97aa14c4ca9"
+      },
+      "disposition": "accepted applicable campaign/full suite"
+    },
+    {
+      "run_id": "487140f185804d59b191b8a7e34376ac",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/487140f185804d59b191b8a7e34376ac",
+      "manifest": {
+        "thread_id": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "t3": "/home/nojan/.local/state/shopvpn-batch90-20261203/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "487140f185804d59b191b8a7e34376ac",
+        "label": "batch90 P29 complete offline",
+        "created_at": "2026-12-03T11:07:44.892202+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:22",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P29/full.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "bd15385aad16464ae94523464732d5cc256b47d2",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_settlement.py": "0c51f45c005a2bd0fc0dc1b084f60c514b991c83864d66119b642539d84c83c7",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/full.py": "fa94ba583962d05eb09f520e9f00c5a27ca876a0463837d214a4ab683b5910c6",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/full-config.json": "7caaac13474df3a2a0ddd6a3f58286ba537be392ce0bc5ff897afeba62491540",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/expected_failures.json": "05853d48eafc92ca56760a2f3cdc451485cfd4ae872a154ee4e25f1fee973531"
+          }
+        }
+      },
+      "result": {
+        "run_id": "487140f185804d59b191b8a7e34376ac",
+        "started_at": "2026-12-03T11:07:44.913506+00:00",
+        "finished_at": "2026-12-03T11:15:58.232539+00:00",
+        "elapsed_seconds": 493.319,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "bd15385aad16464ae94523464732d5cc256b47d2",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_settlement.py": "0c51f45c005a2bd0fc0dc1b084f60c514b991c83864d66119b642539d84c83c7",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/full.py": "fa94ba583962d05eb09f520e9f00c5a27ca876a0463837d214a4ab683b5910c6",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/full-config.json": "7caaac13474df3a2a0ddd6a3f58286ba537be392ce0bc5ff897afeba62491540",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P29/expected_failures.json": "05853d48eafc92ca56760a2f3cdc451485cfd4ae872a154ee4e25f1fee973531"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-12-03T11:16:37.925561+00:00",
+        "note": "Reviewed manifests/results/log and exact frozen input identity,20931 unique=16023pass4908declared (4904inherited+4new canonical). Exact prior union20new and8disjoint selector/XML partitions;588char53factorypass; actualpytestNOFILE1048576all8; current freeze identical;0unexpected/lost/reasonchanges."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-12-03T11:15:58.927014+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"messageId\":\"message:mcp:client%3Ab400c575-506f-40c6-9bfd-890a432682dc:thread-send:46716455-9bfd-44fc-8bfa-7a655d1d853d\",\"runId\":\"run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:23\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "raw_hashes": {
+        "manifest.json": "7c60d6ee529e2f0a5e37a9d91dcbfa9c987ff238cda100a1788b9d5dd3018b23",
+        "result.json": "cfebfa6f72379891b9988fcb726537a3e74858e4ccba8a94f175cb373b18682e",
+        "check.log": "d5075bff415e1af4d091762b1f61b53fa72679624351a75f7133b7ee9efe35e6",
+        "reviewed.json": "da44337c57c254b92274000bc403eadcbe446f048b15b29c573773e0b4b66c7c",
+        "notification.json": "e65c3d95df0ada337dafdd02065e92dcfd781d81afa81a6617a511e960c3a30f"
+      },
+      "disposition": "accepted applicable campaign/full suite"
+    },
+    {
+      "run_id": "f3dcc0c6383e4027a27241b9fc5c7654",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/f3dcc0c6383e4027a27241b9fc5c7654",
+      "manifest": {
+        "thread_id": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "t3": "/home/nojan/.local/state/shopvpn-batch90-20261203/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "f3dcc0c6383e4027a27241b9fc5c7654",
+        "label": "batch90 P30 production reference mutations",
+        "created_at": "2026-12-03T11:20:11.970872+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:23",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P30/verify.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "1c9eeb122d99733ade12416eccbda331edf4b159",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_entries.py": "41522c7026c87335e7b67e95d01ca2a73a1e01e6641be61e5236cd3f5667f2cb",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/verify.py": "acabf23abdb485abbb2451cbd6698270e94469abcf4afb0acf807270a8871e6f",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/variants.py": "467cfc8c077d7a474953725d5141cb65180c9abafdaf850ac1d8b108cdd8d8a8"
+          }
+        }
+      },
+      "result": {
+        "run_id": "f3dcc0c6383e4027a27241b9fc5c7654",
+        "started_at": "2026-12-03T11:20:11.992438+00:00",
+        "finished_at": "2026-12-03T11:22:56.521796+00:00",
+        "elapsed_seconds": 164.529,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "1c9eeb122d99733ade12416eccbda331edf4b159",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_entries.py": "41522c7026c87335e7b67e95d01ca2a73a1e01e6641be61e5236cd3f5667f2cb",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/verify.py": "acabf23abdb485abbb2451cbd6698270e94469abcf4afb0acf807270a8871e6f",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/variants.py": "467cfc8c077d7a474953725d5141cb65180c9abafdaf850ac1d8b108cdd8d8a8"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-12-03T11:23:37.564069+00:00",
+        "note": "Reviewed manifest/result/log and exact unchanged inputs/current dependencyfreeze, generated saved variants/XMLmembership/53intended assertions independently.15productionpass3exactT052,18reference,53validkills; no excluded P30 campaign."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-12-03T11:22:57.044838+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"messageId\":\"message:mcp:client%3Ab9dadbf7-2e21-4458-abab-2018f37ee34c:thread-send:3d251723-6679-4508-8313-d982ad8917b8\",\"runId\":\"run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:24\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "raw_hashes": {
+        "manifest.json": "9067b514a065aca02fdb9d1ee0ec92ae91c3938713cbecd62a9cb03ce449cf7e",
+        "result.json": "10a171c89c9d3034cf47b7a5a7e4ca0288dd97608c956fc5444f8c98910927b9",
+        "check.log": "bf437df88158f8289b2b4a0807b5cab01e45c0e98d07f0a4c7235237844e673b",
+        "reviewed.json": "eb0fc2620a6a9ad39dc12537ddb18c8e9683c326d3e635d642f67c5b333838e6",
+        "notification.json": "85a6a9a7b42e2f9c169d18d95e7c6e66f04d10b8d5472c60d8f870ee61e530ce"
+      },
+      "disposition": "accepted applicable campaign/full suite"
+    },
+    {
+      "run_id": "12578e5a4b604410b03b106bf5262548",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/12578e5a4b604410b03b106bf5262548",
+      "manifest": {
+        "thread_id": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "t3": "/home/nojan/.local/state/shopvpn-batch90-20261203/t3-quiet",
+        "t3_base_dir": "/home/nojan/.t3",
+        "run_id": "12578e5a4b604410b03b106bf5262548",
+        "label": "batch90 P30 complete offline",
+        "created_at": "2026-12-03T11:23:38.158125+00:00",
+        "thread_link": "https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "launch_run_id": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:24",
+        "cwd": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+        "command": [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "specs/001-composite-subscriptions/briefs/review/T050-R-P30/full.py"
+        ],
+        "timeout_seconds": 1800.0,
+        "kill_grace_seconds": 15.0,
+        "source": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "1c9eeb122d99733ade12416eccbda331edf4b159",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_entries.py": "41522c7026c87335e7b67e95d01ca2a73a1e01e6641be61e5236cd3f5667f2cb",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/full.py": "882fe30e67e2c36074d70f2a814a3bb2de106277ab8ea5f45cf570627865ca40",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/full-config.json": "258483b0352aca9fb675eac7bda936d26302750ce86e372d0d9bf56714c01307",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/expected_failures.json": "47d6bb32921c8ce5f1c116456b664f29359123d481e75177eb28aaaa60682119"
+          }
+        }
+      },
+      "result": {
+        "run_id": "12578e5a4b604410b03b106bf5262548",
+        "started_at": "2026-12-03T11:23:38.179120+00:00",
+        "finished_at": "2026-12-03T11:31:45.526298+00:00",
+        "elapsed_seconds": 486.816,
+        "outcome": "passed",
+        "exit_code": 0,
+        "error": null,
+        "source_after": {
+          "root": "/home/nojan/projects/shopvpn-develop/Shopvpn",
+          "revision": "1c9eeb122d99733ade12416eccbda331edf4b159",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "files_sha256": {
+            "tests/integration/test_composite_selected_extra_entries.py": "41522c7026c87335e7b67e95d01ca2a73a1e01e6641be61e5236cd3f5667f2cb",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/full.py": "882fe30e67e2c36074d70f2a814a3bb2de106277ab8ea5f45cf570627865ca40",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/full-config.json": "258483b0352aca9fb675eac7bda936d26302750ce86e372d0d9bf56714c01307",
+            "specs/001-composite-subscriptions/briefs/review/T050-R-P30/expected_failures.json": "47d6bb32921c8ce5f1c116456b664f29359123d481e75177eb28aaaa60682119"
+          }
+        },
+        "source_changed": false
+      },
+      "reviewed": {
+        "at": "2026-12-03T11:32:32.929462+00:00",
+        "note": "Reviewed actual manifests/results/log/unchanged input hashes/currentfreeze.20949unique=16038passes4911exactdeclared (4908inherited+3new), no unexpected/lost/canonicalchanges/errors/skips; exact prior union18new,8disjoint selectors/XML;588char53factorypass; actualpytest1048576all8/serviceoutsideCodexscope."
+      },
+      "notification": {
+        "status": "delivered",
+        "attempts": [
+          {
+            "at": "2026-12-03T11:31:46.134898+00:00",
+            "attempt": 1,
+            "exit_code": 0,
+            "stdout": "{\"threadId\":\"mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"link\":\"https://app.t3.codes/threads/6702b80d-8413-4716-8002-71572e618486/mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7\",\"messageId\":\"message:mcp:client%3A8646846d-2e38-433a-b571-c1bd847353aa:thread-send:6b796b01-3511-4d92-8fcd-1b4eab94bc76\",\"runId\":\"run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:25\",\"status\":\"starting\",\"delivery\":\"started\"}\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "raw_hashes": {
+        "manifest.json": "b5afc8ff90de5a9d6babfbd8ab188577f1b07db43ec96f4c63175517b443b426",
+        "result.json": "82bafa1b35262d30524da1fc41970f946c9e99bf26a4d1ddf97c1f05d5be7590",
+        "check.log": "a276a5682794e0d344cd912256366bb162012983376d8ba5c1bedb22f90b95d5",
+        "reviewed.json": "4fba06433c8a690fc1e29f8ec9c9d2ed483c9cc0cf884e66330b39f305a15c10",
+        "notification.json": "eab09ea5093d7dc7830b667bfa582bb1f9258f0d7469f92f2dd9ca17f3b458a0"
+      },
+      "disposition": "accepted applicable campaign/full suite"
+    }
+  ],
+  "terminal_reviewed_acknowledged_count": 5,
+  "pending_checks": [],
+  "pending_requests": [],
+  "delegations": [],
+  "pending_background_items": [],
+  "pending_responsibilities": [],
+  "all_owned_scratch_cleaned": true,
+  "launch_services_terminal": true,
+  "source_t3_metadata": {
+    "thread": {
+      "thread": {
+        "threadId": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+        "projectId": "b6c27626-6e44-4058-9714-726127494a37",
+        "title": "T050 batch88 \u2014 R-plan B13 only: singleton P25 then P26",
+        "link": "[T050 batch88 \u2014 R-plan B13 only: singleton P25 then P26](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7)",
+        "createdBy": "agent",
+        "creationSource": "mcp",
+        "status": "running",
+        "latestRunId": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:25",
+        "activeRunId": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:25",
+        "providerInstanceId": "codex",
+        "model": "gpt-6.1-sol",
+        "runtimeMode": "full-access",
+        "interactionMode": "default",
+        "linkedPullRequest": null,
+        "pullRequests": [],
+        "pullRequestCount": 0,
+        "openPullRequestCount": 0,
+        "titleRegeneration": null,
+        "lastTitleRegeneration": null,
+        "branch": "001-composite-subscriptions-impl",
+        "worktreePath": null,
+        "parentThreadId": null,
+        "relationshipToParent": null,
+        "runCount": 25,
+        "itemCount": 422,
+        "pendingRequestCount": 0,
+        "archived": false,
+        "settled": false,
+        "settledAt": null,
+        "snoozed": false,
+        "snoozedUntil": null,
+        "pinned": false,
+        "blockedOnThreadWait": false,
+        "pendingBackgroundTasks": [],
+        "createdAt": "2026-12-02T10:08:08.424Z",
+        "updatedAt": "2026-12-03T11:32:32.981Z"
+      },
+      "recentRuns": [
+        {
+          "runId": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:25",
+          "ordinal": 25,
+          "status": "running",
+          "providerInstanceId": "codex",
+          "model": "gpt-6.1-sol",
+          "executedModel": null,
+          "requestedAt": "2026-12-03T11:31:46.082Z",
+          "startedAt": "2026-12-03T11:31:48.996Z",
+          "completedAt": null
+        }
+      ],
+      "items": [
+        {
+          "position": 417,
+          "visibility": "local",
+          "sourceThreadId": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+          "itemId": "turn-item:provider:codex:native-item:msg_08a374abeb97b111016b11532b625887d1a856d6b813eac551",
+          "runId": "run:thread:mcp%3Alaunch%3A925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7:ordinal:25",
+          "messageId": "message:provider:codex:native-item:msg_08a374abeb97b111016b11532b625887d1a856d6b813eac551",
+          "createdBy": "agent",
+          "creationSource": "provider",
+          "type": "assistant_message",
+          "status": "completed",
+          "title": null,
+          "text": "P30\u2019s complete offline run has returned. I\u2019ll finish the exact collection, partition, failure and preservation reconciliation, then commit P30 and batch90\u2019s settlement records. I\u2019ll stop after the supervisor handoff; batch91 requires the supervisor\u2019s release.",
+          "textTruncated": false,
+          "nextTextOffset": null,
+          "updatedAt": "2026-12-03T11:31:56.847Z"
+        }
+      ],
+      "nextPosition": 417,
+      "hasMore": false,
+      "earlierPosition": 417
+    },
+    "pending": {
+      "requestIds": []
+    }
+  },
+  "packet_commits": {
+    "P29": "1c9eeb122d99733ade12416eccbda331edf4b159",
+    "P30": "a5baff9115aac9de9d71d6654c57365c2b0d1a93"
+  },
+  "evidence_index": "B15-external-evidence-index.json",
+  "preservation": "B15-preservation.json",
+  "accounting": "B15-accounting.json",
+  "current_accounting_base_head": "a5baff9115aac9de9d71d6654c57365c2b0d1a93",
+  "stop": "90only;supervisorreleasebefore91;no92/closure/T050completion"
+}

@@ -1,0 +1,876 @@
+{
+  "status": "accepted_and_settled_overall90_only",
+  "plan": "post-B06 R-plan B15",
+  "source_thread_literal": "mcp:launch:925df0fd5c959de18b95370a6002dd6b8e8c1b1874401d5652e2d039069744f7",
+  "environment": "6702b80d-8413-4716-8002-71572e618486",
+  "project": "b6c27626-6e44-4058-9714-726127494a37",
+  "baseline_head": "bd15385aad16464ae94523464732d5cc256b47d2",
+  "packet_commits": {
+    "P29": "1c9eeb122d99733ade12416eccbda331edf4b159",
+    "P30": "a5baff9115aac9de9d71d6654c57365c2b0d1a93"
+  },
+  "closed_families": {
+    "R46": "accepted unsplit P29",
+    "R47": "accepted unsplit P29",
+    "R48": "accepted unsplit P30",
+    "R49": "accepted unsplit P30"
+  },
+  "closed_family_count": 4,
+  "accepted_packet_count": 2,
+  "closed_distinct_primary_caller_bodies": 6,
+  "new_cases": 38,
+  "new_production_passes": 31,
+  "new_missing_behavior_failures_T052": {
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_paid-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary\nassert ([('remote', T...d': 2, ...}})] == []\n  \n  Left contains 3 more items, first extra item: ('remote', True, {'id': 102, 'gateway': 'zarinpal', 'kind': 'reseller_request', 'ref_id': 2, ...}, {100: {'id': 100, '...llet_topup', 'ref_id': 2, ...}, 102: {'id': 102, 'gateway': 'zarinpal', 'kind': 'reseller_request', 'ref_id': 2, ...}})\n  Use -v to get more diff)",
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[process-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary\nassert ([('check', Tr...d': 2, ...}})] == []\n  \n  Left contains 3 more items, first extra item: ('check', True, {'id': 102, 'gateway': 'zarinpal', 'kind': 'reseller_request', 'ref_id': 2, ...}, {100: {'id': 100, 'g...llet_topup', 'ref_id': 2, ...}, 102: {'id': 102, 'gateway': 'zarinpal', 'kind': 'reseller_request', 'ref_id': 2, ...}})\n  Use -v to get more diff)",
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[stars-protected]": "AssertionError: selected fixed-request settlement crossed remote claim metadata handoff boundary\nassert ([('merge', (1...d': 2, ...}})] == []\n  \n  Left contains 3 more items, first extra item: ('merge', (102, {'charge_id': 'selected-charge-batch90'}), {}, {100: {'id': 100, 'gateway': 'tgstars', 'kind': 'wallet...allet_topup', 'ref_id': 2, ...}, 102: {'id': 102, 'gateway': 'tgstars', 'kind': 'reseller_request', 'ref_id': 2, ...}})\n  Use -v to get more diff)",
+    "tests.integration.test_composite_selected_extra_settlement::test_selected_extra_settlement[check_cached-protected]": "AssertionError: explicit selected fixed-request settlement refusal\nassert (True and 'composite' in 'already_delivered')\n +  where True = isinstance('already_delivered', str)\n +  and   'already_delivered' = <built-in method lower of str object at 0x70e6cf0e7af0>()\n +    where <built-in method lower of str object at 0x70e6cf0e7af0> = 'already_delivered'.lower",
+    "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[pre-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor\nassert not True\n +  where True = any(<generator object test_selected_extra_entries.<locals>.<genexpr> at 0x7d04d38b9be0>)",
+    "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[success-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor\nassert not True\n +  where True = any(<generator object test_selected_extra_entries.<locals>.<genexpr> at 0x7d04d31c1220>)",
+    "tests.integration.test_composite_selected_extra_entries::test_selected_extra_entries[callback-protected]": "AssertionError: selected registered refusal precedes authorization progress and processor\nassert not True\n +  where True = any(<generator object test_selected_extra_entries.<locals>.<genexpr> at 0x7d04d31c2400>)"
+  },
+  "reference_executions": 38,
+  "reference_new_cases": 38,
+  "reference_dependency_reuse_executions": 0,
+  "prior_dependency_reuse": "Static bounded source/reference/evidence review only; no new execution or primary credit. P29ct-cu/cv-cw/cf-cg;P30cj-ck/ch-ci.",
+  "valid_behavioral_mutation_kills": 101,
+  "accepted_complete_offline_suites": 2,
+  "excluded_whole_campaigns_zero_credit": {
+    "7343f736429d492a90024eb4b258d074": "Whole incomplete campaign excluded0credit: wrong-sibling mutation first failed substantive sibling preservation assertion, mapping named later assertion. Corrected EXPECT only, test/source/reference unchanged. Preserved before bytes. No unresolved behavior survivor."
+  },
+  "excluded_or_superseded_historical_campaigns": "All remain zero reuse; no historic reruns/reacknowledgments/doublecount.",
+  "splits": [],
+  "unfinished_assigned_families": [],
+  "blockers": [],
+  "remaining_ledger": {
+    "families": [
+      "R50",
+      "R51",
+      "R52",
+      "R53",
+      "R54",
+      "R55",
+      "R56",
+      "R57",
+      "R58",
+      "R59",
+      "R60",
+      "R61",
+      "R62",
+      "R63",
+      "R64",
+      "R65",
+      "R66",
+      "R67",
+      "R68",
+      "R69",
+      "R70"
+    ],
+    "family_count": 21,
+    "caller_finding_family_associations": [
+      [
+        "R50",
+        "extra_gateway_payment.py",
+        "poll_loop",
+        7
+      ],
+      [
+        "R51",
+        "extra_gateway_admin.py",
+        "_load_invoices",
+        7
+      ],
+      [
+        "R51",
+        "extra_gateway_admin.py",
+        "_show_invoices",
+        7
+      ],
+      [
+        "R52",
+        "extra_gateway_admin.py",
+        "cb_cancel_xgw_invoice",
+        7
+      ],
+      [
+        "R52",
+        "extra_gateway_admin.py",
+        "cb_check_xgw_invoice",
+        7
+      ],
+      [
+        "R52",
+        "extra_gateway_admin.py",
+        "cb_view_xgw_invoice",
+        7
+      ],
+      [
+        "R53",
+        "miniapp/server.py",
+        "api_order_abangateway_invoice",
+        7
+      ],
+      [
+        "R53",
+        "miniapp/server.py",
+        "api_order_blupal_invoice",
+        7
+      ],
+      [
+        "R53",
+        "miniapp/server.py",
+        "api_order_crypto_invoice",
+        7
+      ],
+      [
+        "R53",
+        "miniapp/server.py",
+        "api_order_noapay_invoice",
+        7
+      ],
+      [
+        "R54",
+        "miniapp/server.py",
+        "api_order_card_auto_invoice",
+        7
+      ],
+      [
+        "R54",
+        "miniapp/server.py",
+        "api_order_custom_gateway_invoice",
+        7
+      ],
+      [
+        "R54",
+        "miniapp/server.py",
+        "api_order_extra_gateway_invoice",
+        7
+      ],
+      [
+        "R55",
+        "handlers_user.py",
+        "cb_check_card_auto",
+        7
+      ],
+      [
+        "R56",
+        "handlers_user.py",
+        "cb_check_abangateway",
+        7
+      ],
+      [
+        "R56",
+        "handlers_user.py",
+        "cb_check_blupal",
+        7
+      ],
+      [
+        "R56",
+        "handlers_user.py",
+        "cb_check_noapay",
+        7
+      ],
+      [
+        "R57",
+        "handlers_admin.py",
+        "cb_check_abangateway_invoice",
+        7
+      ],
+      [
+        "R57",
+        "handlers_admin.py",
+        "cb_check_blupal_invoice",
+        7
+      ],
+      [
+        "R58",
+        "handlers_admin.py",
+        "cb_check_noapay_invoice",
+        7
+      ],
+      [
+        "R59",
+        "miniapp/server.py",
+        "api_nowpayments_ipn",
+        7
+      ],
+      [
+        "R60",
+        "miniapp/server.py",
+        "api_noapay_webhook",
+        7
+      ],
+      [
+        "R61",
+        "miniapp/server.py",
+        "api_card_auto_invoice_status",
+        7
+      ],
+      [
+        "R61",
+        "miniapp/server.py",
+        "api_sms_forwarder_webhook",
+        7
+      ],
+      [
+        "R62",
+        "miniapp/server.py",
+        "api_custom_gateway_return",
+        7
+      ],
+      [
+        "R62",
+        "miniapp/server.py",
+        "api_custom_gateway_webhook",
+        7
+      ],
+      [
+        "R63",
+        "database.py",
+        "cancel_and_delete_crypto_invoice",
+        8
+      ],
+      [
+        "R63",
+        "database.py",
+        "expire_stale_crypto_invoices",
+        8
+      ],
+      [
+        "R63",
+        "database.py",
+        "purge_old_crypto_invoices",
+        8
+      ],
+      [
+        "R64",
+        "handlers_admin.py",
+        "cb_admin_crypto_payments",
+        8
+      ],
+      [
+        "R64",
+        "handlers_admin.py",
+        "cb_cancel_crypto_invoice",
+        8
+      ],
+      [
+        "R64",
+        "handlers_admin.py",
+        "cb_view_crypto_invoice",
+        8
+      ],
+      [
+        "R65",
+        "database.py",
+        "cancel_and_delete_abangateway_invoice",
+        8
+      ],
+      [
+        "R65",
+        "database.py",
+        "expire_stale_abangateway_invoices",
+        8
+      ],
+      [
+        "R65",
+        "database.py",
+        "purge_old_abangateway_invoices",
+        8
+      ],
+      [
+        "R66",
+        "handlers_admin.py",
+        "cb_admin_abangateway_payments",
+        8
+      ],
+      [
+        "R66",
+        "handlers_admin.py",
+        "cb_cancel_abangateway_invoice",
+        8
+      ],
+      [
+        "R66",
+        "handlers_admin.py",
+        "cb_view_abangateway_invoice",
+        8
+      ],
+      [
+        "R67",
+        "database.py",
+        "cancel_and_delete_blupal_invoice",
+        8
+      ],
+      [
+        "R67",
+        "database.py",
+        "expire_stale_blupal_invoices",
+        8
+      ],
+      [
+        "R67",
+        "database.py",
+        "purge_old_blupal_invoices",
+        8
+      ],
+      [
+        "R68",
+        "handlers_admin.py",
+        "cb_admin_blupal_payments",
+        8
+      ],
+      [
+        "R68",
+        "handlers_admin.py",
+        "cb_cancel_blupal_invoice",
+        8
+      ],
+      [
+        "R68",
+        "handlers_admin.py",
+        "cb_view_blupal_invoice",
+        8
+      ],
+      [
+        "R69",
+        "database.py",
+        "cancel_and_delete_noapay_invoice",
+        8
+      ],
+      [
+        "R69",
+        "database.py",
+        "expire_stale_noapay_invoices",
+        8
+      ],
+      [
+        "R69",
+        "database.py",
+        "purge_old_noapay_invoices",
+        8
+      ],
+      [
+        "R70",
+        "handlers_admin.py",
+        "cb_admin_noapay_payments",
+        8
+      ],
+      [
+        "R70",
+        "handlers_admin.py",
+        "cb_cancel_noapay_invoice",
+        8
+      ],
+      [
+        "R70",
+        "handlers_admin.py",
+        "cb_view_noapay_invoice",
+        8
+      ]
+    ],
+    "association_count": 50,
+    "packets": {
+      "P31": [
+        "R50"
+      ],
+      "P32": [
+        "R51",
+        "R52"
+      ],
+      "P33": [
+        "R53",
+        "R54"
+      ],
+      "P34": [
+        "R55"
+      ],
+      "P35": [
+        "R56"
+      ],
+      "P36": [
+        "R57",
+        "R58"
+      ],
+      "P37": [
+        "R59",
+        "R60"
+      ],
+      "P38": [
+        "R61"
+      ],
+      "P39": [
+        "R62"
+      ],
+      "P40": [
+        "R63"
+      ],
+      "P41": [
+        "R64"
+      ],
+      "P42": [
+        "R65"
+      ],
+      "P43": [
+        "R66"
+      ],
+      "P44": [
+        "R67"
+      ],
+      "P45": [
+        "R68"
+      ],
+      "P46": [
+        "R69"
+      ],
+      "P47": [
+        "R70"
+      ]
+    },
+    "packet_count": 17,
+    "planned_batches": {
+      "B16": [
+        "P31",
+        "P32"
+      ],
+      "B17": [
+        "P33",
+        "P34"
+      ],
+      "B18": [
+        "P35",
+        "P36"
+      ],
+      "B19": [
+        "P37",
+        "P38"
+      ],
+      "B20": [
+        "P39",
+        "P40"
+      ],
+      "B21": [
+        "P41",
+        "P42"
+      ],
+      "B22": [
+        "P43",
+        "P44"
+      ],
+      "B23": [
+        "P45",
+        "P46"
+      ],
+      "B24": [
+        "P47"
+      ]
+    },
+    "planned_batch_count": 9,
+    "forecast_likely": 9,
+    "forecast_upper": 10,
+    "separate_closure_required": true,
+    "size_risks": [
+      "P33",
+      "P35"
+    ],
+    "next_scope": "B16/overall91 P31 singleton[R50], thenP32[R51,R52], only after supervisor release; not started"
+  },
+  "recommended_actual_settings": "codex/gpt-6.1-sol/high full-access/default. Native context confirms model/effort; T3 executedModel null UNKNOWN, no substitution.",
+  "final_accounting_commit_credit": {
+    "families": 0,
+    "packets": 0,
+    "tests": 0,
+    "executions": 0
+  },
+  "stop": "STOP90 pending supervisor review of actual ordinal25sourcefinal;91 not started; no92/extra corrective/closure/T050completion.",
+  "T050_T051_T052_T053": "remain unchecked",
+  "release_gates": "T192/T211\u2013T214/web/live/payment/G-P/release outside; offline evidence lifts none.",
+  "P29": {
+    "cases": 20,
+    "production_passes": 16,
+    "new_missing_T052": 4,
+    "references": 20,
+    "fresh_dependency_references": 0,
+    "valid_kills": 48,
+    "accepted_full": {
+      "cases": 20931,
+      "passes": 16023,
+      "declared_failures": 4908,
+      "inherited_failures": 4904,
+      "new_failures": 4,
+      "changed_declared_failures": 0,
+      "ids_sha256": "610daf20e53ad949f967eef61a1a493f22fadf2bf64db53fba4f412e32b42e61",
+      "characterization_passes": 588,
+      "provider_factory_passes": 53,
+      "errors": 0,
+      "skips": 0,
+      "stable_reason_mismatches": {},
+      "commands": [
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part0.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-0",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part0.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part1.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-1",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part1.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part2.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-2",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part2.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part3.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-3",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part3.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part4.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-4",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part4.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part5.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-5",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part5.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part6.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-6",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part6.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part7.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P29-full-source-xdalkuty/pytest-state-7",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P29-offline-evidence-eemlvbt8/part7.xml"
+        ]
+      ],
+      "cwd": "/tmp/batch90-R-P29-full-source-xdalkuty/source",
+      "exit_codes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "diagnostic_hashes": {
+        "part6.args": "44f248f0f24c17c809784ac3b27090277906f0e2c6991d66669e44438c1fa2d4",
+        "part4.log": "887ce100502432ce6a1d69efc519644aeca9e849eab843aa0800cc88bd0737b5",
+        "part-processes.json": "35d8a59a85bf68b0e39ed37cc938556333c6a21dbd8d861f40f8ddf59ca13e21",
+        "part3.args": "2546cff561ffd6b147cd858f3f730c3e6f93f8af200855a76bcdc3f2ade7b3e3",
+        "part7.log": "1b7f6c6b23267be422113b00fda86b14a95c1a2fcbc3a2cd00a831fcfe119729",
+        "part6.log": "fd209d854fbd56893fb70096f4ccef97f83f40b76f3ea2c6f4293b0b35f1d7b2",
+        "part1.args": "ec2acc78c360b0fac73dbe1f455dfc2129bc7606c0a9ad0322da3a03e458692d",
+        "part7.args": "590c591772ed50169f3f333b91a2f374d26eeb2b208b211724bb8b18cfd08551",
+        "part3.xml": "8ac38118ec74b9b1198ff49e6e1257b537834c11b5ee017d6329bd0444936a62",
+        "part2.log": "4400e5c544693bff47f3f1e5d9387a82b29f670d090880ec51dc473bd150618e",
+        "part3.log": "795394e6aba1893981e6242799bbb9b549a0b8d6491702c177e5e69b089c165d",
+        "part4.xml": "ddbb0a4f92294fefece54d088bb283ab3070422312bb71b82c3c1a9a8977b690",
+        "part0.log": "0bb02e69ba982f1902b8f1003790845f4218629cd1aa53d88e7f99a283827d80",
+        "part2.xml": "d41331522ac6a9b507687bf09e6bef9fc224b8ccdb9798b1dcdc5edb80ca6d17",
+        "part5.log": "f3a0011bf7033b9710174bd345aa6147d9c2286eb37e1b93e030e0c28af9ea8d",
+        "part5.args": "cd4126c17ae20a6cc7a37d3bea167014142d3e8704382b3eaa672a4694100548",
+        "collection.log": "2a29aefd4b5ec5b9c0bc788064cfd806fcea26b2a1032668748f89ebd5888ca7",
+        "part5.xml": "0b5ddbbe68dc25568ad57e495c403e289f6c67de01565e5117dcc27ab3defa12",
+        "part4.args": "74bb3efc79c5a92cdba766261abe17a250645e69c49f81d630b3a4c36942b560",
+        "part2.args": "aac6e4167307217d0d6902e76f5376d67b254ee49c9b8a99fae9438565dc0121",
+        "part1.log": "7e7617bd62a5814b2933f1ee0ab7b525c81247b86054bbafaab41a3ddf2e65f4",
+        "part0.xml": "b7be9b15ac75f894bb9241a2d31dc22388afba3fd72126772f3e6c240dc7b425",
+        "part7.xml": "9b54552c0777392e9a72c7e661419358e69d84a49ec7f90d5e2a922debf94923",
+        "collection.json": "a038966949c49800b2cde39a860530224abb49076cb7129d4e4863aa5711dc51",
+        "part1.xml": "5856aef8ad8507f174721308ebff784a3f07241c4f1949eceb88603910ed271e",
+        "part0.args": "02a4ffde1e8d72fdbd3165dd6a9ecb3721e0cf1e29a776138b5e7966b8956f84",
+        "part6.xml": "ac770aab95189bcb4c52a7e7010112a1578c70fa44d3fe75f448afb2e1f4f5c6"
+      }
+    },
+    "campaign_run": "1924059e02f94f38afcd51ab9a86ece7",
+    "offline_run": "487140f185804d59b191b8a7e34376ac"
+  },
+  "P30": {
+    "cases": 18,
+    "production_passes": 15,
+    "new_missing_T052": 3,
+    "references": 18,
+    "fresh_dependency_references": 0,
+    "valid_kills": 53,
+    "accepted_full": {
+      "cases": 20949,
+      "passes": 16038,
+      "declared_failures": 4911,
+      "inherited_failures": 4908,
+      "new_failures": 3,
+      "changed_declared_failures": 0,
+      "ids_sha256": "c3f2fb89a678220b0c4ad90193c6d24db2170cf4137696c7826264f4364c490c",
+      "characterization_passes": 588,
+      "provider_factory_passes": 53,
+      "errors": 0,
+      "skips": 0,
+      "stable_reason_mismatches": {},
+      "commands": [
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part0.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-0",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part0.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part1.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-1",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part1.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part2.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-2",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part2.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part3.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-3",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part3.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part4.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-4",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part4.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part5.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-5",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part5.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part6.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-6",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part6.xml"
+        ],
+        [
+          "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+          "-m",
+          "pytest",
+          "@/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part7.args",
+          "--network=deny",
+          "-q",
+          "-p",
+          "no:warnings",
+          "-p",
+          "no:cacheprovider",
+          "--tb=no",
+          "--no-summary",
+          "--basetemp=/tmp/batch90-R-P30-full-source-nbuv3tj3/pytest-state-7",
+          "--junitxml=/home/nojan/.local/state/batch90-R-P30-offline-evidence-mesfgz3h/part7.xml"
+        ]
+      ],
+      "cwd": "/tmp/batch90-R-P30-full-source-nbuv3tj3/source",
+      "exit_codes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "diagnostic_hashes": {
+        "part6.args": "2f44870392af6afd23f658c24cbfdc52aa142949d631d35743a851e145be73be",
+        "part4.log": "53c9fe695ecda877fdfa7a331184a288487d0d9b9e80f4f23939e6c7d7c8c1a0",
+        "part-processes.json": "58dd06cb9d406646bd26ce4330855e5b4dc7d44d2c94f238270703fa2f6a02f9",
+        "part3.args": "b19936fd8aaf1f2081d003f435df8b18257b09ef0c1fe9242d970c81c40ccde0",
+        "part7.log": "6479eaf6a6ea4a7c8850b092d90c32ef7bed0dc805194cd7bb983f1f986227f0",
+        "part6.log": "b4aa20167bcad9a716ae9ff99ec848c103cca40819e0d27b73025e0883edd499",
+        "part1.args": "326bc76693ef03544e8582979e69fbfd92c2de574d6dd814539b7643eee9cb82",
+        "part7.args": "3ef8516a24ca90dd94c733de7754fdff382660dc2e100eec5cd6ada0ba468a08",
+        "part3.xml": "53d423d8652a5a2c275c863fb6444c45d4ecb2bed2ac086c3ff401c83a00d328",
+        "part2.log": "1de847f34f841bbe29fd232abf2ee59f182d7f9cded52aeb4acd9d28eecde409",
+        "part3.log": "5dfd3f1965ad5dd3f7f82b168b4544568105125e5e7ad46d0801866944b36cb2",
+        "part4.xml": "d82471b8d80072ac9e0cb9124ccaf29ab14cd73174262ba71a80c3ab432f34bc",
+        "part0.log": "6213512f992f8d5eb4154f5f476f6424eee1618df15b0bf3f37832f5b2edfbde",
+        "part2.xml": "c4251044c1c3e1da2738db8239a3303596ff887187f36608b5880ffc7572215a",
+        "part5.log": "2c0d07814b7fe11393241eaf6373fc31401a99d477a4984c172510fd9c2ae06a",
+        "part5.args": "bc9bbd4f1bfb2cee7bc2e6aadf04364956de2afd7da72662a66e45f463693571",
+        "collection.log": "ca5a5558a3a17e8eb3590b9e5d05aa46bb0bb454bf80c85eecc7c4c28df8be14",
+        "part5.xml": "31755b3ccd2b84bbe7dc2c0be33a41a09afa51d1cbdc78a9057c54b04c98597c",
+        "part4.args": "0fb95542674055a201ca079e2cf9f4e29caed4c7bd596c3a62c30e657bdeda3b",
+        "part2.args": "e6952e4cc6d09127073c89566c8d477c25782b41346809eb19ea4814364c993d",
+        "part1.log": "b78953c4df051a3f9ccaef5ee6e11a5933226510df18e3ce9d314b2e8f33fde2",
+        "part0.xml": "960b416967273df6516b3d071a940198c929c67be4ebd79893315fbcd75b0493",
+        "part7.xml": "fb2faa214bcfecc39559ae591c58c03d9809e41d5d1498e44e67ab005431281d",
+        "collection.json": "11fdcc7f604d0838a915c182a008daa1529f320a007dd6286ba64bc885cde013",
+        "part1.xml": "3119e5f52a100f8335eefb9f1d0f60cec9c6a7babe9fad8afa1cb84d1fb7da99",
+        "part0.args": "73272992053f6d614ce452685202a47287b5b60b98e6fe017505fa386f94cb60",
+        "part6.xml": "d5acb4ccb3259cc9cfe22c7e6f88ef99d6963c877973c1783732fc22b417b5e4"
+      }
+    },
+    "campaign_run": "f3dcc0c6383e4027a27241b9fc5c7654",
+    "offline_run": "12578e5a4b604410b03b106bf5262548"
+  }
+}
