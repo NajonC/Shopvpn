@@ -1,0 +1,1308 @@
+{
+  "run_id": "8bb329fd59904da88db1303d9dd2d7e4",
+  "source_changed": false,
+  "pins_verified": true,
+  "independently_reconstructed_sources": 80,
+  "logs_xml_membership_verified": true,
+  "scratch_cleaned": true,
+  "accepted_reference_executions": 31,
+  "valid_behavioral_kills": 78,
+  "records": [
+    {
+      "name": "production",
+      "disposition": "declared_missing_T052",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page"
+      }
+    },
+    {
+      "name": "reference",
+      "disposition": "passed",
+      "failed_ids": [],
+      "reasons": {}
+    },
+    {
+      "name": "show_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page"
+      }
+    },
+    {
+      "name": "show_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page"
+      }
+    },
+    {
+      "name": "show_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page"
+      }
+    },
+    {
+      "name": "show_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page"
+      }
+    },
+    {
+      "name": "show_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient"
+      }
+    },
+    {
+      "name": "show_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient"
+      }
+    },
+    {
+      "name": "show_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient"
+      }
+    },
+    {
+      "name": "show_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient"
+      }
+    },
+    {
+      "name": "show_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: explicit selected admin mixed listing composite alert",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: explicit selected admin mixed listing composite alert"
+      }
+    },
+    {
+      "name": "show_alert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: explicit selected admin mixed listing composite alert",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: explicit selected admin mixed listing composite alert"
+      }
+    },
+    {
+      "name": "view_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "view_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "view_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "view_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor"
+      }
+    },
+    {
+      "name": "view_alert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor"
+      }
+    },
+    {
+      "name": "cancel_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "cancel_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "cancel_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "cancel_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "cancel_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "cancel_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "cancel_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "cancel_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "cancel_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor"
+      }
+    },
+    {
+      "name": "cancel_alert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor"
+      }
+    },
+    {
+      "name": "check_omit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "check_invoice_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "check_wrong_ref",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "check_order_namespace",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_strict",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_kind_collision",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_unrelated",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_nonfixed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_reason",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor"
+      }
+    },
+    {
+      "name": "check_alert",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor"
+      }
+    },
+    {
+      "name": "show_late_housekeeping",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page"
+      }
+    },
+    {
+      "name": "show_page_limited_preflight",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected admin mixed listing refuses before global housekeeping even outside page"
+      }
+    },
+    {
+      "name": "show_wrong_gateway",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient"
+      }
+    },
+    {
+      "name": "show_drop_allowed",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient"
+      }
+    },
+    {
+      "name": "show_alert_after_render",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected listing alert before allowed controls",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected listing alert before allowed controls"
+      }
+    },
+    {
+      "name": "view_lookup_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_wrong_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "cancel_lookup_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: selected admin lookup uses exact callback invoice id",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: selected admin lookup uses exact callback invoice id",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: selected admin lookup uses exact callback invoice id",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: selected admin lookup uses exact callback invoice id",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: selected admin lookup uses exact callback invoice id"
+      }
+    },
+    {
+      "name": "cancel_wrong_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "check_lookup_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_wrong_actor",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: explicit selected admin decision refusal to authorized actor",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "view_late_render",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "cancel_late_delete",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "cancel_success_before_delete",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "check_late_ack",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "check_late_process",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-protected]": "AssertionError: selected admin refusal before render delete acknowledgment and verification"
+      }
+    },
+    {
+      "name": "check_process_before_ack",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "view_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_check_keyboard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_cancel_keyboard",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "view_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-legacy]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_order]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-wallet_collision]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-unrelated_request]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[view-nonfixed]": "AssertionError: permitted selected admin view exact amount reference controls actor then acknowledgment"
+      }
+    },
+    {
+      "name": "cancel_delete_sibling",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "cancel_refresh_key",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "cancel_omit_delete",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "check_invoice",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_bot",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_notifier",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_result",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "check_recipient",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-legacy]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_order]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-wallet_collision]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-unrelated_request]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[check-nonfixed]": "AssertionError: permitted selected admin check exact acknowledgment processor invoice bot notifier then admin result"
+      }
+    },
+    {
+      "name": "_load_invoices_drop_expire",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "_load_invoices_drop_purge",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]": "AssertionError: selected admin loader protects global SQL expiry purge and selected listing",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "_load_invoices_purge_age",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "_load_invoices_limit",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "_load_invoices_gateway",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-protected]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-legacy]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_order]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-wallet_collision]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-unrelated_request]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[loader-nonfixed]": "AssertionError: selected direct loader exact expire purge7 list50key and native SQL rows",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh"
+      }
+    },
+    {
+      "name": "invoices_kb_view_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient"
+      }
+    },
+    {
+      "name": "invoices_kb_cancel_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient"
+      }
+    },
+    {
+      "name": "invoices_kb_check_id",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient"
+      }
+    },
+    {
+      "name": "invoices_kb_amount",
+      "disposition": "killed",
+      "failed_ids": [
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]"
+      ],
+      "reasons": {
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-legacy]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_order]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-wallet_collision]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-unrelated_request]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list-nonfixed]": "AssertionError: permitted admin listing exact housekeeping then allowed controls and admin recipient",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-legacy]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_order]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-wallet_collision]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-unrelated_request]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[cancel-nonfixed]": "AssertionError: permitted selected admin cancel actual selected delete before success then exact gateway refresh",
+        "tests.integration.test_composite_selected_extra_admin::test_selected_extra_admin[list_outside-protected]": "AssertionError: selected mixed list exact allowed IDs order controls and admin recipient"
+      }
+    }
+  ],
+  "logpath": "/home/nojan/.local/state/shopvpn-verification/8bb329fd59904da88db1303d9dd2d7e4/check.log",
+  "log_sha256": "182846aad424f642334b57b0f69f4a7239806a7119e875bfeeb7001a7b96901c"
+}
