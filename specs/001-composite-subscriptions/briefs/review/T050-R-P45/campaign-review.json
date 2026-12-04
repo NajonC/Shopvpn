@@ -1,0 +1,808 @@
+{
+  "run_id": "9beb3a93ad394b6d9f6455e9f5fd67f6",
+  "run_dir": "/home/nojan/.local/state/shopvpn-verification/9beb3a93ad394b6d9f6455e9f5fd67f6",
+  "records_reviewed": 42,
+  "new_cases": 19,
+  "production_pass_ids": [
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-empty]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-cancelled]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-completed]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-error]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-expired]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-mismatch]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-new]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-no_url]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-wallet_collision]"
+  ],
+  "production_passes": 10,
+  "missing_ids_reasons": {
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at':...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list_limit-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_rial': 9000,\n         'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'final_amount_rial': 9900,...\n  \n  ...Full output truncated (9 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-completed]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+  },
+  "canonical_missing_reason_by_id": {
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[list_limit-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-completed]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls"
+  },
+  "reference_executions": 19,
+  "reference_new": 19,
+  "reference_dependencies": [],
+  "dependency_new_primary_credit": 0,
+  "valid_required_mutation_kills": 40,
+  "records": [
+    {
+      "name": "production",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-legacy]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-wallet_collision]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list_limit-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-new]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-completed]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-expired]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-cancelled]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-error]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-mismatch]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-wallet_collision]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-no_url]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-completed]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-empty]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at':...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list_limit-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_rial': 9000,\n         'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'final_amount_rial': 9900,...\n  \n  ...Full output truncated (9 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-completed]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/production.xml",
+      "xml_sha256": "0fb91c8f7300d8eda391e847f6a964717f406f8bb3e03bdc71b007b056e60dcb",
+      "log_sha256": "f4d6994516fb2cb4b3a04fd01f4d206a5d8975a9093af41c761f82ffbc9f6389",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "73d8781de295b74025735702b21df2548f28e54f83c89e8e0d87210068b63648",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "disposition": "declared_missing_T052"
+    },
+    {
+      "name": "reference",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-legacy]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-wallet_collision]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list_limit-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-new]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-completed]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-expired]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-cancelled]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-error]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-mismatch]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-wallet_collision]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-no_url]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-completed]",
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-empty]"
+      ],
+      "failed_ids_reasons": {},
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/reference.xml",
+      "xml_sha256": "c90e3c45a2bed75086d84a1ab4894ab18fe0b71c5a8e9d66471be91b98f6e01b",
+      "log_sha256": "7c8d743060cc646917abbe7619da6a35ffed11020ecda2bc70422484bf09d489",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "271f9e6350c4f31e7806ae0db1ac04c556bb183b99b20971672f3dd1d4d226b1",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "passed"
+    },
+    {
+      "name": "list_omit_filter",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83d\udcb3 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:103', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_blupal_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_blupal_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blup...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_omit_filter.xml",
+      "xml_sha256": "72640e00cd5eaf5447a73faab55460d5832584cbc8f4d58c390a03de1bafa9ee",
+      "log_sha256": "432c5cea38ee1d8e7cd347b2f5006b5f7c89a741fd02b522404b10992681bc2b",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c3e84d48138d15b35f60373694959598d81ccfd0460a5c165e4125666085bd7e",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_late_filter",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83d\udcb3 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:103', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_blupal_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_blupal_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blup...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_late_filter.xml",
+      "xml_sha256": "0d62ae7d067b366e8db32e436ae2965cf14e37b027274706a973cf4179f456c7",
+      "log_sha256": "ef529b536a60073a669d1c01032bb292ec0690dd795149da95d809b8d60c4fa2",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "154cdf8d0821caee9efe4112a8837784bdadb2d81c3f38e98fe6545f6ee75f96",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_reason",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin mixed exclusion explicit diagnostic at caller\nassert False\n +  where False = any(<generator object test_blupal_admin.<locals>.<genexpr> at 0x72a5588c5080>)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_reason.xml",
+      "xml_sha256": "70f154963003755b3f7a050aa708169cf914fd328920bdbe05be9f4f5c041506",
+      "log_sha256": "6abac29ed20fb523ff61c8e23560ebda1da74df3bca83bc77d55167201b51c86",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c3423f82c4bb6f51f64a2a12ae5b7026060f98acc39defed980722b280f75bc1",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_strict",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('answer', 9001, '\u0647\u06cc\u0686 \u067e\u0631\u062f\u0627\u062e\u062a \u0628\u0644\u0648\u067e\u0627\u0644\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.', {'show_alert': True}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/sele...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_strict.xml",
+      "xml_sha256": "a3758a149c2ff3f483abaefe88b2d5f4579ab2fe381df0dabe226090817e6096",
+      "log_sha256": "b4e47bec5fdb085451366c2deeb93edf56cb329b0483349ff4bedc7057f8ab2d",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "12f8d3024bb91a8a3ea967e2e492a7068fcaa857065ddebfeb223b25991b1a85",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83d\udcb3 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:103', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_blupal_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_blupal_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blup...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_wrong_ref.xml",
+      "xml_sha256": "83fb07dc1b5d0b8ee5b6ed85d36a01ee5a6f7400cac706d24d08058779c544a3",
+      "log_sha256": "45986fa90a28207689f3d7b17445087485996f93f61ab8a145e1d8d150718929",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "36e979b7b0d2ac2b091ce183fe54f2ddfb0fb018c0f59221bd131054203fc542",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_omit_order",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83d\udcb3 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:103', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_blupal_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_blupal_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blup...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_omit_order.xml",
+      "xml_sha256": "78f92d1bb8ab1761d25e46ccb92fbe93abe087d24fbf31a2fe23a24cb7cfd60c",
+      "log_sha256": "90028ce5fdec5db0c393b88346ebf8461dd65bb3305ba49b08b05549db4d2676",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "9306f98d17ec0d0c3a12f74d4ae0a67c4088d858658771e3446a6cd3b2c97fef",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83d\udcb3 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:104', None)], [('\ud83d\udfe1 \u062c\u062f\u06cc\u062f | \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #999 | 17 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:100', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_blupal_invoice:100', None), ('\u274c \u0644\u063a\u0648', 'cancel_blupal_invoice:100', None)], [('\ud83d\udd04 \u0628\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06cc', 'adm_blupal_payments', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a', 'adm_cat:daily', None)]], {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wa...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_wallet_strict.xml",
+      "xml_sha256": "a80581fd2815f5b37b200a3fd1eaa14e3f543514102942c679ce44e30f98586f",
+      "log_sha256": "68e40060665f04e52a15a15122661bbb5c94b9f4fb4dcb1dad52523f2e367d60",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "9f78e9c7e747bf9e46d9642319465c344c867f5cbc8d70849ed535d224747d5a",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_no_expiry",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('purge', ()..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 0 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_no_expiry.xml",
+      "xml_sha256": "5c7da1fc9303879ef65c9ad903a17840e5332023b6fc314a05a6e95584dc7224",
+      "log_sha256": "d470eae52b9f729d1d683ef11353c6a8c1c17fbc32ca4d18386c9cda611bca06",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "7ab2db8611f5714a3041a0fb72f8ef2b7c66bdaee3d5825d7b752256d4345c10",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_no_purge",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-12-04T1...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_no_purge.xml",
+      "xml_sha256": "486f10ee26dd4bd2a48f71776c7b931f48ca29f4427093e9e44d281a2ffc552e",
+      "log_sha256": "406747d5e3b1011876c9c03976ddfe72e665e93145302d4e3bf8ecd24bccf059",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "b1b99473887f67090cbef3861baa76e7ad99dc7126ae8da66580d3932cc99703",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_days",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 6}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_days.xml",
+      "xml_sha256": "1e1c106f2e54456b8b3806cf24167cc46fb8e37b955b2bab43018e247f1752c1",
+      "log_sha256": "3b1aeb09bcb502d72bd21117887a6436ba026ce8b369f73db63ef281d8e5a5a2",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "ed4035fa51825168dbb11667d1806b941ab90fde530b6951e5a7aaeace9745d4",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_limit",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 2 diff: ('list', (49,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-12-04T1...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_limit.xml",
+      "xml_sha256": "a1cc4c5f9971f6c48cbf6d5fae03a779b4eb6e6b4490a1bf386a0bd5ed1f6054",
+      "log_sha256": "ac354683caedb647080db1deecc5538dd6228c5fb13a6d5eec7b98989f9a0b42",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "24ee7f6605a20b21d4fb88fc0a06ff2a3798b440992d33102e4362db91bcad63",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_refresh_before_housekeeping",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[list-protected]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('list', (50..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 0 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-12-04T1...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/list_refresh_before_housekeeping.xml",
+      "xml_sha256": "c53c4f8f0d8ac81be811aac979e4d8892cb99bb82c2872a35eb6a23625321d45",
+      "log_sha256": "203df21fa0223aa5d178f31cfa9a73c4ca63a30e56ceffac8eb1b915227c4c54",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6907a700febcd52e3bc45d5fa527a48e531d0c76e89c87a4457f65d415acc32b",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_omit_gate",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_omit_gate.xml",
+      "xml_sha256": "e1c1204e308a668ec155cbbcade14680babacc11a3a0bdbb607e6e554d670d66",
+      "log_sha256": "51603b543f6b7b371b4597d76c602ffa919c2ecf3b471bed06a543ea4cef8121",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "b94aaf4a3dfa85bbca0552a051f796b0af04ca2b1b2e0cda444f4cd1e0a49f02",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_reason",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin explicit selected refusal without invoice secrets\nassert ((9001, 'unava...alert': True}) == (9001, 'compo...alert': True})\n  \n  At index 1 diff: 'unavailable' != 'composite_unsupported'\n  Use -v to get more diff)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_reason.xml",
+      "xml_sha256": "48116386d5c29115d3f1fdebcb0d42a61de82a752fd129b298bfbf7e461f8b9d",
+      "log_sha256": "012b6b19f8debd3fcd8645911034ab4cc0ef79e82b5e38c09d4cb9880ffaf2cc",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "5f5b7f002d2813299334775d93657117878ceba6ce5e8ce1f9abfeb5403f497c",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_strict",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]": "AssertionError: blupal admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('answer', 9...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'sta...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_strict.xml",
+      "xml_sha256": "cc142bd7d77041dddbb166e2d9de543c36e27e965bab5b158d69a6a9d904dffe",
+      "log_sha256": "2d7828ae7741f0743b21fdbc9bb45da8d91953e1daadd7d1e7ff0c13c8a51c43",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4f63de12f09d9c0166027cc00777f3d0d3e8b0ae0158be65a907d14a4697e85d",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_late_gate",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 3 == 1)\n +  where 3 = len([('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_late_gate.xml",
+      "xml_sha256": "054277b20916ca33b1b78b1cef120690f4989c91ece46c2afa8b9831374f07fe",
+      "log_sha256": "cee426453e3def14dd8780ecf496313eebc1c8b86276027d914f22dd3ed1f348",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c8aa16cacc76619a596678171a1bce780c3b35f3be448b5b604e6438fc2cb7fa",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_wrong_ref.xml",
+      "xml_sha256": "0b4056f3d5360ce3abaafb174b716a63858d7f6bfc35085f1744891ac415431d",
+      "log_sha256": "f7a53ae09890ac5974562dfa0d6ee4d2e240dd731dec143376a6974813dbf474",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "58ecd2d058bb1d1bface450aa8cb8210ddabfc4709101b953d14dcdcbd05f397",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_omit_order",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_omit_order.xml",
+      "xml_sha256": "3b4c9e23906ad2021a5c292cf045da4b626ea82bbde6460d3b2079e7bf6dbc14",
+      "log_sha256": "f3ea64f38abf9406fe04a24a574ec23ae280899189a12890b90875276b9b1314",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "bb088995adfd3450e1b4ea0831638aee1db830cba34802fdc8592e56b30b4b3c",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-wallet_collision]": "AssertionError: blupal admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('answer', 9...d': 1, ...}})] == [('edit', 900...d': 1, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_wallet_strict.xml",
+      "xml_sha256": "5ecaee0040475dcb42d080930972bb9afe83b9e6d35ea75f59c12d642a7f542e",
+      "log_sha256": "899ef114c5e8163fe49f613af5935f9aac699b00bec7e855812d11ef93776fe8",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "f427fde053ad1b68ab62bcb271d08658c2585fbb070531af7a0c1032c871a014",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_amount",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]": "AssertionError: blupal admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 901 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_blupal_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_blupal_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644', 'adm_blupal_payments', None)]], {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_ri...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_amount.xml",
+      "xml_sha256": "38ca449f40d64fb8393397f887ec20cfff23160a62d7cd93193fdaa20ae41467",
+      "log_sha256": "0ddae27c486c0a74fda098ff746ce9af2dc2e59b72b67e0f26ed40c684570e64",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "acccf712d89ad34ecc448346c98bd883613fa6ed73891834306b6e17c34e418f",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_owner",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]": "AssertionError: blupal admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5103\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_blupal_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_blupal_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644', 'adm_blupal_payments', None)]], {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_ri...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_owner.xml",
+      "xml_sha256": "9524675a45e164b4565a3c1f433ead04ae3e400e82aadc7fd19ba771533bd9a2",
+      "log_sha256": "a4604897987c3ccee1b384be0f64c4cf97cb209d6c9b753c97e633d289a652bf",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "0eb0da34cc26a64d1895af10e51685befb891ef0a0b7d25477840ec90fec3b11",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_ref",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]": "AssertionError: blupal admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #3\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_blupal_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_blupal_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644', 'adm_blupal_payments', None)]], {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_ri...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_ref.xml",
+      "xml_sha256": "d46eedb22712d22d04a6020dfbfbc674839c576657257a1ec43f029efd05ce86",
+      "log_sha256": "6e734131c01d3ad17f496baebc2f9dfdcbf8263b29c35f80a1e279dd91d3c3e1",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4ca99bf8d16e1ef705afa1cb6751e6d90b00ab58afb59cc4c660f41809e7055f",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_keyboard",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-pending]": "AssertionError: blupal admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_blupal_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_blupal_invoice:100', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644', 'adm_blupal_payments', None)]], {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_ri...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_keyboard.xml",
+      "xml_sha256": "4e63796ec21bc29a9b282ac100af78639cc6415bacc3214c1b141783155ad3db",
+      "log_sha256": "95723e96ec207705d2942841afe7e143cadb5447dfdb4bd676365f7cad43264f",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "9babe54dc3c17d46f32670ab6633b14be28894bb1943388fbcb1af54c816ffba",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_active",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-completed]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[view-completed]": "AssertionError: blupal admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83d\udcb3 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0628\u0644\u0648\u067e\u0627\u0644 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_blupal_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_blupal_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644', 'adm_blupal_payments', None)]], {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-0...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/view_active.xml",
+      "xml_sha256": "dd3c3d51e66ae723fb7f604f297d09e150527d064bde3d38da091f1734b4fe0d",
+      "log_sha256": "5e218596376a0458af07e4f25734f736253c21f546bd6d0647189ebe1c269e36",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "e599c350604e80010638e38a6d1e5ae0f387f753fd31603b32b6103378505ebd",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_gate",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'i...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_omit_gate.xml",
+      "xml_sha256": "ddc49adcacb53d5983c5fa35fd78038513ed38da858bcfe0507ff9aa3652b9a9",
+      "log_sha256": "171d40b373ea060149f024f11859c8329e8e4c1f26110dffae3f601939c4494c",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "d3d3845e09c2799ef776b7041ee71b3fa1e8e7ddbd703f42b8419c86daa60e26",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_reason",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin explicit selected refusal without invoice secrets\nassert ((9001, 'unava...alert': True}) == (9001, 'compo...alert': True})\n  \n  At index 1 diff: 'unavailable' != 'composite_unsupported'\n  Use -v to get more diff)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_reason.xml",
+      "xml_sha256": "f99ea6f77c6e07ba2b6589608949f8a7704b72144b57951a32f23995ad3a07a6",
+      "log_sha256": "84f4e7d4cb6ee240f573456981670b5bb4878144c757e31e02ef60680725bae5",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "2cbe04219d6d698adc26bbda9deed2c43bd82240cfbfbdd94edf0cdabd7af636",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_strict",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9..., ...}, ...})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'sta...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_strict.xml",
+      "xml_sha256": "68116c648898a108743603d107acca3ec28d464e21a1b7eb81bc2ecffbd0a844",
+      "log_sha256": "8f943e7248cc2521e6b326cc38e625512a87a852a6afdea673171dd5a0df65c1",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "3c715cd9f13f15f26d87049eed9690a00bc01381c696a39e0502df5fde78faf3",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_late_gate",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'i...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_late_gate.xml",
+      "xml_sha256": "7902405654893610f4a93d31dc91160528405b05be1e2fde2c16320172cd2fa0",
+      "log_sha256": "2fb71ea3fa68c57238be5f076792de92053cb98d3342046a49515961a545f685",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c4c5c0bc97955902e23d027d99da9d523c15adee485aceba629c7916146a7c97",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'i...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_wrong_ref.xml",
+      "xml_sha256": "94b7c5b4f0261de3f2f7f7d89e25b8fc008be3e5e1942bb7f60363e6af94bd65",
+      "log_sha256": "466d866d00f0a3e57d1774172c5fc795848669955d58ed222efff46779822b6e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "45fc2ee741e4b291f99f00eab18e08f4ae575b9ce6879d376ed81e69198cbc06",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_order",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'i...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_omit_order.xml",
+      "xml_sha256": "b9c58e78576206d3979243f27a2c483b99203dea181af3a9de1ad9a2c5829213",
+      "log_sha256": "555214b7ecc14f7cd336e8fd6544d04798623eba3462230c5c494c0107e4aa4e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c2afa615209d9bb5d509e11f705e930a63c5822e71e72841f4e4b7ec1eb94dfe",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-wallet_collision]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9..., ...}, ...})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_wallet_strict.xml",
+      "xml_sha256": "71b7bbdeb4c6c04899f4ed0f217efa3c6e50d07a777677347b07015d005aa4e5",
+      "log_sha256": "3efa3a09cc2974fef86a2fc1d6b3d745686db8bfe21baa6f8ea001da58160a65",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "d895fe6fe65a66607f2e904447caf4742eda4c4a7e4ac332b18848ded43c5e8d",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_no_expiry",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 2 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_no_expiry.xml",
+      "xml_sha256": "7fe6de28c8cda3fbf76672230711811d0d4661fff28c5b5c17c6106b0077032c",
+      "log_sha256": "696a669f76d58dab80e181854d0986562f2865bde727770ad659644e6a02f130",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "d0ba81178d03f5187fa45e741141e8dbe208c49a98fadcd943aa0a9b97e3883c",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_no_purge",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created_at': '...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_no_purge.xml",
+      "xml_sha256": "e163f8998cd3a21e1dd65de342deab91cdf601cd4f71b4622c100fe52a23806b",
+      "log_sha256": "b4a188fe7b269f7ff9f81b4b9baf9a90864c48b1ff41b138943711e6fc139704",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "7fdfdb273edf7fb5c749f2df1458825cc60950c62f04daa538cd1804c7061b06",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_days",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 6}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_days.xml",
+      "xml_sha256": "16339f8c93c5b8a27ad17bf933228f781ae24b0317bef736c697d16ada07247d",
+      "log_sha256": "c72b08816a68fa61d1c7fa520bbef41c4bbd03edab0ffd767564223e6a2e8cdb",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "b1552e15e96910ea342988b6a86a7cf7cf6c7a231f449cf84206b80bbc424870",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_limit",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 4 diff: ('list', (49,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_limit.xml",
+      "xml_sha256": "70708139b954192490a05cdee9fcdc1d23d33fa7836487888d37fffea5b27838",
+      "log_sha256": "72ef96a845552f8f584eb37fd9a89b9a0bbce807f2deb6c4b647231b9f8df5da",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "ddc0c09c35e2fc5e3657cabd695619c547bb53826b3fa59c84d0058d80a6c3a4",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_refresh_before_housekeeping",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 2 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_refresh_before_housekeeping.xml",
+      "xml_sha256": "bff86f3722c92b5d71a712883a19e479a8ad3f1451e0de2de9f50877e3df1214",
+      "log_sha256": "39b058960641fba8b2d379c169848df073aa80012dbc5e47c87b14d3c4cf2b6e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c802f82f760ed3418f34635a6f93504adf2b727f94a28563a1bd0e92f58a5086",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_answer_before_delete",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, '\u2705 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0634\u062f.', {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', ...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_answer_before_delete.xml",
+      "xml_sha256": "1d891fb06674c899227d3e570826eb03276de081ddf1cb81d0727b8e747a2f15",
+      "log_sha256": "6e577816348ee1dbb5dde8e18152ad0eb1444b02dc51732df97bdfb40ff40293",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "ddfac5b33b0af421f44b278f6eb827f09c97f8efd6065c5486a40c994c1fb2a2",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_delete",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('delete', (100,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'amount_rial': 170, 'final_amount_rial': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'amount_rial': 9000, 'final_amount_rial': 9900, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-12-0...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_wrong_delete.xml",
+      "xml_sha256": "4ee3c76ba8db0f399d9f2968fe9969315c7d1201adc5f6b61e1b259b7ac2daed",
+      "log_sha256": "22f138c8f226f731e2915568171af31a954ecf05c85134af87000b5c8c019949",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "624801a7066d801e6dedc872949f61b65703c1dc19dcf3e18eb2a5ff46b91917",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_refresh_filter",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-legacy]": "AssertionError: blupal admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 5 diff: ('edit', 9001, '\ud83d\udcb3 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u0628\u0644\u0648\u067e\u0627\u0644\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u067e\u0631\u062f\u0627\u062e\u062a | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:103', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_blupal_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_blupal_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_invoice:102', None)], [('\ud83d\udfe1 \u062c\u062f\u06cc\u062f | \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #999 | 17 \u062a\u0648\u0645\u0627\u0646', 'view_blupal_i...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_omit_refresh_filter.xml",
+      "xml_sha256": "4bc144ce7096edae734fd04a1c6b129588814e1b9cdbb618f06f91d2d101a350",
+      "log_sha256": "f3dc5ae352244930010f31f7011078e4998762aec2885cf160b0115c2ac57205",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "1d2f8be8f00385bccc94eba393a3233d37e7000cb4a150f14629be183c6eb0b9",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_lookup",
+      "ids": [
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_blupal_admin::test_blupal_admin[cancel-protected]": "AssertionError: blupal admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'i...: 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch98-P45-campaign-2jhkduth/cancel_wrong_lookup.xml",
+      "xml_sha256": "640e36b943f6bcf57cfb6a63b115332e447fccf8a4ac3c52308d4402dba79b5f",
+      "log_sha256": "92b402aebc3f2d4d5f832e694142396dd06003bfbf6c3ee665812aaefbaabfea",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "5e0ff549aeeebe1427cf3fcaf30e9aaa9d7276e3dbc7c39b76dda7734e96f973",
+        "database.py": "a85b3d401bd84deed1614fac6f01692ae543d844ede1a7bf45352f639a39a151"
+      },
+      "disposition": "killed"
+    }
+  ],
+  "source_stable": true,
+  "runtime_identity": "c17ac9c51b1edbbc0dc888df4c0b490aa59f0e44e0cddaa6d1e0f8cf2e9c1c10",
+  "scratch_cleaned": true,
+  "entire_excluded_campaign_credit": 0
+}
