@@ -1,0 +1,828 @@
+{
+  "run_id": "10f8bd8acc4d4fefa4a004316d807ee7",
+  "run_dir": "/home/nojan/.local/state/shopvpn-verification/10f8bd8acc4d4fefa4a004316d807ee7",
+  "records_reviewed": 34,
+  "new_cases": 81,
+  "production_pass_ids": [
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-wallet_collision]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-legacy]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-protected]",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-wallet_collision]"
+  ],
+  "production_passes": 70,
+  "missing_ids_reasons": {
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+  },
+  "canonical_missing_reason_by_id": {
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at",
+    "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at"
+  },
+  "reference_executions": 81,
+  "reference_new": 81,
+  "reference_dependencies": [],
+  "dependency_new_primary_credit": 0,
+  "valid_required_mutation_kills": 32,
+  "records": [
+    {
+      "name": "production",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/production.xml",
+      "xml_sha256": "b8a8ad5bcb3256cea3f4a9db9a36002a7d738ace49c6b8afbbc645b04fd2827a",
+      "log_sha256": "7cc219c5397c318b88e6c676725d802f8b17b9270b96cb49969ca52feba02fd9",
+      "generated_sources_sha256": {
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "disposition": "declared_missing_T052"
+    },
+    {
+      "name": "reference",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_equal-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_future-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_null-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_equal-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_future-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_pending_null-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_completed_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_error_past-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_expired_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_cancelled_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_error_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_mismatch_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_old_updated_new_created-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_updated-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_equal_updated-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_future_updated-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_null_equal_created-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_new_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_pending_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_failed_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_paid_old-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-wallet_collision]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-protected]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-legacy]",
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_completed-wallet_collision]"
+      ],
+      "failed_ids_reasons": {},
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/reference.xml",
+      "xml_sha256": "5ed49eb1108b8db7a47fb597c5492a08e338e28a62635a43430526754a599c97",
+      "log_sha256": "7f7df58f584a12a5b387e68ac637cdc88c740516992bfb7d21a04bd03499d65d",
+      "generated_sources_sha256": {
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "passed"
+    },
+    {
+      "name": "expire_omit_scope",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_omit_scope.xml",
+      "xml_sha256": "020e56566d3ba40515c5d0c3d27bee3bd2fb41194dca0ccb8ac4fadd2cc960d0",
+      "log_sha256": "9ed3dd098db6fea336d845ffd1385cacbd5b2ab7a6a388693c374564eae2238c",
+      "generated_sources_sha256": {
+        "database.py": "d358b5efe24be7ddd31bd705f2909b4864d94015c19745746b758119a7d267dc"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_invert_scope",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}} != {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_invert_scope.xml",
+      "xml_sha256": "f03944a63f7af744990092d1ad606cf0a540385ca3a0d08e05c9f7abfe4b5995",
+      "log_sha256": "468c43fec8c76bc932d45491030782a8062b4cf5a39404df5110ec3db197c6a2",
+      "generated_sources_sha256": {
+        "database.py": "10249d3c8a834f8439ed67f4e33963b02e694cf909529cc6a5b25ed08888539b"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto eligible bulk explicit protected reason\nassert (None is None and 'composite_unsupported' in 'WARNING  database:database.py:5164 unavailable\\n')\n +  where 'WARNING  database:database.py:5164 unavailable\\n' = <_pytest.logging.LogCaptureFixture object at 0x7de09acc0a40>.text"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_reason.xml",
+      "xml_sha256": "8825c0cdf456b7e8754372b6c33094283c3181674999f08e6f7e29a3f62c86ee",
+      "log_sha256": "072382bdd0f7c82a3654e2e59e14323539edab8c0101f091e1e40db908c0eac6",
+      "generated_sources_sha256": {
+        "database.py": "a6a5bf8645ba87ea72c80d1435320f8aa5cacd4c0f3055950d342827084f1e40"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_no_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto eligible bulk explicit protected reason\nassert (None is None and 'composite_unsupported' in '')\n +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7691b0be4380>.text"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_no_reason.xml",
+      "xml_sha256": "18e6a9d3dd163836241f365d2a360b33be27768495eac1dd91c14258019e8b53",
+      "log_sha256": "a78302cb864afa144dd221ef695965ecc3d158266bc8879e0ce6d0e95a643b08",
+      "generated_sources_sha256": {
+        "database.py": "bd87ee53c0f6a2bfc6731dc53b91288781f519d4bd80e39d79b2dedc0ee5733a"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}} != {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_strict.xml",
+      "xml_sha256": "6b1e7e30fafa9bce2c288c9332f27a086a8bc7dc6870d287f3f91c215c2bd6b4",
+      "log_sha256": "4045d1b70d3adc6d27c64aedabaf9d70f2e273d3642f1a42044e34d005934e8b",
+      "generated_sources_sha256": {
+        "database.py": "0a916ee3f44b38136330788c2ff62cdad79ba4845899c5ca170f24ba5adb5c09"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_late",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_late.xml",
+      "xml_sha256": "1d7db7ea6887d95690ffd3d9088aa668e43db54fb94e4bc47ca9bc0f59a191e4",
+      "log_sha256": "08ff7e450052814af266bd44d6e2c09007fa937b80827d5119e7015ed95d6425",
+      "generated_sources_sha256": {
+        "database.py": "784c1bec047f0e80ac246001d8764cbd9e8822b0ca15f168e33a03e43b0be505"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_wrong_updated",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}} != {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_wrong_updated.xml",
+      "xml_sha256": "a3bf65d6e71773424eb80b185f93ddc6f09c350fe458c50c36250537769a8321",
+      "log_sha256": "2de92211db264e8e41eea46594ef713ed9ba78913608fdc050f1584e1bb955fd",
+      "generated_sources_sha256": {
+        "database.py": "7b56f8266e849dcc3e181c6ac45c8569a1d558854062584675315b5a27e82ae9"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_wrong_status",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-legacy]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}} != {102: {'id': 102, 'txn_id': 'ordinary', 'kind': 'order', 'ref_id': 2, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_wrong_status.xml",
+      "xml_sha256": "a3add2eac0995133684af4af4c5891bc6da96a4905f2a1a16ed23b99248f1bcd",
+      "log_sha256": "cb87b10b38e1e1b89bae8ea6f98b8d2bab03d6e893294f58bf8a148adcfa4a91",
+      "generated_sources_sha256": {
+        "database.py": "a8cedf6a902de9457e539597ede3e27e4807eb2300b392e72bca356bbf9fb0d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_omit_order",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_omit_order.xml",
+      "xml_sha256": "d19f96e45dae0e88a2a57708700c33a952d9ebfece6b1d695941839175019a48",
+      "log_sha256": "14b6dbae44aa786a2b0bd6f3736ecc487445d689569f6adc3cde7d3a17612c1c",
+      "generated_sources_sha256": {
+        "database.py": "e195993cc92c6af6d0693cee572a66c492f0e36686c132604a35ce0f8a98476b"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_wrong_ref.xml",
+      "xml_sha256": "ad6ff13df67eb34beac4ae9d4f4f95794d307b1bf77f225407cd7ad16fa0c4f4",
+      "log_sha256": "00c44d1670a8ae48bbfec0817746b0fa97a2424c26b9c1985d299ad02dcef25d",
+      "generated_sources_sha256": {
+        "database.py": "9fa0c39ce9267b193c7bc24fc39ac2a4954a33b8a6763ff54bd4d69eef9d462b"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_wrong_namespace",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_wrong_namespace.xml",
+      "xml_sha256": "a88815fc37b6e689a455b36dc12c421a43098d22208ed4202f6a6cfef2cc4bea",
+      "log_sha256": "b55c11c1831187d86c91911264ce7c9705834dd41c60ba1de3f948d091bc68d0",
+      "generated_sources_sha256": {
+        "database.py": "f1c1d193e5bc08b6ab5a31644fc515d8320b43b8c7f46a73e8b5832214ab6fea"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "expire_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[expire_new_past-wallet_collision]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {101: {'id': 101, 'txn_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, ...}} != {101: {'id': 101, 'txn_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, ...}}\n  Use -v to get more diff"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/expire_wallet_strict.xml",
+      "xml_sha256": "a88643eab83522fff9c7c75afb608409e8e8e981f407289f6eb38dd5637c25b0",
+      "log_sha256": "8b2e81e59c56cdde7b8fbac98cef14f578b12b114039975aeaa5a6aee9768e4a",
+      "generated_sources_sha256": {
+        "database.py": "8b7a7653d3ca96f7ee343d860983042cf9f3315fe7342932534ea0c22982934d"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_omit_scope",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_omit_scope.xml",
+      "xml_sha256": "192ea6fe71b4ba175b69ac5d355287dab39b3135d92eeb84bc31af8d5c42eac9",
+      "log_sha256": "de93c2256d5973efc288cadcf52da9306226d21eb3fa98e9e5d1e785e53cc030",
+      "generated_sources_sha256": {
+        "database.py": "a5fd492fce45a17ee328eddfdf604a9dc79bdf8766d26af5f911bd22fcaad89b"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_invert_scope",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 1 more item:\n  {102: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (24 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_invert_scope.xml",
+      "xml_sha256": "cf96a17ac19019a2432b70b6d5e748634ad6e74d547a72ad59bf8d5b02cede15",
+      "log_sha256": "68a56e95ec1f7a19e3375e74ba0109428eb62ec200b949e7a49277ae3eb5f384",
+      "generated_sources_sha256": {
+        "database.py": "1e98e979410619ef9921e17dab04d8322d441b0a8ab3f39dd6e9941aee15ea02"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto eligible bulk explicit protected reason\nassert (None is None and 'composite_unsupported' in 'WARNING  database:database.py:5183 unavailable\\n')\n +  where 'WARNING  database:database.py:5183 unavailable\\n' = <_pytest.logging.LogCaptureFixture object at 0x718b26161e80>.text"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_reason.xml",
+      "xml_sha256": "780ebdf000a5cabe90207f407efd40393b1725ff930f7cbd1b2b7822e9fc6228",
+      "log_sha256": "f15271fccdd8c09a4d7ad3186214d81055bbb944efb149269848957fc21ca836",
+      "generated_sources_sha256": {
+        "database.py": "08eeb530024b6fc78112f4717f1ff3409c15e9f82352ee29cf47e69e1c75aebf"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_no_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto eligible bulk explicit protected reason\nassert (None is None and 'composite_unsupported' in '')\n +  where '' = <_pytest.logging.LogCaptureFixture object at 0x7c01e7ce0350>.text"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_no_reason.xml",
+      "xml_sha256": "0010494d9cec4b306dc0c3b45dfb123869aaaf70ad9700a7d235400f22fc8a21",
+      "log_sha256": "1037565c5046e0e2d2a597c2e3fb44ae4beb5464683766d06d35f261e72e1af4",
+      "generated_sources_sha256": {
+        "database.py": "bb5cb9aa88ea86d43d9f85aefafe9c6e0aa670bccc73b8b25635900b9e28989c"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-legacy]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ...d': 999, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 2 more items:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (23 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_strict.xml",
+      "xml_sha256": "a07b516d4082dcee60299c3191dff89322b8d2853461bfe03480d8541cd72998",
+      "log_sha256": "2f82288c9bd339430c949760e37293eb4770b2777971c1e7dd2c9a16d903c1af",
+      "generated_sources_sha256": {
+        "database.py": "00e0a28a0b82f733989ea4a4d89c22f0e487272aef98f40080ecf113890066ec"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_late",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_late.xml",
+      "xml_sha256": "06540091eb6a848d33ccabb01cdcd0ed41ccdae5c7fda7488e43da9f65dd6bbf",
+      "log_sha256": "690f09c41ede42ed7f3774309f8289868422f2dc70199f3808aaa72887ab3545",
+      "generated_sources_sha256": {
+        "database.py": "df6dd5c19a1922ddd2b4aafafbccebf0fe46197c019142d8d14593d85e9809db"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_omit_order",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_omit_order.xml",
+      "xml_sha256": "7c4c2bb06c04b30b5e7179885bff6be3dce52f95edbffd4362b8944940028073",
+      "log_sha256": "6de93ae04b2e52ad5d10cc3623cdc7c8dd7b0b9b3baffb7b1beeaf7920ae9dab",
+      "generated_sources_sha256": {
+        "database.py": "a70253109cec1f9ed79c7779fde171b39e80ce0a9d2aba893b8b7c0e3ff46913"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_wrong_ref.xml",
+      "xml_sha256": "7d1d6a7bba55e933a846fea48816812e5221c5dae7640db6fa3b0cefebbbaa4c",
+      "log_sha256": "31f97319546cc8db2f292df81886ab1a0292e02ce5570cfa57534ee1d5b65699",
+      "generated_sources_sha256": {
+        "database.py": "62978a9dbc403b84eb45cc05801c676004f5e88ec1b2cbcf14210ece298b34ea"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_wrong_namespace",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_wrong_namespace.xml",
+      "xml_sha256": "f37a48160a25774d39efd5e6a078be801ef6b9d1ec8c5ef21fae6c605cc2703d",
+      "log_sha256": "5480a78b9cdcb3818fcfccf908432a2bdf99a2f28c72cfc4176a561f1bacca1f",
+      "generated_sources_sha256": {
+        "database.py": "e316939237abb4b29ad1d302f69ee741ba492334686fb029f0ce562a3a613825"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "purge_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[purge_completed_old-wallet_collision]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 1, ...}} == {100: {'id': ...d': 999, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/purge_wallet_strict.xml",
+      "xml_sha256": "b222539ac43f9dc5db1f5e9ecbc8d150490fb48671cfa06412e4d13d3b23c70c",
+      "log_sha256": "155abffeb702a0fcae430538ea815c1d898ba5f755cb6fb01491e789ea037ee0",
+      "generated_sources_sha256": {
+        "database.py": "2e1f2cf0b527529929a1365e01f1b449177277b21dd4170fee99ebb4829c7e8f"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_scope",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_omit_scope.xml",
+      "xml_sha256": "772e2aead837f89aad9d8136c37f527f17b8784767af9bfe49e799f05e567f09",
+      "log_sha256": "521b5281f241a2c8eeefaa0d3df4150e37f7e57a493eb107c78538a0195833ed",
+      "generated_sources_sha256": {
+        "database.py": "2aefb4101d1404fcfe974538dd17e0a4a64e8956744db59108bdee9774bd1fe3"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto selected cancel explicit refusal before DELETE\nassert ('unavailable' is not None and 'composite' in 'unavailable')\n +  where 'unavailable' = <built-in method lower of str object at 0x79d963ccb8b0>()\n +    where <built-in method lower of str object at 0x79d963ccb8b0> = 'unavailable'.lower"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_reason.xml",
+      "xml_sha256": "f4d15192d386c7d23f0353ab8f464030b2b92869d5ebfe3bb12ed5e6df49a4d1",
+      "log_sha256": "946bd9d27ae27018fd7ca3eb363e1c1d1ee463b7ab2ba70ee79e28f1a4c4943c",
+      "generated_sources_sha256": {
+        "database.py": "2605775fb467206644140e389f8ab3f9591cc015a078aa82115f39a82d4c0899"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-legacy]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_strict.xml",
+      "xml_sha256": "28c264196e660d3b7120381141b8aee41bb68170b03b070284a852a3b370bce3",
+      "log_sha256": "b4b1dc94d142a029977798579b7d01ebd727a45e5cfe9664498f52e98f84e8bd",
+      "generated_sources_sha256": {
+        "database.py": "ea7fb375c8534594fc701bf9225c8d82d9493444dd0a3f26c9fc1653931bfe96"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_late",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_late.xml",
+      "xml_sha256": "27a5ca2f00d47ec9ef7a7746fc8c37ddf94c52e5b8b1b3e72dc14c2ade529924",
+      "log_sha256": "447571abb8939195d0b40c96bb16b067278ee2d50dad54c42c6e00c57f9f211a",
+      "generated_sources_sha256": {
+        "database.py": "eba86acbf574bad5c49da65a77e2ae054e5ebb572b98a572aad0d0518f1892f5"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_selected_lookup",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_wrong_selected_lookup.xml",
+      "xml_sha256": "e3ecfa73cfed1a583797ce35686c7c5f8e64aab53dabfce09dca708394b6a613",
+      "log_sha256": "447571abb8939195d0b40c96bb16b067278ee2d50dad54c42c6e00c57f9f211a",
+      "generated_sources_sha256": {
+        "database.py": "4333c175fc09d78a167eb9a3fe8f05084f6e307fda1ee14215e7a15cf2d4cdde"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_selected_delete",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-legacy]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {101: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (24 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_wrong_selected_delete.xml",
+      "xml_sha256": "2aa5f250d29ababa4610ae25ee98dc2e7e7b159543872be1ca6d6e370549a9a2",
+      "log_sha256": "79bfbdfe31e4d6eccff652293325040dbc7f47ac9335b0778075babb09b4d041",
+      "generated_sources_sha256": {
+        "database.py": "906b354d986e2244aefdb0d8e9e20814feba50ced386032ab438a0b0dd62a872"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_order",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_omit_order.xml",
+      "xml_sha256": "41191d836246d68f4f1e5404d67000691184560b1d34e34765a6a173f4b3b06b",
+      "log_sha256": "03369a5f107f61b45dc3f2c6d575b0dde335357005c7db7d1a87212f2e709e31",
+      "generated_sources_sha256": {
+        "database.py": "cd9be7b2a0b9fd1c8b595d19932c4440a900d74dbac7a6e7d85a418cd01e8e03"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_wrong_ref.xml",
+      "xml_sha256": "633a2e3bc3bb70b084316ffb6239dbcbf7d1434c30e4d2ae1215898847225721",
+      "log_sha256": "447571abb8939195d0b40c96bb16b067278ee2d50dad54c42c6e00c57f9f211a",
+      "generated_sources_sha256": {
+        "database.py": "94ce6d790268d383614c1263ea1f0767337ed44f5ac4a1274e061f6fb3893df3"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_namespace",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-protected]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_wrong_namespace.xml",
+      "xml_sha256": "ed4fb304a226603f70eed038154ce7d415d09331b17f6f9d3f7bd8faef699e43",
+      "log_sha256": "a681176609daa0db98cb7ca55f4e453503c29f6cf85add910026c6c2cc920aed",
+      "generated_sources_sha256": {
+        "database.py": "b3db40baf97352fc5c1166e219d2c9e3da483a0c7925d400b765310ba2da14df"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_maintenance::test_crypto_maintenance[cancel_new-wallet_collision]": "AssertionError: crypto maintenance exact eligibility selection protected bytes timestamps updated_at\nassert {100: {'id': ..._id': 2, ...}} == {100: {'id': ..._id': 2, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-11-01T00:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2026-11-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show"
+      },
+      "xml": "/home/nojan/.local/state/batch95-P40-campaign-qrogs7g7/cancel_wallet_strict.xml",
+      "xml_sha256": "dbe4bd4953f24e7eecd8e014ef828e36895e36f0bdf1bdbad2c6438d8efc4e0e",
+      "log_sha256": "a7ac30f685b0107559964040b3fd59947ed11e233e2bf7a8c92016eab1f952f1",
+      "generated_sources_sha256": {
+        "database.py": "2ee65a2f842020e68daaf35e9324043b4e07766797a383c475be9282b87feff5"
+      },
+      "disposition": "killed"
+    }
+  ],
+  "source_stable": true,
+  "runtime_identity": "c17ac9c51b1edbbc0dc888df4c0b490aa59f0e44e0cddaa6d1e0f8cf2e9c1c10",
+  "scratch_cleaned": true,
+  "entire_excluded_campaign_credit": 0
+}
