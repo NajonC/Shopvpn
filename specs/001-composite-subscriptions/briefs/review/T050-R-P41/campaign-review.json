@@ -1,0 +1,808 @@
+{
+  "run_id": "4f101586c0aa4b3199d7738b8c020082",
+  "run_dir": "/home/nojan/.local/state/shopvpn-verification/4f101586c0aa4b3199d7738b8c020082",
+  "records_reviewed": 42,
+  "new_cases": 19,
+  "production_pass_ids": [
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-empty]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-cancelled]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-completed]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-error]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-expired]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-mismatch]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-new]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-no_url]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-wallet_collision]"
+  ],
+  "production_passes": 10,
+  "missing_ids_reasons": {
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'statu...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list_limit-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_T...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-completed]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+  },
+  "canonical_missing_reason_by_id": {
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[list_limit-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-completed]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls"
+  },
+  "reference_executions": 19,
+  "reference_new": 19,
+  "reference_dependencies": [],
+  "dependency_new_primary_credit": 0,
+  "valid_required_mutation_kills": 40,
+  "records": [
+    {
+      "name": "production",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-legacy]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-wallet_collision]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list_limit-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-new]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-completed]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-expired]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-cancelled]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-error]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-mismatch]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-wallet_collision]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-no_url]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-completed]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-empty]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (...d': 2, ...}})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'statu...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list_limit-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_T...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'currency': 'USDT_TRX',\n         'expires_at': '2027-01-01T00:00:00',...\n  \n  ...Full output truncated (10 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-completed]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/production.xml",
+      "xml_sha256": "e4398dce6a00060ec2b36996cc134dd8c4ff300bcb1942d10a84ebffa252b4c6",
+      "log_sha256": "6bf0fc3a349f1a7a0c9c0d95a77342c955b92d3aa3da63541753b70a9a3ac48d",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "73d8781de295b74025735702b21df2548f28e54f83c89e8e0d87210068b63648",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "disposition": "declared_missing_T052"
+    },
+    {
+      "name": "reference",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-legacy]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-wallet_collision]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list_limit-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-new]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-completed]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-expired]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-cancelled]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-error]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-mismatch]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-wallet_collision]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-no_url]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-completed]",
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-empty]"
+      ],
+      "failed_ids_reasons": {},
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/reference.xml",
+      "xml_sha256": "50867a086ba1ea7856fc7c17abba865b1c95f085e97cf071e68da885700f3a9c",
+      "log_sha256": "e6a3a62a427d96a256ceac66300af1b1340f0ae3e67bab6ec84ea9f4a59f2a3c",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "86e2f2d6855423518417ed3b166a0fd648527d030153b02933fb0ecea938126a",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "passed"
+    },
+    {
+      "name": "list_omit_filter",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83e\ude99 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_crypto_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:101', None), ('\u274c \u0644\u063a\u0648', 'canc...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_omit_filter.xml",
+      "xml_sha256": "890e6959938ce7baae39e629212764f5c902bd6cf113688ca1dd73368b67aeda",
+      "log_sha256": "54ab06a138453c6e872b99846124f0643a0b6cb7ace6086385f50bd32f931bc4",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6f17b683c1682f7c2a173a8fbc1f43e286802b46eac36671f6b00da250e2c0ae",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_late_filter",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83e\ude99 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_crypto_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:101', None), ('\u274c \u0644\u063a\u0648', 'canc...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_late_filter.xml",
+      "xml_sha256": "e8a358f63b9aa96a20f928fa7ad5c6e6ff215ad0eb53ffb470e2f4111e08f01b",
+      "log_sha256": "020f5c33603bd418eda30ea206cae2bb85244ab7abecebdb5ec20341250ce6dc",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "69d2268535e1e72a25e9bef57ce7ab2f83ac1d2d866f54a9e51b7440249abd0f",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin mixed exclusion explicit diagnostic at caller\nassert False\n +  where False = any(<generator object test_crypto_admin.<locals>.<genexpr> at 0x7e2ec72893c0>)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_reason.xml",
+      "xml_sha256": "ea98e6c5927c0db496bb9d9da972359708d855ad9df4e02a882f92cfbe6b7e57",
+      "log_sha256": "259d5353b263900ca8ae5548d6872fa9305945b958ade70f2a847e2e547c7332",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6b8773b8d02961d89f977b01fde8e153188faf33bf19da0a81d6d0691db31e80",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('answer', 9001, '\u0647\u06cc\u0686 \u067e\u0631\u062f\u0627\u062e\u062a \u06a9\u0631\u06cc\u067e\u062a\u0648\u06cc\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.', {'show_alert': True}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'htt...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_strict.xml",
+      "xml_sha256": "032d10a9e613fcbb6cf40052fb947f8cba9300110a4fd6bc70ab83e74300d86a",
+      "log_sha256": "ac3c3f536cf5d800e659fc4360e0762060be4b74559ecc30f1da164f1ee8a9eb",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "e3be5d2b448f76eca2d236dd2e00a064e9125f19be206638c94e90be8f0e2991",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83e\ude99 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_crypto_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:101', None), ('\u274c \u0644\u063a\u0648', 'canc...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_wrong_ref.xml",
+      "xml_sha256": "0588430f7645f87f2ea35369fbf245c5a34b10b0a1b4cd92ed2a0cc2fa33cb0f",
+      "log_sha256": "01b6ff386a40ea3ccbbdeb8e2bfed1e626aa64d278540ef8f9c5ceedfa2d9dce",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "b51eb50baea5959885c242f89b23ab2c420a8e896f041ff1cf5d33b347f90d3a",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_omit_order",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83e\ude99 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_crypto_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:102', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:101', None), ('\u274c \u0644\u063a\u0648', 'canc...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_omit_order.xml",
+      "xml_sha256": "8cabcf1c808cbc3ccb52005b78c8a0421765351cf3f54ecece5d966a812cd47a",
+      "log_sha256": "95ede3c1fe27a7fafa916e40a1768deedd839143a28db8054d939aaa17c45986",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "44bd4a7d08f818b8e9a75487001dc8580f4b1127fc53373596c619dc8bb4615b",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\ud83e\ude99 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:104', None)], [('\ud83d\udfe1 \u062c\u062f\u06cc\u062f | \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #999 | 17 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:100', None), ('\u274c \u0644\u063a\u0648', 'cancel_crypto_invoice:100', None)], [('\ud83d\udd04 \u0628\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06cc', 'adm_crypto_payments', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a', 'adm_cat:daily', None)]], {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amoun...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_wallet_strict.xml",
+      "xml_sha256": "adfa495c1891c97710316ab0d90b5de5958a8f06e5b989caae2f126686e99e83",
+      "log_sha256": "4a282ed503e28fa702ac94a27e7400cbc288f069a8b10916324b6b252a31e79f",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "90343873088b1b7cf8f8f9bd7a7c5c218515f2e401bade6c4d472baf1f44d949",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_no_expiry",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('purge', ()..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 0 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_no_expiry.xml",
+      "xml_sha256": "bdaebbc120825cf48c4bdc149981145795b6b0884be6a4e3b2bff70ec9911f71",
+      "log_sha256": "f08e9d92c9acc13290e2ac95a87ee316e9118b9d10c0bf0e8f8ca65363bddb20",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "ff718aaec952a4ba580d7072f9b2224fc78114a8e7dbc9c81e5fc4161835da81",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_no_purge",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('list', (50,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pending',...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_no_purge.xml",
+      "xml_sha256": "bdd2ec3ac00557276ee7a78383e041ba7ab9bb34813bc307444ce26acee16744",
+      "log_sha256": "5ee4404f2a661e5ac495bc762a3f889c5c76b00dc6342732723cf5462d727548",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "0cd7dfee3b284af05f2845d43859118d966111510673bcda536cbb00ee3cb3ce",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_days",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 6}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pe...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_days.xml",
+      "xml_sha256": "5cb1aa4cee1c5c5e2d4765f89e095670d5ef15d3f567f0e9edfe385af3ebad8e",
+      "log_sha256": "e18631999e7e64656b45f332bc970796ef055edfedf8e9c7314adafded964946",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4e9be6e5905275c44967ee944024f1514884e3e79fcd3edf688b78ec1f9819af",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_limit",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 2 diff: ('list', (49,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pending',...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_limit.xml",
+      "xml_sha256": "d62ac12fc16c2f5cef2252942a0f24f6e0c64e28220ab4bfeb7252c10d8bb9b8",
+      "log_sha256": "228778d946d88fbf1651e6b91567d3b84601b93d8d2044bf1a4289ffff995b34",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "2d46284d1b2932ac2e112a0291d66bb0170553eba96507c5a9f393f6cbc1b499",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_refresh_before_housekeeping",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[list-protected]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('list', (50..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 0 diff: ('list', (50,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pending',...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/list_refresh_before_housekeeping.xml",
+      "xml_sha256": "5c97869f98eedefb8e4cb01a09ba08aeec4607ed4056d02bc0b9800ca670373b",
+      "log_sha256": "0a736393b48aa768a15d0c32f2d0d3772d70e40ba714c0f4e6665f3c8e0e78b2",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6cb18473171be5415c2cb9e705eee615fe23def88d3a157834ea45de6a8fc1e8",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_omit_gate",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_T...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_omit_gate.xml",
+      "xml_sha256": "f5b0faad84b5fcd5bd843c3678399208416be0260f47162b0c50f1db7673ce85",
+      "log_sha256": "62e0dad51e614a78d94f5d93f75609c3413a137e9a3d0bc1029ec91ce5e6d2b2",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "96e7a9807919a126c9021899c59104eb7365ef3c605b28036af1246c2bdfe9de",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin explicit selected refusal without invoice secrets\nassert ((9001, 'unava...alert': True}) == (9001, 'compo...alert': True})\n  \n  At index 1 diff: 'unavailable' != 'composite_unsupported'\n  Use -v to get more diff)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_reason.xml",
+      "xml_sha256": "fc7f37843109c119532a0d99068204f15c5001349f8b5f08a2d939341d3d0b2d",
+      "log_sha256": "0f68e4516450578cc311c7cd8efc5a361a77a45953f18ca4db38cec366b144b6",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "1ca2914bae60ac1d609e2d7f329a94b732bc36faee41439c62d04c0839ebb33c",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]": "AssertionError: crypto admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('answer', 9...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.exa...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_strict.xml",
+      "xml_sha256": "d76333d23c3c18e752d50f881ebd14762c66edf82d529ea541841efdb1fb788a",
+      "log_sha256": "6d33e6cf776d98fc4f33b4062e9cd0481bdcd9637717f3c3c0a93eb4c19bd415",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4f32c5364777a7c0186e9f9b393557fa4ea829db5e6f9c6feaddd4160876c999",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_late_gate",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 3 == 1)\n +  where 3 = len([('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_T...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_late_gate.xml",
+      "xml_sha256": "4b60cd07a253924434b7386ecbae6d0019485e2f138876aee215269157f5e4cf",
+      "log_sha256": "b0f5bd50c172c23719ba7905108a1b9f3aa826ddc42de3253b4c14c382c19aec",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "260d45b0a92b68cafa724529e0bc9998640b55b22c176c868ccd45b62b0dad6b",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_T...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_wrong_ref.xml",
+      "xml_sha256": "59cd8ac9b27ad8e01ae348ddbd4a4db3407d0dc6a98eb4d21a66e5fda4c76166",
+      "log_sha256": "e618d150ab12fec3d53c16a1596cac591bd194d03fcb0d25c863de59787137e7",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "cf313036b2291cb7049decb0e1931f1d816640c09d8c7cbb7d0fc4f6b21a0cef",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_omit_order",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_T...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_omit_order.xml",
+      "xml_sha256": "2cb7184f776cce8a0eeb06d028c492de909f79a356577e2328f09137a5b6771a",
+      "log_sha256": "b3c2eafe2d2171cad85209845f48f17be8290396efd8286301938120d4b8314c",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c65988f79a82fa6cf0edcee99b23cda5cdf03736192a6ba62bf087e7c3f636c9",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-wallet_collision]": "AssertionError: crypto admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('answer', 9...d': 1, ...}})] == [('edit', 900...d': 1, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_wallet_strict.xml",
+      "xml_sha256": "90261d4c3901e319868c73312b0d65ae0397d2f4f174c67f5b122a12e891a6b6",
+      "log_sha256": "ccd351a80133beb3855d41e74157faf3e4950b834dc7813df8530223bf428cc3",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "da43617d5f7353fd5f21ff2e6b06982ef5ca5b6ff72e37a550644f200600d283",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_amount",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]": "AssertionError: crypto admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 901 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_TRX\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647\\n\u23f3 \u0627\u0639\u062a\u0628\u0627\u0631 \u0641\u0627\u06a9\u062a\u0648\u0631: \u06f8\u06f0 \u062f\u0642\u06cc\u0642\u0647\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00\\n\u231b \u0627\u0646\u0642\u0636\u0627: 2027-01-01T00:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_crypto_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648', 'adm_crypto_payments', None)]], {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_amount.xml",
+      "xml_sha256": "f65d038a033f490c803f2d612ecfe2b4b3a3cdfcef7fc904d72474af212f428e",
+      "log_sha256": "e91533268a10a4cea6374be53fe6e040fef350ed2ac02299ca0185e19fd17683",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "b834d7111ef779a8a77e1fff7a10ca349b1bae4c5dc61c470428b4b4c5096929",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_owner",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]": "AssertionError: crypto admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5103\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_TRX\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647\\n\u23f3 \u0627\u0639\u062a\u0628\u0627\u0631 \u0641\u0627\u06a9\u062a\u0648\u0631: \u06f8\u06f0 \u062f\u0642\u06cc\u0642\u0647\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00\\n\u231b \u0627\u0646\u0642\u0636\u0627: 2027-01-01T00:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_crypto_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648', 'adm_crypto_payments', None)]], {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_owner.xml",
+      "xml_sha256": "44a7c1f8548fad85765fb1aca8b3cf644c1f7486a330e87040fb5b0a27a4f354",
+      "log_sha256": "a79a7d5a84dae65966cb8831923e7e5683ec3877bfb6840617a6b7f0c741742c",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4bd203f196ec4b378a0654d7946cb76bdd94d7c14c513e661346755ce381c658",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_ref",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]": "AssertionError: crypto admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #3\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_TRX\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647\\n\u23f3 \u0627\u0639\u062a\u0628\u0627\u0631 \u0641\u0627\u06a9\u062a\u0648\u0631: \u06f8\u06f0 \u062f\u0642\u06cc\u0642\u0647\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00\\n\u231b \u0627\u0646\u0642\u0636\u0627: 2027-01-01T00:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_crypto_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648', 'adm_crypto_payments', None)]], {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_ref.xml",
+      "xml_sha256": "777eb9339b0383750cfb924d04147e770fafef5f200a13f7a5ecb0a10e586bdd",
+      "log_sha256": "ca0cb9407ecac651cfab34187c1187cef3659e8e790f6018e43dbc223be57eeb",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c59e7918a1b6a7aa705b8488c99ad4f0e69f3921fb3db453326d5a3e6a95b96f",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_keyboard",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-pending]": "AssertionError: crypto admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_TRX\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647\\n\u23f3 \u0627\u0639\u062a\u0628\u0627\u0631 \u0641\u0627\u06a9\u062a\u0648\u0631: \u06f8\u06f0 \u062f\u0642\u06cc\u0642\u0647\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00\\n\u231b \u0627\u0646\u0642\u0636\u0627: 2027-01-01T00:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_crypto_invoice:100', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648', 'adm_crypto_payments', None)]], {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_keyboard.xml",
+      "xml_sha256": "6f0dac31d0543a0c7fbd6f493f598bdf0f20151dfab9ffa45d5e985b03a474da",
+      "log_sha256": "1235550c378d3c2efe78f3a2da3f26769e9b87c288fdacd3c31c8ae35ef668e5",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "e61f023d5b296da3cf78f1ae23a343dbb53f720f4d5dbb6004b96054f0e98b92",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_active",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-completed]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[view-completed]": "AssertionError: crypto admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\ud83e\ude99 \u0641\u0627\u06a9\u062a\u0648\u0631 \u06a9\u0631\u06cc\u067e\u062a\u0648 #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a: 900 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udcb5 \u0645\u0639\u0627\u062f\u0644: 2.00 USD\\n\ud83e\ude99 \u0627\u0631\u0632: USDT_TRX\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647\\n\u23f3 \u0627\u0639\u062a\u0628\u0627\u0631 \u0641\u0627\u06a9\u062a\u0648\u0631: \u06f8\u06f0 \u062f\u0642\u06cc\u0642\u0647\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00\\n\u231b \u0627\u0646\u0642\u0636\u0627: 2027-01-01T00:00:00', [[('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_crypto_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648', 'adm_crypto_payments', None)]], {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': ...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/view_active.xml",
+      "xml_sha256": "7983a48d160771000bd294cd75031e801db3460754bc99b9a421b70332ac20e0",
+      "log_sha256": "7a831cb62ad71bf503fb60d41e414b8f316b55371194d21dc870d0ceeea9de00",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4086f531b73c74fb32e3159762d620545b30d0867ecf31e3a5495d368e1cf55a",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_gate",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': ...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_omit_gate.xml",
+      "xml_sha256": "20e00f3be8c8af51564f1a928f855884caf0b9eebff319a06c145e9973662f0e",
+      "log_sha256": "ed1e8e8c821a8e087e681609aef27867c8b1a072c5ddb367a7ea37e4b9cea884",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "f2cd4e0bec9f5b176ac38d45b761bf37c4ec67f5b98fc619554bd89beb151d45",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_reason",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin explicit selected refusal without invoice secrets\nassert ((9001, 'unava...alert': True}) == (9001, 'compo...alert': True})\n  \n  At index 1 diff: 'unavailable' != 'composite_unsupported'\n  Use -v to get more diff)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_reason.xml",
+      "xml_sha256": "7b4c78a4f8abda19e82975e780b04262aea27b5a4350054130c8ca17ce0f5a5e",
+      "log_sha256": "3f5af832c7c02bcd83c63b9fec5b787ae8ec2b42a6c6463d30e8c64bb004f30c",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "fc62c1dd1b09f02822a2049de22a58544359feec4d84a668fb277e08524c8944",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9..., ...}, ...})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.exa...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_strict.xml",
+      "xml_sha256": "7a5f4d2fd771cf2197e6d92cbed04b7615fbfd348aa91c036c6adbaf3e8a9827",
+      "log_sha256": "d2cc9ee85b61f992bfeb8f0b9af9aa0f6cf91700306e1c4ef8cfd03bb9717cac",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4e6b19b17337120f07984e94be7113b563c392463c41be87665d0567c0aa8254",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_late_gate",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': ...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_late_gate.xml",
+      "xml_sha256": "7b9aa4de20a295dd91e53aeede81eaff44aebbf94655174efa4055384681821a",
+      "log_sha256": "49a94ff7e2069ed75502df785ec09a6ab99fe0f4181070fc5148be754f4c1455",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "0d55cfd3e9ea935337695a3fea32403c5fcef6a76717353db3d1c94d5d34dd9d",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': ...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_wrong_ref.xml",
+      "xml_sha256": "c35c526ffac7cbedf4e2a0969a5af3c0c529c66bd49a6e49b0614b8d24a8aa1e",
+      "log_sha256": "8828cd939c3bb00eb80a22aed86e66c55eab82657fb7db5a08f09bafc2032cb0",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "2c2feb21419326e57228245ec577c62718c4f8ee1e7e52d560dbe07b69f9e812",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_order",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': ...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_omit_order.xml",
+      "xml_sha256": "e776f722e77141084b2b13efbfeb28a6bfd2cb65b86b7be29d14a5a03270d1ea",
+      "log_sha256": "e41d704f4f4ef217dce5b0afece55a1903bd53dc09ba74662217d1119e378644",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4ba4ac77969f69b6e0f13961517694b3b5f5af86762502cc05081ef23a58ea18",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-wallet_collision]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9..., ...}, ...})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_wallet_strict.xml",
+      "xml_sha256": "3de1230d9719e4bb0e62b92d362f3f16ea307808097020ca03e60a745761df2b",
+      "log_sha256": "dd2ae1e5b285536f66b547c4c2488f50c8e2d3aaf42b0d28b0842783e0d11bf0",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6d496f12b759d799e1ea11c713404b392776b5d6674b6526789995612444bbbc",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_no_expiry",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 2 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_no_expiry.xml",
+      "xml_sha256": "92570b1fa0f18ac8045a31c5fd3d51e87ee88321cfab3e935d54609e3ba894fb",
+      "log_sha256": "aade5113ffb583c790fe1faf642fe10403e9877ad4e8312e109f2af0eaf0a91a",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "2fc40a8f1ceea36cfd74ffdd1fdee822788500e6795b38def4e8d393b990e7ad",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_no_purge",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('list', (50,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'status': ...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_no_purge.xml",
+      "xml_sha256": "f587b1f12037360ec5bb68f89cc98d9b51322a0a43ab09e88d062917f3161f97",
+      "log_sha256": "92370777efd25841583afd2cb986c06fe98192ba79521415a1de542421f36cb2",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6560d6946218833b94f57f20da5148cd0d2bbc346eac5f81fc0a2ecc40dd6847",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_days",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 3 diff: ('purge', (), {'days': 6}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'st...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_days.xml",
+      "xml_sha256": "31df140dd10a25aab5d5ea478841067cc38196354708562f98da4f8556cd71c0",
+      "log_sha256": "3847a9b184d36afa35f6b331a3e7e38ba187c064acb863652442bd1c490e554e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "2d0cf2e40d6b4538790f37b09810544e5978264d4e556fd19859af00dad5f105",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_limit",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 4 diff: ('list', (49,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'status': ...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_limit.xml",
+      "xml_sha256": "1261f2569c5c6e43b7088bf8003ad928417c1afa2d6872253657ee0d809a999a",
+      "log_sha256": "d1f20a2836549e40be066565816d7e1e9e516d3895d9b6fd7c0f4c4d937ca383",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c9ec699890c984027716fd07b8b527c3f00f2e33b038dd5a221d749d15cf2410",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_refresh_before_housekeeping",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 2 diff: ('list', (50,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 102: {'id': 102, 'txn_id': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/protected-old', 'status': ...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_refresh_before_housekeeping.xml",
+      "xml_sha256": "5cb4ed15bce037fe33cda2949c65775dded0641bf7363a1a9599f86c3c0d5d87",
+      "log_sha256": "1fa498cedefd3dee0cb2771c54d4e3562c1735d19e921419f0885cf53ae8d652",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "d45ce33a49558d0be31d6194bf18fc3dbc7ba177a68db0bc174aeb958541b353",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_answer_before_delete",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, '\u2705 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0634\u062f.', {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/sele...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_answer_before_delete.xml",
+      "xml_sha256": "163ce73665ad639a0080c500e5cb181b04b9ebde45eafd91a0a1b7716fd34841",
+      "log_sha256": "b66b65bc67ef6db644df038f916c194c745136beedc8bd882330627836f10f40",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "42c8c7cce8fbd8af2a9e1c687969ee3c6dd03e0c96b29bd5e902085f2af4126d",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_delete",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 0 diff: ('delete', (100,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'source_amount_usd': 0.2, 'currency': None, 'invoice_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00', 'expires_at': '2027-01-01T00:00:00'}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'source_amount_usd': 2.0, 'currency': 'USDT_TRX', 'invoice_url': 'https://pay.example.invalid/selected', 'status': 'pendin...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_wrong_delete.xml",
+      "xml_sha256": "324499a3d93b60cff6da84b092cc07f129a0fba946cf3f5aba4ee78af37aec60",
+      "log_sha256": "424707ef6da1f7ea1ab7686228a3c445b2e00d4e1ad9181fdde5f6eae245037e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "9d95be772da6bac37c37bb5ca1447cdfd22845073204e39fc9d228586aeba269",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_refresh_filter",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-legacy]": "AssertionError: crypto admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (...d': 2, ...}})] == [('delete', (...d': 2, ...}})]\n  \n  At index 5 diff: ('edit', 9001, '\ud83e\ude99 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc \u06a9\u0631\u06cc\u067e\u062a\u0648\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:104', None)], [('\ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0634\u0628\u06a9\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:103', None), ('\u274c \u0644\u063a\u0648', 'cancel_crypto_invoice:103', None)], [('\ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #1 | 900 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:102', None)], [('\ud83d\udfe1 \u062c\u062f\u06cc\u062f | \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644 #999 | 17 \u062a\u0648\u0645\u0627\u0646', 'view_crypto_invoice:100', None), ('\u274c \u0644\u063a\u0648', 'cancel_crypt...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_omit_refresh_filter.xml",
+      "xml_sha256": "c72e62afa4867a441f0c81cb851fa2d4c4d755238aacc6460ab6982d23164dad",
+      "log_sha256": "a9c94b1e3a0d60118f298ceba6817007f804d6faeaa7681295661433eba69e65",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "eb818f6ac393e76ab86181ef70c54c086f25e2cb315dfc923aca8e73ff475823",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_lookup",
+      "ids": [
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_crypto_admin::test_crypto_admin[cancel-protected]": "AssertionError: crypto admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'txn_id': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': ...ind': 'wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'txn_id': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch96-P41-campaign-z8k1pzy1/cancel_wrong_lookup.xml",
+      "xml_sha256": "bd74788ba1990d422342e5f7bd150d02aac862bc643597fbffb4540f5556153a",
+      "log_sha256": "3cfe0d56f0e11ad83bdf07ff1aef4f1a1d7a3491c8a59a34104f3ea840f7e2ef",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "20683c25bc983baa1b5905780c0c55c72ab9eee970c5a5651072a57891d16878",
+        "database.py": "d4cbe26116c1857e7d51a40c2fbac3eb3e805ebd7e22aa964e67a1d3a4e3c3d7"
+      },
+      "disposition": "killed"
+    }
+  ],
+  "source_stable": true,
+  "runtime_identity": "c17ac9c51b1edbbc0dc888df4c0b490aa59f0e44e0cddaa6d1e0f8cf2e9c1c10",
+  "scratch_cleaned": true,
+  "entire_excluded_campaign_credit": 0
+}
