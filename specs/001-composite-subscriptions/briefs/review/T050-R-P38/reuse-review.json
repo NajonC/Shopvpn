@@ -1,0 +1,28 @@
+{
+  "family": "R61",
+  "actual_callers": [
+    "api_sms_forwarder_webhook",
+    "api_card_auto_invoice_status"
+  ],
+  "prior_sms_bound": "T050fz-ga ordinaryorder/catalog, realmatch/status/normalizedamount/log/result/handoff and downstreamseam",
+  "prior_status_bound": "T050i signedownedordinaryorder/catalog beforeauth and status/amount; selector/auth controls reused onlythere",
+  "missing_only_per_caller": [
+    "custompurchaseproduct",
+    "ownedcustomrenewaltarget",
+    "customrenewalproduct",
+    "ownedpoolrenewaltarget",
+    "poolrenewalproduct",
+    "fixedrequest",
+    "fixedrequestproduct"
+  ],
+  "new_primary_cases": 36,
+  "negative_selectors": 14,
+  "typed_collision_positive_controls": 20,
+  "signed_opaque_controls": 2,
+  "reference_dependencies": "campaign-review.json reference_dependencies exact60IDs",
+  "dependency_primary_credit": 0,
+  "no_accepted_primary_repetition": true,
+  "identical_auth_profile_sequence_observation": "status-custom_target alreadyu5101/U,post-upsert403 muststillalterfullSQL/userssequence",
+  "foreign_fixture_correction": "allassociatedselectedorder/target+invoiceownedforeignUSER+1; signedactorUSER404opaque; no assertion weakened",
+  "production_changes": false
+}
