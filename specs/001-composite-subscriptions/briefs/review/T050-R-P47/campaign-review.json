@@ -1,0 +1,933 @@
+{
+  "run_id": "824e98b4e4f94e3c83955ec82a301f8b",
+  "run_dir": "/home/nojan/.local/state/shopvpn-verification/824e98b4e4f94e3c83955ec82a301f8b",
+  "records_reviewed": 49,
+  "new_cases": 21,
+  "production_pass_ids": [
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-empty]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-completed]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-confirmed]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-expired]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-new]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-no_quote]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-no_url]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-opened]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-paid]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-rejected]",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-wallet_collision]"
+  ],
+  "production_passes": 12,
+  "missing_ids_reasons": {
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list_limit-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'id': 101,\n         'invoice_token': 'selected',...\n  \n  ...Full output truncated (9 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-completed]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+  },
+  "canonical_missing_reason_by_id": {
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[list_limit-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls",
+    "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-completed]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls"
+  },
+  "reference_executions": 21,
+  "reference_new": 21,
+  "reference_dependencies": [],
+  "dependency_new_primary_credit": 0,
+  "valid_required_mutation_kills": 47,
+  "records": [
+    {
+      "name": "production",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-legacy]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-wallet_collision]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list_limit-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-new]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-opened]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-paid]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-confirmed]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-completed]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-expired]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-rejected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-wallet_collision]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-no_url]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-no_quote]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-completed]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-empty]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list_limit-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ...d': 999, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {101: {'amount_toman': 900,\n         'created_at': '2026-12-04T12:00:00',\n         'id': 101,\n         'invoice_token': 'selected',...\n  \n  ...Full output truncated (9 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-completed]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/production.xml",
+      "xml_sha256": "2f16e4b61b3bd8f02b53c8d33a90ce4f5c3e648839c60b1f7671d4ed22b6b7eb",
+      "log_sha256": "44e1eeef8df05a6884b8ad5de6c63775930d8b4013c86f1d391a99e56e60a143",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "73d8781de295b74025735702b21df2548f28e54f83c89e8e0d87210068b63648",
+        "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011"
+      },
+      "disposition": "declared_missing_T052"
+    },
+    {
+      "name": "reference",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-legacy]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-wallet_collision]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list_limit-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-new]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-opened]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-paid]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-confirmed]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-completed]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-expired]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-rejected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-wallet_collision]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-no_url]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-no_quote]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-wallet_collision]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-completed]",
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-empty]"
+      ],
+      "failed_ids_reasons": {},
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/reference.xml",
+      "xml_sha256": "da1da68bf28be76d4c9ff3a410df2788151069bc68f2a9d3641c8e7b92bae872",
+      "log_sha256": "e00f7d57494d6ddbdf7250b2a40d7f357cb5da7194247ac298e0528764ebf90f",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "a671917da8b6ea2a16bfcea9861303001f6045aeb99a5968bd800eef33a6e064",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "passed"
+    },
+    {
+      "name": "list_omit_filter",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\u2b50 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot (\u0627\u0633\u062a\u0627\u0631\u0632 \u062a\u0644\u06af\u0631\u0627\u0645)\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udfe0 \u0631\u0633\u06cc\u062f \u0627\u0631\u0633\u0627\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:107', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:107', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:107', None)], [('cancelled | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:106', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:106', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:106', None)], [('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_omit_filter.xml",
+      "xml_sha256": "55d34bac2fb799cec083f6db49dcc9aa3e469304b6d62e0f7318f035fcaa49e0",
+      "log_sha256": "17adb52bc2b816624841415fac385d2f7338cbe0cb089858ab5a666e7df4b918",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "00f152c66c6e7c5ddd34c3c633e62a08993bf34bc355dab88a0cd1c9e28bce42",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_late_filter",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\u2b50 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot (\u0627\u0633\u062a\u0627\u0631\u0632 \u062a\u0644\u06af\u0631\u0627\u0645)\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udfe0 \u0631\u0633\u06cc\u062f \u0627\u0631\u0633\u0627\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:107', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:107', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:107', None)], [('cancelled | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:106', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:106', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:106', None)], [('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_late_filter.xml",
+      "xml_sha256": "97971febed7d616038e74c7e607b1c32b67051ba5fe5b1e60803b447d7c33803",
+      "log_sha256": "86aeec53985348cdf929e5f6ac30034bf23bcb77a859222ae66dfa6799a2ddd7",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6f4eddedf48d34095ea77ed8efb4f02cd09e97ab4f3eda0a584728bd32a19705",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_reason",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin mixed exclusion explicit diagnostic at caller\nassert False\n +  where False = any(<generator object test_noapay_admin.<locals>.<genexpr> at 0x714eaaf26400>)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_reason.xml",
+      "xml_sha256": "61b04bc6b9c3c77ab392e69524c0eae71d5bf016e1de9c58c2964bd60b3c7a7e",
+      "log_sha256": "b29cabf3811d20a548dc367a5ca67da914fb607d63c5c1de92c86ee8e9f4c968",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "10badc40fc1287d6a8ef303ce46c460cbab6a95a5d6610230288d1c5a0df8fa7",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_strict",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('answer', 9001, '\u0647\u06cc\u0686 \u067e\u0631\u062f\u0627\u062e\u062a NoapayBot \u0627\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.', {'show_alert': True}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.in...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_strict.xml",
+      "xml_sha256": "a3c4670e5b47c8d897389ce3e52b983cac45ae17927b267fd395846a633cf3bc",
+      "log_sha256": "aa8c6f7e9c3f7c7920c6712eda0079fcb0b7ecd8c1e7a2b92a4711f4c7493862",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "6f6e080547562fdeba4bcb3108f422a7ec56e20e5c43eba57b336876abbb0135",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\u2b50 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot (\u0627\u0633\u062a\u0627\u0631\u0632 \u062a\u0644\u06af\u0631\u0627\u0645)\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udfe0 \u0631\u0633\u06cc\u062f \u0627\u0631\u0633\u0627\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:107', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:107', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:107', None)], [('cancelled | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:106', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:106', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:106', None)], [('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_wrong_ref.xml",
+      "xml_sha256": "781625b85ed823393b4ad086660477bcbc0830a31bc22679278e336000e222d5",
+      "log_sha256": "fa5dd22dc1a0131631831b93c9e293c3a77b5dddcd8ffd8060401506c0fe7938",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "eb0ecea10f77b791d9d6505f5147c42ba4f91bffa73615c3f878ede5a505cdf3",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_omit_order",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\u2b50 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot (\u0627\u0633\u062a\u0627\u0631\u0632 \u062a\u0644\u06af\u0631\u0627\u0645)\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udfe0 \u0631\u0633\u06cc\u062f \u0627\u0631\u0633\u0627\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:107', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:107', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:107', None)], [('cancelled | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:106', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:106', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:106', None)], [('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_omit_order.xml",
+      "xml_sha256": "fb5e78e4ff426a4f249cc2cd72900d258fd44ec0fb4de51a92565f341a9f277d",
+      "log_sha256": "b9f0eee19af2f9ed59b34e8182c242d5861da832f49b2d8eec4d551eb9096030",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "15976760575b9a7f5c2ccd50d89cf819f30d2ae11c47e4c6cc7b858ce6eb239f",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 3 diff: ('edit', 9001, '\u2b50 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot (\u0627\u0633\u062a\u0627\u0631\u0632 \u062a\u0644\u06af\u0631\u0627\u0645)\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udfe0 \u0631\u0633\u06cc\u062f \u0627\u0631\u0633\u0627\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:107', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:107', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:107', None)], [('cancelled | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:106', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:106', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:106', None)], [('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_wallet_strict.xml",
+      "xml_sha256": "09e6fd94fb01db0f82fab3123d7f3d5d9a64fd984bd8c17e8f87a3102c92fbfb",
+      "log_sha256": "7a0bb341026b843ddbae67de9cbba29df0175e62b6e43458cdb283dbaae33101",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c41d09520293c21d4e0c5c18f8e941691a98312dae18476c07225c2c6c8c7903",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_no_expiry",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('purge', ()..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 0 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_no_expiry.xml",
+      "xml_sha256": "87337533c076a2756a86655abed04c8c45b429315d3a96da6091998ccb29b450",
+      "log_sha256": "6c8ece9a8cca66e6201c7e7a73ca6db4e40489563cbf8608737934bc7dd8c81c",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "8b4f8dadf4d84f0ecd14a47a768c5ff00b5cd8447599eee74c8afcd7180b2312",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_no_purge",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-12...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_no_purge.xml",
+      "xml_sha256": "11cd3c6109f4f06d0ed96ad4dfd4f8c09f805917f73e8534ca1d75dceb222927",
+      "log_sha256": "f76c267cc22fac0d41c02bc038bc7e911fdb3f2e9695b638bf4aad8ba8f937d8",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "d33c400a954c4d67c3c707ada89ca6ac6b45c39310f7032ed929e53347c1a4b3",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_days",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 1 diff: ('purge', (), {'days': 6}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_days.xml",
+      "xml_sha256": "1584e180a1685d65ff1b86996eccc7eb50f0432706c0ea7e5e57a873e24bd1ca",
+      "log_sha256": "ab15f25814f8a91480d480345db0e3cf4ce3d250c621102067c7dfaacc010574",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "7575d0722706cdb2d8324326a4b0a7b0f2a7695787c639b3da7a42c7c479f05e",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_limit",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('expire', (..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 2 diff: ('list', (49,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-12...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_limit.xml",
+      "xml_sha256": "539ca969971957d090290644955c8afa2ec425b931d4e4083fb23aa006c6fb45",
+      "log_sha256": "01a40aeaf668525d8039fb4afed71c7757dcdbf35f965480e87964760e27abc2",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "5bb0196f2dfbba606aef22a9873fbbe3f3a205160609dd81bbe9c1875fc21e6c",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "list_refresh_before_housekeeping",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[list-protected]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('list', (50..., ...}, ...})] == [('expire', (..., ...}, ...})]\n  \n  At index 0 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026-12...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/list_refresh_before_housekeeping.xml",
+      "xml_sha256": "bb108a3bfc4c0d68d863987f9adf53ea673803bbb3237641eff88da22173ed56",
+      "log_sha256": "f792fcb1e30806459c9622965fcac2e7af479d0824b7c8574974ca3b0d53022e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "0ab5ec39978ee2eda0c10119f9b62703f2fd652e682c59847d7eeb6a773c1b13",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_omit_gate",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_omit_gate.xml",
+      "xml_sha256": "87b2721bac6a34f70709625b23aca8fcec7d4954b08bb4994dcaa61014d770e2",
+      "log_sha256": "81bc8e47b721b2a81ce151eb5e1f8c05aed2f3650c7b09dcd6394741f903fb04",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "1ca1c63337d1dd3e2d19dfaee66dadd1b2839e31d12fea46af41c07b0d3116e2",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_reason",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin explicit selected refusal without invoice secrets\nassert ((9001, 'unava...alert': True}) == (9001, 'compo...alert': True})\n  \n  At index 1 diff: 'unavailable' != 'composite_unsupported'\n  Use -v to get more diff)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_reason.xml",
+      "xml_sha256": "e214a9f3413532d1c28e254363608ef18f11393e1f34280203416e8c9d8917e4",
+      "log_sha256": "8f7c07cf1a79e4e982f47bfb58fb85038eadd90d4ea63cb608d0813a24d3b40b",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "d819409e1753afe5ddb1f324b4d21b5806bc8a22891edbe678fdf157d04cd571",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_strict",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('answer', 9...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected',...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_strict.xml",
+      "xml_sha256": "15d126bc0af1250a07e9f5aed24d73f11f9faf794b82f3aa72a1c1b4a5e277ed",
+      "log_sha256": "f5b88e2b44f10c6ffc251d11d2462e81ea8f75fbf99dee682b95fba39767b755",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "1660c17a1626786c5f80fa5b87bf9c1de80322867b48eb372d43565e31b34dd8",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_late_gate",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 3 == 1)\n +  where 3 = len([('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_late_gate.xml",
+      "xml_sha256": "b58929c0f3f6ee18400a0c291b8b31a9400e7d5c555fe80a02512ed0b6dd0feb",
+      "log_sha256": "d0b000b9b38b706b2a900a52bfad0f911956fee9e30b4b669cfb4d6e8d44aaaf",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "397c0099699cd901bccae4116775d3638c25012bcf45fb8415bc543ad2af3765",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_wrong_ref.xml",
+      "xml_sha256": "7edc764f8a95bc12cfe03394290c0e4ae74a547fb7be11d622aacfbe1b4efbc8",
+      "log_sha256": "81bc8e47b721b2a81ce151eb5e1f8c05aed2f3650c7b09dcd6394741f903fb04",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "0499487a39696464e6f565fa65405f238ddb73b4e43bb2c552a06451b32af5d7",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_omit_order",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #1\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5101\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_omit_order.xml",
+      "xml_sha256": "3192b3c9f750be6dad82b6d1ff2d90c97f99fbcafbd74abafedeeb73a65eafd8",
+      "log_sha256": "aa9e51b79e2e193b9c7dc5ac710ed0b9f8ce44b940a74736d7cdb85d269c6ced",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "c34aa87523bf7e405720a2fe843710abac20a62d26e9b4e00336d6ce76882435",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-wallet_collision]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('answer', 9...d': 1, ...}})] == [('edit', 900...d': 1, ...}})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/sel...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_wallet_strict.xml",
+      "xml_sha256": "fbd81683bbee6b8cc8a9988e9061fff3e131384ea99eb43bbf793a76c72227cb",
+      "log_sha256": "0e0ede5d2bf8e4ac2c48ee19b7ed7500e88d8167caa21a8d37e422c3cf8275ba",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "b36fe75cea591e4424d2edd5006aff3b8c6b67b0c9802e6cca8f10ef6a65dfbe",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_amount",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 901 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 9...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_amount.xml",
+      "xml_sha256": "42001bb77086107e14daff46fcf28909f5474bc61a47c852904e5bd5a002465e",
+      "log_sha256": "2c79b6e1ee970c34c3c28bbc05adfa4844229512668c97aaacd64988cab88d7e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "b2f90951181f228622e2d0cfb922852e9226a8cd6c3230c6963382d7ae335fe5",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_owner",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5103\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 9...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_owner.xml",
+      "xml_sha256": "0843c41d760db449f54e026180bfa7f2554bf7036b973a9fe59df7808546d656",
+      "log_sha256": "ffc7d150444889eb2a2806100e6863d3c2cb461e5252d95f908c7cf8752cd1e3",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "47f30ba711ac6830c658a807d0df8c781ba62038286af78e8416a8332bff365d",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_ref",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #3\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 9...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_ref.xml",
+      "xml_sha256": "5851d3815c83eb8ed5ac292b9432561a0072d015b4619ee55193a2bd15e97c1f",
+      "log_sha256": "eaf676699ef0e4ed10af4e53326e0460534262f0437607c99bb1c551fb52d76a",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "7a933c847e39ca7053e8bce4bf189d79e40ada071eb3828c32840cbde6b229e1",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_keyboard",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:100', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 9...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_keyboard.xml",
+      "xml_sha256": "ca76658e8b83b595c4610ab67f4432db3a389f5681a829601890f88cf846e5af",
+      "log_sha256": "c3b5cf286124e656689a5cb82d41c3e263f64de32c5d6646288014bb9d83d056",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "fbf1455bc69132661d0eb83e6b0e7a798a07a79b0ff9fa8c5d1976e380cb835e",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_active",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-completed]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-completed]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe2 \u062a\u06a9\u0645\u06cc\u0644\\u200c\u0634\u062f\u0647\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quot...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_active.xml",
+      "xml_sha256": "9215ff8a7ee69d6505e0330beaeb8ef69b1a1ed668f025f36d9ca5df5275be1c",
+      "log_sha256": "abe3cd63749d0ab1ca91de124b8c6b604a6b88a064788ebd254ef7a3d94f618d",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "adb1ec9e802d35b38e47b79b95ecd05c5cbfe416acba8852d6766e28aa504d95",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_stars",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 20\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 9...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_stars.xml",
+      "xml_sha256": "d0838c1c4b7d4a2a44077e87391903bd6fe10e35f752e8670fa449d1bbc68949",
+      "log_sha256": "8bf37b8b921e573870ecb213315f2c80baa0bcabc0e0f163d427a9ca96b14415",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "bd61bf4d0749915c69762be0f024d3d1f1ae06fb371e6bef878ba2ed9d4eb330",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_quote",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 991 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 9...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_quote.xml",
+      "xml_sha256": "1667b7c4bd70e0fcaff1e137f697f1a246e65ef925e979a1e6d18fd1da68583a",
+      "log_sha256": "7ee642deaaef0d939381d9bd811981a175b82f0e6117076d7edb4d3f431a175c",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "28fd412fd34fcc24f1b6b611068a38797078756d411f62bbb8bc66f7561f6aff",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_url",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://wrong.example.invalid')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'us...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_url.xml",
+      "xml_sha256": "98cc3325a39bf9be121fca7ab2b5346ed72e2ece2e6c495629a27c23d7f8a14c",
+      "log_sha256": "40d0bcf989d4e6af00ead3cf7710b173f994432ada283d5fb6e13e5ad72067cd",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "5b12e0368cf8176d44688067669efa0f663f3570051c42cdde2549c69d32e362",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_check_id",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udcb1 \u0645\u0628\u0644\u063a \u0627\u0639\u0644\u0627\u0645\\u200c\u0634\u062f\u0647 \u062a\u0648\u0633\u0637 NoapayBot: 990 \u062a\u0648\u0645\u0627\u0646\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:100', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 9...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_check_id.xml",
+      "xml_sha256": "7bb326744ad673c0a92d7f5d7dc978dacaabbfb8b64d8a5e6aa7353aa068723e",
+      "log_sha256": "e5b0bd871f0111b0fcd2ebb01f5d8cd6e46eaeb44d63aaf9f90bf01836ad8140",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "4b4cca6a350ff301b53db996e51c7b9adf5b120c9e09d42fe003a69cfebf6a74",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_quote_omitted",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #101\\n\ud83e\uddfe \u0633\u0641\u0627\u0631\u0634: #2\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 900 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 19\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe0 \u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd17 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0646 \u0641\u0627\u06a9\u062a\u0648\u0631', None, 'https://pay.example.invalid/selected')], [('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:101', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:101', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_c...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_quote_omitted.xml",
+      "xml_sha256": "075f13ccc0eab670875895db3b6ad9006fbf7a3e23992bbe0f50a6761cdf55af",
+      "log_sha256": "e305650efe9ed09db0deb834d832e9930b9321ed13ed794cfa8b1a73e21da2ba",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "a61fb6a0d68c87e54336f81092d78eee90a3305574d5601902496c3a7d013fea",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_wrong_lookup",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('edit', 900...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('edit', 9001, '\u2b50 \u0641\u0627\u06a9\u062a\u0648\u0631 NoapayBot #100\\n\ud83d\udc5b \u0634\u0627\u0631\u0698 \u06a9\u06cc\u0641 \u067e\u0648\u0644: #999\\n\ud83d\udc64 \u06a9\u0627\u0631\u0628\u0631: 5102\\n\ud83d\udcb0 \u0645\u0628\u0644\u063a \u0633\u0641\u0627\u0631\u0634: 17 \u062a\u0648\u0645\u0627\u0646\\n\u2b50 \u062a\u0639\u062f\u0627\u062f \u0627\u0633\u062a\u0627\u0631\u0632: 170\\n\ud83d\udccc \u0648\u0636\u0639\u06cc\u062a: \ud83d\udfe1 \u062c\u062f\u06cc\u062f\\n\ud83d\udd50 \u0627\u06cc\u062c\u0627\u062f: 2026-12-04T12:00:00', [[('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc \u0648\u0636\u0639\u06cc\u062a', 'check_noapay_invoice:100', None)], [('\u274c \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0641\u0627\u06a9\u062a\u0648\u0631', 'cancel_noapay_invoice:100', None)], [('\u2b05\ufe0f \u0628\u0627\u0632\u06af\u0634\u062a \u0628\u0647 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot', 'adm_noapay_payments', None)]], {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'statu...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_wrong_lookup.xml",
+      "xml_sha256": "81c9e015730babe02f0d9ec9c38d5439b7ad173d3877a67e5022e016b52e1119",
+      "log_sha256": "36eef6addd573d4a6053996a13f50a26835160067097096336211822ef38ca46",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "0289c4090f0915e0bee84e905f647b49349930da6d7cf53bc5efcf607cfd7334",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "view_ack_before_view",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[view-pending]": "AssertionError: noapay admin allowed view exact selected owner ref amount status keyboard before answer\nassert ([('answer', 9...d': 2, ...}})] == [('edit', 900...d': 2, ...}})]\n  \n  At index 0 diff: ('answer', 9001, None, {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/view_ack_before_view.xml",
+      "xml_sha256": "df7b62afd6b82fbb3e95156377676fe423611388c044c73510bd33a5f19ffe6f",
+      "log_sha256": "2262e0fccd3aa27da744b03c223c222a39964e31fd0f7591008277aa5b581379",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "e1e5084286ef9a225df24e206af2ca6451e2cde981f0b95ef65d00de24518037",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_gate",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: ...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_omit_gate.xml",
+      "xml_sha256": "a0f1625da40d36032173d4075ace0b876ebf87ae894f46fa99d35a71228a2f79",
+      "log_sha256": "402f16f981da3f620de1d65b9ef50bfe849e494a1ab5ae7f57364d6f2d7f0002",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "91779c852c89267ffb373f2089c6128fe0ad934b3c8b14eb58d8c0cd0203f5a1",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_reason",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin explicit selected refusal without invoice secrets\nassert ((9001, 'unava...alert': True}) == (9001, 'compo...alert': True})\n  \n  At index 1 diff: 'unavailable' != 'composite_unsupported'\n  Use -v to get more diff)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_reason.xml",
+      "xml_sha256": "506a5c36da6107573abd62c05dce8603539d312ba20d0c902a847687aa891d3e",
+      "log_sha256": "014a54a0e2b7bb3c4e8d056c84fc73864637be70541d8584371e2a0bcd6db50e",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "a3bcec5323487d5dae5a89c1b36864c430cad83f7c0ff3dc5d41ca74a1bb8df9",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_strict",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected',...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_strict.xml",
+      "xml_sha256": "be3bf36c2199e0837c63088f20906398632e59d529fa4c60e9f1e76e4ae2a392",
+      "log_sha256": "816e2558a9fe5161358d3b4da8a587079193b564abe69ccbd13d42203362eb74",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "1f0eecd34bfd98156660b6a8abec39a9f2e2d918621602ddd321b4ac66847be3",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_late_gate",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: ...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_late_gate.xml",
+      "xml_sha256": "846e39f4e57d7ece1b990522f5f020e93794ec9f4930b675b967a27e26b3867e",
+      "log_sha256": "37c0feae5b287a23ff404569eb8a0b008643e1bf50a657b0e8afc6b769b2c567",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "3afcdfdba0fdf8622c0307ab5279986d60d78a728ee69544b44ce6b2d7d6780e",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_ref",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: ...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_wrong_ref.xml",
+      "xml_sha256": "567a60a06ad18f669173d2e677ba808d59fd44dcdad001fa77b34d8d8c770e7a",
+      "log_sha256": "37c0feae5b287a23ff404569eb8a0b008643e1bf50a657b0e8afc6b769b2c567",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "fc407cc7d3c70265ccd81df1b4d09a4cf0e66bca4166fe4475afc1d590ed2723",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_order",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: ...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_omit_order.xml",
+      "xml_sha256": "ea2e2f687203a987c01c81520d92ec0f23e92d344f3c750c76959baf69623359",
+      "log_sha256": "82bb59ff7446c96a250f7fc4f042b65af8fbe6bfe6fd07b670cfa865c0a06baa",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "e3907368940f511657ee42b2cbdbf8d3bf8a8f9543e48175c51689de6a50c94a",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wallet_strict",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-wallet_collision]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-wallet_collision]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 0 diff: ('answer', 9001, 'composite_unsupported', {'show_alert': True}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'wallet_topup', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/sel...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_wallet_strict.xml",
+      "xml_sha256": "e6a1749bb12e851d679faf08e983ab1edff546b716336a337b1294d66ad7a419",
+      "log_sha256": "c66db17ede15ef5017c1b717f573e3e3545a2f202c558037e1bae5807144a9cb",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "7942c1d05c51816929c175ec3b0b97965f3ddac0b37f7b468a38acec746b05fe",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_no_expiry",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 2 diff: ('purge', (), {'days': 7}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_no_expiry.xml",
+      "xml_sha256": "9ce47239a3d799f1b97ef1e1f1f2d0b2b5ee495dc56b117c51b09b8c2e5ce576",
+      "log_sha256": "f1327611f777480284299066c863cda38f39cbbb646b33c18417adcf6a30126f",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "033ac62d9298fec660f671f5efe3b3efa03eda0699c3e1bab61c166ad0830ad0",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_no_purge",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created_a...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_no_purge.xml",
+      "xml_sha256": "742df8393fc3c760b506035d13c6d823754a1f56b0e471fe4582ae255d5858a0",
+      "log_sha256": "9d802efc7deb206a0d0555f93aa4998383edc925380216943eb8b5da3936772d",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "1f759c20bc3106a62c5557fcebdd2e109d9924540ab04f320a0168380dcf2a15",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_days",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 3 diff: ('purge', (), {'days': 6}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'cr...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_days.xml",
+      "xml_sha256": "cd4b6f9641b602e1b43ba56075cfe68f5daba41c3f066dbed97dd7dd1415e3c1",
+      "log_sha256": "9c6b416f2c5d307ff9d02030f8df05798811434c9221e760bf9ec0e0f2945740",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "fd2b95445f818eff24eba9e315c2fcbaf92f104fd98175017cfe7951c943e91f",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_limit",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 4 diff: ('list', (49,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created_a...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_limit.xml",
+      "xml_sha256": "f052fe9cdc1a646b555a6ac86b4200957478cfa3101b1ee65a683914c667bc28",
+      "log_sha256": "2e69480cb001f28ef4f1b4a05a450bd7cb050406b8e2b86d2782647f2e216339",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "5d2ac2be6cac6aad526d1d205af76523150376822e71ddd1247873036d705160",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_refresh_before_housekeeping",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 2 diff: ('list', (50,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 102: {'id': 102, 'invoice_token': 'protected-old', 'kind': 'order', 'ref_id': 1, 'user_id': 5101, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/protected-old', 'status': 'completed', 'created_a...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_refresh_before_housekeeping.xml",
+      "xml_sha256": "dfef57ce84c164338a9081277bb3376d2647a12188dd35979c78f076f60b42e0",
+      "log_sha256": "2444fbad556fd2ae55f37759a97b2d599367cb703100996d8f450a00b2c80715",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "75ea496058752e48ba53b7a258ac9f966200a08551c3e5d60477a3bfc06950af",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_answer_before_delete",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('answer', 9..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 0 diff: ('answer', 9001, '\u2705 \u0641\u0627\u06a9\u062a\u0648\u0631 \u0644\u063a\u0648 \u0648 \u062d\u0630\u0641 \u0634\u062f.', {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pendi...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_answer_before_delete.xml",
+      "xml_sha256": "b8c60daaaeceff49c57b106d77fa9fd3bd04861b56e9c5c110118f0849d4fa3d",
+      "log_sha256": "9dc4456351832118c11dee280ee436825ce3e86e779decbadea46f04bf4c8100",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "1490c43b1891481c07b54f77ce3317a375649afaf0da3c37d588d0a5c5ea1cd1",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_delete",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 0 diff: ('delete', (100,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, 'user_id': 5102, 'amount_toman': 17, 'stars_count': 170, 'quoted_total_toman': None, 'payment_url': None, 'status': 'new', 'created_at': '2026-12-04T12:00:00', 'updated_at': '2026-12-04T12:00:00'}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 2, 'user_id': 5102, 'amount_toman': 900, 'stars_count': 19, 'quoted_total_toman': 990, 'payment_url': 'https://pay.example.invalid/selected', 'status': 'pending', 'created_at': '2026...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_wrong_delete.xml",
+      "xml_sha256": "e0ff33cf9ce0e66d521fde1cded01fa93b295abc5e52751b541adcbb69f96b6a",
+      "log_sha256": "2b0cea5bbe8e2672616917fa206e47da0daad1c98ac05c2c2ad488130367fd64",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "3faea4f6588350c1506c1870207766ec83230095b853b6669c984aaafed56bd5",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_omit_refresh_filter",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-legacy]": "AssertionError: noapay admin exact housekeeping deletion acknowledgment refresh order and eligible controls\nassert ([('delete', (..., ...}, ...})] == [('delete', (..., ...}, ...})]\n  \n  At index 5 diff: ('edit', 9001, '\u2b50 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627\u06cc NoapayBot (\u0627\u0633\u062a\u0627\u0631\u0632 \u062a\u0644\u06af\u0631\u0627\u0645)\\n\\n\u0627\u06cc\u0646 \u067e\u0631\u062f\u0627\u062e\u062a\\u200c\u0647\u0627 \u0628\u0647\\u200c\u0635\u0648\u0631\u062a \u062e\u0648\u062f\u06a9\u0627\u0631 \u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\\u200c\u0634\u0648\u0646\u062f \u0648 \u062f\u0631 \u0628\u062e\u0634 \u0633\u0641\u0627\u0631\u0634\\u200c\u0647\u0627/\u0634\u0627\u0631\u0698\u0647\u0627\u06cc \u062f\u0633\u062a\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\\u200c\u0634\u0648\u0646\u062f.', [[('\ud83d\udfe0 \u0631\u0633\u06cc\u062f \u0627\u0631\u0633\u0627\u0644\\u200c\u0634\u062f\u0647 | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:107', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:107', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:107', None)], [('cancelled | \u0633\u0641\u0627\u0631\u0634 #2 | 900 \u062a\u0648\u0645\u0627\u0646 (19\u2b50)', 'view_noapay_invoice:106', None), ('\ud83d\udd04 \u0628\u0631\u0631\u0633\u06cc', 'check_noapay_invoice:106', None), ('\u274c \u0644\u063a\u0648', 'cancel_noapay_invoice:106', None)], [('\ud83d\udd34 \u0645\u0646\u0642\u0636\u06cc\\u200c\u0634...\n  \n  ...Full output truncated (2 lines hidden), use '-vv' to show)"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_omit_refresh_filter.xml",
+      "xml_sha256": "46e44a69727e08323c7339d0573bb933bf4b2f63eddc3263ac149a05ab77fedc",
+      "log_sha256": "54c378685693e34991abe005e9fd1fd1edb167d04f209277c7c471e0dab6a1e0",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "f4102a2313c01f3c55aed9a781a43c34f5a55713c1d52a7ba5df5b6828b1f94c",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    },
+    {
+      "name": "cancel_wrong_lookup",
+      "ids": [
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]"
+      ],
+      "failed_ids_reasons": {
+        "tests.integration.test_composite_noapay_admin::test_noapay_admin[cancel-protected]": "AssertionError: noapay admin selected refusal before publication DELETE success or maintenance\nassert ({100: {'id': ..._id': 1, ...}} == {100: {'id': ..._id': 1, ...}}\n  \n  Omitting 2 identical items, use -vv to show\n  Use -v to get more diff and 2 == 1)\n +  where 2 = len([('delete', (101,), {}, {100: {'id': 100, 'invoice_token': 'decoy', 'kind': 'wallet_topup', 'ref_id': 999, ...}, 101: ...wallet_topup', 'ref_id': 999, ...}, 101: {'id': 101, 'invoice_token': 'selected', 'kind': 'order', 'ref_id': 1, ...}})])"
+      },
+      "xml": "/home/nojan/.local/state/batch99-P47-campaign-gxnrhw7y/cancel_wrong_lookup.xml",
+      "xml_sha256": "957a8fd84f9b7244ae506856ec4fa0dd4c6de243538ce8bfb8b83f35ee04786b",
+      "log_sha256": "402f16f981da3f620de1d65b9ef50bfe849e494a1ab5ae7f57364d6f2d7f0002",
+      "generated_sources_sha256": {
+        "handlers_admin.py": "19265a0114aaeee622192879d53aaa1188843b587424b24fd565d2b341839321",
+        "database.py": "f7a10ee51b38e6277386e66840f9a371e6cd852598003656324baf915dd51bb0"
+      },
+      "disposition": "killed"
+    }
+  ],
+  "source_stable": true,
+  "runtime_identity": "c17ac9c51b1edbbc0dc888df4c0b490aa59f0e44e0cddaa6d1e0f8cf2e9c1c10",
+  "scratch_cleaned": true,
+  "entire_excluded_campaign_credit": 0
+}
