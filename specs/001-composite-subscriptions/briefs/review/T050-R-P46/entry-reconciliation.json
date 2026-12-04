@@ -1,0 +1,30 @@
+{
+  "entry_head": "5f766431b43905e515a0cf53fa4039abd0ef182d",
+  "source_paths": {
+    "database.py": "4393a59fe1bcd0d3769f19f439efe74c6d3076686a96e8858c006f88f8f60011",
+    "tests/integration/test_composite_noapay_maintenance.py": "37df49474a843590963f50ba6fad17a6f180e54cd0d362b96edc6e1b66995ac0"
+  },
+  "requirements": [
+    "R69",
+    "H",
+    "T050",
+    "T052",
+    "FR-081",
+    "FR-086",
+    "SC-012"
+  ],
+  "actual_interfaces": [
+    "expire_stale_noapay_invoices(self)",
+    "purge_old_noapay_invoices(self, days: int=7)",
+    "cancel_and_delete_noapay_invoice(self, id_: int)"
+  ],
+  "same_shape_P44_support_zero_primary": true,
+  "prior_extra_packets_different_table": true,
+  "new_predicate_inputs": 34,
+  "expected_new_cases": 102,
+  "required_mutants": 48,
+  "scope_late_mutants_preserve_status_date": true,
+  "fresh_dependency_executions": 0,
+  "no_typed_association_multiplication": true,
+  "no_behavior_execution_yet": true
+}
