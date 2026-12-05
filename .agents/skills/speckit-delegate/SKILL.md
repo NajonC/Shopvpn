@@ -1,23 +1,23 @@
 ---
 name: "speckit-delegate"
-description: "Implement Spec Kit tasks through cheaper T3 child tasks, with Codex owning the brief, sensitive tests, mutation verification and acceptance. Recommends Sol 6.1 for most orchestration and Astra for the hardest contracts. Use when the user requests delegated Spec Kit implementation or continuation of that loop; not for ordinary implementation without delegation."
+description: "Implement Spec Kit tasks through cheaper T3 child tasks, with the orchestrator owning the brief, sensitive tests, mutation verification and acceptance. Supports both Antigravity (Neon orchestrator / Hydrogen coder) and Codex (Sol/Astra orchestrator / Luna or Hydrogen coder). Use when the user requests delegated Spec Kit implementation or continuation of that loop; not for ordinary implementation without delegation."
 ---
 
 # Delegated implementation
 
-This is `$speckit-implement` with bounded coding packets assigned to cheaper T3 children. You, the Codex orchestrator, read the specs, design the packet and its verification, write the brief, and independently check the result. The coder implements the brief and writes only the tests assigned to it.
+This is `speckit-implement` with bounded coding packets assigned to cheaper T3 children. You, the orchestrator (Antigravity or Codex), read the specs, design the packet and its verification, write the brief, and independently check the result. The coder implements the brief and writes only the tests assigned to it.
 
 The coder receives no parent history, does not research the spec files and never runs Spec Kit. Keep its context small and sufficient. Model selection never lowers the acceptance standard. When the user asks to review or edit this skill, do that work only; do not start the packet loop.
 
 ## User input
 
-Use the user's message following `$speckit-delegate` (or its named invocation). Do not require a literal `$ARGUMENTS` variable.
+Use the user's message following `/speckit-delegate` or `$speckit-delegate` (or its named invocation). Do not require a literal `$ARGUMENTS` variable.
 
 All optional, in any order:
 
 - `auto`: briefs need no separate approval. Equivalent session authorization also applies. Otherwise use **ask mode** (step 5). Both modes stop at unresolved product decisions, evidence gates and phase ends; routine implementation choices are yours. Continue beyond one packet only when the user asks (step 9).
 - A scope: a task range (`T013-T026`), a phase (`phase 2A`) or one task. Default: from the first unchecked task on.
-- `coder <providerInstanceId>/<model>`. Default: the coder `effort.md` names for the task, otherwise `antigravity/gemini-3.8-flash-high`.
+- `coder <providerInstanceId>/<model>`. Default: the coder `effort.md` names for the task, otherwise `antigravity/gemini-4-hydrogen` (`thought_level: "high"`).
 - Anything else is guidance for this run.
 
 ## Files in this skill
@@ -30,9 +30,9 @@ All optional, in any order:
 ## Setup (once per session)
 
 1. **Feature.** Run `.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks` from the repo root and take FEATURE_DIR from its output. Briefs live in `FEATURE_DIR/briefs/`.
-2. **Spec Kit checks.** Read [the installed Codex implementation skill](../speckit-implement/SKILL.md) and do its "Pre-Execution Checks" (`before_implement` hooks) and Outline step 2 (read-only checklist gate). This skill replaces its steps 3 and 5–8. Its step 4 (ignore files) becomes part of the first packet unless tasks.md already has a task for it. Invoke required hooks through their installed Codex skills/tools; printing a command is not execution. If the skill moved, locate its installed replacement; do not silently omit its gates.
+2. **Spec Kit checks.** Read [the installed implementation skill](../speckit-implement/SKILL.md) and do its "Pre-Execution Checks" (`before_implement` hooks) and Outline step 2 (read-only checklist gate). This skill replaces its steps 3 and 5–8. Its step 4 (ignore files) becomes part of the first packet unless tasks.md already has a task for it. Invoke required hooks through their installed skills/tools; printing a command is not execution. If the skill moved, locate its installed replacement; do not silently omit its gates.
 3. **Orientation.** Read the tasks.md header (format, markers, path conventions) and plan.md's source-code layout. Everything else you read per packet.
-4. **T3 tools.** Discover the available `orchestrator_capabilities`, `delegate_task`, `task_status`, `task_cancel` and pending-request tools using the harness's tool catalog (`ALL_TOOLS` in Codex code-mode). Do not hard-code a provider namespace or require Claude ToolSearch. Call `orchestrator_capabilities` once per thread before the first delegation; reuse it unless an error or user-named provider change requires another call. Confirm the selected coder and its options are supported and its provider can run children. If unavailable, report that and ask for a choice; never silently substitute a model or CLI. This skill explicitly uses T3 `delegate_task`, including for Luna.
+4. **T3 tools.** Discover the available `orchestrator_capabilities`, `delegate_task`, `task_status`, `task_cancel` and pending-request tools using the harness's tool catalog (declared tools and `tool_search`/`tool_call` in Antigravity/T3, or `ALL_TOOLS` in Codex code-mode). Do not hard-code a provider namespace or require Claude ToolSearch. Call `orchestrator_capabilities` once per thread before the first delegation; reuse it unless an error or user-named provider change requires another call. Confirm the selected coder and its options are supported and its provider can run children. If unavailable, report that and ask for a choice; never silently substitute a model or CLI. This skill explicitly uses T3 `delegate_task`, including for Hydrogen and Luna.
 5. **Unfinished packet.** If a brief in `FEATURE_DIR/briefs/` has a Status other than `accepted`, finish that packet first. Preserve its baseline and any unrelated user work.
    - `draft` or `approved`: revalidate its open points, baseline and verification plan against the current checkout, then continue at step 5 or step 6. Older briefs may need the reviewer section added before delegation.
    - `delegated (round N)`: follow the saved T3 continuation and completion notification. Read `task_status` only after completion wakes you; never use it to poll a running child. With no completion evidence, leave the packet pending rather than launch a duplicate. A task from another parent may require the user's original thread to resume it.
@@ -110,7 +110,7 @@ The user can override this for a packet. When you write them: put them where the
 2. Call `delegate_task`:
    - `task`: the brief's coder-facing portion only (before `## Reviewer verification`), followed by the full text of `coder-rules.md`. For older briefs, omit the Delegation log and any reviewer-only artifacts;
    - `title`: `<packet-id>: <short title>`;
-   - `target`: exact provider/model and supported settings in `target.options`. Luna uses `{"providerInstanceId":"codex","model":"gpt-6-luna","options":{"reasoningEffort":"xhigh"}}` unless the user specifies another effort. Gemini uses `antigravity/gemini-3.8-flash-high`; do not invent a separate effort option where none is listed. Never rely on the parent's inherited effort;
+   - `target`: exact provider/model and supported settings in `target.options`. Hydrogen uses `{"providerInstanceId":"antigravity","model":"gemini-4-hydrogen","options":{"thought_level":"high"}}` (or `"xhigh"` for dense multi-caller packets / user override). Luna uses `{"providerInstanceId":"codex","model":"gpt-6-luna","options":{"reasoningEffort":"xhigh"}}` unless the user specifies another effort. Pass only options `orchestrator_capabilities` lists for that model; never rely on the parent's inherited effort;
    - `role`: `implementation`, `mode`: `async`; leave `isolation` and `runtimeMode` unset (shared checkout, inherited mode);
    - `clientRequestId`: `<FEATURE_DIR name>-<packet-id>-r<round>`, e.g. `001-composite-subscriptions-T099-r1`. Reuse it only to retry that same round.
 3. Check the returned provider, model and options. Cancel a mismatched run immediately, inspect any partial edits, and report it rather than silently accepting a different coder. Record task id, child thread link, round, settings and returned `next` in the Delegation log; set Status `delegated (round N)`. This orchestrator-owned log entry is the sole checkout edit allowed while the child runs; its brief must list that file as read-only.
@@ -156,13 +156,13 @@ When the child finishes, check everything yourself; never take its report on tru
 
 Default to one packet per session, with a compact handoff so the next session need not reread earlier transcripts. This limits context growth; actual quota savings depend on the provider and caching. The task list, briefs and reusable verification artifacts retain the state.
 
-- Find the next unchecked task and apply `effort.md`. Save and report: `Next: <packet> | Orchestrator: <model>/<effort> | Coder: <provider/model, options> | Why: <reason> | Verification: <type/artifacts> | Blockers: <none or exact decision/gate>`. Recommend starting the next session with those settings and `$speckit-delegate`, then stop. Do not create a new thread or switch models yourself.
+- Find the next unchecked task and apply `effort.md`. Save and report: `Next: <packet> | Orchestrator: <model>/<effort> | Coder: <provider/model, options> | Why: <reason> | Verification: <type/artifacts> | Blockers: <none or exact decision/gate>`. Recommend starting the next session with those settings and `/speckit-delegate` (or `$speckit-delegate`), then stop. Do not create a new thread or switch models yourself.
 - If the user asked to keep going, announce the same recommendation and continue under their selected settings unless there is an unresolved escalation or gate. In ask mode obtain the next concrete brief approval; in auto mode continue directly. Model advice alone is not a new permission gate.
 - **Always stop** when the scope is done, at a stop condition from step 1, and at the end of each tasks.md phase. At a phase end, run the full suite, list what was built, the packets you took over and the concerns from the coder's reports, and wait for the user.
 
 ## When every task is done
 
-Do the installed `$speckit-implement` skill's step 9 (completion validation) and "Mandatory Post-Execution Hooks" yourself, then report. Missing-behavior test failures are no longer acceptable when their implementation tasks are complete.
+Do the installed `speckit-implement` skill's step 9 (completion validation) and "Mandatory Post-Execution Hooks" yourself, then report. Missing-behavior test failures are no longer acceptable when their implementation tasks are complete.
 
 ## Never
 

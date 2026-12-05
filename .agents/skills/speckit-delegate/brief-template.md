@@ -5,7 +5,7 @@
 - **Packet type**: characterization | test-only | implementation | mechanical
 - **Orchestrator**: <actual model/effort; recommended model/effort and reason if different>
 - **Coder**: <providerInstanceId>/<model>
-- **Coder options**: <explicit supported settings; Luna reasoningEffort=xhigh unless overridden>
+- **Coder options**: <explicit supported settings; Hydrogen thought_level=high/xhigh, Luna reasoningEffort=xhigh unless overridden>
 - **Tests written by**: coder | orchestrator (<reason, e.g. money: refund amounts>)
 
 <!-- Status: draft → approved → delegated (round N) → [taken over] → accepted -->

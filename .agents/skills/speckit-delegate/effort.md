@@ -1,20 +1,22 @@
 # Orchestrator and coder selection
 
-Use **GPT-6.1 Sol for most orchestration** and reserve **GPT-6 Astra for the hardest contract design and unresolved review gaps**. These are project routing recommendations, not measured guarantees of equal reliability or subscription savings. Both models must meet `verification.md`.
+Use **Antigravity Gemini 4 Neon (`antigravity/gemini-4-neon`)** in Antigravity sessions — or **GPT-6.1/6.2 Sol** (with **GPT-6/6.2 Astra** for the hardest contracts and unresolved review gaps) in Codex sessions. These are project routing recommendations, not measured guarantees of equal reliability or subscription savings. Every model must meet `verification.md`.
 
-Select three things separately: the orchestrator model/effort, the coder model/options, and the required verification. An Astra recommendation does not automatically choose Luna; a Sol packet does not get weaker verification.
+Select three things separately: the orchestrator model/effort, the coder model/options, and the required verification. Escalating the orchestrator does not automatically change the coder; a cheaper orchestrator or coder never gets weaker verification.
 
 ## Orchestrator routing
 
-1. The user's explicit settings win. Otherwise use `gpt-6.1-sol` at the task's baseline effort below, then apply an Astra override if listed or justified by the escalation rules.
+1. The user's explicit settings win. Otherwise match the active harness:
+   - **Antigravity sessions**: use `antigravity/gemini-4-neon` with `thought_level` set explicitly from the task's baseline (`medium`, `high`, or `xhigh`). Use `xhigh` for hard contract design, adversarial test design / mutation auditing (including remaining multi-caller T050 gap closure), and the escalation table below; use `high` for standard behavioral review and established patterns.
+   - **Codex sessions**: use `gpt-6.1-sol` (or `gpt-6.2-sol`) at the task's baseline effort below, then apply a `gpt-6-astra` (or `gpt-6.2-astra`) override if listed or justified by the escalation rules.
 2. `medium` is for mechanical changes, docs, presentation and straightforward additions to established patterns. `high` is the usual behavioral review setting. `xhigh` is for well-defined but interacting rules, concurrency, crash ordering and difficult test design. Set/recommend the level explicitly rather than relying on model defaults.
-3. An implementation whose difficult design and adversarial tests are already accepted can use Sol at `high` if the packet introduces no new concurrency, authority or lifecycle semantics. Explain that choice. Otherwise keep the baseline `xhigh`. Review test quality before relying on it.
+3. An implementation whose difficult design and adversarial tests are already accepted can drop from `xhigh` to `high` (`gemini-4-neon` or Sol) if the packet introduces no new concurrency, authority or lifecycle semantics. Explain that choice. Otherwise keep `xhigh`. Review test quality before relying on it.
 4. Sub-packets inherit the task's routing unless their actual scope justifies a different level; grouped packets take the highest required level. Split large tasks rather than defaulting to `max` or `ultra`. Do not recommend `low` for independent behavioral review. Explicit user overrides remain valid.
-5. For tasks added later (for example by `$speckit-converge`) use these criteria and record the reason. Completed tasks are not reopened merely because routing changed.
+5. For tasks added later (for example by `$speckit-converge` or `/speckit-converge`) use these criteria and record the reason. Completed tasks are not reopened merely because routing changed.
 
-### Astra overrides for this feature
+### Hard-contract overrides (`xhigh` Neon / Astra)
 
-Default to `gpt-6-astra` at `xhigh` for the following packets. These overrides concern the demanding design/review portion; a later implementation with a settled contract can return to Sol under rule 3.
+Default to **`antigravity/gemini-4-neon` (`thought_level: xhigh`)** in Antigravity sessions or **`gpt-6-astra` / `gpt-6.2-astra` (`reasoningEffort: xhigh`)** in Codex sessions for the following packets. These overrides concern the demanding design/review portion; a later implementation with a settled contract can return to `high` under rule 3.
 
 | Task | Why Astra is recommended |
 | --- | --- |
@@ -29,19 +31,19 @@ Default to `gpt-6-astra` at `xhigh` for the following packets. These overrides c
 | T190, T193, T198 | Coherent restore, uncertain/newer history and actual restore replacement/caller integration. |
 | T245, T264 | Final implementation and release gap review across contracts; split T245 by principle. Evidence/authorization gates still apply. |
 
-Other packets, including most `xhigh` entries below, remain Sol by default. For T043 the initial recommendation is **Astra/xhigh, Gemini Flash High coder**: its baseline is `high`, so the existing coder policy still selects Gemini. Resolve T042's open decisions and complete the brief first. If this packet has already been completed, recommend the actual next unchecked task instead.
+Other packets, including most `xhigh` entries below, remain `gemini-4-neon` (Antigravity) or Sol (Codex) by default. For T043 the initial recommendation is **`xhigh` Neon/Astra orchestrator, `antigravity/gemini-4-hydrogen` (`thought_level: high`) coder**: its baseline is `high`, so the coder policy selects Hydrogen. Resolve T042's open decisions and complete the brief first. If this packet has already been completed, recommend the actual next unchecked task instead.
 
 ### Escalation and session handoff
 
-Escalate a packet's recommendation to Astra/xhigh when source rules conflict, security/financial/recovery semantics remain ambiguous, or a reference/mutation survivor exposes an interaction the current orchestrator cannot explain. First inspect the failure: a missing import, fixture typo or routine coder mistake is a local fix, not an escalation. For large work, split by rules or sub-bullets before increasing model cost.
+Escalate a packet's recommendation to `xhigh` (`antigravity/gemini-4-neon` in Antigravity, or Astra in Codex) when source rules conflict, security/financial/recovery semantics remain ambiguous, or a reference/mutation survivor exposes an interaction the current orchestrator cannot explain. First inspect the failure: a missing import, fixture typo or routine coder mistake is a local fix, not an escalation. For large work, split by rules or sub-bullets before increasing model cost.
 
-Do not bring Astra in as a second reviewer for every Sol packet. One orchestrator owns the packet. If an escalation is needed, save a compact handoff in the brief: exact unresolved rules, relevant source locations, test/mutation IDs, existing artifacts and work completed. Do not mark it accepted. Recommend the user's next session settings; do not spawn an orchestrator, create a thread or pretend to switch your own model. If the user explicitly chooses to continue with the current model, continue the investigation with unchanged acceptance requirements.
+Do not bring in a second reviewer model for every routine packet. One orchestrator owns the packet. If an escalation is needed, save a compact handoff in the brief: exact unresolved rules, relevant source locations, test/mutation IDs, existing artifacts and work completed. Do not mark it accepted. Recommend the user's next session settings; do not spawn an orchestrator, create a thread or pretend to switch your own model. If the user explicitly chooses to continue with the current model, continue the investigation with unchanged acceptance requirements.
 
-At selection and handoff report the **recommended** model/effort and reason. In the brief/report record the **actual** model/effort from runtime metadata when known, otherwise say unknown. An Astra session can finish an ordinary Sol-recommended packet without restarting merely to match this table. Existing user permission to keep going is not revoked by a recommendation.
+At selection and handoff report the **recommended** model/effort and reason. In the brief/report record the **actual** model/effort from runtime metadata when known, otherwise say unknown. A higher-tier session (Neon `xhigh` or Astra) can finish an ordinary `high` packet without restarting merely to match this table. Existing user permission to keep going is not revoked by a recommendation.
 
 ## Baseline task effort
 
-The table preserves the 2026-10-26 task assessment for `specs/001-composite-subscriptions/tasks.md`. It supplies Sol's initial effort and preserves the 2026-10-27 coder allocation. Orchestrator overrides above do not change that allocation. It is a starting assessment; packet-specific evidence and user instructions take precedence.
+The table preserves the 2026-10-26 task assessment for `specs/001-composite-subscriptions/tasks.md`. It supplies the orchestrator's initial effort and preserves the 2026-10-27 coder allocation (with `antigravity/gemini-4-hydrogen` replacing the retired `antigravity/gemini-3.8-flash-high` model ID). Orchestrator overrides above do not change that allocation. It is a starting assessment; packet-specific evidence and user instructions take precedence.
 
 ### Baseline criteria
 
@@ -95,12 +97,12 @@ Split T086, T103, T181 and T183 into sub-packets by their bullets, and T245 by c
 
 ## Coder
 
-A packet uses SKILL.md's default coder, `antigravity/gemini-3.8-flash-high`, unless this section names another. The user's `coder` argument wins over both. Luna, `codex/gpt-6-luna`, runs at `reasoningEffort` `xhigh` (SKILL.md step 6).
+A packet uses SKILL.md's default coder, `antigravity/gemini-4-hydrogen` (`thought_level: "high"`, replacing retired `antigravity/gemini-3.8-flash-high`), unless this section names another. The user's `coder` argument wins over both. Use `thought_level: "xhigh"` on `antigravity/gemini-4-hydrogen` for dense multi-caller test or behavior packets (for example complex T050 gap-closure packets); use `codex/gpt-6-luna` at `reasoningEffort: "xhigh"` for `xhigh`-baseline packets or as a cross-provider escalation coder after two Hydrogen rounds fail (SKILL.md step 6–7).
 
-- **Phase 2A** (characterization; owner decision 2026-10-27): Luna for T013–T018, T020, T021, T023 and T026–T031; Gemini for T019, T022, T024 and T025. Luna writes all the tests of its packets (SKILL.md step 4). T023 and T029 span many files: split them into sub-packets by file.
-- **Phase 2B onwards** (owner decision 2026-10-27): Luna for packets whose **baseline table level** is xhigh, Gemini for high and medium. Orchestrator effort changes or Astra overrides do not silently change this choice. The orchestrator still writes the step 4 sensitive test groups. For an unlisted task, classify its baseline using the criteria above, then choose the coder separately from any Astra escalation.
+- **Phase 2A** (characterization; owner decision 2026-10-27): Luna for T013–T018, T020, T021, T023 and T026–T031; Hydrogen (replacing Gemini Flash High) for T019, T022, T024 and T025. Luna writes all the tests of its packets (SKILL.md step 4). T023 and T029 span many files: split them into sub-packets by file.
+- **Phase 2B onwards** (owner decision 2026-10-27): Luna for packets whose **baseline table level** is `xhigh`, Hydrogen for `high` and `medium` (including T050–T053; bump Hydrogen to `thought_level: "xhigh"` on dense multi-caller packets). Orchestrator effort changes or Neon/Astra overrides do not silently change this choice. The orchestrator still writes the step 4 sensitive test groups unless the user overrides that per packet or scope (for example authorizing Hydrogen to draft test-only files under orchestrator reference and mutation verification). For an unlisted task, classify its baseline using the criteria above, then choose the coder separately from any orchestrator escalation.
 
-Pass Luna's `reasoningEffort: "xhigh"` in `target.options` even when the parent runs at medium/high. For `antigravity/gemini-3.8-flash-high`, High is part of the model ID; pass only options the capability tool actually lists. A user-specified coder/effort wins. An unavailable requested provider/model must be reported, never substituted without the user's choice.
+Pass explicit coder effort in `target.options` even when the parent runs at a different level: `{"thought_level": "high"}` (or `"xhigh"`) for `antigravity/gemini-4-hydrogen`, and `{"reasoningEffort": "xhigh"}` for `codex/gpt-6-luna`. Pass only options the capability tool actually lists. A user-specified coder/effort wins. An unavailable requested provider/model must be reported, never substituted without the user's choice.
 
 ## Verification is independent of effort
 
