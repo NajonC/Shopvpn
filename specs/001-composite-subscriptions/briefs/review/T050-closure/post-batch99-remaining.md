@@ -5,7 +5,7 @@
 - **Authoritative audit sources combined**:
   1. Astra 6.2 independent coverage audit register: `/home/nojan/.local/state/shopvpn-T050-audit-c592e646-6aXohUcE/findings.tsv` (236 rows across T051–T053 callers/selectors).
   2. Neon independent source-to-test audit (thread `6e3c1c73-0992-4d28-b0d1-b3c41fa2fde1`), adding 3 real gaps (+ 1 optional setting hook) absent from Astra's register (`reseller_auto_provision.py` `main_db` `fixed_product`, polymorphic `source='test'` `custom_configs.product_id -> test_config_plans` + inactive test plan in `api_test_config_status`, `config_delivery.py` typed order associations, and optional referral free-config reward config hooks).
-- **Current status after Batch 102**: **6 of 14 packets CLOSED (P1–P6); 8 packets REMAINING (P7–P14, with P14 optional strict hardening)**. `T050`, `T051`, `T052`, `T053` remain unchecked `[ ]` in `specs/001-composite-subscriptions/tasks.md`.
+- **Current status after Batch 103**: **8 of 14 packets CLOSED (P1–P8); 6 packets REMAINING (P9–P14, with P14 optional strict hardening)**. `T050`, `T051`, `T052`, `T053` remain unchecked `[ ]` in `specs/001-composite-subscriptions/tasks.md`.
 
 ---
 
@@ -19,8 +19,8 @@
 | **Batch 101** | **P4** (`T050-CG-P04`) | **CLOSED** | Mini App selected GETs (`miniapp/server.py:2959` `api_list_public_gateways` with explicit `product_id`, `miniapp/server.py:506` `api_orders` pending `custom_product_id` & non-blocking omitted `is_renewal`, `miniapp/server.py:1356` `api_expiring` bank row) and legacy reverse `orders.config_id` + bank product in `miniapp/server.py:565` `api_delete_order_config` & `admin_panel/server.py:2632` `api_user_config_delete` | Astra `findings.tsv:19-22,179` |
 | **Batch 102** | **P5** (`T050-CG-P05`) | **CLOSED** | Typed order associations at receipt & delivery callers: `miniapp/server.py:3779` `api_order_receipt` (`custom_product_id`, renewal target/product), `handlers_user.py:1560` `receive_receipt` & `L5127` `reseller_request_receipt_catch` (`products.service_kind`, `custom_product_id`, renewal target/product), and `config_delivery.py:133` `deliver_config_to_user` (native `products.service_kind`, `custom_product_id`, renewal target/product when `product_id == 0`) | Shared (Astra `findings.tsv:23,82-83` + Neon Gap 5) |
 | **Batch 102** | **P6** (`T050-CG-P06`) | **CLOSED** | Polymorphic `source='test'` `custom_configs.product_id -> test_config_plans` (refusal/exclusion + bidirectional non-false-positive on numeric ID collision with `custom_config_products`) across all 5 `source='test'`-permitting/handling Mini App routes (`api_custom_configs`, `api_delete_custom_config`, `api_custom_config_history`, `api_sub_info`, `api_expiring`), owner web (`api_admin_custom_config_delete`/`transfer`), and `miniapp/server.py:1151` `api_test_config_status` (inactive composite test plan) | Neon Gap 6 |
-| **Batch 103** | **P7** | **REMAINING** | `ai_support.py` parent-record resolution: `_tool_check_account_status` (`L575`), `_resolve_service_target` (`L874`), `_prepare_renewal` (`L925`), and all custom/stock/renewal AI tools (`L982-1178`) when only parent `products`/`orders`/`custom_config_products`/`test_config_plans` is composite (real migrated schema) | Shared (Astra `findings.tsv:58-71` + Neon Gap 4a) |
-| **Batch 103** | **P8** | **REMAINING** | `handlers_user.py` service & AI-dispatch parent-record resolution: `_my_orders_items` (`L2671`), service read/mutation handlers (`T050w`–`T050ab`, `T050jz`–`T050ke`), and AI-dispatch handlers (`T050kl`–`T050kq`, `L5744-6204`) with parent-only markers | Shared (Astra `findings.tsv:24-44,72-81` + Neon Gap 4b) |
+| **Batch 103** | **P7** (`T050-CG-P07`) | **CLOSED** | `ai_support.py` parent-record resolution: `_tool_check_account_status` (`L575`), `_resolve_service_target` (`L874`), `_prepare_renewal` (`L925`), and all custom/stock/renewal AI tools (`L982-1178`) when only parent `products`/`orders`/`custom_config_products`/`test_config_plans` is composite (real migrated schema) | Shared (Astra `findings.tsv:58-71` + Neon Gap 4a) |
+| **Batch 103** | **P8** (`T050-CG-P08`) | **CLOSED** | `handlers_user.py` service & AI-dispatch parent-record resolution: `_my_orders_items` (`L2671`), service read/mutation handlers (`T050w`–`T050ab`, `T050jz`–`T050ke`), and AI-dispatch handlers (`T050kl`–`T050kq`, `L5744-6204`) with parent-only markers | Shared (Astra `findings.tsv:24-44,72-81` + Neon Gap 4b) |
 | **Batch 104** | **P9** | **REMAINING** | `handlers_user.py` Telegram renewal flow parent-record resolution: `cb_service_renew_start` (`L3545`), `receive_renewal_amount` (`L3606`), `cb_service_renew_pick` (`L3648`), `_process_renewal_order` (`L3463`), `cb_pay_*_renewal` (`L3704-3854`), `receive_customgw_phone_renewal` (`L3879`), `receive_renewal_receipt` (`L3919`) (`T050kf`–`T050kk`) with only the existing service's parent product/origin marked | Shared (Astra `findings.tsv:45-57` + Neon Gap 4b) |
 | **Batch 104** | **P10** | **REMAINING** | Admin stock-add & non-owner pending-order review: `admin_panel/server.py:3253` `api_add_configs`, `handlers_admin.py:1286,1303,1317` (`cb_admin_add_configs`, `cb_pick_product_for_configs`, `process_add_configs`), and `handlers_admin.py:1740,1751` (`cb_admin_pending_orders`, `cb_view_order` for legacy staff lacking main-owner composite payment authority, preserving owner manual-payment exception) | Astra `findings.tsv:10-15` (+ Neon scope note) |
 | **Batch 105** | **P11** | **REMAINING** | Extra-gateway pre-migration schema compatibility & multi-item `request_text`: `P27–P32` SQL/payment/user/admin callers (`database.py:5485-5520`, `extra_gateway_payment.py`, `extra_gateway_user.py`, `extra_gateway_admin.py`) verified on a native pre-discriminator DB lacking `products.service_kind` (SC-012) AND with secondary composite items in `reseller_request.request_text` | Astra `findings.tsv:84-102,153-171` |
@@ -87,7 +87,7 @@
   - Campaign evidence: runner `bef1ddd2edad4979a866d62473b7cce4` (`365/365` reference pass including T050m, T050jh-ji, T050jd-je, T050iz-ja, T050c, T017, T029 & T015 characterization, `42/42` valid rule-based kills, `0` survivors, `0` invalid; prior runs `630b415e19714f63a14b82cef1790c76` and `3326a132a7094e7784d2da2641566a76` excluded with zero credit, both reviewed & acknowledged).
   - Closes Astra `findings.tsv:23,82-83` + Neon Gap 5 (`miniapp/server.py:3779`, `handlers_user.py:1560,5127`, `config_delivery.py:133`).
 
-- **P6 (`T050-CG-P06`) — CLOSED**:
+- **P6 (`T050-CG-P06`) — CLOSED** (commit `4198b077ff2fce4b02eae6e785933db5c09cff92`):
   - Brief: `specs/001-composite-subscriptions/briefs/T050-CG-P06.md`
   - Tests:
     - `tests/integration/test_composite_polymorphic_test_source_guards.py` (48 cases: 33 pass + 15 declared missing-T052/T053; orchestrator-written sensitive signed Mini App/admin auth, non-disclosure, irreversible delete/transfer & inactive trial link suite)
@@ -100,11 +100,33 @@
   - Outcome: `16,753` passed + `5,264` exact declared missing-T051–T053 failures (`5,222` inherited + `27` P5 + `15` P6; `0` changed; `0` stable reason mismatches), `588/588` characterization passes, `53/53` provider-factory passes, `0` errors, `0` skips.
   - Updated committed failure ledger: `specs/001-composite-subscriptions/briefs/review/T050-CG-P06/offline-failures.json` (with `B102-external-evidence-index.json` & `B102-preservation.json`).
 
+### Batch 103 — Closed Packets (P7 & P8)
+
+- **P7 (`T050-CG-P07`) — CLOSED** (commit `810e2de3449bccf0673766906ad74f61a343d789`):
+  - Brief: `specs/001-composite-subscriptions/briefs/T050-CG-P07.md`
+  - Tests:
+    - `tests/integration/test_composite_ai_parent_resolution_guards.py` (167 cases: 66 pass + 101 declared missing-T053; orchestrator-written sensitive wallet/renewal pricing, credential/subscription-URL/history non-disclosure, access control, irreversible delete/transfer & cross-owner opaque suite)
+  - Campaign evidence: runner `3e2e9d0fdf8d4228b535d677d4f39233` (`520/520` reference pass including `T050f/q/s/t/u`, `test_composite_ai_catalog_legacy.py` & `test_legacy_renewal_reminders.py`, `39/39` valid rule-based kills, `0` survivors, `0` invalid; prior runs `d7b5c91afca649f29dde49b5889d6278` and `8740b075264f4b72a563df53c232c7d4` excluded with zero credit, both reviewed & acknowledged).
+  - Closes Astra `findings.tsv:58-71` + Neon Gap 4a (`ai_support.py:575,874,925,982-1153`).
+
+- **P8 (`T050-CG-P08`) — CLOSED**:
+  - Brief: `specs/001-composite-subscriptions/briefs/T050-CG-P08.md`
+  - Tests:
+    - `tests/integration/test_composite_telegram_service_and_ai_parent_guards.py` (205 cases: 58 pass + 147 declared missing-T052/T053; orchestrator-written sensitive subscription-URL/QR/links/history secret non-disclosure, wallet renewal debits & auto-renew flags, access cutting/toggling, irreversible delete/transfer & cross-owner opaque suite)
+  - Campaign evidence: runner `f3e31f88fe5f455488f921c710636b89` (`732/732` reference pass including `T050jz-ka`, `T050kb-kc`, `T050w`–`T050aa`, `T050km`–`T050kp` & `T013`, `51/51` valid rule-based kills, `0` survivors, `0` invalid, reviewed & acknowledged). Note: historical Nov-7 `T050ab:87` list-rendering expectation predates Nov-17 `T050jz-ka`'s `_show_my_orders_list` composite filtering; both suites preserved untouched in T050 for reconciliation during T052/T053 implementation.
+  - Closes Astra `findings.tsv:24-44,72-81` + Neon Gap 4b (`handlers_user.py:2615,2671,2844-3432,5744-6204`).
+
+- **Batch 103 Complete 8-Partition Offline Suite**:
+  - Runner `c06cf39a38ad4551955fa5af6a3533e0` (`shopvpn-batch103-p08-full.service`, `NOFILE=1048576` on all 8 partitions, `source_changed: false`, `runtime_stable: true`, `scratch_cleaned: true`, reviewed & acknowledged).
+  - Collection: `22,389` unique tests (`ids_sha256 = a93cd19068c37e350fdceb942797b0eec43df80bcb210f1dc13617f0f4a8c43f`), exact union of `22,017` prior (Batch 102) + `167` P7 + `205` P8.
+  - Outcome: `16,877` passed + `5,512` exact declared missing-T051–T053 failures (`5,264` inherited + `101` P7 + `147` P8; `0` changed; `0` stable reason mismatches), `588/588` characterization passes, `53/53` provider-factory passes, `0` errors, `0` skips.
+  - Updated committed failure ledger: `specs/001-composite-subscriptions/briefs/review/T050-CG-P08/offline-failures.json` (with `B103-external-evidence-index.json` & `B103-preservation.json`).
+
 ---
 
 ## Preserved Scope Boundaries & Non-Waived Disclosures
 
 - **Explicitly outside T050**: `T192`, `T211–T214`, broader owner-web/admin-MiniApp non-T050 routes (including `admin_panel/server.py:_notifier_loop` / `_check_stuck_gateway_payments`), live/real-panel/payment/Telegram/E-001–E-005/G-P/release gates.
-- **Preserved legacy behaviors & exceptions**: characterized legacy defects, approved manual composite payment exceptions (`FR-005`/`NG-01`), and all 17 untracked exclusion files + 12,002 restored files + batch 88–102 external evidence indexes.
+- **Preserved legacy behaviors & exceptions**: characterized legacy defects, approved manual composite payment exceptions (`FR-005`/`NG-01`), and all 17 untracked exclusion files + 12,002 restored files + batch 88–103 external evidence indexes.
 - **Unwaived historical disclosures retained**: SQLite retained DB/WAL/SHM FD lifetime concern, earlier RepositoryBusy/timeout/SIGTERM provenance (`UNKNOWN`), reconstructed historical summary hash. Offline evidence never lifts live or G-P gates.
-- **Next recommended batch**: **Batch 103 — P7 & P8** (`Orchestrator: antigravity/gemini-4-neon, thought_level=xhigh`; `Coder: antigravity/gemini-4-hydrogen, thought_level=xhigh` for genuine nonsensitive remainders only, with sensitive authority/money/destructive tests orchestrator-written under `SKILL.md` step 4).
+- **Next recommended batch**: **Batch 104 — P9 & P10** (`Orchestrator: antigravity/gemini-4-neon, thought_level=xhigh`; `Coder: antigravity/gemini-4-hydrogen, thought_level=xhigh` for genuine nonsensitive remainders only, with sensitive authority/money/destructive tests orchestrator-written under `SKILL.md` step 4).
