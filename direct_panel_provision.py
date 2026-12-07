@@ -13,6 +13,7 @@ import logging
 import random
 import string
 
+from composite.identification import _row_get, order_is_composite, row_is_composite
 from panel_providers import get_provider, PanelError, PanelUsernameTakenError
 
 logger = logging.getLogger(__name__)
@@ -44,6 +45,18 @@ async def provision_direct(db, product, quantity: int = 1, user_id: int = None, 
     if not isinstance(quantity, int) or quantity < 1:
         raise ProvisionError("تعداد درخواستی نامعتبر است.")
 
+    order = db.get_order(order_id) if (db is not None and order_id is not None) else None
+    product_id = _row_get(product, "id")
+    if (
+        row_is_composite(product)
+        or (db is not None and product_id and row_is_composite(db.get_product(product_id)))
+        or (order is not None and order_is_composite(db, order))
+    ):
+        logger.warning("Refusing legacy direct provisioning for composite_unsupported target")
+        raise ProvisionError(
+            "composite_unsupported: legacy direct provisioning cannot provision composite products or orders"
+        )
+
     server_id = product["provision_server_id"]
     if not server_id:
         raise ProvisionError("این محصول به هیچ پنلی وصل نشده است.")
@@ -61,7 +74,6 @@ async def provision_direct(db, product, quantity: int = 1, user_id: int = None, 
     provider = get_provider(server)
     prefix = db.get_custom_config_prefix()
     planned = []
-    order = db.get_order(order_id) if order_id is not None else None
     if order and order["config_name"]:
         planned = planned_usernames(order["config_name"], quantity)
     built = []

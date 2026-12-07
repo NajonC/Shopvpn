@@ -17,6 +17,7 @@ import logging
 import random
 import string
 
+from composite.identification import _row_get, order_is_composite, row_is_composite
 from config import DB_PATH as MAIN_DB_PATH
 from database import Database
 from panel_providers import get_provider, PanelError, PanelUsernameTakenError
@@ -26,6 +27,13 @@ logger = logging.getLogger(__name__)
 
 class ProvisionError(Exception):
     pass
+
+
+def _refuse_composite() -> None:
+    logger.warning("Refusing legacy reseller provisioning for composite_unsupported target")
+    raise ProvisionError(
+        "composite_unsupported: legacy reseller provisioning cannot provision composite records"
+    )
 
 
 def _random_username(prefix: str = "r") -> str:
@@ -58,6 +66,23 @@ async def provision_auto_config(
     if not isinstance(quantity, int) or quantity < 1:
         raise ProvisionError("تعداد درخواستی نامعتبر است.")
 
+    if row_is_composite(product):
+        _refuse_composite()
+    if local_db is not None:
+        if source == "test":
+            if product_id_for_config is not None and row_is_composite(
+                local_db.get_test_config_plan(product_id_for_config)
+            ):
+                _refuse_composite()
+        else:
+            local_product_id = _row_get(product, "id")
+            if local_product_id and row_is_composite(local_db.get_product(local_product_id)):
+                _refuse_composite()
+        if order_id is not None:
+            order = local_db.get_order(order_id)
+            if order is not None and order_is_composite(local_db, order):
+                _refuse_composite()
+
     owner_id = local_db.get_owner_telegram_id()
     if not owner_id:
         raise ProvisionError("مالک این بات مشخص نیست؛ با پشتیبانی تماس بگیرید.")
@@ -84,6 +109,9 @@ async def provision_auto_config(
     supply = main_db.get_reseller_supply(owner_id)
     is_fixed_product = supply["model"] == "fixed_product"
     if is_fixed_product:
+        candidate_fixed_id = int(_row_get(product, "id") or 0) or supply["product_id"]
+        if candidate_fixed_id and row_is_composite(main_db.get_product(candidate_fixed_id)):
+            _refuse_composite()
         # مدل «محصول آماده» (بند ۳.۳ اسپک): مصرف واحدی از reseller_product_credit،
         # نه از reseller_credit_gb. حجم/مدت محصول همچنان برای خودِ ساخت کانفیگ روی
         # پنل لازم است، ولی اعتبارسنجی/کسر بر اساس تعداد است نه گیگابایت.
@@ -229,6 +257,13 @@ async def provision_test_config(local_db: Database, plan, user_id: int = None) -
     پنل اعتبار حجمی نماینده است (فیلد panel_server_id خود پلن نادیده گرفته
     می‌شود چون نماینده فقط به یک پنل اعتباری دسترسی دارد). این هم مثل بقیه‌ی
     محصولات auto-provision، مصرف واقعی روی پنل دارد و از اعتبار کم می‌شود."""
+    if row_is_composite(plan):
+        _refuse_composite()
+    plan_id = _row_get(plan, "id")
+    if local_db is not None and plan_id is not None and row_is_composite(
+        local_db.get_test_config_plan(plan_id)
+    ):
+        _refuse_composite()
     volume_gb = plan["volume_mb"] / 1024.0
     duration_days = plan["duration_hours"] / 24.0
     fake_product = {"name": plan["name"], "auto_provision_volume_gb": volume_gb, "duration_days": duration_days}
@@ -248,6 +283,8 @@ async def provision_reseller_fixed_product(main_db: Database, owner_id: int, pro
     if not main_db.is_reseller(owner_id):
         raise ProvisionError("این کاربر نماینده فعال نیست.")
     product = main_db.get_product(product_id)
+    if row_is_composite(product):
+        _refuse_composite()
     if not product or not product["is_active"] or not product["is_auto_provision"]:
         raise ProvisionError("محصول انتخاب‌شده برای ساخت خودکار آماده نیست.")
     if main_db.get_reseller_product_credit(owner_id, product_id) < quantity:

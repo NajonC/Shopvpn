@@ -17,13 +17,17 @@
 
 from datetime import datetime
 from io import BytesIO
+import logging
 
 import qrcode
 from aiogram import Bot
 from aiogram.types import BufferedInputFile
 
+from composite.identification import order_is_composite
 from jalali import to_jalali_str
 from sub_info import fetch_individual_links
+
+logger = logging.getLogger(__name__)
 
 
 def build_qr_bytes(link: str) -> bytes:
@@ -152,6 +156,14 @@ async def deliver_config_to_user(
     (نسخه‌ی aiogram - برای فراخوانی از داخل خودِ بات. برای پنل وب مستقل از
     admin_panel.config_delivery_web.deliver_config_to_user_web استفاده کن.)
     """
+    if db is not None and order_id is not None:
+        order = db.get_order(order_id)
+        if order is not None and order_is_composite(db, order):
+            logger.warning("Refusing legacy config delivery for composite_unsupported order")
+            raise ValueError(
+                "composite_unsupported: legacy config delivery cannot deliver composite orders"
+            )
+
     if isinstance(links, str):
         links = [links]
     total = len(links)
