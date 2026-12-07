@@ -2,15 +2,19 @@
 """پنل ادمین بات اصلی برای درگاه‌های افزوده‌شده: تنظیمات، فهرست فاکتورها، بررسی و لغو."""
 
 import asyncio
+import logging
 
 from aiogram import F, Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from composite.identification import invoice_is_composite
 import extra_gateway_payment as egp
 import extra_gateway_registry as registry
 from config import API_BASE_URL
 from states import AdminSetExtraGateway
+
+logger = logging.getLogger("extra_gateway_admin")
 
 _STATUS_TEXT = {
     "new": "🟡 جدید", "pending": "🟠 در انتظار", "completed": "🟢 تکمیل‌شده",
@@ -81,6 +85,16 @@ def invoices_kb(invoices, gateway: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
+def _has_any_composite_extra_invoice(db) -> bool:
+    """Return True if any row in extra_gateway_invoices classifies as composite."""
+    get_conn = getattr(db, "_get_conn", None)
+    if not callable(get_conn):
+        return False
+    with get_conn() as conn:
+        rows = conn.execute("SELECT * FROM extra_gateway_invoices").fetchall()
+    return any(invoice_is_composite(db, row) for row in rows)
+
+
 def register(router, db, is_main_bot: bool, admin_only, full_admin_only, deny_support, replace_admin_view,
              safe_edit, callback_id):
     if not is_main_bot:
@@ -91,9 +105,19 @@ def register(router, db, is_main_bot: bool, admin_only, full_admin_only, deny_su
         await asyncio.to_thread(db.purge_old_extra_invoices, 7)
         return await asyncio.to_thread(db.list_extra_invoices, 50, gateway)
 
-    async def _show_invoices(call: CallbackQuery, key: str):
+    async def _show_invoices(call: CallbackQuery, key: str, emit_alert: bool = True):
         meta = registry.GATEWAYS[key]
-        invoices = await _load_invoices(key)
+        if await asyncio.to_thread(_has_any_composite_extra_invoice, db):
+            logger.warning("Refusing composite_unsupported extra_gateway admin housekeeping during list")
+            if emit_alert:
+                await call.answer("composite_unsupported", show_alert=True)
+            raw_invoices = await asyncio.to_thread(db.list_extra_invoices, 50, key)
+            invoices = [
+                inv for inv in raw_invoices
+                if not await asyncio.to_thread(invoice_is_composite, db, inv)
+            ]
+        else:
+            invoices = await _load_invoices(key)
         if not invoices:
             await replace_admin_view(
                 call, f"{meta['icon']} پرداخت‌های {meta['title']}\n\nهیچ پرداختی ثبت نشده است.",
@@ -241,6 +265,10 @@ def register(router, db, is_main_bot: bool, admin_only, full_admin_only, deny_su
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
             return
+        if await asyncio.to_thread(invoice_is_composite, db, invoice):
+            logger.warning("Refusing composite_unsupported extra_gateway admin view")
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         meta = registry.GATEWAYS.get(invoice["gateway"], {"icon": "💠", "title": invoice["gateway"]})
         text = (
             f"{meta['icon']} فاکتور {meta['title']} #{invoice['id']}\n"
@@ -279,6 +307,10 @@ def register(router, db, is_main_bot: bool, admin_only, full_admin_only, deny_su
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
             return
+        if await asyncio.to_thread(invoice_is_composite, db, invoice):
+            logger.warning("Refusing composite_unsupported extra_gateway admin check")
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         await call.answer("در حال بررسی...")
         result, text = await egp.process_invoice(db, bot, invoice)
         if result == "verified_now":
@@ -301,6 +333,10 @@ def register(router, db, is_main_bot: bool, admin_only, full_admin_only, deny_su
         if not invoice:
             await call.answer("فاکتور یافت نشد یا قبلاً حذف شده.", show_alert=True)
             return
+        if await asyncio.to_thread(invoice_is_composite, db, invoice):
+            logger.warning("Refusing composite_unsupported extra_gateway admin cancel")
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         await asyncio.to_thread(db.cancel_and_delete_extra_invoice, invoice_id)
         await call.answer("✅ فاکتور لغو و حذف شد.")
-        await _show_invoices(call, invoice["gateway"])
+        await _show_invoices(call, invoice["gateway"], emit_alert=False)

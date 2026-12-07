@@ -1,0 +1,128 @@
+{
+  "batch": "T052 batch3",
+  "status": "BATCH_COMPLETE + T052_REMAINING",
+  "base_head": "b5ea6f9402da6f2ff7b624afedb6ea653f1cadf4",
+  "P05_commit": "20a6aca4286f65f91040f52485b3029a496a07ca",
+  "P06_commit_note": "This record is included in the P06 commit; the closing supervisor report supplies final HEAD.",
+  "self_thread_id": "mcp:launch:afc56d7a175e5069960585db9bc420528b921703912277446d5fc57a456e19bb",
+  "self_thread_link": "[T052 batch 3](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:afc56d7a175e5069960585db9bc420528b921703912277446d5fc57a456e19bb)",
+  "supervisor": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "accepted_packets": [
+    "T052-P05 extra_gateway_payment.py composite guards across all 8 behavioral entry points (create_invoice_for, ref_still_payable with SQL conn-first reseller lookup, check_invoice, process_invoice, deliver, _finalize_reseller, process_stars_payment with opaque foreign refusal, and poll_loop with separate last_refused 12s throttling and untouched last_checked cache), closing Finding 1 & 2 originating-purchase refusal before gateway I/O or Stars metadata writes while preserving Finding 5, wallet collision, non-fixed reseller, and pre-migration behavior",
+    "T052-P06 extra_gateway_user.py (make_order_handler, _order_label, stars_pre_checkout, stars_successful_payment, cb_check_extra_gateway) and extra_gateway_admin.py (_has_any_composite_extra_invoice full-table scan beyond page 50 and across gateways, _show_invoices housekeeping guard preserving _load_invoices closure, cb_view_xgw_invoice, cb_check_xgw_invoice, cb_cancel_xgw_invoice with emit_alert=False refresh), closing all remaining extra_gateway_* T052 failures"
+  ],
+  "acceptance": {
+    "accepted": true,
+    "run_id": "de35b47dc5bb43d9a45493f79ba4cbc7",
+    "wrapper_exit": 0,
+    "source_and_tests_unchanged": true,
+    "cases": 23748,
+    "passes": 21119,
+    "remaining_failures": 2629,
+    "resolved_failures": 2104,
+    "resolved_by_packet": {
+      "P05": 1092,
+      "P06": 1012
+    },
+    "reviewed_reason_changes": 0,
+    "new_tests": 141,
+    "new_failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "partitions": [
+      2968,
+      2969,
+      2967,
+      2970,
+      2970,
+      2969,
+      2968,
+      2967
+    ],
+    "ids_sha256": "9e72e3512b1e53ac0efc089a85263c24f474cc436119bc942435c8800db08463",
+    "production_mutation_baseline_passes": 637,
+    "valid_mutants_killed": 51,
+    "survivors": 0,
+    "invalid_mutations": 0,
+    "remaining_by_task": {
+      "T052": 715,
+      "T053": 1574,
+      "T052/T053": 340
+    },
+    "diagnostics": "/home/nojan/.local/state/t052-batch3-offline-evidence-hidqvat8",
+    "mutation_logs": "/home/nojan/.local/state/t052-batch3-mutations-q66gwtas",
+    "full_inputs_sha256": "95d3ee824c77e2633a5090def2045ab53345f67ff9302aa780050a4073afec13",
+    "mutation_evidence_sha256": "1d9002670710aa082d2d450449de38c450753a1dea12834d397aa5b3019c7375",
+    "reconciler_sha256": "fb82badc66efc208b30c7ec480d5dd2906ce766371df674ef3854dc5626c3ff9",
+    "runtime_stable": true,
+    "scratch_cleaned": true
+  },
+  "T050_checked": true,
+  "T051_checked": true,
+  "T052_checked": false,
+  "remaining_tasks": [
+    "T052",
+    "T053"
+  ],
+  "remaining_plan": "T052-batch3-plan.md",
+  "final_independent_review": "Deferred until T051-T053 resolve all recorded failures; this worker performed its required source/test/mutation/acceptance review for T052 Batch 3.",
+  "reviewed_acknowledged_runners": [
+    {
+      "run_id": "2b73857c58864cb9b6e3a5d1491af35e",
+      "disposition": "excluded_zero_credit_missing_manage_sh_in_full_config_support_files"
+    },
+    {
+      "run_id": "de35b47dc5bb43d9a45493f79ba4cbc7",
+      "disposition": "accepted_final_batch3_tree"
+    }
+  ],
+  "coders": [
+    {
+      "packet": "T052-P05",
+      "round": 1,
+      "task_id": "node:delegated-task:command%3Amcp%3Ad0bb4b69-4749-4a9c-88b7-53300430111d%3Adelegate-task%3A001-composite-subscriptions-T052-P05-r1",
+      "thread_link": "[T052-P05: Extra-gateway payment engine composite guards](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3Ad0bb4b69-4749-4a9c-88b7-53300430111d%3Adelegate-task%3A001-composite-subscriptions-T052-P05-r1)",
+      "status": "completed/result_available",
+      "disposition": "accepted",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "implementation_rounds": 1,
+      "note": "Coder round 1 passed line-by-line review with zero production fixes needed and respected protected-file boundaries while accurately reporting a 1-line link deduplication collision in orchestrator-owned test_composite_t052_p05_extra_gateway_payment.py, which the orchestrator fixed and verified against HEAD:extra_gateway_payment.py."
+    },
+    {
+      "packet": "T052-P06",
+      "round": 1,
+      "task_id": "node:delegated-task:command%3Amcp%3Aac3e9385-4984-4f5b-aabf-e166ce043131%3Adelegate-task%3A001-composite-subscriptions-T052-P06-r1",
+      "thread_link": "[T052-P06: Extra-gateway user/Stars adapters and admin callbacks](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3Aac3e9385-4984-4f5b-aabf-e166ce043131%3Adelegate-task%3A001-composite-subscriptions-T052-P06-r1)",
+      "status": "completed/result_available",
+      "disposition": "accepted",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "implementation_rounds": 1,
+      "note": "Coder round 1 passed 3,678/3,678 focused cases and line-by-line review cleanly with zero production fixes."
+    }
+  ],
+  "all_coder_runner_work_settled": true,
+  "blockers": [],
+  "preservation": "preservation.json;5199baselinepaths/17exclusions/12002restoredfiles(1241807891bytes),priorcommitsandevidencepreserved;rootonly/nopush/worktree/livechecks/environmentorskillchanges",
+  "ledgers": {
+    "resolved": "resolved-failures.json",
+    "resolved_why": "resolved-task-map.json",
+    "remaining": "offline-failures.json",
+    "task_routing": "remaining-task-map.json",
+    "task_summary": "remaining-task-summary.json",
+    "reason_changes": "reviewed-reason-changes.json",
+    "mutation_evidence": "mutation-evidence.json",
+    "runner_settlement": "runner-settlement.json"
+  }
+}

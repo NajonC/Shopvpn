@@ -11,6 +11,7 @@ from aiogram.types import (
     CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, LabeledPrice, Message, PreCheckoutQuery,
 )
 
+from composite.identification import invoice_is_composite, order_is_composite
 import extra_gateway_payment as egp
 import extra_gateway_registry as registry
 from states import BuyFlow, CustomConfigFlow, RenewalFlow, WalletTopup
@@ -69,6 +70,15 @@ def register_early(router, db, is_main_bot: bool):
     async def stars_pre_checkout(query: PreCheckoutQuery):
         invoice_id = egp.parse_stars_payload(query.invoice_payload)
         invoice = await asyncio.to_thread(db.get_extra_invoice, invoice_id) if invoice_id else None
+        if (
+            invoice
+            and invoice["gateway"] == "tgstars"
+            and int(invoice["user_id"]) == query.from_user.id
+            and await asyncio.to_thread(invoice_is_composite, db, invoice)
+        ):
+            logger.warning("Refusing composite_unsupported extra_gateway Stars pre-checkout")
+            await query.answer(ok=False, error_message="composite_unsupported")
+            return
         ok = bool(
             invoice
             and invoice["gateway"] == "tgstars"
@@ -89,6 +99,16 @@ def register_early(router, db, is_main_bot: bool):
         invoice_id = egp.parse_stars_payload(payment.invoice_payload)
         if invoice_id is None:
             return
+        invoice = await asyncio.to_thread(db.get_extra_invoice, invoice_id)
+        if (
+            invoice
+            and invoice["gateway"] == "tgstars"
+            and int(invoice["user_id"]) == int(message.from_user.id)
+            and await asyncio.to_thread(invoice_is_composite, db, invoice)
+        ):
+            logger.warning("Refusing composite_unsupported extra_gateway Stars successful payment")
+            await message.answer("composite_unsupported")
+            return
         notifier = egp._order_notifiers.get(id(db))
         text = await egp.process_stars_payment(
             db, bot, invoice_id, message.from_user.id, payment.total_amount, payment.currency,
@@ -107,6 +127,10 @@ def register_early(router, db, is_main_bot: bool):
         invoice = await asyncio.to_thread(db.get_extra_invoice, invoice_id)
         if not invoice or invoice["user_id"] != call.from_user.id:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
+            return
+        if await asyncio.to_thread(invoice_is_composite, db, invoice):
+            logger.warning("Refusing composite_unsupported extra_gateway user status check")
+            await call.answer("composite_unsupported", show_alert=True)
             return
         await call.answer("در حال بررسی وضعیت پرداخت...")
         result, text = await egp.process_invoice(db, bot, invoice, egp._order_notifiers.get(id(db)))
@@ -129,6 +153,9 @@ def register(router, db, is_main_bot: bool, order_error, topup_error, notify_adm
     egp.register_order_notifier(db, notify_admins_of_order)
 
     async def _order_label(order, order_id: int) -> str:
+        if await asyncio.to_thread(order_is_composite, db, order):
+            logger.warning("Refusing composite_unsupported order in extra_gateway _order_label")
+            raise egp.ExtraGatewayError("composite_unsupported")
         keys = order.keys()
         if "is_renewal" in keys and order["is_renewal"]:
             return f"تمدید سرویس #{order_id}"
@@ -142,7 +169,14 @@ def register(router, db, is_main_bot: bool, order_error, topup_error, notify_adm
             data = await state.get_data()
             order_id = data.get("order_id")
             order = (await asyncio.to_thread(db.get_order, order_id)) if order_id else None
-            if not order or order["status"] != "pending":
+            if not order:
+                await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+                return
+            if await asyncio.to_thread(order_is_composite, db, order):
+                logger.warning("Refusing composite_unsupported order in extra_gateway user entry")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
+            if order["status"] != "pending":
                 await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
                 return
             if not egp.is_available(db, key, is_main_bot):
