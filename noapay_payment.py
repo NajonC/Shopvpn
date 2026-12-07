@@ -34,6 +34,11 @@ from reseller_auto_provision import provision_auto_config, ProvisionError
 from direct_panel_provision import provision_direct, ProvisionError as DirectProvisionError
 from stock_alerts import check_and_notify_low_stock
 from renewal_engine import execute_renewal, RenewalError
+from composite.identification import (
+    invoice_is_composite,
+    order_is_composite,
+    payment_ref_is_composite,
+)
 
 logger = logging.getLogger("noapay_payment")
 
@@ -106,6 +111,10 @@ async def create_invoice_for(db, tenant_id: str, tg_id: int, kind: str, ref_id: 
     می‌سازد و آن را در جدول noapay_invoices ثبت می‌کند.
     خروجی: {"payment_url": ..., "invoice_token": ...}
     در صورت خطا NoapayPaymentError صادر می‌شود."""
+    if payment_ref_is_composite(db, kind, ref_id):
+        logger.warning("Refusing composite_unsupported noapay invoice creation")
+        raise NoapayPaymentError("composite_unsupported")
+
     api_key = resolve_api_key(db)
     if not api_key:
         raise NoapayPaymentError(
@@ -160,6 +169,10 @@ async def try_verify_and_finalize(db, invoice_row) -> str:
       'expired' / 'rejected' - فاکتور دیگر معتبر نیست
       شروع‌شونده با 'error:' - خطای ارتباط با درگاه
     """
+    if invoice_is_composite(db, invoice_row):
+        logger.warning("Refusing composite_unsupported noapay invoice verification")
+        return "error:composite_unsupported"
+
     invoice_token = invoice_row["invoice_token"]
     if invoice_row["status"] == "completed":
         return "already_delivered"
@@ -210,6 +223,9 @@ async def finalize_paid_order(db, bot, order_id: int, notify_admins_fn=None) -> 
     order = db.get_order(order_id)
     if not order:
         return "⚠️ سفارش یافت نشد."
+    if order_is_composite(db, order):
+        logger.warning("Refusing composite_unsupported order in noapay finalize_paid_order")
+        return "composite_unsupported"
     if order["status"] != "pending":
         return "✅ این سفارش قبلاً بررسی و تحویل داده شده است."
     if not db.claim_order(order_id):

@@ -11,6 +11,7 @@ from datetime import datetime
 from config import PLISIO_API_KEY, API_BASE_URL
 import plisio_client
 import exchange_rate
+from composite.identification import payment_ref_is_composite
 
 logger = logging.getLogger("crypto_payment")
 
@@ -92,6 +93,10 @@ async def create_invoice_for(db, tenant_id: str, tg_id: int, kind: str, ref_id: 
     می‌سازد و آن را در جدول crypto_invoices ثبت می‌کند.
     خروجی: {"invoice_url": ..., "txn_id": ...}
     در صورت خطا CryptoPaymentError صادر می‌شود."""
+    if payment_ref_is_composite(db, kind, ref_id):
+        logger.warning("Refusing composite_unsupported crypto invoice creation")
+        raise CryptoPaymentError("composite_unsupported")
+
     api_key = resolve_plisio_key(db)
     if not api_key:
         raise CryptoPaymentError("درگاه پرداخت کریپتو هنوز تنظیم نشده. از پنل مدیریت، «تنظیم درگاه کریپتو» را بزن.")

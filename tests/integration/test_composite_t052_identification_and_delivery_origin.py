@@ -316,7 +316,8 @@ def test_order_is_composite_cycle_safe(tmp_path):
         ("primary_composite", True),
         ("compact_secondary_composite", True),
         ("spaced_secondary_composite", True),
-        ("request_row_composite_volume_model", True),
+        ("request_row_composite_fixed_model", True),
+        ("request_row_composite_volume_model", False),
         ("multi_all_legacy_with_unrelated_composite", False),
         ("nonfixed_volume_with_composite_primary_and_secondary", False),
         ("premigration_compact_multiitem", False),
@@ -324,7 +325,10 @@ def test_order_is_composite_cycle_safe(tmp_path):
 )
 def test_reseller_request_and_invoice_identification(tmp_path, via_conn, mode, expected):
     migrated = mode != "premigration_compact_multiitem"
-    add_resreq = mode == "request_row_composite_volume_model"
+    add_resreq = mode in {
+        "request_row_composite_fixed_model",
+        "request_row_composite_volume_model",
+    }
     db = _open_db(tmp_path, migrated=migrated, add_resreq_kind=add_resreq)
     try:
         cat = db.add_category("Supply")
@@ -369,7 +373,10 @@ def test_reseller_request_and_invoice_identification(tmp_path, via_conn, mode, e
             supply_qty=2,
             bot_choice="none",
         )
-        if mode == "request_row_composite_volume_model":
+        if mode in {
+            "request_row_composite_fixed_model",
+            "request_row_composite_volume_model",
+        }:
             _mark(db, "reseller_requests", rid)
 
         # Create colliding composite order with identical numeric id == rid to test domain isolation.

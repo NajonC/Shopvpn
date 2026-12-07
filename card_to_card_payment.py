@@ -14,6 +14,8 @@ import sqlite3
 from datetime import datetime, timedelta
 from typing import Optional
 
+from composite.identification import invoice_is_composite, payment_ref_is_composite
+
 logger = logging.getLogger("card_to_card_payment")
 
 _PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
@@ -67,6 +69,10 @@ def create_invoice(db, kind: str, ref_id: int, user_id: int, base_amount_toman: 
     """فاکتور کارت‌به‌کارت خودکار می‌سازد. اگر همین سفارش/شارژ از قبل یک فاکتور
     در انتظار دارد، همان را برمی‌گرداند تا با هربار باز شدن صفحه، مبلغ عوض
     نشود (و کاربر سردرگم نشود که کدام مبلغ را باید واریز کند)."""
+    if payment_ref_is_composite(db, kind, ref_id):
+        logger.warning("Refusing composite_unsupported card_to_card invoice creation")
+        raise CardToCardError("composite_unsupported")
+
     existing = db.get_pending_card_to_card_invoice_for_ref(kind, ref_id)
     if existing:
         card = db.get_card_to_card_card(existing["card_id"])
@@ -123,5 +129,8 @@ def match_and_complete(db, amount_toman: int, sender: str = None, body: str = No
     invoice = db.get_pending_card_to_card_invoice_by_amount(amount_toman)
     if not invoice:
         return None
+    if invoice_is_composite(db, invoice):
+        logger.warning("Refusing composite_unsupported card_to_card SMS match completion")
+        raise CardToCardError("composite_unsupported")
     db.complete_card_to_card_invoice(invoice["id"], sender=sender, body=body, device_id=device_id)
     return db.get_card_to_card_invoice(invoice["id"])

@@ -58,7 +58,8 @@ def _fetch_by_id(db: Any, conn: Any, table: str, row_id: Any) -> Any:
         return conn.execute(f"SELECT * FROM {table} WHERE id = ?", (row_id,)).fetchone()
     if db is None:
         return None
-    return getattr(db, _DB_GETTERS[table])(row_id)
+    getter = getattr(db, _DB_GETTERS[table], None)
+    return getter(row_id) if callable(getter) else None
 
 
 def _fetch_orders_by_config_id(db: Any, conn: Any, config_id: Any) -> list[Any]:
@@ -69,7 +70,10 @@ def _fetch_orders_by_config_id(db: Any, conn: Any, config_id: Any) -> list[Any]:
         return conn.execute("SELECT * FROM orders WHERE config_id = ?", (config_id,)).fetchall()
     if db is None:
         return []
-    with db._get_conn() as c:
+    get_conn = getattr(db, "_get_conn", None)
+    if not callable(get_conn):
+        return []
+    with get_conn() as c:
         return c.execute("SELECT * FROM orders WHERE config_id = ?", (config_id,)).fetchall()
 
 
@@ -116,14 +120,42 @@ def _order_is_composite(
 
         if target_kind == "custom":
             cc = _fetch_by_id(db, conn, "custom_configs", target_id)
-            if cc is None:
+            cc_owned = None
+            if conn is None and db is not None and order_user_id is not None:
+                get_owned = getattr(db, "get_custom_config_owned", None)
+                if callable(get_owned):
+                    cc_owned = get_owned(target_id, order_user_id)
+            if cc is None and cc_owned is None:
                 return False
-            cc_user_id = _row_get(cc, "user_id")
-            if order_user_id is not None and cc_user_id is not None and cc_user_id != order_user_id:
-                return False
-            if row_is_composite(cc):
+            if cc is not None:
+                cc_user_id = _row_get(cc, "user_id")
+                if order_user_id is not None and cc_user_id is not None and cc_user_id != order_user_id:
+                    return False
+                if row_is_composite(cc):
+                    return True
+            if cc_owned is not None:
+                cc_owned_uid = _row_get(cc_owned, "user_id")
+                if order_user_id is not None and cc_owned_uid is not None and cc_owned_uid != order_user_id:
+                    return False
+                if row_is_composite(cc_owned):
+                    return True
+            target_row = cc if cc is not None else cc_owned
+            if _custom_is_composite(db, conn, target_row, visited_order_ids=next_visited):
                 return True
-            return _custom_is_composite(db, conn, cc, visited_order_ids=next_visited)
+            if cc_owned is not None and cc_owned is not target_row:
+                key_t = (
+                    _row_get(target_row, "product_id"),
+                    _row_get(target_row, "source"),
+                    _row_get(target_row, "order_id"),
+                )
+                key_o = (
+                    _row_get(cc_owned, "product_id"),
+                    _row_get(cc_owned, "source"),
+                    _row_get(cc_owned, "order_id"),
+                )
+                if key_o != key_t:
+                    return _custom_is_composite(db, conn, cc_owned, visited_order_ids=next_visited)
+            return False
 
         if target_kind in {"config", "stock"}:
             cfg = _fetch_by_id(db, conn, "configs", target_id)
@@ -359,10 +391,12 @@ def extract_reseller_supply_product_ids(request: Any) -> list[int]:
 
 
 def reseller_request_is_composite(db: Any, request: Any, *, conn: Any = None) -> bool:
-    """Classify a reseller supply request via explicit marker or fixed-product catalog links."""
+    """Classify a fixed-product reseller supply request via explicit marker or catalog links."""
+    if request is None or _row_get(request, "supply_model") != "fixed_product":
+        return False
     if row_is_composite(request):
         return True
-    if request is None or (db is None and conn is None):
+    if db is None and conn is None:
         return False
 
     for pid in extract_reseller_supply_product_ids(request):

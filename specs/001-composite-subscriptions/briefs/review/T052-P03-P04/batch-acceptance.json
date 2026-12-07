@@ -1,0 +1,126 @@
+{
+  "batch": "T052 batch2",
+  "status": "BATCH_COMPLETE + T052_REMAINING",
+  "base_head": "20a5e9e365571c4d8930a1f2c71d65ff9612c77b",
+  "P03_commit": "2d095902e2acdf35194651c85295d47c26b292e4",
+  "P04_commit_note": "This record is included in the P04 commit; the closing supervisor report supplies final HEAD.",
+  "self_thread_id": "mcp:launch:3b065905493b0b34791f7519ababbc2b192ca47328a37c992fb4f9d5eb7dbad1",
+  "self_thread_link": "[T052 batch 2](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:3b065905493b0b34791f7519ababbc2b192ca47328a37c992fb4f9d5eb7dbad1)",
+  "supervisor": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "accepted_packets": [
+    "T052-P03 remaining database.py T052 SQL boundaries (count_available_configs, check_low_stock_alert_state, get_latest_pending_order_awaiting_receipt with Finding 1-2/5 origin checks, atomic BEGIN IMMEDIATE approve_reseller_request_payment & complete_reseller_request_gateway_payment, and all 5 extra_gateway_invoices list/open/expire/purge/cancel methods with getter-override & TOCTOU safety)",
+    "T052-P04 legacy payment-provider engines (abangateway_payment.py, blupal_payment.py, noapay_payment.py, crypto_payment.py, card_to_card_payment.py) and composite/identification.py (get_custom_config_owned lookup, defensive getattr guards, and canonical T050 R23-R32 fixed_product gating on reseller_request_is_composite)"
+  ],
+  "acceptance": {
+    "accepted": true,
+    "run_id": "f8960f038f054c04b654f68270c6eaae",
+    "wrapper_exit": 0,
+    "source_and_tests_unchanged": true,
+    "cases": 23607,
+    "passes": 18874,
+    "remaining_failures": 4733,
+    "resolved_failures": 977,
+    "resolved_by_packet": {
+      "P04": 564,
+      "P03": 413
+    },
+    "reviewed_reason_changes": 246,
+    "new_tests": 131,
+    "new_failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "partitions": [
+      2950,
+      2951,
+      2951,
+      2950,
+      2951,
+      2950,
+      2953,
+      2951
+    ],
+    "ids_sha256": "ca76bedbb3913b70e25edd3a8dbf00794e90a5318ee5fc283e76aa825535dc6a",
+    "production_mutation_baseline_passes": 941,
+    "valid_mutants_killed": 44,
+    "survivors": 0,
+    "invalid_mutations": 0,
+    "remaining_by_task": {
+      "T052": 2819,
+      "T053": 1574,
+      "T052/T053": 340
+    },
+    "diagnostics": "/home/nojan/.local/state/t052-batch2-offline-evidence-aqfsv7by",
+    "full_inputs_sha256": "3c1eae31ed6cf7b83eeeb7e2c82ab8e4e2d1268111f3ed5190d2d11cc665d0cc",
+    "mutation_evidence_sha256": "4403ba1d1408b0923890bce9416fcf73c9a602aa69d20243c07e797cca319938",
+    "reconciler_sha256": "4afbb1e99dc59cca48bfbb1b02769bfa9725f963dc6cb81e5524cac256b7aa2a",
+    "runtime_stable": true,
+    "scratch_cleaned": true
+  },
+  "T050_checked": true,
+  "T051_checked": true,
+  "T052_checked": false,
+  "remaining_tasks": [
+    "T052",
+    "T053"
+  ],
+  "remaining_plan": "T052-batch2-plan.md",
+  "final_independent_review": "Deferred until T051-T053 resolve all recorded failures; this worker performed its required source/test/mutation/acceptance review for T052 Batch 2.",
+  "reviewed_acknowledged_runners": [
+    {
+      "run_id": "1cb43b8bd3a844e49739f21c247803d4",
+      "disposition": "excluded_zero_credit_nonfixed_reseller_request_fixed"
+    },
+    {
+      "run_id": "f8960f038f054c04b654f68270c6eaae",
+      "disposition": "accepted_final_batch2_tree"
+    }
+  ],
+  "coders": [
+    {
+      "packet": "T052-P03",
+      "round": 1,
+      "task_id": "node:delegated-task:command%3Amcp%3A516daa4c-2cb8-4506-82ae-a5454c454dd4%3Adelegate-task%3A001-composite-subscriptions-T052-P03-r1",
+      "thread_link": "[T052-P03: Remaining database.py composite SQL boundaries](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A516daa4c-2cb8-4506-82ae-a5454c454dd4%3Adelegate-task%3A001-composite-subscriptions-T052-P03-r1)",
+      "status": "completed/result_available",
+      "disposition": "accepted",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "implementation_rounds": 1
+    },
+    {
+      "packet": "T052-P04",
+      "round": 1,
+      "task_id": "node:delegated-task:command%3Amcp%3A22a51167-199f-4b63-81c0-c4e50415083e%3Adelegate-task%3A001-composite-subscriptions-T052-P04-r1",
+      "thread_link": "[T052-P04: Legacy payment-provider fulfillment and status engines](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A22a51167-199f-4b63-81c0-c4e50415083e%3Adelegate-task%3A001-composite-subscriptions-T052-P04-r1)",
+      "status": "completed/result_available",
+      "disposition": "accepted_with_orchestrator_direct_fix",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "implementation_rounds": 1,
+      "note": "Coder round 1 passed review cleanly; full offline run 1cb43b8bd3a844e49739f21c247803d4 caught 5 pre-existing T050 R28/R29/R31/R32 nonfixed reseller regressions from Batch 1 composite/identification.py::reseller_request_is_composite, repaired directly by orchestrator before accepted run f8960f038f054c04b654f68270c6eaae."
+    }
+  ],
+  "all_coder_runner_work_settled": true,
+  "blockers": [],
+  "preservation": "preservation.json;5153baselinepaths/17exclusions/12002restoredfiles(1241807891bytes),priorcommitsandevidencepreserved;rootonly/nopush/worktree/livechecks/environmentorskillchanges",
+  "ledgers": {
+    "resolved": "resolved-failures.json",
+    "resolved_why": "resolved-task-map.json",
+    "remaining": "offline-failures.json",
+    "task_routing": "remaining-task-map.json",
+    "task_summary": "remaining-task-summary.json",
+    "reason_changes": "reviewed-reason-changes.json",
+    "mutation_evidence": "mutation-evidence.json",
+    "runner_settlement": "runner-settlement.json"
+  }
+}
