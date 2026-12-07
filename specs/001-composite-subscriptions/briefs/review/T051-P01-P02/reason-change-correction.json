@@ -1,0 +1,30 @@
+{
+  "run_id": "5018b129dd504b3cbf74ca0229441b8e",
+  "reason": "Four failure-renewal-product/target controls use foreign/missing owned targets; compatibility fix retained the original extend helper call, restoring exactly their baseline failure reason. No production/test changes after this completed run. Reconcile saved raw diagnostics, do not repeat the suite.",
+  "unchanged_again": {
+    "tests.integration.test_composite_manual_auto_pool_guards::test_composite_manual_auto_pool[failure-renewal-product-dict]": {
+      "before": "AssertionError: assert (not [('claim_order', (2,), {}), ('extend_pool_config_expiry', (1, 5101, 10), {}), ('release_order_claim', (2,), {})])",
+      "after": "AssertionError: assert (not [('claim_order', (2,), {}), ('release_order_claim', (2,), {})])",
+      "task": "T052",
+      "why": "Central renewal now refuses before provider/expiry. Upstream caller still claims then releases; entry-point refusal before claim remains unimplemented."
+    },
+    "tests.integration.test_composite_manual_auto_pool_guards::test_composite_manual_auto_pool[failure-renewal-product-sqlite]": {
+      "before": "AssertionError: assert (not [('claim_order', (2,), {}), ('extend_pool_config_expiry', (1, 5101, 10), {}), ('release_order_claim', (2,), {})])",
+      "after": "AssertionError: assert (not [('claim_order', (2,), {}), ('release_order_claim', (2,), {})])",
+      "task": "T052",
+      "why": "Central renewal now refuses before provider/expiry. Upstream caller still claims then releases; entry-point refusal before claim remains unimplemented."
+    },
+    "tests.integration.test_composite_manual_auto_pool_guards::test_composite_manual_auto_pool[failure-renewal-target-dict]": {
+      "before": "AssertionError: assert (not [('claim_order', (2,), {}), ('extend_pool_config_expiry', (1, 5101, 10), {}), ('release_order_claim', (2,), {})])",
+      "after": "AssertionError: assert (not [('claim_order', (2,), {}), ('release_order_claim', (2,), {})])",
+      "task": "T052",
+      "why": "Central renewal now refuses before provider/expiry. Upstream caller still claims then releases; entry-point refusal before claim remains unimplemented."
+    },
+    "tests.integration.test_composite_manual_auto_pool_guards::test_composite_manual_auto_pool[failure-renewal-target-sqlite]": {
+      "before": "AssertionError: assert (not [('claim_order', (2,), {}), ('extend_pool_config_expiry', (1, 5101, 10), {}), ('release_order_claim', (2,), {})])",
+      "after": "AssertionError: assert (not [('claim_order', (2,), {}), ('release_order_claim', (2,), {})])",
+      "task": "T052",
+      "why": "Central renewal now refuses before provider/expiry. Upstream caller still claims then releases; entry-point refusal before claim remains unimplemented."
+    }
+  }
+}

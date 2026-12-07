@@ -1,0 +1,36 @@
+{
+  "head": "1b1b2e5a69caa89a2b783426bb66f0d52d6e6412",
+  "cases": 79,
+  "passes": 57,
+  "failures": {
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[row-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[row-sqlite]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[direct_product-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[direct_product-sqlite]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[forward_order-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[forward_order-sqlite]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[forward_product-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[forward_product-sqlite]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[reverse_order-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[reverse_order-sqlite]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[reverse_product-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_bank_refuses_before_extend[reverse_product-sqlite]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_direct_renewal_identification::test_custom_refuses_before_provider[order]": "AssertionError: composite refusal must precede provider acquisition",
+    "tests.integration.test_composite_direct_renewal_identification::test_custom_refuses_before_provider[order_product]": "AssertionError: composite refusal must precede provider acquisition",
+    "tests.integration.test_composite_direct_renewal_identification::test_custom_refuses_before_provider[custom_product]": "AssertionError: composite refusal must precede provider acquisition",
+    "tests.integration.test_composite_direct_renewal_identification::test_custom_refuses_before_provider[test_plan]": "AssertionError: composite refusal must precede provider acquisition",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_execute_renewal_originating_order[custom-custom_orig_composite]": "AssertionError: p13 execute_renewal (custom) must refuse composite originating order before remote/local effects\nassert ([('get_provid...e_gb': 26.0})] == []\n  \n  Left contains 4 more items, first extra item: ('get_provider', 1)\n  Use -v to get more diff)",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_execute_renewal_originating_order[config-pool_orig_composite]": "AssertionError: p13 execute_renewal (config) must refuse composite originating order before remote/local effects\nassert ([('extend_poo...101, 30), {})] == []\n  \n  Left contains one more item: ('extend_pool_config_expiry', (1, 5101, 30), {})\n  Use -v to get more diff)",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[custom-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[custom-sqlite]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[config-dict]": "Failed: DID NOT RAISE RenewalError",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[config-sqlite]": "Failed: DID NOT RAISE RenewalError"
+  },
+  "errors": 0,
+  "raw_junit": "/tmp/t051-batch1-prechange.xml",
+  "tests": {
+    "tests/integration/test_composite_identification.py": "09bd83e361dda7363d671f44905c1d9d70babbdf9e7d6c0d524530a300db3cca",
+    "tests/integration/test_composite_direct_renewal_identification.py": "21c38b917401d3c51af244f3ce02799faf4fd691f64bd5a12b006409dd3d14bb"
+  },
+  "disposition": "22 intended safeguard failures (16 new,6 inherited); 57 allowed/characterization passes; no fixture/import failure. Helper absent is not counted as behavioral evidence."
+}

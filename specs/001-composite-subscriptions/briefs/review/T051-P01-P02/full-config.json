@@ -1,0 +1,36 @@
+{
+  "baseline": "specs/001-composite-subscriptions/briefs/review/T050-CG-P14/offline-failures.json",
+  "prior_collection_count": 23281,
+  "expected_new_count": 77,
+  "expected_resolved": [
+    "tests.integration.test_composite_gateway_pool_renewal_guards::test_composite_pool_engine_refused_before_sql[order-dict]",
+    "tests.integration.test_composite_gateway_pool_renewal_guards::test_composite_pool_engine_refused_before_sql[order-sqlite]",
+    "tests.integration.test_composite_gateway_pool_renewal_guards::test_composite_pool_engine_refused_before_sql[product-dict]",
+    "tests.integration.test_composite_gateway_pool_renewal_guards::test_composite_pool_engine_refused_before_sql[product-sqlite]",
+    "tests.integration.test_composite_gateway_pool_renewal_guards::test_composite_pool_engine_refused_before_sql[target-dict]",
+    "tests.integration.test_composite_gateway_pool_renewal_guards::test_composite_pool_engine_refused_before_sql[target-sqlite]",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[config-dict]",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[config-sqlite]",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[custom-dict]",
+    "tests.integration.test_composite_legacy_guards::test_composite_manual_renewal_refused_without_effects[custom-sqlite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_execute_renewal_originating_order[config-pool_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_execute_renewal_originating_order[custom-custom_orig_composite]",
+    "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[product]",
+    "tests.integration.test_composite_selected_direct_renewal::test_selected_direct_renewal[target]"
+  ],
+  "extra_files": [
+    "composite/identification.py",
+    "tests/integration/test_composite_identification.py",
+    "tests/integration/test_composite_direct_renewal_identification.py"
+  ],
+  "support_files": [
+    "specs/001-composite-subscriptions/briefs/review/T050-CG-P14/offline-failures.json",
+    "manage.sh",
+    "requirements.txt",
+    "requirements-dev.txt",
+    "specs/001-composite-subscriptions/briefs/review/T050-R-P32/runtime-current/runtime_identity.py",
+    ".agents/skills/speckit-delegate/scripts/verification_runner.py",
+    "specs/001-composite-subscriptions/briefs/review/T051-P01-P02/reviewed-reason-changes.json"
+  ],
+  "reason_changes": "reviewed-reason-changes.json"
+}
