@@ -10,6 +10,11 @@ import secrets
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 import abangateway_payment
+from composite.identification import (
+    invoice_is_composite,
+    payment_ref_is_composite,
+    row_is_composite,
+)
 import crypto_payment
 import exchange_rate
 import extra_gateway_clients as clients
@@ -141,6 +146,9 @@ def cubepay_payable(db, amount_toman: int) -> int:
 async def create_invoice_for(db, tenant_id: str, tg_id: int, gateway: str, kind: str, ref_id: int,
                               amount_toman: int, order_name: str) -> dict:
     """فاکتور درگاه را می‌سازد یا فاکتور فعال قبلی را برمی‌گرداند؛ خروجی: {invoice_id, payment_url, meta, payable_amount}."""
+    if await asyncio.to_thread(payment_ref_is_composite, db, kind, ref_id):
+        logger.warning("Refusing composite_unsupported extra_gateway invoice creation")
+        raise ExtraGatewayError("composite_unsupported")
     spec(gateway)
     if not is_available(db, gateway):
         raise ExtraGatewayError("این درگاه در حال حاضر فعال یا کامل تنظیم نشده است.")
@@ -242,6 +250,9 @@ async def _remote_state(db, invoice) -> str:
 
 async def check_invoice(db, invoice) -> str:
     """خروجی: already_delivered | verified_now | not_paid_yet | expired | error:<متن>."""
+    if await asyncio.to_thread(invoice_is_composite, db, invoice):
+        logger.warning("Refusing composite_unsupported extra_gateway invoice check")
+        return "error:composite_unsupported"
     if invoice["status"] == "completed":
         return "already_delivered"
     if invoice["status"] in ("expired", "cancelled"):
@@ -271,6 +282,11 @@ async def _notify_admins(db, bot, text: str):
 
 async def _finalize_reseller(db, bot, invoice) -> str:
     request_id = int(invoice["ref_id"])
+    if row_is_composite(invoice) or await asyncio.to_thread(
+        payment_ref_is_composite, db, "reseller_request", request_id
+    ):
+        logger.warning("Refusing composite_unsupported reseller_request in extra_gateway _finalize_reseller")
+        return "composite_unsupported"
     if not await asyncio.to_thread(db.complete_reseller_request_gateway_payment, request_id):
         return "✅ این پرداخت قبلاً ثبت شده است."
     req = await asyncio.to_thread(db.get_reseller_request, request_id)
@@ -304,6 +320,9 @@ async def deliver(db, bot, invoice, notify_admins_fn=None) -> str:
     kind = invoice["kind"]
     ref_id = int(invoice["ref_id"])
     title = registry.GATEWAYS[invoice["gateway"]]["title"]
+    if await asyncio.to_thread(invoice_is_composite, db, invoice):
+        logger.warning("Refusing composite_unsupported extra_gateway delivery")
+        return "composite_unsupported"
     if kind == "wallet_topup":
         return await abangateway_payment.finalize_paid_topup(db, ref_id)
     if kind == "reseller_request":
@@ -331,6 +350,9 @@ async def deliver(db, bot, invoice, notify_admins_fn=None) -> str:
 
 async def process_invoice(db, bot, invoice, notify_admins_fn=None):
     """بررسی وضعیت و در صورت پرداخت، تحویل. خروجی: (result, text)."""
+    if await asyncio.to_thread(invoice_is_composite, db, invoice):
+        logger.warning("Refusing composite_unsupported extra_gateway invoice processing")
+        return "error:composite_unsupported", ""
     result = await check_invoice(db, invoice)
     if result != "verified_now":
         return result, ""
@@ -356,15 +378,35 @@ def parse_stars_payload(payload: str):
         return None
 
 
+def _reseller_invoice_is_composite(db, invoice) -> bool:
+    if row_is_composite(invoice):
+        return True
+    get_conn = getattr(db, "_get_conn", None)
+    if callable(get_conn):
+        with get_conn() as conn:
+            return invoice_is_composite(db, invoice, conn=conn)
+    return invoice_is_composite(db, invoice)
+
+
 async def ref_still_payable(db, invoice) -> bool:
+    if row_is_composite(invoice):
+        logger.warning("Refusing composite_unsupported extra_gateway ref_still_payable")
+        return False
     kind = invoice["kind"]
     ref_id = int(invoice["ref_id"])
     if kind == "order":
+        if await asyncio.to_thread(invoice_is_composite, db, invoice):
+            logger.warning("Refusing composite_unsupported extra_gateway order in ref_still_payable")
+            return False
         order = await asyncio.to_thread(db.get_order, ref_id)
         return bool(order and order["status"] == "pending")
     if kind == "wallet_topup":
         topup = await asyncio.to_thread(db.get_topup, ref_id)
         return bool(topup and topup["status"] == "pending")
+    if kind == "reseller_request":
+        if await asyncio.to_thread(_reseller_invoice_is_composite, db, invoice):
+            logger.warning("Refusing composite_unsupported extra_gateway reseller_request in ref_still_payable")
+            return False
     return True
 
 
@@ -374,6 +416,9 @@ async def process_stars_payment(db, bot, invoice_id: int, user_id: int, total_am
     if not invoice or invoice["gateway"] != "tgstars" or int(invoice["user_id"]) != int(user_id):
         await _notify_admins(db, bot, f"⚠️ پرداخت استارز با payload نامعتبر از کاربر {user_id} (شارژ {charge_id}). دستی بررسی کن.")
         return "⚠️ پرداخت دریافت شد ولی فاکتور یافت نشد. با پشتیبانی تماس بگیرید."
+    if await asyncio.to_thread(invoice_is_composite, db, invoice):
+        logger.warning("Refusing composite_unsupported extra_gateway Stars payment")
+        return "composite_unsupported"
     if currency != "XTR" or int(total_amount) != int(invoice["payable_amount"] or 0):
         await _notify_admins(db, bot, f"⚠️ مبلغ استارز فاکتور #{invoice_id} با مقدار پرداخت‌شده نمی‌خواند (شارژ {charge_id}).")
         return "⚠️ مبلغ پرداخت‌شده با فاکتور نمی‌خواند. با پشتیبانی تماس بگیرید."
@@ -393,6 +438,7 @@ async def poll_loop(bot, db, interval: int = 15):
     """حلقه‌ی پس‌زمینه‌ی بات اصلی: فاکتورهای باز را بررسی و در صورت پرداخت تحویل می‌دهد."""
     tick = 0
     last_checked = {}
+    last_refused = {}
     while True:
         try:
             tick += 1
@@ -401,6 +447,17 @@ async def poll_loop(bot, db, interval: int = 15):
                 await asyncio.to_thread(db.purge_old_extra_invoices, 7)
             now = asyncio.get_running_loop().time()
             for invoice in await asyncio.to_thread(db.list_open_extra_invoices, 100):
+                if await asyncio.to_thread(invoice_is_composite, db, invoice):
+                    refused_at = last_refused.get(invoice["id"])
+                    if refused_at is not None and now - refused_at < 12:
+                        continue
+                    last_refused[invoice["id"]] = now
+                    logger.warning("Refusing composite_unsupported extra_gateway invoice in poll_loop")
+                    try:
+                        await bot.send_message(invoice["user_id"], "composite_unsupported")
+                    except Exception:
+                        pass
+                    continue
                 seen = last_checked.get(invoice["id"], 0)
                 if now - seen < 12:
                     continue
@@ -413,6 +470,8 @@ async def poll_loop(bot, db, interval: int = 15):
                         pass
             if len(last_checked) > 2000:
                 last_checked.clear()
+            if len(last_refused) > 2000:
+                last_refused.clear()
         except asyncio.CancelledError:
             raise
         except Exception:
