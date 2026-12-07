@@ -21,15 +21,60 @@ STATUS_KEY_LAST_VOLUME_SENT = "_job_renewal_last_volume_sent"
 
 from sub_info import fetch_sub_info
 from jalali import to_jalali_str
+from composite.identification import service_is_composite
 
 logger = logging.getLogger(__name__)
+
+_MISSING = object()
 
 
 async def _db(fn, *args, **kwargs):
     return await asyncio.to_thread(fn, *args, **kwargs)
 
 
-async def _send_single_reminder(bot, db, row, mark_fn) -> bool:
+def _row_id(row, key: str):
+    """Safely extract the service ID from a dict-like mapping or sqlite3.Row."""
+    try:
+        return row[key]
+    except (KeyError, IndexError, TypeError):
+        return None
+
+
+def _reminder_service_kind(
+    db,
+    mark_fn,
+    *,
+    custom_mark_attr: str,
+    bank_mark_attr: str,
+    is_custom: bool | None,
+) -> str:
+    """Resolve 'config' vs 'custom' from explicit worker flag or bound db mark_fn."""
+    if is_custom is not None:
+        return "custom" if is_custom else "config"
+    if db is not None and mark_fn is not None:
+        custom_mark = getattr(db, custom_mark_attr, _MISSING)
+        if custom_mark is not _MISSING and mark_fn == custom_mark:
+            return "custom"
+        bank_mark = getattr(db, bank_mark_attr, _MISSING)
+        if bank_mark is not _MISSING and mark_fn == bank_mark:
+            return "config"
+    if getattr(mark_fn, "__name__", None) == custom_mark_attr:
+        return "custom"
+    return "config"
+
+
+async def _send_single_reminder(bot, db, row, mark_fn, *, is_custom: bool | None = None) -> bool:
+    kind = _reminder_service_kind(
+        db,
+        mark_fn,
+        custom_mark_attr="mark_custom_config_renewal_reminder_sent",
+        bank_mark_attr="mark_renewal_reminder_sent",
+        is_custom=is_custom,
+    )
+    if await _db(service_is_composite, db, kind, _row_id(row, "config_id"), row=row):
+        logger.warning("Skipping composite service in legacy renewal reminder job.")
+        return False
+
     user_id = row["assigned_user_id"]
     if not user_id:
         await _db(mark_fn, row["config_id"])
@@ -114,7 +159,9 @@ async def check_and_send_renewal_reminders(bot, db) -> int:
         logger.exception("خطا در دریافت لیست یادآوری‌های تمدید سرویس (انبار کانفیگ)")
         rows = []
     for row in rows:
-        if await _send_single_reminder(bot, db, row, db.mark_renewal_reminder_sent):
+        if await _send_single_reminder(
+            bot, db, row, db.mark_renewal_reminder_sent, is_custom=False
+        ):
             sent += 1
 
     try:
@@ -123,13 +170,26 @@ async def check_and_send_renewal_reminders(bot, db) -> int:
         logger.exception("خطا در دریافت لیست یادآوری‌های تمدید سرویس (کانفیگ‌های پنلی)")
         custom_rows = []
     for row in custom_rows:
-        if await _send_single_reminder(bot, db, row, db.mark_custom_config_renewal_reminder_sent):
+        if await _send_single_reminder(
+            bot, db, row, db.mark_custom_config_renewal_reminder_sent, is_custom=True
+        ):
             sent += 1
 
     return sent
 
 
-async def _send_single_volume_reminder(bot, db, row, mark_fn) -> bool:
+async def _send_single_volume_reminder(bot, db, row, mark_fn, *, is_custom: bool | None = None) -> bool:
+    kind = _reminder_service_kind(
+        db,
+        mark_fn,
+        custom_mark_attr="mark_custom_config_volume_reminder_sent",
+        bank_mark_attr="mark_volume_reminder_sent",
+        is_custom=is_custom,
+    )
+    if await _db(service_is_composite, db, kind, _row_id(row, "config_id"), row=row):
+        logger.warning("Skipping composite service in legacy volume reminder job.")
+        return False
+
     user_id = row["assigned_user_id"]
     if not user_id:
         await _db(mark_fn, row["config_id"])
@@ -197,7 +257,9 @@ async def check_and_send_volume_reminders(bot, db) -> int:
         logger.exception("خطا در دریافت لیست یادآوری‌های اتمام حجم (انبار کانفیگ)")
         rows = []
     for row in rows:
-        if await _send_single_volume_reminder(bot, db, row, db.mark_volume_reminder_sent):
+        if await _send_single_volume_reminder(
+            bot, db, row, db.mark_volume_reminder_sent, is_custom=False
+        ):
             sent += 1
 
     try:
@@ -206,7 +268,9 @@ async def check_and_send_volume_reminders(bot, db) -> int:
         logger.exception("خطا در دریافت لیست یادآوری‌های اتمام حجم (کانفیگ‌های پنلی)")
         custom_rows = []
     for row in custom_rows:
-        if await _send_single_volume_reminder(bot, db, row, db.mark_custom_config_volume_reminder_sent):
+        if await _send_single_volume_reminder(
+            bot, db, row, db.mark_custom_config_volume_reminder_sent, is_custom=True
+        ):
             sent += 1
 
     return sent
@@ -232,6 +296,10 @@ async def check_and_process_auto_renewals(bot, db) -> int:
     today = datetime.now(timezone.utc).date().isoformat()
 
     for row in rows:
+        if await _db(service_is_composite, db, "custom", _row_id(row, "id"), row=row):
+            logger.warning("Skipping composite service in legacy auto-renewal job.")
+            continue
+
         user_id = row["user_id"]
         volume_gb = row["volume_gb"] or 0
         duration_days = row["duration_days"] or 0
