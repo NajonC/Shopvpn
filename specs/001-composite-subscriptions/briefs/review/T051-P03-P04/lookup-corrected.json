@@ -1,0 +1,9 @@
+{
+  "cases": 113,
+  "passes": 113,
+  "xml": "/tmp/t051-batch2-lookup-corrected.xml",
+  "xml_sha256": "1668bd352dd35247cfbd36a03f9b38fc75b216f402fd31ff47057d7982fc8b09",
+  "source_sha256": "898c18ac70c5c5399f09af5f11f4d9a0e846be472eb2e606ecd3455d7d7a9ae8",
+  "design_correction": "Only if metadata helper raises, independently classify raw product through read-only SQL; unknown raw read still raises before effects. Composite product refuses before preflight; ordinary path retains original post-latch get_product call/exception. No existing expectation changed.",
+  "new_tests": 2
+}

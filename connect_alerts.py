@@ -22,6 +22,7 @@ import logging
 from datetime import datetime, timezone
 
 from sub_info import fetch_sub_info
+from composite.identification import service_is_composite
 
 logger = logging.getLogger(__name__)
 
@@ -47,8 +48,23 @@ def _format_alert_text(template: str, used_gb: float, threshold_gb: float) -> st
 async def _process_row(bot, db, row, is_custom: bool, settings: dict) -> tuple:
     """یک ردیف (کانفیگ ثابت یا پنلی) را بررسی می‌کند.
     خروجی: (connect_sent: bool, no_connect_sent: bool)"""
+    try:
+        config_id = row["config_id"]
+    except (KeyError, IndexError, TypeError):
+        config_id = None
+    if await _db(
+        service_is_composite,
+        db,
+        "custom" if is_custom else "config",
+        config_id,
+        row=row,
+    ):
+        logger.warning("Skipping composite service in legacy connect alert job.")
+        return False, False
+
     user_id = row["assigned_user_id"]
-    config_id = row["config_id"]
+    if config_id is None:
+        config_id = row["config_id"]
     if not user_id:
         return False, False
 

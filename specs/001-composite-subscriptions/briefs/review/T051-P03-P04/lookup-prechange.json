@@ -1,0 +1,10 @@
+{
+  "cases": 2,
+  "intended_failures": {
+    "test_stock_product_lookup_failure[legacy]": "assert [] == [1]\n  \n  Right contains one more item: 1\n  Use -v to get more diff",
+    "test_stock_product_lookup_failure[composite]": "AssertionError: composite metadata fallback must refuse explicitly before legacy effects\nassert 'synthetic product metadata lookup fault' is None"
+  },
+  "why": "Legacy read failure newly before latch; composite metadata fallback must still identify/refuse before effects. Both regressions independently observed before fix.",
+  "xml": "/tmp/t051-batch2-lookup-prechange.xml",
+  "xml_sha256": "d4d0cf4665879efd83134c1e85cf801e986e718164d711803b0edf4db5d7ca54"
+}

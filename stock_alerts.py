@@ -15,10 +15,25 @@ send_fn باید یک تابع async باشد که (admin_telegram_id, text) م�
 
 import logging
 
+from composite.identification import row_is_composite
+
 logger = logging.getLogger(__name__)
 
 
 async def check_and_notify_low_stock(send_fn, db, product_id: int) -> None:
+    try:
+        admission_product = db.get_product(product_id)
+    except Exception:
+        # Classify independently if the legacy name lookup fails. Keep its
+        # original post-latch failure below for ordinary products.
+        with db._get_conn() as conn:
+            admission_product = conn.execute(
+                "SELECT * FROM products WHERE id=?", (product_id,)
+            ).fetchone()
+    if row_is_composite(admission_product):
+        logger.warning("Skipping composite product in legacy low stock alert check.")
+        return
+
     try:
         stock = db.count_available_configs(product_id)
         threshold = int(db.get_setting("low_stock_threshold", "3") or 3)

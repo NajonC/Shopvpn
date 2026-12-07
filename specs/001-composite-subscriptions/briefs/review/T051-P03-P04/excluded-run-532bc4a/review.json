@@ -1,0 +1,18 @@
+{
+  "run_id": "532bc4a232b64f0b8652b989cc42393b",
+  "accepted_final_tree_credit": 0,
+  "completed_full_suite": true,
+  "cases": 23406,
+  "passes": 17547,
+  "inherited_failures": 5857,
+  "new_regressions": {
+    "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_faults[product-dict]": "AssertionError: assert 0 == 1\n +  where 0 = latch(namespace(server=<module 'miniapp.server' from '/tmp/t051-batch2-full-source-90emo88v/source/miniapp/server.py'>, main...ase.Database object at 0x75d5e2e84f20>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))))\n +  and   1 = int('product' not in {'count', 'state', 'threshold'})",
+    "tests.integration.test_composite_miniapp_wallet_stock_alerts::test_wallet_stock_alert_faults[product-sqlite]": "AssertionError: assert 0 == 1\n +  where 0 = latch(namespace(server=<module 'miniapp.server' from '/tmp/t051-batch2-full-source-90emo88v/source/miniapp/server.py'>, main...ase.Database object at 0x75d5e2dbffe0>, namespace(bot_token='123456:characterization-not-a-real-token', tenant_id=''))))\n +  and   1 = int('product' not in {'count', 'state', 'threshold'})"
+  },
+  "inherited_resolved": 116,
+  "changed_inherited_reasons": 22,
+  "mutants_killed": 30,
+  "source_changed_during_run": false,
+  "why": "Two ordinary MiniApp wallet stock product-fault cases expect post-latch failure; newly added early guard read raises before latch. Preserve failed read ordering by raw read-only metadata fallback for guard; unchanged original post-latch name lookup raises as before. Additional tests/mutations cover fallback strictness. Final full suite required after material correction.",
+  "scratch_cleaned": true
+}

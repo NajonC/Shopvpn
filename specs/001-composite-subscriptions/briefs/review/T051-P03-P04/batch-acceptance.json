@@ -1,0 +1,112 @@
+{
+  "batch": "T051 batch2",
+  "status": "BATCH_COMPLETE + T051_COMPLETE",
+  "base_head": "637fd2cb048ba8d460112f2df67f41ad27522d63",
+  "P03_commit": "99ccddba5cc0df2a0dc4047e86ef47116e68ac4f",
+  "P04_commit_note": "This record is included in the P04 commit; the closing supervisor report supplies final HEAD.",
+  "self_thread_id": "mcp:launch:5b5db7601957b6681abfc30bec875fd6a9b2b6e83568517078e89486c38ba94a",
+  "self_thread_link": "[T051 batch 2](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:5b5db7601957b6681abfc30bec875fd6a9b2b6e83568517078e89486c38ba94a)",
+  "supervisor": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "accepted_packets": [
+    "P03 expiry/volume reminders and automatic renewal",
+    "P04 connection alerts/stock alerts/remaining T051 callers"
+  ],
+  "acceptance": {
+    "accepted": true,
+    "run_id": "7b486772c5114c9d8c98f471e37c91b8",
+    "wrapper_exit": 0,
+    "source_and_tests_unchanged": true,
+    "cases": 23408,
+    "passes": 17551,
+    "remaining_failures": 5857,
+    "resolved_failures": 116,
+    "resolved_by_packet": {
+      "P03": 63,
+      "P04": 53
+    },
+    "reviewed_reason_changes": 22,
+    "new_tests": 50,
+    "new_failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "partitions": [
+      2926,
+      2924,
+      2924,
+      2927,
+      2927,
+      2927,
+      2927,
+      2926
+    ],
+    "ids_sha256": "d25afeefc0a6d331d0b9decdc0b5e30af561ff24146819efaff35f69a90d3b1b",
+    "production_mutation_baseline_passes": 434,
+    "valid_mutants_killed": 32,
+    "survivors": 0,
+    "invalid_mutations": 0,
+    "remaining_by_task": {
+      "T052": 3876,
+      "T053": 1574,
+      "T052/T053": 407
+    },
+    "diagnostics": "/home/nojan/.local/state/t051-batch2-offline-evidence-_37psbf_",
+    "full_inputs_sha256": "1e029c2c13dffd1b69ae29534850010a655cf40a2bdf2050b83b400371decf6a",
+    "mutation_evidence_sha256": "280ee88dc1e23df19f78459abca7237c5a6c73c02cb7f0e1b8d7a21c8bc2975e",
+    "reconciler_sha256": "2905a461cb84af46cfdda052ef67e6cb058d7c0153d59f3915cdb74840f18d52",
+    "runtime_stable": true,
+    "scratch_cleaned": true
+  },
+  "T050_checked": true,
+  "T051_checked": true,
+  "T051_remaining_callers": [],
+  "remaining_tasks": [
+    "T052",
+    "T053"
+  ],
+  "final_independent_review": "Deferred to later run; this worker performed its required source/test/mutation/acceptance review only.",
+  "reviewed_acknowledged_runners": [
+    "095b0fdb88b74064b0c233de4386d427",
+    "9ae26c95572d4e32b2237f1de26ada19",
+    "532bc4a232b64f0b8652b989cc42393b",
+    "7b486772c5114c9d8c98f471e37c91b8"
+  ],
+  "coders": [
+    {
+      "packet": "P03",
+      "task_id": "node:delegated-task:command%3Amcp%3Aff541d1e-9c1f-44de-a477-7b9e15cd62f9%3Adelegate-task%3A001-composite-subscriptions-T051-P03-r1",
+      "status": "completed/result_available",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "rounds": 1
+    },
+    {
+      "packet": "P04",
+      "task_id": "node:delegated-task:command%3Amcp%3Ac8003b39-50ed-4fbf-a276-52bb4807601a%3Adelegate-task%3A001-composite-subscriptions-T051-P04-r1",
+      "status": "completed/result_available",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "rounds": 1,
+      "orchestrator_correction": "Read-only stock metadata fallback on early helper error, preserving ordinary post-latch fault boundary and composite guard strictness; 2 new tests and 2 mutations."
+    }
+  ],
+  "all_coder_runner_work_settled": true,
+  "blockers": [],
+  "preservation": "preservation.json;5047baselinepaths/17exclusions/12002restoredfiles,priorcommitsandevidencepreserved;rootonly/nopush/worktree/livechecks/environmentorskillchanges",
+  "ledgers": {
+    "resolved": "resolved-failures.json",
+    "resolved_why": "resolved-task-map.json",
+    "remaining": "offline-failures.json",
+    "task_routing": "remaining-task-map.json",
+    "reason_changes": "reviewed-reason-changes.json"
+  }
+}
