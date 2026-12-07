@@ -23,7 +23,12 @@ from datetime import datetime, timedelta
 from contextlib import contextmanager
 
 import extra_gateway_registry
-from composite.identification import invoice_is_composite
+from composite.identification import (
+    invoice_is_composite,
+    order_is_composite,
+    reseller_request_is_composite,
+    row_is_composite,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -414,6 +419,7 @@ _INVOICE_MAINTENANCE_TABLES = {
     "abangateway_invoices": "abangateway",
     "blupal_invoices": "blupal",
     "noapay_invoices": "noapay",
+    "extra_gateway_invoices": "extra_gateway",
 }
 _INVOICE_MAINTENANCE_CHUNK_SIZE = 500
 
@@ -2995,17 +3001,20 @@ class Database:
             return 0
 
     def count_available_configs(self, product_id: int) -> int:
-        cap = self.get_auto_provision_max_qty()
         with self._get_conn() as conn:
             prod = conn.execute(
-                "SELECT is_auto_provision FROM products WHERE id=?", (product_id,)
+                "SELECT * FROM products WHERE id=?", (product_id,)
             ).fetchone()
-            if prod and prod["is_auto_provision"]:
-                return cap or AUTO_PROVISION_UNLIMITED_STOCK
-            row = conn.execute(
-                "SELECT COUNT(*) c FROM configs WHERE product_id=? AND is_used=0", (product_id,)
-            ).fetchone()
-            return row["c"]
+            if row_is_composite(prod):
+                raise ValueError("composite_unsupported")
+            is_auto = bool(prod and prod["is_auto_provision"])
+            if not is_auto:
+                row = conn.execute(
+                    "SELECT COUNT(*) c FROM configs WHERE product_id=? AND is_used=0", (product_id,)
+                ).fetchone()
+                return row["c"]
+        cap = self.get_auto_provision_max_qty()
+        return cap or AUTO_PROVISION_UNLIMITED_STOCK
 
     def check_low_stock_alert_state(self, product_id: int, stock: int, threshold: int) -> bool:
         """مدیریت وضعیت هشدار موجودی کم برای یک محصول.
@@ -3013,8 +3022,10 @@ class Database:
         دوباره از آستانه بیشتر شد، وضعیت را ریست می‌کند تا برای افت بعدی دوباره هشدار بدهد."""
         with self._get_conn() as conn:
             row = conn.execute(
-                "SELECT low_stock_alert_sent FROM products WHERE id=?", (product_id,)
+                "SELECT * FROM products WHERE id=?", (product_id,)
             ).fetchone()
+            if row_is_composite(row):
+                raise ValueError("composite_unsupported")
             already_sent = bool(row["low_stock_alert_sent"]) if row else False
             if stock <= threshold and not already_sent:
                 conn.execute("UPDATE products SET low_stock_alert_sent=1 WHERE id=?", (product_id,))
@@ -3527,13 +3538,21 @@ class Database:
         برایش ثبت نشده - برای fallback بازیابی رسیدهایی که به‌خاطر گم‌شدن FSM state
         (مثلاً ری‌استارت بات) به هندلر state-دار اصلی نرسیده‌اند."""
         with self._get_conn() as conn:
-            return conn.execute(
+            row = conn.execute(
                 "SELECT * FROM orders WHERE user_id=? AND status='pending' "
                 "AND receipt_file_id IS NULL "
                 "AND NOT EXISTS (SELECT 1 FROM crypto_invoices ci WHERE ci.kind='order' AND ci.ref_id=orders.id) "
                 "ORDER BY id DESC LIMIT 1",
                 (user_tg_id,),
             ).fetchone()
+        if row is None:
+            return None
+        if row_is_composite(row):
+            raise ValueError("composite_unsupported")
+        with self._get_conn() as conn:
+            if order_is_composite(None, row, conn=conn):
+                raise ValueError("composite_unsupported")
+        return row
 
     def get_user_orders(self, user_tg_id: int):
         with self._get_conn() as conn:
@@ -5601,48 +5620,236 @@ class Database:
                 (json.dumps(meta, ensure_ascii=False), datetime.utcnow().isoformat(), id_),
             )
 
+    def _has_overridden_classification_getters(self) -> bool:
+        """Return True when any lookup getter used by classification is overridden on self/subclass."""
+        cls = type(self)
+        for name, orig in _ORIGINAL_CLASSIFICATION_GETTERS.items():
+            if name in self.__dict__ or getattr(cls, name, None) is not orig:
+                return True
+        return False
+
+    def _list_filtered_extra_invoices(self, sql: str, params: tuple, bound: int, op_label: str):
+        """Fetch extra_gateway_invoices rows, filter composite rows before limit, and log count."""
+        allowed = []
+        protected_count = 0
+
+        def _collect(rows, is_composite):
+            nonlocal protected_count
+            for row in rows:
+                if is_composite(row):
+                    protected_count += 1
+                elif bound < 0 or len(allowed) < bound:
+                    allowed.append(row)
+
+        if not self._has_overridden_classification_getters():
+            with self._get_conn() as conn:
+                rows = conn.execute(sql, params).fetchall()
+                _collect(rows, lambda r: invoice_is_composite(None, r, conn=conn))
+        else:
+            with self._get_conn() as conn:
+                rows = conn.execute(sql, params).fetchall()
+            _collect(rows, lambda r: invoice_is_composite(self, r))
+        if protected_count > 0:
+            logger.warning(
+                "Skipping %d composite_unsupported extra_gateway invoice(s) during %s",
+                protected_count,
+                op_label,
+            )
+        return allowed
+
+    def _recheck_and_write_extra_invoices(
+        self,
+        conn,
+        pre_ids: list[int],
+        where_sql: str,
+        where_params: tuple,
+        protected_ids: set[int],
+        *,
+        new_status: str = None,
+        now: str = None,
+    ) -> None:
+        """Re-check allowlisted extra_gateway IDs atomically on *conn* and apply chunked write."""
+        if not pre_ids:
+            return
+        final_ids = []
+        for start in range(0, len(pre_ids), _INVOICE_MAINTENANCE_CHUNK_SIZE):
+            chunk = pre_ids[start:start + _INVOICE_MAINTENANCE_CHUNK_SIZE]
+            placeholders = ",".join("?" for _ in chunk)
+            rechecked = conn.execute(
+                f"SELECT * FROM extra_gateway_invoices WHERE {where_sql} AND id IN ({placeholders})",
+                (*where_params, *chunk),
+            ).fetchall()
+            for r in rechecked:
+                if invoice_is_composite(None, r, conn=conn):
+                    protected_ids.add(r["id"])
+                else:
+                    final_ids.append(r["id"])
+        for start in range(0, len(final_ids), _INVOICE_MAINTENANCE_CHUNK_SIZE):
+            chunk = final_ids[start:start + _INVOICE_MAINTENANCE_CHUNK_SIZE]
+            placeholders = ",".join("?" for _ in chunk)
+            if new_status is not None:
+                conn.execute(
+                    f"UPDATE extra_gateway_invoices SET status=?, updated_at=? "
+                    f"WHERE {where_sql} AND id IN ({placeholders})",
+                    (new_status, now, *where_params, *chunk),
+                )
+            else:
+                conn.execute(
+                    f"DELETE FROM extra_gateway_invoices WHERE {where_sql} AND id IN ({placeholders})",
+                    (*where_params, *chunk),
+                )
+
     def list_extra_invoices(self, limit: int = 50, gateway: str = None):
         limit = max(1, min(int(limit or 50), 200))
-        with self._get_conn() as conn:
-            if gateway:
-                return conn.execute(
-                    "SELECT * FROM extra_gateway_invoices WHERE gateway=? ORDER BY id DESC LIMIT ?",
-                    (gateway, limit),
-                ).fetchall()
-            return conn.execute(
-                "SELECT * FROM extra_gateway_invoices ORDER BY id DESC LIMIT ?", (limit,)
-            ).fetchall()
+        if gateway:
+            sql = "SELECT * FROM extra_gateway_invoices WHERE gateway=? ORDER BY id DESC"
+            params = (gateway,)
+        else:
+            sql = "SELECT * FROM extra_gateway_invoices ORDER BY id DESC"
+            params = ()
+        return self._list_filtered_extra_invoices(sql, params, limit, "list")
 
     def list_open_extra_invoices(self, limit: int = 100):
-        with self._get_conn() as conn:
-            return conn.execute(
-                "SELECT * FROM extra_gateway_invoices WHERE status IN ('new','pending') "
-                "AND gateway != 'tgstars' ORDER BY id LIMIT ?",
-                (int(limit),),
-            ).fetchall()
+        return self._list_filtered_extra_invoices(
+            "SELECT * FROM extra_gateway_invoices WHERE status IN ('new','pending') "
+            "AND gateway != 'tgstars' ORDER BY id",
+            (),
+            int(limit),
+            "list_open",
+        )
 
     def expire_stale_extra_invoices(self):
         now = datetime.utcnow()
+        now_iso = now.isoformat()
+        gateway_cutoffs = [
+            (key, (now - timedelta(minutes=int(meta["ttl_minutes"]))).strftime("%Y-%m-%d %H:%M:%S"))
+            for key, meta in extra_gateway_registry.GATEWAYS.items()
+        ]
+        where_sql = "gateway=? AND status IN ('new','pending') AND created_at < ?"
+        if not self._has_overridden_classification_getters():
+            with self._get_conn() as conn:
+                if not conn.in_transaction:
+                    conn.execute("BEGIN IMMEDIATE")
+                allowed_by_key = []
+                protected_count = 0
+                for key, cutoff in gateway_cutoffs:
+                    rows = conn.execute(
+                        f"SELECT * FROM extra_gateway_invoices WHERE {where_sql}",
+                        (key, cutoff),
+                    ).fetchall()
+                    allowed_ids = []
+                    for row in rows:
+                        if invoice_is_composite(None, row, conn=conn):
+                            protected_count += 1
+                        else:
+                            allowed_ids.append(row["id"])
+                    if allowed_ids:
+                        allowed_by_key.append((key, cutoff, allowed_ids))
+                if protected_count > 0:
+                    logger.warning(
+                        "Skipping %d composite_unsupported extra_gateway invoice(s) during expire",
+                        protected_count,
+                    )
+                for key, cutoff, allowed_ids in allowed_by_key:
+                    for start in range(0, len(allowed_ids), _INVOICE_MAINTENANCE_CHUNK_SIZE):
+                        chunk = allowed_ids[start:start + _INVOICE_MAINTENANCE_CHUNK_SIZE]
+                        placeholders = ",".join("?" for _ in chunk)
+                        conn.execute(
+                            f"UPDATE extra_gateway_invoices SET status='expired', updated_at=? "
+                            f"WHERE {where_sql} AND id IN ({placeholders})",
+                            (now_iso, key, cutoff, *chunk),
+                        )
+            return
+
+        candidates = []
         with self._get_conn() as conn:
-            for key, meta in extra_gateway_registry.GATEWAYS.items():
-                cutoff = (now - timedelta(minutes=int(meta["ttl_minutes"]))).strftime("%Y-%m-%d %H:%M:%S")
-                conn.execute(
-                    "UPDATE extra_gateway_invoices SET status='expired', updated_at=? "
-                    "WHERE gateway=? AND status IN ('new','pending') AND created_at < ?",
-                    (now.isoformat(), key, cutoff),
-                )
+            for key, cutoff in gateway_cutoffs:
+                rows = conn.execute(
+                    f"SELECT * FROM extra_gateway_invoices WHERE {where_sql}",
+                    (key, cutoff),
+                ).fetchall()
+                if rows:
+                    candidates.append((key, cutoff, rows))
+        pre_allowed_by_key = []
+        protected_ids = set()
+        for key, cutoff, rows in candidates:
+            pre_ids = []
+            for row in rows:
+                if invoice_is_composite(self, row):
+                    protected_ids.add(row["id"])
+                else:
+                    pre_ids.append(row["id"])
+            if pre_ids:
+                pre_allowed_by_key.append((key, cutoff, pre_ids))
+        if pre_allowed_by_key:
+            with self._get_conn() as conn:
+                if not conn.in_transaction:
+                    conn.execute("BEGIN IMMEDIATE")
+                for key, cutoff, pre_ids in pre_allowed_by_key:
+                    self._recheck_and_write_extra_invoices(
+                        conn,
+                        pre_ids,
+                        where_sql,
+                        (key, cutoff),
+                        protected_ids,
+                        new_status="expired",
+                        now=now_iso,
+                    )
+        if protected_ids:
+            logger.warning(
+                "Skipping %d composite_unsupported extra_gateway invoice(s) during expire",
+                len(protected_ids),
+            )
 
     def cancel_and_delete_extra_invoice(self, id_: int):
-        with self._get_conn() as conn:
-            conn.execute("DELETE FROM extra_gateway_invoices WHERE id=?", (id_,))
+        if self._has_overridden_classification_getters():
+            with self._get_conn() as conn:
+                row = conn.execute(
+                    "SELECT * FROM extra_gateway_invoices WHERE id=?",
+                    (id_,),
+                ).fetchone()
+            if row is not None and invoice_is_composite(self, row):
+                logger.warning(
+                    "Refusing cancel/delete for composite_unsupported extra_gateway invoice"
+                )
+                raise ValueError(
+                    "composite_unsupported: cannot cancel or delete composite extra_gateway invoice"
+                )
+        self._guarded_cancel_delete_invoice("extra_gateway_invoices", id_)
 
     def purge_old_extra_invoices(self, days: int = 7):
         cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
+        where_sql = "status IN ('completed','expired','cancelled') AND COALESCE(updated_at, created_at) < ?"
+        if not self._has_overridden_classification_getters():
+            self._guarded_bulk_invoice_delete("extra_gateway_invoices", where_sql, (cutoff,))
+            return
         with self._get_conn() as conn:
-            conn.execute(
-                "DELETE FROM extra_gateway_invoices WHERE status IN ('completed','expired','cancelled') "
-                "AND COALESCE(updated_at, created_at) < ?",
+            rows = conn.execute(
+                f"SELECT * FROM extra_gateway_invoices WHERE {where_sql}",
                 (cutoff,),
+            ).fetchall()
+        pre_allowed_ids = []
+        protected_ids = set()
+        for row in rows:
+            if invoice_is_composite(self, row):
+                protected_ids.add(row["id"])
+            else:
+                pre_allowed_ids.append(row["id"])
+        if pre_allowed_ids:
+            with self._get_conn() as conn:
+                if not conn.in_transaction:
+                    conn.execute("BEGIN IMMEDIATE")
+                self._recheck_and_write_extra_invoices(
+                    conn,
+                    pre_allowed_ids,
+                    where_sql,
+                    (cutoff,),
+                    protected_ids,
+                )
+        if protected_ids:
+            logger.warning(
+                "Skipping %d composite_unsupported extra_gateway invoice(s) during purge",
+                len(protected_ids),
             )
 
     # -----------------------------------------------------------------------
@@ -8033,8 +8240,15 @@ class Database:
         """تایید اتمیک پرداخت؛ برای برنزی/نقره‌ای همان‌جا فعال می‌کند و برای
         طلایی/VIP وارد مرحله اطلاعات بات می‌شود."""
         with self._get_conn() as conn:
+            if not conn.in_transaction:
+                conn.execute("BEGIN IMMEDIATE")
             req = conn.execute("SELECT * FROM reseller_requests WHERE id=?", (request_id,)).fetchone()
-            if not req or req["status"] != "awaiting_payment_review":
+            if not req:
+                return False
+            if reseller_request_is_composite(None, req, conn=conn):
+                logger.warning("Refusing composite_unsupported reseller request payment transition")
+                raise ValueError("composite_unsupported")
+            if req["status"] != "awaiting_payment_review":
                 return False
             tier = conn.execute("SELECT * FROM reseller_tiers WHERE code=?", (req["tier_code"],)).fetchone() if req["tier_code"] else None
             simple = bool(tier and tier["model"] in ("commission", "discount"))
@@ -8061,8 +8275,15 @@ class Database:
         """تکمیل اتمیک پرداخت خودکار درگاه. برای مدل‌های بدون بات فوراً فعال
         می‌شود؛ برای مدل‌های بات‌دار فقط به مرحله دریافت توکن می‌رود."""
         with self._get_conn() as conn:
+            if not conn.in_transaction:
+                conn.execute("BEGIN IMMEDIATE")
             req = conn.execute("SELECT * FROM reseller_requests WHERE id=?", (request_id,)).fetchone()
-            if not req or req["status"] != "awaiting_payment":
+            if not req:
+                return False
+            if reseller_request_is_composite(None, req, conn=conn):
+                logger.warning("Refusing composite_unsupported reseller request payment transition")
+                raise ValueError("composite_unsupported")
+            if req["status"] != "awaiting_payment":
                 return False
             tier = conn.execute("SELECT * FROM reseller_tiers WHERE code=?", (req["tier_code"],)).fetchone() if req["tier_code"] else None
             simple = bool(tier and tier["model"] in ("commission", "discount"))
@@ -8096,3 +8317,17 @@ class Database:
         req = self.get_reseller_request(request_id)
         if req and req["tier_code"]:
             self.set_user_reseller_tier(owner_telegram_id, req["tier_code"])
+
+
+_CLASSIFICATION_GETTER_NAMES = (
+    "get_product",
+    "get_order",
+    "get_config_by_id",
+    "get_custom_config_by_id",
+    "get_custom_config_product",
+    "get_test_config_plan",
+    "get_reseller_request",
+)
+_ORIGINAL_CLASSIFICATION_GETTERS = {
+    name: getattr(Database, name) for name in _CLASSIFICATION_GETTER_NAMES
+}
