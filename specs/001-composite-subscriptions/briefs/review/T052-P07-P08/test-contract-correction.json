@@ -1,0 +1,17 @@
+{
+  "packet": "T052-P08",
+  "test": "tests/integration/test_composite_web_admin_stock_alerts.py::test_composite_web_admin_stock_refuses_before_alert_and_claim",
+  "change": "HTTP status assertion400 ->403 only; all no-effect, whole-SQL, repeat and secret assertions preserved",
+  "source": "FR-081/SC-012 refusal, same API and owner fixtures as test_composite_order_review_guards which requires403; consolidate HTTP403 composite_unsupported contract in P08",
+  "not_characterization": true,
+  "baseline_before": {
+    "cases": 8,
+    "failures": 8,
+    "reason": "missing T052 caller admission before claim/alert; assertion precedes status check"
+  },
+  "passing_case_expectations_changed": 0,
+  "excluded_scope": [
+    "test_composite_reseller_supply_native_guards::test_native_reseller_overview_* -> miniapp/server.py; inherited task labels preserved in final ledger, later unsupported-channel work"
+  ],
+  "coder_r1": "completed,no edits,brief repair needed"
+}

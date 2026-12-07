@@ -6,10 +6,15 @@
 (از طریق admin_panel.telegram_notify) کار می‌کند.
 """
 
+import logging
+
+from composite.identification import order_is_composite
 from config_delivery import build_qr_bytes, build_delivery_caption, build_summary_text, _delivery_flags
 from admin_panel.telegram_notify import send_message as tg_send, send_photo as tg_send_photo
 from config import BOT_TOKEN
 from sub_info import fetch_individual_links
+
+logger = logging.getLogger(__name__)
 
 
 async def _send_individual_configs_web(user_tg_id: int, links: list, bot_token: str) -> None:
@@ -50,6 +55,23 @@ async def deliver_config_to_user_web(
     db برای خواندن تنظیمات deliver_sub_link_enabled / deliver_individual_configs_enabled لازم است
     (اگر داده نشود، هر دو فعال فرض می‌شوند). bot_token برای بات‌های نمایندگی (که توکن جدا دارند)
     باید صریحاً پاس داده شود؛ در غیر این صورت توکن بات اصلی استفاده می‌شود."""
+    if db is not None and order_id is not None:
+        order = db.get_order(order_id)
+        try:
+            composite = order is not None and order_is_composite(db, order)
+        except Exception:
+            # A failed optional getter must not break an already scheduled
+            # legacy delivery. Recheck the same associations from stored rows;
+            # an unavailable database still stops delivery before any I/O.
+            get_conn = getattr(db, "_get_conn", None)
+            if not callable(get_conn):
+                raise
+            with get_conn() as conn:
+                composite = order is not None and order_is_composite(db, order, conn=conn)
+        if composite:
+            logger.warning("Refusing legacy web config delivery for composite_unsupported order")
+            raise ValueError("composite_unsupported")
+
     bot_token = bot_token or BOT_TOKEN
     if isinstance(links, str):
         links = [links]

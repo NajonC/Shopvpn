@@ -48,6 +48,13 @@ import button_registry
 import extra_gateway_registry
 from admin_panel.security import hash_password, verify_password, create_session_token, verify_session_token
 from composite import service as composite_service
+from composite.identification import (
+    admin_order_is_composite,
+    order_is_composite,
+    reseller_request_is_composite,
+    row_is_composite,
+    service_is_composite,
+)
 from admin_panel import mobile_auth
 from asset_versioning import file_digest, static_version, ApiNoStoreMiddleware
 from admin_panel.telegram_notify import send_message as tg_send, send_document as tg_send_document, fetch_telegram_file, get_me as tg_get_me
@@ -2237,10 +2244,17 @@ async def api_order_receipt_base64(order_id: int, admin=Depends(get_current_admi
     return {"content_type": content_type, "data_base64": base64.b64encode(content).decode("ascii")}
 
 
+
+
 @app.post("/api/orders/{order_id}/approve")
 async def api_approve_order(order_id: int, admin=Depends(require_permission("orders"))):
     order = (await asyncio.to_thread(db.get_order, order_id))
-    if not order or order["status"] != "pending":
+    if not order:
+        raise HTTPException(400, "سفارش یافت نشد یا قبلاً بررسی شده.")
+    if (await asyncio.to_thread(admin_order_is_composite, db, order)):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
+    if order["status"] != "pending":
         raise HTTPException(400, "سفارش یافت نشد یا قبلاً بررسی شده.")
     if not (await asyncio.to_thread(db.claim_order, order_id)):
         raise HTTPException(400, "سفارش یافت نشد یا قبلاً بررسی شده.")
@@ -2357,7 +2371,12 @@ async def api_approve_order(order_id: int, admin=Depends(require_permission("ord
 @app.post("/api/orders/{order_id}/reject")
 async def api_reject_order(order_id: int, admin=Depends(require_permission("orders"))):
     order = (await asyncio.to_thread(db.get_order, order_id))
-    if not order or order["status"] != "pending":
+    if not order:
+        raise HTTPException(400, "سفارش یافت نشد یا قبلاً بررسی شده.")
+    if (await asyncio.to_thread(admin_order_is_composite, db, order)):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
+    if order["status"] != "pending":
         raise HTTPException(400, "سفارش یافت نشد یا قبلاً بررسی شده.")
     if not (await asyncio.to_thread(db.reject_order, order_id)):
         raise HTTPException(400, "سفارش یافت نشد یا قبلاً بررسی شده.")
@@ -2559,10 +2578,13 @@ async def api_adjust_wallet(tg_id: int, body: WalletAdjustBody, admin=Depends(re
 # svc_hist/svc_cut در handlers_user.py) که تا امروز فقط خودِ کاربر در ربات
 # به آن‌ها دسترسی داشت. همان توابع دیتابیس/پروایدر اینجا هم استفاده می‌شوند.
 
-def _admin_get_custom_config_or_404(custom_config_id: int):
+def _admin_get_custom_config_or_404(custom_config_id: int, *, allow_composite: bool = True):
     row = db.get_custom_config_by_id(custom_config_id)
     if not row:
         raise HTTPException(404, "کانفیگ یافت نشد.")
+    if not allow_composite and service_is_composite(db, "custom", custom_config_id, row=row):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     return row
 
 
@@ -2619,6 +2641,9 @@ def api_user_config_disable(config_id: int, body: ConfigDisableBody, admin=Depen
     row = db.get_config_by_id(config_id)
     if not row:
         raise HTTPException(404, "کانفیگ یافت نشد.")
+    if service_is_composite(db, "config", config_id, row=row):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     db.set_config_disabled(config_id, body.disabled)
     db.log_admin_action(
         admin["id"], "config_disable" if body.disabled else "config_enable",
@@ -2630,6 +2655,10 @@ def api_user_config_disable(config_id: int, body: ConfigDisableBody, admin=Depen
 
 @app.delete("/api/user-configs/{config_id}")
 def api_user_config_delete(config_id: int, admin=Depends(require_permission("users"))):
+    existing = db.get_config_by_id(config_id)
+    if existing and service_is_composite(db, "config", config_id, row=existing):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     row = db.admin_delete_bank_config(config_id)
     if not row:
         raise HTTPException(404, "کانفیگ یافت نشد.")
@@ -2643,7 +2672,7 @@ def api_user_config_delete(config_id: int, admin=Depends(require_permission("use
 
 @app.post("/api/custom-configs/{custom_config_id}/toggle")
 async def api_admin_custom_config_toggle(custom_config_id: int, admin=Depends(require_permission("users"))):
-    cc = _admin_get_custom_config_or_404(custom_config_id)
+    cc = _admin_get_custom_config_or_404(custom_config_id, allow_composite=False)
     if cc["source"] == "test":
         raise HTTPException(403, "این قابلیت برای کانفیگ تست در دسترس نیست.")
     new_enabled = not ((cc["enabled"] if "enabled" in cc.keys() else 1) == 1)
@@ -2671,7 +2700,7 @@ class AdminSvcRenameBody(BaseModel):
 @app.post("/api/custom-configs/{custom_config_id}/rename")
 async def api_admin_custom_config_rename(custom_config_id: int, body: AdminSvcRenameBody,
                                           admin=Depends(require_permission("users"))):
-    cc = _admin_get_custom_config_or_404(custom_config_id)
+    cc = _admin_get_custom_config_or_404(custom_config_id, allow_composite=False)
     if cc["source"] == "test":
         raise HTTPException(403, "این قابلیت برای کانفیگ تست در دسترس نیست.")
     new_label = (body.new_name or "").strip()
@@ -2709,7 +2738,7 @@ class AdminSvcAutoRenewBody(BaseModel):
 @app.post("/api/custom-configs/{custom_config_id}/auto-renew")
 async def api_admin_custom_config_auto_renew(custom_config_id: int, body: AdminSvcAutoRenewBody,
                                               admin=Depends(require_permission("users"))):
-    cc = _admin_get_custom_config_or_404(custom_config_id)
+    cc = _admin_get_custom_config_or_404(custom_config_id, allow_composite=False)
     if cc["source"] == "test":
         raise HTTPException(403, "این قابلیت برای کانفیگ تست در دسترس نیست.")
     if (cc["duration_days"] or 0) <= 0:
@@ -2730,7 +2759,7 @@ class AdminSvcTransferBody(BaseModel):
 @app.post("/api/custom-configs/{custom_config_id}/transfer")
 async def api_admin_custom_config_transfer(custom_config_id: int, body: AdminSvcTransferBody,
                                             admin=Depends(require_permission("users"))):
-    cc = _admin_get_custom_config_or_404(custom_config_id)
+    cc = _admin_get_custom_config_or_404(custom_config_id, allow_composite=False)
     if cc["source"] == "test":
         raise HTTPException(403, "این قابلیت برای کانفیگ تست در دسترس نیست.")
     target_id = body.target_telegram_id
@@ -2766,7 +2795,7 @@ def api_admin_custom_config_history(custom_config_id: int, admin=Depends(get_cur
 
 @app.post("/api/custom-configs/{custom_config_id}/cut-access")
 async def api_admin_custom_config_cut_access(custom_config_id: int, admin=Depends(require_permission("users"))):
-    cc = _admin_get_custom_config_or_404(custom_config_id)
+    cc = _admin_get_custom_config_or_404(custom_config_id, allow_composite=False)
     if cc["source"] == "test":
         raise HTTPException(403, "این قابلیت برای کانفیگ تست در دسترس نیست.")
     server = (await asyncio.to_thread(db.get_panel_server, cc["panel_server_id"])) if cc["panel_server_id"] else None
@@ -2792,7 +2821,7 @@ async def api_admin_custom_config_delete(custom_config_id: int, admin=Depends(re
     """حذف کامل یک سرویس مستقیم-پنل: هم از روی خودِ پنل VPN (best-effort) و هم
     از دیتابیس. برخلاف «قطع دسترسی» که فقط لینک را عوض می‌کند، این عملیات
     برگشت‌ناپذیر است و کاربر را کاملاً از این سرویس محروم می‌کند."""
-    cc = _admin_get_custom_config_or_404(custom_config_id)
+    cc = _admin_get_custom_config_or_404(custom_config_id, allow_composite=False)
     if cc["source"] == "test":
         raise HTTPException(403, "این قابلیت برای کانفیگ تست در دسترس نیست.")
     if cc["panel_server_id"]:
@@ -2885,11 +2914,13 @@ class ResellerSelfBuildBody(BaseModel):
     volume_gb: int
     duration_days: int = 30
     username: Optional[str] = None
+    service_kind: Optional[str] = None
 
 
 class ResellerSelfFixedBody(BaseModel):
     product_id: int
     quantity: int = 1
+    service_kind: Optional[str] = None
 
 
 async def _build_reseller_self_config(owner_id: int, product, volume_gb: int, duration_days: int,
@@ -2961,10 +2992,16 @@ async def api_reseller_self_fixed(body: ResellerSelfFixedBody, admin=Depends(get
     if body.quantity != 1:
         raise HTTPException(400, "در حال حاضر هر بار فقط یک محصول برای استفاده شخصی دریافت می‌شود.")
     owner_id, _ = await asyncio.to_thread(_reseller_owner_id_or_404)
+    if row_is_composite({"service_kind": body.service_kind}):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     supply = await asyncio.to_thread(main_db.get_reseller_supply, owner_id)
     if supply["model"] != "fixed_product":
         raise HTTPException(403, "این محصول به موجودی نمایندگی شما اختصاص داده نشده است.")
     product = await asyncio.to_thread(main_db.get_product, body.product_id)
+    if row_is_composite(product):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     if not product or not product["is_active"] or not product["is_auto_provision"]:
         raise HTTPException(400, "محصول در دسترس نیست.")
     qty = await asyncio.to_thread(main_db.get_reseller_product_credit, owner_id, body.product_id)
@@ -2982,6 +3019,9 @@ async def api_reseller_self_fixed(body: ResellerSelfFixedBody, admin=Depends(get
 async def api_reseller_self_custom(body: ResellerSelfBuildBody, admin=Depends(get_current_admin)):
     profile = _require_reseller_admin(admin)
     owner_id, _ = await asyncio.to_thread(_reseller_owner_id_or_404)
+    if row_is_composite({"service_kind": body.service_kind}):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     if profile.get("supply_model") != "volume_credit":
         raise HTTPException(403, "ساخت آزاد کانفیگ فقط برای نمایندگی دارای اعتبار حجمی فعال است.")
     settings = await asyncio.to_thread(main_db.get_custom_config_settings)
@@ -3251,6 +3291,10 @@ def api_product_configs(product_id: int, admin=Depends(require_permission("catal
 
 @app.post("/api/products/{product_id}/configs")
 def api_add_configs(product_id: int, body: ConfigsAddBody, admin=Depends(require_permission("catalog")), _fa=Depends(require_full_access_tenant)):
+    product = db.get_product(product_id)
+    if row_is_composite(product):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     links = [l.strip() for l in body.links.splitlines() if l.strip()]
     added, duplicates = db.add_configs(product_id, links)
     db.log_admin_action(admin["id"], "configs_add", f"{added} لینک به محصول #{product_id} (پنل وب - {admin['username']})", "product", product_id)
@@ -3259,6 +3303,10 @@ def api_add_configs(product_id: int, body: ConfigsAddBody, admin=Depends(require
 
 @app.delete("/api/configs/{config_id}")
 def api_delete_config(config_id: int, admin=Depends(require_permission("catalog")), _fa=Depends(require_full_access_tenant)):
+    existing = db.get_config_by_id(config_id)
+    if existing and service_is_composite(db, "config", config_id, row=existing):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     db.delete_config(config_id)
     db.log_admin_action(admin["id"], "config_delete", str(config_id), "config", config_id)
     return {"ok": True}
@@ -4157,20 +4205,38 @@ def api_edit_reseller(tg_id: int, body: ResellerManageBody, admin=Depends(requir
         raise HTTPException(404, "کاربر یافت نشد.")
     if body.supply_model is not None and body.supply_model not in ("volume_credit", "fixed_product"):
         raise HTTPException(400, "مدل تامین نامعتبر است.")
+    existing_inventory = None
     if body.supply_model == "fixed_product":
         items = body.supply_products or []
         if not items and body.supply_product_id:
             items = [{"product_id": body.supply_product_id, "qty": 1}]
         normalized = []; seen = set()
+        parsed_items = []
         for item in items:
             try: pid, qty = int(item.get("product_id")), int(item.get("qty"))
             except Exception: raise HTTPException(400, "فهرست محصولات نامعتبر است.")
             if pid in seen or qty < 0: raise HTTPException(400, "محصول تکراری یا تعداد نامعتبر است.")
             product = db.get_product(pid)
+            seen.add(pid); parsed_items.append((pid, qty, product))
+        if not parsed_items:
+            raise HTTPException(400, "حداقل یک محصول را انتخاب کنید.")
+        if any(row_is_composite(product) for _, _, product in parsed_items):
+            logger.warning("composite_unsupported")
+            raise HTTPException(403, "composite_unsupported")
+        if "supply_products" in getattr(body, "model_fields_set", set()):
+            inv_rows = db.get_reseller_product_inventory(tg_id)
+            existing_inventory = {int(x["product_id"]): int(x["qty_remaining"] or 0) for x in inv_rows}
+            for inv_row in inv_rows:
+                inv_pid = int(inv_row["product_id"])
+                inv_qty = int(inv_row["qty_remaining"] or 0)
+                if inv_pid not in seen and inv_qty != 0:
+                    if row_is_composite(inv_row) or row_is_composite(db.get_product(inv_pid)):
+                        logger.warning("composite_unsupported")
+                        raise HTTPException(403, "composite_unsupported")
+        for pid, qty, product in parsed_items:
             if not product or not product["is_active"] or not product["is_auto_provision"]:
                 raise HTTPException(400, f"محصول #{pid} فعال یا خودکار-ساز نیست.")
-            seen.add(pid); normalized.append((pid, qty))
-        if not normalized: raise HTTPException(400, "حداقل یک محصول را انتخاب کنید.")
+            normalized.append((pid, qty))
     panel_was_sent = "panel_server_id" in getattr(body, "model_fields_set", set())
     if panel_was_sent and body.panel_server_id is not None:
         panel = db.get_panel_server(body.panel_server_id)
@@ -4185,7 +4251,9 @@ def api_edit_reseller(tg_id: int, body: ResellerManageBody, admin=Depends(requir
         db.set_reseller_supply_model(tg_id, body.supply_model, normalized[0][0] if normalized else None)
         if body.supply_model == "fixed_product" and "supply_products" in getattr(body, "model_fields_set", set()):
             # تنظیم مستقیم موجودی چندمحصولی؛ هر محصول مقدار دقیقاً انتخاب‌شده را می‌گیرد.
-            existing = {int(x["product_id"]): int(x["qty_remaining"] or 0) for x in db.get_reseller_product_inventory(tg_id)}
+            existing = existing_inventory if existing_inventory is not None else {
+                int(x["product_id"]): int(x["qty_remaining"] or 0) for x in db.get_reseller_product_inventory(tg_id)
+            }
             wanted = {pid: qty for pid, qty in normalized}
             for pid in set(existing) | set(wanted):
                 target = wanted.get(pid, 0)
@@ -4211,6 +4279,9 @@ def api_adjust_reseller_product_inventory(tg_id: int, product_id: int, body: Res
     if not db.is_reseller(tg_id):
         raise HTTPException(400, "این کاربر نماینده فعال نیست.")
     product = db.get_product(product_id)
+    if row_is_composite(product):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     if not product or not product["is_active"] or not product["is_auto_provision"]:
         raise HTTPException(400, "محصول معتبر یا خودکار-ساز نیست.")
     try:
@@ -4340,6 +4411,9 @@ async def api_quote_reseller_request(request_id: int, body: ResellerRequestQuote
     req = (await asyncio.to_thread(db.get_reseller_request, request_id))
     if not req or req["status"] != "pending_review":
         raise HTTPException(400, "این درخواست دیگر معتبر نیست.")
+    if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     if body.price_toman <= 0:
         raise HTTPException(400, "هزینه باید عددی مثبت باشد.")
     tier = (await asyncio.to_thread(db.get_reseller_tier, req["tier_code"])) if req["tier_code"] else None
@@ -4388,10 +4462,20 @@ async def api_approve_reseller_request_payment(request_id: int, request: Request
     req = (await asyncio.to_thread(db.get_reseller_request, request_id))
     if not req or req["status"] != "awaiting_payment_review":
         raise HTTPException(400, "این درخواست دیگر معتبر نیست.")
+    if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     # رفع باگ ریس‌کاندیشن: approve_reseller_request_payment حالا اتمیک است؛ اگر
     # هم‌زمان از یک سطح دیگر (بات/مینی‌اپ) همین درخواست تایید شده باشد، False
     # برمی‌گردد و اینجا متوقف می‌شویم تا اعتبار/بات نماینده دوبار ساخته نشود.
-    if not (await asyncio.to_thread(db.approve_reseller_request_payment, request_id, admin["id"])):
+    try:
+        claimed = await asyncio.to_thread(db.approve_reseller_request_payment, request_id, admin["id"])
+    except ValueError as e:
+        if str(e) == "composite_unsupported":
+            logger.warning("composite_unsupported")
+            raise HTTPException(403, "composite_unsupported")
+        raise
+    if not claimed:
         raise HTTPException(400, "این درخواست همین الان از جای دیگری تایید شد.")
     (await asyncio.to_thread(db.log_admin_action, 
         admin["id"], "reseller_request_payment_approve",
@@ -4424,6 +4508,11 @@ async def _finalize_no_bot_reseller_request_web(req, request: Request = None):
     """معادل _finalize_no_bot_reseller_request در handlers_admin.py، برای وقتی که
     تایید پرداخت از پنل وب مستقل انجام می‌شود (نه از تلگرام). هر تغییری در منطق
     تکمیل درخواست باید در هر دو جا اعمال شود."""
+    if req is None:
+        return
+    if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     owner_id = req["user_id"]
     bot_token = _bot_token()
     if req["wants_web_panel"] or req["wants_miniapp"]:
@@ -4584,6 +4673,38 @@ class MakeResellerBody(BaseModel):
     note: Optional[str] = None
 
 
+def _prepare_fixed_tier_supply_items(body: "MakeResellerBody") -> list[dict]:
+    """Normalize and validate fixed-product reseller supply items before any mutation."""
+    fixed_items = []
+    # چند محصول مجاز است؛ برای سازگاری با درخواست‌های قدیمی، فیلد تکی هم پذیرفته می‌شود.
+    if body.supply_items:
+        for raw in body.supply_items:
+            try:
+                pid = int(raw.get("product_id") or 0)
+                qty = int(raw.get("quantity") or 0)
+            except Exception:
+                continue
+            if pid > 0 and qty > 0:
+                fixed_items.append({"product_id": pid, "quantity": qty})
+        # یک محصول تکراری را تجمیع کن.
+        merged = {}
+        for item in fixed_items:
+            merged[item["product_id"]] = merged.get(item["product_id"], 0) + item["quantity"]
+        fixed_items = [{"product_id": pid, "quantity": qty} for pid, qty in merged.items()]
+    elif body.supply_product_id and body.supply_qty and body.supply_qty > 0:
+        fixed_items = [{"product_id": int(body.supply_product_id), "quantity": int(body.supply_qty)}]
+    if not fixed_items:
+        raise HTTPException(400, "حداقل یک محصول و تعداد آن را انتخاب کنید.")
+    products = [(item["product_id"], db.get_product(item["product_id"])) for item in fixed_items]
+    if any(row_is_composite(product) for _, product in products):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
+    for pid, product in products:
+        if not product or not product["is_active"] or not product["is_auto_provision"]:
+            raise HTTPException(400, f"محصول #{pid} فعال یا خودکار-ساز نیست.")
+    return fixed_items
+
+
 async def _provision_reseller_tier(tg_id: int, tier, body: "MakeResellerBody", request: Request, admin, *, is_change: bool = False):
     """منطق مشترک اعمال یک سطح نمایندگی روی کاربر - هم برای «نماینده کردن»ِ
     کاربر تازه و هم برای «تغییر سطح» یک نماینده‌ی موجود (که پیش از فراخوانیِ
@@ -4642,29 +4763,7 @@ async def _provision_reseller_tier(tg_id: int, tier, body: "MakeResellerBody", r
 
     fixed_items = []
     if body.supply_model == "fixed_product":
-        # چند محصول مجاز است؛ برای سازگاری با درخواست‌های قدیمی، فیلد تکی هم پذیرفته می‌شود.
-        if body.supply_items:
-            for raw in body.supply_items:
-                try:
-                    pid = int(raw.get("product_id") or 0)
-                    qty = int(raw.get("quantity") or 0)
-                except Exception:
-                    continue
-                if pid > 0 and qty > 0:
-                    fixed_items.append({"product_id": pid, "quantity": qty})
-            # یک محصول تکراری را تجمیع کن.
-            merged = {}
-            for item in fixed_items:
-                merged[item["product_id"]] = merged.get(item["product_id"], 0) + item["quantity"]
-            fixed_items = [{"product_id": pid, "quantity": qty} for pid, qty in merged.items()]
-        elif body.supply_product_id and body.supply_qty and body.supply_qty > 0:
-            fixed_items = [{"product_id": int(body.supply_product_id), "quantity": int(body.supply_qty)}]
-        if not fixed_items:
-            raise HTTPException(400, "حداقل یک محصول و تعداد آن را انتخاب کنید.")
-        for item in fixed_items:
-            product = db.get_product(item["product_id"])
-            if not product or not product["is_active"] or not product["is_auto_provision"]:
-                raise HTTPException(400, f"محصول #{item['product_id']} فعال یا خودکار-ساز نیست.")
+        fixed_items = await asyncio.to_thread(_prepare_fixed_tier_supply_items, body)
         # ستون‌های فعلی درخواست فقط یک محصول را نگه می‌دارند؛ اولین محصول primary است
         # و لیست کامل در marker متنی برای ادامه‌ی flow ذخیره می‌شود.
         body.supply_product_id = fixed_items[0]["product_id"]
@@ -4766,6 +4865,8 @@ async def api_change_user_reseller_tier(tg_id: int, body: MakeResellerBody, requ
         raise HTTPException(400, "این کاربر همین الان هم در همین سطح است.")
     if (await asyncio.to_thread(db.get_open_reseller_request, tg_id)):
         raise HTTPException(400, "این کاربر یک درخواست نمایندگی باز دارد؛ ابتدا از تب «درخواست‌های نمایندگی» آن را ببندید.")
+    if tier["model"] == "fixed_product":
+        await asyncio.to_thread(_prepare_fixed_tier_supply_items, body)
     await asyncio.to_thread(db.wipe_agent_state, tg_id)
     return await _provision_reseller_tier(tg_id, tier, body, request, admin, is_change=True)
 
@@ -4782,6 +4883,9 @@ async def api_reject_reseller_request(request_id: int, body: ResellerRequestReje
     req = (await asyncio.to_thread(db.get_reseller_request, request_id))
     if not req or not (await asyncio.to_thread(db.is_reseller_request_open, req["status"])):
         raise HTTPException(400, "این درخواست دیگر باز نیست.")
+    if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     reason = (body.reason or "").strip()
     if not reason:
         raise HTTPException(400, "دلیل رد الزامی است.")
@@ -4800,6 +4904,9 @@ async def api_cancel_reseller_request(request_id: int, admin=Depends(require_per
     req = (await asyncio.to_thread(db.get_reseller_request, request_id))
     if not req or not (await asyncio.to_thread(db.is_reseller_request_open, req["status"])):
         raise HTTPException(400, "این درخواست دیگر باز نیست.")
+    if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+        logger.warning("composite_unsupported")
+        raise HTTPException(403, "composite_unsupported")
     (await asyncio.to_thread(db.admin_cancel_reseller_request, request_id, admin["id"]))
     if req["status"] == "awaiting_bot_info":
         _set_main_bot_fsm_state(req["user_id"], None, {})

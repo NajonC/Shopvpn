@@ -67,7 +67,7 @@ def test_composite_web_admin_stock_refuses_before_alert_and_claim(site,shop,monk
     for _ in range(2):
         response=invoke(c)
         assert not c.trace and dump(c.db)==before and not c.log.events,'missing T052 web admin STOCK admission before claim/alert'
-        assert response.status_code==400 and 'composite' in response.text.lower(),'missing T052 explicit web admin STOCK refusal'
+        assert response.status_code==403 and 'composite' in response.text.lower(),'missing T052 explicit web admin STOCK refusal'
         assert 'Stock 30d' not in response.text and 'vless://' not in response.text
 
 

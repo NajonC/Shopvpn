@@ -1,0 +1,51 @@
+[
+  {
+    "run_id": "842b81ec85ba4c6b86cbc8f723d3ffbb",
+    "run_dir": "/home/nojan/.local/state/shopvpn-verification/842b81ec85ba4c6b86cbc8f723d3ffbb",
+    "purpose": "P07 prechange focused caller tests",
+    "disposition": "excluded harness selector error before execution: four manual suites are Telegram-only and have no channel parameter; zero-match selectors corrected",
+    "acknowledged": true,
+    "source_changed": false
+  },
+  {
+    "run_id": "8e3fa7b868ac412abb502cf30bd995e8",
+    "run_dir": "/home/nojan/.local/state/shopvpn-verification/8e3fa7b868ac412abb502cf30bd995e8",
+    "purpose": "P07 corrected prechange caller tests",
+    "disposition": "accepted expected red baseline: 1660 cases, 1149 passing controls, 487 inherited missing-T052 failures and 24 new caller-origin failures, no errors/skips, stable source",
+    "acknowledged": true
+  },
+  {
+    "run_id": "051d3e457582489cbf06d90b00c59339",
+    "run_dir": "/home/nojan/.local/state/shopvpn-verification/051d3e457582489cbf06d90b00c59339",
+    "purpose": "Independent corrected P07 validation and P08 expected red baseline",
+    "disposition": "accepted independent P07 check: 1656/1656 pass; accepted P08 expected red baseline: 405 cases = 258 passes +105 inherited and42 new missing-guard failures; source stable; 0 errors/skips",
+    "acknowledged": true
+  },
+  {
+    "run_id": "0105960e1ad9417fb5f6fb43a169847d",
+    "run_dir": "/home/nojan/.local/state/shopvpn-verification/0105960e1ad9417fb5f6fb43a169847d",
+    "purpose": "Final isolated real-production mutation campaign, original-code regression replay and complete8-partition offline suite",
+    "timeout_seconds": 1800,
+    "kill_grace_seconds": 15,
+    "disposition": "partial valid evidence retained: 182 original-code cases =80pass/102intended failures; 796/796 unmodified mutation-baseline passes;130 valid kills; validator excluded relevant terminal synthetic RuntimeError before recording that mutant; no full suite launched; source stable; scratch removed. Same terminal mutant narrowed to explicit web assertion for fresh recheck; verified prefix reusable by source/JUnit/log hashes.",
+    "acknowledged": true
+  },
+  {
+    "run_id": "f79ddfba027d49269487dc930e0894a5",
+    "run_dir": "/home/nojan/.local/state/shopvpn-verification/f79ddfba027d49269487dc930e0894a5",
+    "purpose": "Fresh baseline and remaining16 production mutants with verified130-kill prefix, then complete8-partition offline suite",
+    "timeout_seconds": 1800,
+    "kill_grace_seconds": 15,
+    "disposition": "Reviewed stable final-tree run:146valid kills/796baseline passes, original-code182=80passes102intended failures; eight-partition full23922cases,588characterization/53factory passes,0errors/skips,3unexpected compatibility regressions require production repair and complete rerun. Full run excluded from acceptance; immutable snapshot/raw diagnostics retained; scratch removed.",
+    "acknowledged": true
+  },
+  {
+    "run_id": "2a78f8d0dd544268bab156b043ccccc5",
+    "run_dir": "/home/nojan/.local/state/shopvpn-verification/2a78f8d0dd544268bab156b043ccccc5",
+    "purpose": "Fresh final revised-tree original-code188-case replay, all149production mutants, complete8-partition23928-case offline suite; no prefix reuse",
+    "timeout_seconds": 1800,
+    "kill_grace_seconds": 15,
+    "disposition": "accepted final revised tree: fresh149/149 valid real-code kills,825/825 baseline passes; original188=82controls+106intended failures; exact8-partition23928=21904pass+2024inherited failures;605resolved;180new passing;588characterization/53factory,0errors/skips/regressions; full diagnostics20T053 downstream changes independently paired-replayed, primary assertions unchanged; all owned scratch cleaned and source/runtime stable",
+    "acknowledged": true
+  }
+]
