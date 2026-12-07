@@ -9,6 +9,7 @@ abangateway_payment.finalize_paid_order صدا زده می‌شود).
 استفاده می‌کند (is_renewal=1)، جزئیات لازم در ستون‌های renewal_* ذخیره شده.
 """
 
+from composite.identification import order_is_composite, service_is_composite
 from panel_providers import get_provider, PanelError
 
 
@@ -17,9 +18,15 @@ class RenewalError(Exception):
     pass
 
 
+_COMPOSITE_RENEWAL_ERROR = "تمدید سرویس‌های ترکیبی (composite) از این مسیر مجاز نیست."
+
+
 async def execute_renewal(db, order) -> str:
     """تمدید واقعی را روی پنل/بوکینگ محلی اعمال می‌کند و متن نتیجه را برمی‌گرداند.
     در صورت شکست RenewalError صادر می‌شود (مبلغ را خودِ فراخوان باید مدیریت کند)."""
+    if order_is_composite(db, order):
+        raise RenewalError(_COMPOSITE_RENEWAL_ERROR)
+
     kind = order["renewal_target_kind"]
     target_id = order["renewal_target_id"]
     mode = order["renewal_mode"]
@@ -30,6 +37,8 @@ async def execute_renewal(db, order) -> str:
         cc = db.get_custom_config_owned(target_id, order["user_id"])
         if not cc:
             raise RenewalError("این سرویس دیگر یافت نشد (شاید قبلاً حذف شده).")
+        if service_is_composite(db, "custom", target_id, row=cc):
+            raise RenewalError(_COMPOSITE_RENEWAL_ERROR)
         server = db.get_panel_server(cc["panel_server_id"])
         if not server or not server["is_active"]:
             raise RenewalError("سرور پنل مربوط به این سرویس یافت نشد یا غیرفعال است.")
@@ -53,6 +62,10 @@ async def execute_renewal(db, order) -> str:
         return "✅ سرویس شما با موفقیت تمدید شد."
 
     if kind == "config":
+        cfg = db.get_config_by_id(target_id)
+        if cfg and cfg["assigned_user_id"] is not None and cfg["assigned_user_id"] == order["user_id"]:
+            if service_is_composite(db, "config", target_id, row=cfg):
+                raise RenewalError(_COMPOSITE_RENEWAL_ERROR)
         new_expiry = db.extend_pool_config_expiry(target_id, order["user_id"], add_days)
         if not new_expiry:
             raise RenewalError("این سرویس دیگر یافت نشد (شاید قبلاً حذف شده).")

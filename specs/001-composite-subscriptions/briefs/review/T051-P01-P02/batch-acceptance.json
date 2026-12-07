@@ -1,0 +1,79 @@
+{
+  "batch": "T051 batch1",
+  "status": "BATCH_COMPLETE + T051_REMAINING",
+  "base_head": "1b1b2e5a69caa89a2b783426bb66f0d52d6e6412",
+  "P01_commit": "9f226b96355cf50d9c2ba0b1904b00887a2836d3",
+  "P02_commit_note": "This record is committed with P02; closing supervisor report supplies its final commit hash.",
+  "self_thread_id": "mcp:launch:303bd823d41a801682266d0e4807257b2997dbc8691f2897d3505282c4dd8d99",
+  "self_thread_link": "[T051 batch 1](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:303bd823d41a801682266d0e4807257b2997dbc8691f2897d3505282c4dd8d99)",
+  "supervisor": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "accepted_packets": [
+    "T051-P01 shared composite identification",
+    "T051-P02 execute_renewal guards"
+  ],
+  "tested_sources": {
+    "composite/identification.py": "821fd3dade52a6af1b4bf0054cd480f03ae09006186a899f420d3930fefcb74e",
+    "renewal_engine.py": "b7d87167005a13d3f33ce154f047791f943a98091666842ecdefb790e86a598e",
+    "tests/integration/test_composite_identification.py": "231f6229fe92b7b5ca12e81ed846c28bf2d9a697a08f8b5bc02f097906ec7e35",
+    "tests/integration/test_composite_direct_renewal_identification.py": "71ade7be2b225008de20f1b2e38dd250e935493688e9cd8e1e4f9ae814ef6db9"
+  },
+  "full_suite": {
+    "cases": 23358,
+    "passes": 17385,
+    "remaining_failures": 5973,
+    "resolved_failures": 14,
+    "reviewed_reason_changes": 156,
+    "new_failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "ids_sha256": "4dab75d976df6e11aeeb9b90047f56beadf8dae5df1bef3aa9bab1ed009c20ad"
+  },
+  "mutations": {
+    "baseline_passes": 139,
+    "valid_kills": 24,
+    "survivors": 0,
+    "invalid_runs": 0,
+    "evidence": "mutation-evidence.json"
+  },
+  "reviewed_acknowledged_runners": [
+    "42874ec2910742dd9dc084f3244b3953",
+    "6f061a9201c74d7c8e283cb4c0d47643",
+    "5018b129dd504b3cbf74ca0229441b8e"
+  ],
+  "runner_dispositions": [
+    "SIGTERM interruption, no accepted behavior credit",
+    "Complete pre-fix suite:38legacy trace regressions, corrected, no accepted final-tree credit",
+    "Completed final production mutations+full suite; wrapper exited1 only for four overpredicted reason changes; independent raw replay exit0 accepted on unchanged source/tests"
+  ],
+  "all_coder_runner_work_settled": true,
+  "T050_checked": true,
+  "T051_checked": false,
+  "remaining_existing_T051_failures": 116,
+  "covered_callers": [
+    "renewal_engine.execute_renewal"
+  ],
+  "remaining_callers": [
+    "renewal_reminders._send_single_reminder/check_and_send_renewal_reminders",
+    "renewal_reminders._send_single_volume_reminder/check_and_send_volume_reminders",
+    "renewal_reminders.check_and_process_auto_renewals",
+    "connect_alerts._process_row/check_and_send_connect_alerts",
+    "stock_alerts.check_and_notify_low_stock"
+  ],
+  "next_scope": [
+    "P03 expiry/volume reminders and automatic renewal; real transfer_custom_config/native selector, current-owner origin refusal/former-owner origin permission, first effect ordering",
+    "P04 connection-alert/stock-alert/remaining T051 callers; real native transfer flow, unassigned bank linked purchase guards"
+  ],
+  "T052_T053": "Entry-point edits deferred; exact inherited failure ledger/routing retained. Whole-T051 final independent review later.",
+  "next_settings": {
+    "orchestrator": "codex/gpt-6.1-sol/xhigh",
+    "coder": "antigravity/gemini-4-hydrogen",
+    "options": {
+      "thought_level": "xhigh"
+    },
+    "verification": "production guard failure before fix, real-code missing/over-strict mutations, complete 8partition offline reconciliation"
+  },
+  "blockers": [],
+  "preservation": "preservation.json:5001entrypaths,only2authorizedbaselinechanges,all17exclusionsand12002restoredfilesrehashedunchanged;noenvironment/worktree/push/livechecks"
+}
