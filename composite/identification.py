@@ -5,6 +5,7 @@ import json
 from typing import Any
 
 __all__ = [
+    "admin_order_is_composite",
     "extract_reseller_supply_product_ids",
     "invoice_is_composite",
     "order_is_composite",
@@ -181,6 +182,29 @@ def _order_is_composite(
 def order_is_composite(db: Any, order: Any, *, conn: Any = None) -> bool:
     """Classify an order via its explicit marker, product namespace, or owned renewal target."""
     return _order_is_composite(db, order, conn=conn)
+
+
+
+def admin_order_is_composite(db: Any, order: Any) -> bool:
+    """Classify legacy admin decisions, including independently owned targets.
+
+    Admins may inspect the selected service's own metadata even when the order
+    names another owner. A terminal lookup fault can only reach the caller's
+    ordinary repeat refusal; pending lookup faults must never admit a write.
+    """
+    try:
+        if order_is_composite(db, order):
+            return True
+        kind = _row_get(order, "renewal_target_kind")
+        if _row_get(order, "is_renewal") and kind in {"config", "stock", "custom"}:
+            return service_is_composite(
+                db, "custom" if kind == "custom" else "config", _row_get(order, "renewal_target_id")
+            )
+        return False
+    except Exception:
+        if _row_get(order, "status") == "pending":
+            raise
+        return False
 
 
 def _matching_order_is_composite(

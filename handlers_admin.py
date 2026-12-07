@@ -48,6 +48,13 @@ from panel_providers import (
 from reseller_auto_provision import provision_auto_config, ProvisionError
 from direct_panel_provision import provision_direct, ProvisionError as DirectProvisionError
 from renewal_engine import execute_renewal, RenewalError
+from composite.identification import (
+    admin_order_is_composite,
+    invoice_is_composite,
+    order_is_composite,
+    reseller_request_is_composite,
+    row_is_composite,
+)
 from states import (
     AdminCreateDiscount,
     AdminAddCategory,
@@ -119,6 +126,18 @@ from states import (
 from temp_messages import send_temp_message, schedule_message_autodelete
 
 logger = logging.getLogger(__name__)
+
+
+def _filter_composite_rows(rows, is_composite_fn):
+    """Return ``(non_composite_rows, excluded_count)`` preserving input order."""
+    kept = []
+    excluded = 0
+    for row in rows:
+        if is_composite_fn(row):
+            excluded += 1
+        else:
+            kept.append(row)
+    return kept, excluded
 
 
 async def _send_via_reseller_bot(bot_token: str, chat_id: int, text: str) -> bool:
@@ -272,6 +291,11 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
     def owner_only(user_id: int) -> bool:
         """فقط مالک اصلی بات (تعیین‌شده در env)؛ برای مدیریت خود ادمین‌ها."""
         return db.is_owner(user_id)
+
+    def allow_composite_receipt_review(user_id: int) -> bool:
+        """تنها مالک بات اصلی مجاز به مشاهده و بررسی دستی رسیدهای ترکیبی است."""
+        return bool(is_main_bot and owner_only(user_id))
+
 
     async def deny_support(call: CallbackQuery):
         await call.answer("⛔️ این بخش فقط برای مدیران کامل در دسترس است.", show_alert=True)
@@ -1293,9 +1317,15 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not products:
             await call.answer("ابتدا باید یک محصول بسازید.", show_alert=True)
             return
+        eligible_products, excluded = (await asyncio.to_thread(_filter_composite_rows, products, row_is_composite))
+        if excluded:
+            logger.warning("composite_unsupported")
+        if not eligible_products:
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         await state.set_state(AdminAddConfigs.waiting_product)
         await replace_admin_view(call, 
-            "افزودن کانفیگ به کدام محصول؟", reply_markup=kb.admin_pick_product_kb(products, "adm_addcfg_prod")
+            "افزودن کانفیگ به کدام محصول؟", reply_markup=kb.admin_pick_product_kb(eligible_products, "adm_addcfg_prod")
         )
         await call.answer()
 
@@ -1304,6 +1334,11 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         product_id = callback_id(call.data, "adm_addcfg_prod")
         if product_id is None:
             await call.answer("❌ درخواست نامعتبر است.", show_alert=True)
+            return
+        product = (await asyncio.to_thread(db.get_product, product_id))
+        if row_is_composite(product):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
         await state.update_data(product_id=product_id)
         await state.set_state(AdminAddConfigs.waiting_links)
@@ -1316,7 +1351,12 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
     @router.message(AdminAddConfigs.waiting_links)
     async def process_add_configs(message: Message, state: FSMContext):
         data = await state.get_data()
-        product_id = data["product_id"]
+        product_id = data.get("product_id")
+        product = (await asyncio.to_thread(db.get_product, product_id)) if product_id is not None else None
+        if row_is_composite(product):
+            logger.warning("composite_unsupported")
+            await message.answer("composite_unsupported")
+            return
         links = [line for line in (message.text or "").splitlines() if line.strip()]
         added_count, duplicate_count = (await asyncio.to_thread(db.add_configs, product_id, links))
         await state.clear()
@@ -1341,9 +1381,15 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not products:
             await call.answer("ابتدا باید یک محصول بسازید.", show_alert=True)
             return
+        eligible_products, excluded = (await asyncio.to_thread(_filter_composite_rows, products, row_is_composite))
+        if excluded:
+            logger.warning("composite_unsupported")
+        if not eligible_products:
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         await replace_admin_view(call, 
             "دریافت یک کانفیگ رندوم آزاد از کدام محصول؟",
-            reply_markup=kb.admin_pick_product_kb(products, "adm_randomcfg_prod"),
+            reply_markup=kb.admin_pick_product_kb(eligible_products, "adm_randomcfg_prod"),
         )
         await call.answer()
 
@@ -1356,6 +1402,9 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             await call.answer("❌ درخواست نامعتبر است.", show_alert=True)
             return
         product = (await asyncio.to_thread(db.get_product, product_id))
+        if row_is_composite(product):
+            logger.warning("composite_unsupported")
+            raise ValueError("composite_unsupported")
         if product and product["provision_server_id"]:
             try:
                 built = await provision_direct(db, product, quantity=1, user_id=call.from_user.id)
@@ -1741,6 +1790,12 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not admin_only(call.from_user.id):
             return await call.answer()
         orders = (await asyncio.to_thread(db.get_pending_orders))
+        if not allow_composite_receipt_review(call.from_user.id):
+            orders, excluded = (await asyncio.to_thread(
+                _filter_composite_rows, orders, lambda o: order_is_composite(db, o)
+            ))
+            if excluded:
+                logger.warning("composite_unsupported")
         if not orders:
             await call.answer("سفارش در انتظاری وجود ندارد.", show_alert=True)
             return
@@ -1758,6 +1813,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         order = (await asyncio.to_thread(db.get_order, order_id))
         if not order:
             await call.answer("سفارش یافت نشد.", show_alert=True)
+            return
+        if not allow_composite_receipt_review(call.from_user.id) and (await asyncio.to_thread(order_is_composite, db, order)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
         product = (await asyncio.to_thread(db.get_product, order["product_id"]))
         qty = order["quantity"] or 1
@@ -1785,6 +1844,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         order = (await asyncio.to_thread(db.get_order, order_id))
         if not order:
             await call.answer("سفارش یافت نشد.", show_alert=True)
+            return
+        if (await asyncio.to_thread(admin_order_is_composite, db, order)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
         if order["status"] != "pending":
             await call.answer("این سفارش قبلاً بررسی شده است.", show_alert=True)
@@ -1986,6 +2049,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not order:
             await call.answer("سفارش یافت نشد.", show_alert=True)
             return
+        if (await asyncio.to_thread(admin_order_is_composite, db, order)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         if order["status"] != "pending":
             await call.answer("این سفارش قبلاً بررسی شده است.", show_alert=True)
             return
@@ -2042,6 +2109,11 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         (await asyncio.to_thread(db.expire_stale_crypto_invoices))
         (await asyncio.to_thread(db.purge_old_crypto_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_crypto_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await call.answer("هیچ پرداخت کریپتویی ثبت نشده است.", show_alert=True)
             return
@@ -2063,6 +2135,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         invoice = (await asyncio.to_thread(db.get_crypto_invoice, invoice_id))
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
+            return
+        if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
 
         status_text = {
@@ -2109,12 +2185,21 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not invoice:
             await call.answer("فاکتور یافت نشد یا قبلاً حذف شده.", show_alert=True)
         else:
+            if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             (await asyncio.to_thread(db.cancel_and_delete_crypto_invoice, invoice_id))
             await call.answer("✅ فاکتور لغو و حذف شد.")
 
         (await asyncio.to_thread(db.expire_stale_crypto_invoices))
         (await asyncio.to_thread(db.purge_old_crypto_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_crypto_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await replace_admin_view(call, "🪙 پرداخت‌های کریپتو\n\nهیچ پرداخت کریپتویی ثبت نشده است.",
                                       reply_markup=InlineKeyboardMarkup(inline_keyboard=[
@@ -2138,6 +2223,11 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         (await asyncio.to_thread(db.expire_stale_abangateway_invoices))
         (await asyncio.to_thread(db.purge_old_abangateway_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_abangateway_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await call.answer("هیچ پرداخت آبان گیت‌وی‌ای ثبت نشده است.", show_alert=True)
             return
@@ -2159,6 +2249,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         invoice = (await asyncio.to_thread(db.get_abangateway_invoice, invoice_id))
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
+            return
+        if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
 
         status_text = {
@@ -2202,6 +2296,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
             return
+        if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         await call.answer("در حال بررسی...")
         result = await abangateway_payment.try_verify_and_finalize(db, invoice)
         if result == "verified_now":
@@ -2231,12 +2329,21 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not invoice:
             await call.answer("فاکتور یافت نشد یا قبلاً حذف شده.", show_alert=True)
         else:
+            if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             (await asyncio.to_thread(db.cancel_and_delete_abangateway_invoice, invoice_id))
             await call.answer("✅ فاکتور لغو و حذف شد.")
 
         (await asyncio.to_thread(db.expire_stale_abangateway_invoices))
         (await asyncio.to_thread(db.purge_old_abangateway_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_abangateway_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await replace_admin_view(call, "💳 پرداخت‌های آبان گیت وی\n\nهیچ پرداخت آبان گیت‌وی‌ای ثبت نشده است.",
                                       reply_markup=InlineKeyboardMarkup(inline_keyboard=[
@@ -2315,6 +2422,11 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         (await asyncio.to_thread(db.expire_stale_blupal_invoices))
         (await asyncio.to_thread(db.purge_old_blupal_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_blupal_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await call.answer("هیچ پرداخت بلوپالی ثبت نشده است.", show_alert=True)
             return
@@ -2336,6 +2448,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         invoice = (await asyncio.to_thread(db.get_blupal_invoice, invoice_id))
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
+            return
+        if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
 
         status_text = {
@@ -2378,6 +2494,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
             return
+        if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         await call.answer("در حال بررسی...")
         result = await blupal_payment.try_verify_and_finalize(db, invoice)
         if result == "verified_now":
@@ -2407,12 +2527,21 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not invoice:
             await call.answer("فاکتور یافت نشد یا قبلاً حذف شده.", show_alert=True)
         else:
+            if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             (await asyncio.to_thread(db.cancel_and_delete_blupal_invoice, invoice_id))
             await call.answer("✅ فاکتور لغو و حذف شد.")
 
         (await asyncio.to_thread(db.expire_stale_blupal_invoices))
         (await asyncio.to_thread(db.purge_old_blupal_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_blupal_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await replace_admin_view(call, "💳 پرداخت‌های بلوپال\n\nهیچ پرداخت بلوپالی ثبت نشده است.",
                                       reply_markup=InlineKeyboardMarkup(inline_keyboard=[
@@ -2506,6 +2635,11 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         (await asyncio.to_thread(db.expire_stale_noapay_invoices))
         (await asyncio.to_thread(db.purge_old_noapay_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_noapay_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await call.answer("هیچ پرداخت NoapayBot ای ثبت نشده است.", show_alert=True)
             return
@@ -2527,6 +2661,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         invoice = (await asyncio.to_thread(db.get_noapay_invoice, invoice_id))
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
+            return
+        if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
 
         status_text = {
@@ -2571,6 +2709,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not invoice:
             await call.answer("فاکتور یافت نشد.", show_alert=True)
             return
+        if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
+            return
         await call.answer("در حال بررسی...")
         result = await noapay_payment.try_verify_and_finalize(db, invoice)
         if result == "verified_now":
@@ -2600,12 +2742,21 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
         if not invoice:
             await call.answer("فاکتور یافت نشد یا قبلاً حذف شده.", show_alert=True)
         else:
+            if (await asyncio.to_thread(invoice_is_composite, db, invoice)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             (await asyncio.to_thread(db.cancel_and_delete_noapay_invoice, invoice_id))
             await call.answer("✅ فاکتور لغو و حذف شد.")
 
         (await asyncio.to_thread(db.expire_stale_noapay_invoices))
         (await asyncio.to_thread(db.purge_old_noapay_invoices, days=7))
         invoices = (await asyncio.to_thread(db.get_noapay_invoices, 50))
+        invoices, excluded = (await asyncio.to_thread(
+            _filter_composite_rows, invoices, lambda inv: invoice_is_composite(db, inv)
+        ))
+        if excluded:
+            logger.warning("composite_unsupported")
         if not invoices:
             await replace_admin_view(call, "⭐ پرداخت‌های NoapayBot\n\nهیچ پرداخت NoapayBot ای ثبت نشده است.",
                                       reply_markup=InlineKeyboardMarkup(inline_keyboard=[
@@ -3446,17 +3597,43 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
     async def cb_admin_referral_freeconfig_product(call: CallbackQuery):
         if not senior_admin_only(call.from_user.id):
             return await deny_mid(call)
-        await replace_admin_view(call, "📦 محصولی که به‌عنوان جایزه رایگان تحویل داده شود را انتخاب کنید:", reply_markup=kb.referral_freeconfig_product_kb(db))
+        products = (await asyncio.to_thread(db.get_all_products))
+        eligible_products, excluded = (await asyncio.to_thread(_filter_composite_rows, products, row_is_composite))
+        if excluded:
+            logger.warning("composite_unsupported")
+        if products and not eligible_products:
+            await call.answer("composite_unsupported", show_alert=True)
+            return
+        rows = [
+            [InlineKeyboardButton(
+                text=f"{p['name']} ({p['category_name']})",
+                callback_data=f"adm_referral_freeconfig_setprod:{p['id']}",
+            )]
+            for p in eligible_products
+        ]
+        rows.append([InlineKeyboardButton(text="⬅️ بازگشت", callback_data="adm_referral_settings")])
+        await replace_admin_view(
+            call,
+            "📦 محصولی که به‌عنوان جایزه رایگان تحویل داده شود را انتخاب کنید:",
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
+        )
         await call.answer()
 
     @router.callback_query(F.data.startswith("adm_referral_freeconfig_setprod:"))
     async def cb_admin_referral_freeconfig_setprod(call: CallbackQuery):
         if not senior_admin_only(call.from_user.id):
             return await deny_mid(call)
-        product_id = call.data.split(":")[1]
-        product = (await asyncio.to_thread(db.get_product, int(product_id)))
+        product_id_int = callback_id(call.data, "adm_referral_freeconfig_setprod")
+        if product_id_int is None:
+            await call.answer("❌ درخواست نامعتبر است.", show_alert=True)
+            return
+        product = (await asyncio.to_thread(db.get_product, product_id_int))
         if not product:
             await call.answer("این محصول یافت نشد.", show_alert=True)
+            return
+        if row_is_composite(product):
+            logger.warning("composite_unsupported")
+            await call.answer("composite_unsupported", show_alert=True)
             return
         if not product["is_auto_provision"] or not product["provision_server_id"]:
             await call.answer(
@@ -3464,7 +3641,7 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
                 show_alert=True,
             )
             return
-        (await asyncio.to_thread(db.set_setting, "referral_free_config_product_id", product_id))
+        (await asyncio.to_thread(db.set_setting, "referral_free_config_product_id", str(product_id_int)))
         await safe_edit(call, "🤝 تنظیمات زیرمجموعه‌گیری:", reply_markup=kb.referral_settings_kb(db))
         await call.answer(f"✅ محصول «{product['name']}» به‌عنوان جایزه انتخاب شد.")
 
@@ -5827,6 +6004,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             if not req or req["status"] != "pending_review":
                 await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
                 return
+            if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             # رفع باگ: قبلاً از اینجا تا ثبت قیمت، وضعیت درخواست همچنان pending_review
             # می‌ماند، پس اگر دو ادمین senior هم‌زمان روی همین درخواست کلیک می‌کردند،
             # هر دو می‌توانستند مسیر انتخاب پنل/قیمت را جداگانه طی کنند و آخری بی‌سروصدا
@@ -5851,6 +6032,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             if not req or req["status"] != "pending_review":
                 await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
                 return
+            if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             if req["claimed_by"] and req["claimed_by"] != call.from_user.id:
                 await call.answer("این درخواست توسط ادمین دیگری در حال بررسی است.", show_alert=True)
                 return
@@ -5869,6 +6054,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             data = await state.get_data()
             request_id, panel_id = data.get("resreq_request_id"), data.get("resreq_panel_id")
             req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
+            if req and (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await message.answer("composite_unsupported")
+                return
             if not req or req["status"] != "pending_review":
                 await state.clear()
                 await message.answer("این درخواست دیگر معتبر نیست.")
@@ -5900,6 +6089,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             await _resreq_show_payment_methods(message, state, req, price)
 
         async def _resreq_show_payment_methods(message: Message, state: FSMContext, req, price: int):
+            if req and (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await message.answer("composite_unsupported")
+                return
             catalog = [x for x in (await asyncio.to_thread(db.get_payment_methods_catalog, True)) if x["key"] != "wallet"]
             if not catalog:
                 await state.clear()
@@ -5919,6 +6112,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             data = await state.get_data()
             request_id, price = data.get("resreq_request_id"), data.get("resreq_price")
             req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
+            if req and (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await message.answer("composite_unsupported")
+                return
             if not req or not price or req["status"] != "pending_review":
                 await state.clear()
                 await message.answer("این درخواست دیگر معتبر نیست.")
@@ -5947,6 +6144,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
                 return await deny_mid(call)
             data = await state.get_data()
             req = (await asyncio.to_thread(db.get_reseller_request, data.get("resreq_request_id"))) if data.get("resreq_request_id") else None
+            if req and (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             proposed = req["proposed_percent"] if req else None
             low, high = int(data.get("resreq_percent_low") or 1), int(data.get("resreq_percent_high") or 100)
             if proposed is None or not (low <= int(proposed) <= high):
@@ -5961,6 +6162,12 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
                 return await deny_mid(call)
             parts = call.data.split(":")
             data = await state.get_data()
+            request_id = data.get("resreq_request_id")
+            req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
+            if req and (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             items = [(k, label) for k, label in (data.get("resreq_pm_items") or [])]
             selected = list(data.get("resreq_pm_selected") or [])
             if parts[1] == "t" and len(parts) > 2 and parts[2].isdigit():
@@ -6031,6 +6238,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             if not req or req["status"] != "pending_review":
                 await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
                 return
+            if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             await state.update_data(resreq_reject_id=request_id, resreq_reject_status="rejected")
             await state.set_state(AdminResellerRequestFlow.waiting_reject_reason)
             await call.message.answer("دلیل رد درخواست را بنویسید (برای کاربر ارسال می‌شود):")
@@ -6085,6 +6296,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             if not req or req["status"] != "awaiting_payment_review":
                 await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
                 return
+            if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
+                return
             await state.update_data(resreq_reject_id=request_id, resreq_reject_status="payment_rejected")
             await state.set_state(AdminResellerRequestFlow.waiting_reject_reason)
             await call.message.answer("دلیل رد پرداخت را بنویسید (برای کاربر ارسال می‌شود):")
@@ -6100,6 +6315,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             request_id = data.get("resreq_reject_id")
             status = data.get("resreq_reject_status", "rejected")
             req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
+            if req and (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await message.answer("composite_unsupported")
+                return
             await state.clear()
             if not req:
                 await message.answer("این درخواست دیگر معتبر نیست.")
@@ -6129,6 +6348,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             req = (await asyncio.to_thread(db.get_reseller_request, request_id))
             if not req or req["status"] != "awaiting_payment_review":
                 await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
+                return
+            if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
                 return
 
             # رفع باگ ریس‌کاندیشن: approve_reseller_request_payment حالا خودش اتمیک
@@ -6215,6 +6438,13 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             db.reward_referrer_if_first_purchase → db._apply_inline_reseller_commission به کیف
             پولش واریز می‌شود (مستقل کامل از جدول reseller_bots، طبق درخواست خودِ اسپک).
             """
+            if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                try:
+                    await bot.send_message(req["user_id"], "composite_unsupported")
+                except Exception:
+                    pass
+                return
             owner_id = req["user_id"]
             reseller_bot_id = None
             if req["wants_web_panel"] or req["wants_miniapp"]:
@@ -6336,8 +6566,15 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             if not senior_admin_only(call.from_user.id):
                 return await deny_mid(call)
             requests = (await asyncio.to_thread(db.list_open_reseller_requests))
+            requests, excluded = (await asyncio.to_thread(
+                _filter_composite_rows, requests, lambda r: reseller_request_is_composite(db, r)
+            ))
+            if excluded:
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
             if not requests:
-                await call.answer("درخواست باز برای نمایندگی وجود ندارد.", show_alert=True)
+                if not excluded:
+                    await call.answer("درخواست باز برای نمایندگی وجود ندارد.", show_alert=True)
                 return
             await replace_admin_view(
                 call,
@@ -6359,6 +6596,10 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
             req = (await asyncio.to_thread(db.get_reseller_request, request_id))
             if not req or not (await asyncio.to_thread(db.is_reseller_request_open, req["status"])):
                 await call.answer("این درخواست دیگر باز نیست.", show_alert=True)
+                return
+            if (await asyncio.to_thread(reseller_request_is_composite, db, req)):
+                logger.warning("composite_unsupported")
+                await call.answer("composite_unsupported", show_alert=True)
                 return
 
             (await asyncio.to_thread(db.admin_cancel_reseller_request, request_id, call.from_user.id))
@@ -6386,6 +6627,11 @@ def create_admin_router(db, is_main_bot: bool = True, bot_manager=None) -> Route
                 pass
 
             requests = (await asyncio.to_thread(db.list_open_reseller_requests))
+            requests, excluded = (await asyncio.to_thread(
+                _filter_composite_rows, requests, lambda r: reseller_request_is_composite(db, r)
+            ))
+            if excluded:
+                logger.warning("composite_unsupported")
             if requests:
                 await safe_edit(
                     call,
