@@ -1,0 +1,140 @@
+{
+  "batch": "T052 batch1",
+  "status": "BATCH_COMPLETE + T052_REMAINING",
+  "base_head": "5fc7a64218828789b42a79cdde8abab00adad8fe",
+  "P01_commit": "8c9a6b005d7601d33dfb832b454865cbe3ce2629",
+  "P02_commit_note": "This record is included in the P02 commit; the closing supervisor report supplies final HEAD.",
+  "self_thread_id": "mcp:launch:8e5befe8bda3a2ccf566b9289502177c8db2e068e46c08a6a12fa6a7784fc70b",
+  "self_thread_link": "[T052 batch 1](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:8e5befe8bda3a2ccf566b9289502177c8db2e068e46c08a6a12fa6a7784fc70b)",
+  "supervisor": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "accepted_packets": [
+    "T052-P01 extended shared composite/identification.py and standalone delivery/provisioning guards (config_delivery.py Finding 1/2, direct_panel_provision.py, reseller_auto_provision.py)",
+    "T052-P02 database invoice maintenance atomic BEGIN IMMEDIATE allowlist SQL write guards (14 methods in database.py) and Finding 3 TOCTOU closure"
+  ],
+  "acceptance": {
+    "accepted": true,
+    "run_id": "f887140418a649e6aba3fc8179244213",
+    "wrapper_exit": 0,
+    "source_and_tests_unchanged": true,
+    "cases": 23476,
+    "passes": 17766,
+    "remaining_failures": 5710,
+    "resolved_failures": 147,
+    "resolved_by_packet": {
+      "P01": 31,
+      "P02": 116
+    },
+    "reviewed_reason_changes": 144,
+    "new_tests": 68,
+    "new_failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "partitions": [
+      2935,
+      2935,
+      2933,
+      2935,
+      2935,
+      2935,
+      2934,
+      2934
+    ],
+    "ids_sha256": "b6793823ae1c9dfed5e42ae5794374eec44d289ba759cfa9570ddbeb85c6aaae",
+    "production_mutation_baseline_passes": 634,
+    "valid_mutants_killed": 36,
+    "survivors": 0,
+    "invalid_mutations": 0,
+    "remaining_by_task": {
+      "T052": 3792,
+      "T053": 1574,
+      "T052/T053": 344
+    },
+    "diagnostics": "/home/nojan/.local/state/t052-batch1-offline-evidence-z7u8g9wr",
+    "full_inputs_sha256": "922d4821cdebadcde0abe5f7843dba1e4e5df3a80baf86c1cfa0670099cb754b",
+    "mutation_evidence_sha256": "3d28e894cadd48727cf4d254282c88825e7b442d081926aa3b94a05bccb000ab",
+    "reconciler_sha256": "cdc63a4efe88151c5bb5308b89fac91f2f1745119bd3e1dbb81a5046ec991c3f",
+    "runtime_stable": true,
+    "scratch_cleaned": true
+  },
+  "T050_checked": true,
+  "T051_checked": true,
+  "T052_checked": false,
+  "remaining_tasks": [
+    "T052",
+    "T053"
+  ],
+  "remaining_plan": "T052-batch1-plan.md",
+  "final_independent_review": "Deferred until T051-T053 resolve all recorded failures; this worker performed its required source/test/mutation/acceptance review for T052 Batch 1.",
+  "reviewed_acknowledged_runners": [
+    {
+      "run_id": "7aae6a957499421f8ab050a0d9079aae",
+      "disposition": "excluded_zero_credit_hook_timing_repaired"
+    },
+    {
+      "run_id": "f887140418a649e6aba3fc8179244213",
+      "disposition": "accepted_final_batch1_tree"
+    }
+  ],
+  "coders": [
+    {
+      "packet": "T052-P01",
+      "round": 1,
+      "task_id": "node:delegated-task:command%3Amcp%3Ab51d1f90-ca14-436c-9a11-080dc629a12b%3Adelegate-task%3A001-composite-subscriptions-T052-P01-r1",
+      "thread_link": "[T052-P01: Extended shared composite identification and standalone del...](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3Ab51d1f90-ca14-436c-9a11-080dc629a12b%3Adelegate-task%3A001-composite-subscriptions-T052-P01-r1)",
+      "status": "completed/result_available",
+      "disposition": "brief_repair_stop_zero_edits",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "note": "Coder stopped with zero edits after identifying brief conflict with characterized legacy sqlite3.Row AttributeError at reseller_auto_provision.py:92; brief repaired without counting as coder failure."
+    },
+    {
+      "packet": "T052-P01",
+      "round": 2,
+      "task_id": "node:delegated-task:command%3Amcp%3A63d46053-7dc7-4ebd-89ce-e44feaaf43da%3Adelegate-task%3A001-composite-subscriptions-T052-P01-r2",
+      "thread_link": "[T052-P01 (r2): Extended shared composite identification and standalon...](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A63d46053-7dc7-4ebd-89ce-e44feaaf43da%3Adelegate-task%3A001-composite-subscriptions-T052-P01-r2)",
+      "status": "completed/result_available",
+      "disposition": "accepted",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "implementation_rounds": 1
+    },
+    {
+      "packet": "T052-P02",
+      "round": 1,
+      "task_id": "node:delegated-task:command%3Amcp%3A45cf79f7-eed4-4cf1-a85b-9611e2e5c9d8%3Adelegate-task%3A001-composite-subscriptions-T052-P02-r1",
+      "thread_link": "[T052-P02: Database invoice maintenance and Finding 3 atomic TOCTOU SQ...](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A45cf79f7-eed4-4cf1-a85b-9611e2e5c9d8%3Adelegate-task%3A001-composite-subscriptions-T052-P02-r1)",
+      "status": "completed/result_available",
+      "disposition": "accepted",
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "implementation_rounds": 1
+    }
+  ],
+  "all_coder_runner_work_settled": true,
+  "blockers": [],
+  "preservation": "preservation.json;5110baselinepaths/17exclusions/12002restoredfiles(1241807891bytes),priorcommitsandevidencepreserved;rootonly/nopush/worktree/livechecks/environmentorskillchanges",
+  "ledgers": {
+    "resolved": "resolved-failures.json",
+    "resolved_why": "resolved-task-map.json",
+    "remaining": "offline-failures.json",
+    "task_routing": "remaining-task-map.json",
+    "task_summary": "remaining-task-summary.json",
+    "reason_changes": "reviewed-reason-changes.json",
+    "mutation_evidence": "mutation-evidence.json",
+    "runner_settlement": "runner-settlement.json"
+  }
+}

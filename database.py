@@ -23,6 +23,7 @@ from datetime import datetime, timedelta
 from contextlib import contextmanager
 
 import extra_gateway_registry
+from composite.identification import invoice_is_composite
 
 
 logger = logging.getLogger(__name__)
@@ -406,6 +407,15 @@ DEFAULT_MENU_ORDER = [
 
 
 AUTO_PROVISION_UNLIMITED_STOCK = 10 ** 9
+
+_INVOICE_MAINTENANCE_TABLES = {
+    "card_to_card_invoices": "card_to_card",
+    "crypto_invoices": "crypto",
+    "abangateway_invoices": "abangateway",
+    "blupal_invoices": "blupal",
+    "noapay_invoices": "noapay",
+}
+_INVOICE_MAINTENANCE_CHUNK_SIZE = 500
 
 
 class Database:
@@ -5123,34 +5133,142 @@ class Database:
             })
         return result
 
+    def _guarded_bulk_invoice_write(
+        self,
+        table: str,
+        op_label: str,
+        where_sql: str,
+        where_params: tuple,
+        *,
+        new_status: str = None,
+        now: str = None,
+    ) -> None:
+        """Atomically classify and update/delete eligible non-composite invoice rows."""
+        provider_label = _INVOICE_MAINTENANCE_TABLES.get(table)
+        if provider_label is None:
+            raise ValueError(f"Unsupported invoice maintenance table: {table!r}")
+        if new_status is not None and now is None:
+            raise ValueError("now is required when new_status is provided")
+        with self._get_conn() as conn:
+            if not conn.in_transaction:
+                conn.execute("BEGIN IMMEDIATE")
+            rows = conn.execute(
+                f"SELECT * FROM {table} WHERE {where_sql}",
+                where_params,
+            ).fetchall()
+            allowed_ids = []
+            protected_count = 0
+            for row in rows:
+                if invoice_is_composite(None, row, conn=conn):
+                    protected_count += 1
+                else:
+                    allowed_ids.append(row["id"])
+            if protected_count > 0:
+                logger.warning(
+                    "Skipping %d composite_unsupported %s invoice(s) during %s",
+                    protected_count,
+                    provider_label,
+                    op_label,
+                )
+            if not allowed_ids:
+                return
+            for start in range(0, len(allowed_ids), _INVOICE_MAINTENANCE_CHUNK_SIZE):
+                chunk = allowed_ids[start:start + _INVOICE_MAINTENANCE_CHUNK_SIZE]
+                placeholders = ",".join("?" for _ in chunk)
+                if new_status is not None:
+                    conn.execute(
+                        f"UPDATE {table} SET status=?, updated_at=? "
+                        f"WHERE {where_sql} AND id IN ({placeholders})",
+                        (new_status, now, *where_params, *chunk),
+                    )
+                else:
+                    conn.execute(
+                        f"DELETE FROM {table} WHERE {where_sql} AND id IN ({placeholders})",
+                        (*where_params, *chunk),
+                    )
+
+    def _guarded_bulk_invoice_update(
+        self,
+        table: str,
+        where_sql: str,
+        where_params: tuple,
+        *,
+        new_status: str,
+        now: str,
+    ) -> None:
+        """Expire eligible non-composite invoices atomically within an allowlisted table."""
+        self._guarded_bulk_invoice_write(
+            table,
+            "expire",
+            where_sql,
+            where_params,
+            new_status=new_status,
+            now=now,
+        )
+
+    def _guarded_bulk_invoice_delete(
+        self,
+        table: str,
+        where_sql: str,
+        where_params: tuple,
+    ) -> None:
+        """Purge eligible non-composite invoices atomically within an allowlisted table."""
+        self._guarded_bulk_invoice_write(
+            table,
+            "purge",
+            where_sql,
+            where_params,
+        )
+
+    def _guarded_cancel_delete_invoice(self, table: str, invoice_id: int) -> None:
+        """Delete one invoice by ID after verifying atomically that it is not composite-linked."""
+        provider_label = _INVOICE_MAINTENANCE_TABLES.get(table)
+        if provider_label is None:
+            raise ValueError(f"Unsupported invoice maintenance table: {table!r}")
+        with self._get_conn() as conn:
+            if not conn.in_transaction:
+                conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                f"SELECT * FROM {table} WHERE id=?",
+                (invoice_id,),
+            ).fetchone()
+            if row is not None and invoice_is_composite(None, row, conn=conn):
+                logger.warning(
+                    "Refusing cancel/delete for composite_unsupported %s invoice",
+                    provider_label,
+                )
+                raise ValueError(
+                    f"composite_unsupported: cannot cancel or delete composite {provider_label} invoice"
+                )
+            conn.execute(f"DELETE FROM {table} WHERE id=?", (invoice_id,))
+
     def expire_stale_crypto_invoices(self):
         """فاکتورهایی که هنوز 'new'/'pending' مانده‌اند ولی زمان اعتبارشان (expires_at)
         گذشته را 'expired' علامت می‌زند. این‌ها هیچ‌وقت خودشان به‌روزرسانی نمی‌شدند
         چون کاربر پرداخت نکرده و وبهوکی برایشان نمی‌آید."""
         now = datetime.utcnow().isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "UPDATE crypto_invoices SET status='expired', updated_at=? "
-                "WHERE status IN ('new','pending') AND expires_at IS NOT NULL AND expires_at < ?",
-                (now, now),
-            )
+        self._guarded_bulk_invoice_update(
+            "crypto_invoices",
+            "status IN ('new','pending') AND expires_at IS NOT NULL AND expires_at < ?",
+            (now,),
+            new_status="expired",
+            now=now,
+        )
 
     def cancel_and_delete_crypto_invoice(self, invoice_id: int):
         """لغو دستی توسط ادمین: فاکتور بلافاصله از دیتابیس حذف می‌شود (منتظر ۷ روز نمی‌ماند)."""
-        with self._get_conn() as conn:
-            conn.execute("DELETE FROM crypto_invoices WHERE id=?", (invoice_id,))
+        self._guarded_cancel_delete_invoice("crypto_invoices", invoice_id)
 
     def purge_old_crypto_invoices(self, days: int = 7):
         """فاکتورهای کریپتوی نهایی‌شده (تکمیل/منقضی/لغو/خطا/مغایرت) که بیش از N روز از
         آخرین به‌روزرسانی‌شان گذشته را برای همیشه حذف می‌کند، تا لیست پنل مدیریت شلوغ نماند."""
         cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "DELETE FROM crypto_invoices WHERE status IN "
-                "('completed','expired','cancelled','error','mismatch') "
-                "AND COALESCE(updated_at, created_at) < ?",
-                (cutoff,),
-            )
+        self._guarded_bulk_invoice_delete(
+            "crypto_invoices",
+            "status IN ('completed','expired','cancelled','error','mismatch') "
+            "AND COALESCE(updated_at, created_at) < ?",
+            (cutoff,),
+        )
 
     # -----------------------------------------------------------------------
     # فاکتورهای پرداخت کارت‌به‌کارت خودکار (آبان گیت وی)
@@ -5205,28 +5323,27 @@ class Database:
     def expire_stale_abangateway_invoices(self):
         """فاکتورهایی که هنوز 'new'/'pending' مانده‌اند ولی زمان اعتبارشان گذشته را 'expired' علامت می‌زند."""
         now = datetime.utcnow().isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "UPDATE abangateway_invoices SET status='expired', updated_at=? "
-                "WHERE status IN ('new','pending') AND expires_at IS NOT NULL AND expires_at < ?",
-                (now, now),
-            )
+        self._guarded_bulk_invoice_update(
+            "abangateway_invoices",
+            "status IN ('new','pending') AND expires_at IS NOT NULL AND expires_at < ?",
+            (now,),
+            new_status="expired",
+            now=now,
+        )
 
     def cancel_and_delete_abangateway_invoice(self, id_: int):
         """لغو دستی توسط ادمین: فاکتور بلافاصله از دیتابیس حذف می‌شود."""
-        with self._get_conn() as conn:
-            conn.execute("DELETE FROM abangateway_invoices WHERE id=?", (id_,))
+        self._guarded_cancel_delete_invoice("abangateway_invoices", id_)
 
     def purge_old_abangateway_invoices(self, days: int = 7):
         """فاکتورهای نهایی‌شده‌ی آبان گیت وی که بیش از N روز از آخرین به‌روزرسانی‌شان گذشته را حذف می‌کند."""
         cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "DELETE FROM abangateway_invoices WHERE status IN "
-                "('completed','expired','cancelled','error') "
-                "AND COALESCE(updated_at, created_at) < ?",
-                (cutoff,),
-            )
+        self._guarded_bulk_invoice_delete(
+            "abangateway_invoices",
+            "status IN ('completed','expired','cancelled','error') "
+            "AND COALESCE(updated_at, created_at) < ?",
+            (cutoff,),
+        )
 
     # -----------------------------------------------------------------------
     # فاکتورهای پرداخت کارت‌به‌کارت خودکار (بلوپال)
@@ -5293,29 +5410,30 @@ class Database:
     def expire_stale_blupal_invoices(self, hours: int = 1):
         """فاکتورهایی که هنوز 'new'/'pending' مانده‌اند ولی بیش از یک ساعت (اعتبار
         فاکتور بلوپال طبق مستندات) از ایجادشان گذشته را 'expired' علامت می‌زند."""
-        cutoff = (datetime.utcnow() - timedelta(hours=hours)).isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "UPDATE blupal_invoices SET status='expired', updated_at=? "
-                "WHERE status IN ('new','pending') AND created_at < ?",
-                (datetime.utcnow().isoformat(), cutoff),
-            )
+        now_dt = datetime.utcnow()
+        now = now_dt.isoformat()
+        cutoff = (now_dt - timedelta(hours=hours)).isoformat()
+        self._guarded_bulk_invoice_update(
+            "blupal_invoices",
+            "status IN ('new','pending') AND created_at < ?",
+            (cutoff,),
+            new_status="expired",
+            now=now,
+        )
 
     def cancel_and_delete_blupal_invoice(self, id_: int):
         """لغو دستی توسط ادمین: فاکتور بلافاصله از دیتابیس حذف می‌شود."""
-        with self._get_conn() as conn:
-            conn.execute("DELETE FROM blupal_invoices WHERE id=?", (id_,))
+        self._guarded_cancel_delete_invoice("blupal_invoices", id_)
 
     def purge_old_blupal_invoices(self, days: int = 7):
         """فاکتورهای نهایی‌شده‌ی بلوپال که بیش از N روز از آخرین به‌روزرسانی‌شان گذشته را حذف می‌کند."""
         cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "DELETE FROM blupal_invoices WHERE status IN "
-                "('completed','expired','cancelled','error') "
-                "AND COALESCE(updated_at, created_at) < ?",
-                (cutoff,),
-            )
+        self._guarded_bulk_invoice_delete(
+            "blupal_invoices",
+            "status IN ('completed','expired','cancelled','error') "
+            "AND COALESCE(updated_at, created_at) < ?",
+            (cutoff,),
+        )
 
     # -----------------------------------------------------------------------
     # فاکتورهای پرداخت NoapayBot (خرید استارز تلگرام)
@@ -5371,29 +5489,30 @@ class Database:
     def expire_stale_noapay_invoices(self):
         """فاکتورهایی که هنوز در جریان مانده‌اند ولی بیش از ۶۰ دقیقه (اعتبار فاکتور NoapayBot)
         از ایجادشان گذشته را 'expired' علامت می‌زند."""
-        cutoff = (datetime.utcnow() - timedelta(minutes=65)).isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "UPDATE noapay_invoices SET status='expired', updated_at=? "
-                "WHERE status IN ('new','pending','opened') AND created_at < ?",
-                (datetime.utcnow().isoformat(), cutoff),
-            )
+        now_dt = datetime.utcnow()
+        now = now_dt.isoformat()
+        cutoff = (now_dt - timedelta(minutes=65)).isoformat()
+        self._guarded_bulk_invoice_update(
+            "noapay_invoices",
+            "status IN ('new','pending','opened') AND created_at < ?",
+            (cutoff,),
+            new_status="expired",
+            now=now,
+        )
 
     def cancel_and_delete_noapay_invoice(self, id_: int):
         """لغو دستی توسط ادمین: فاکتور بلافاصله از دیتابیس حذف می‌شود."""
-        with self._get_conn() as conn:
-            conn.execute("DELETE FROM noapay_invoices WHERE id=?", (id_,))
+        self._guarded_cancel_delete_invoice("noapay_invoices", id_)
 
     def purge_old_noapay_invoices(self, days: int = 7):
         """فاکتورهای نهایی‌شده‌ی NoapayBot که بیش از N روز از آخرین به‌روزرسانی‌شان گذشته را حذف می‌کند."""
         cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "DELETE FROM noapay_invoices WHERE status IN "
-                "('completed','expired','rejected') "
-                "AND COALESCE(updated_at, created_at) < ?",
-                (cutoff,),
-            )
+        self._guarded_bulk_invoice_delete(
+            "noapay_invoices",
+            "status IN ('completed','expired','rejected') "
+            "AND COALESCE(updated_at, created_at) < ?",
+            (cutoff,),
+        )
 
     def _extra_gateway_stats_select(self) -> str:
         cases = " ".join(
@@ -6055,12 +6174,14 @@ class Database:
     def expire_stale_card_to_card_invoices(self):
         """فاکتورهای در انتظاری که مهلت‌شان گذشته را به 'manual_review' می‌برد تا هم
         مبلغ رزروشده آزاد شود و هم ادمین در لیست سفارش‌های در انتظار آن‌ها را ببیند."""
-        with self._get_conn() as conn:
-            conn.execute(
-                "UPDATE card_to_card_invoices SET status='manual_review', updated_at=? "
-                "WHERE status='pending' AND expires_at < ?",
-                (datetime.utcnow().isoformat(), datetime.utcnow().isoformat()),
-            )
+        now = datetime.utcnow().isoformat()
+        self._guarded_bulk_invoice_update(
+            "card_to_card_invoices",
+            "status='pending' AND expires_at < ?",
+            (now,),
+            new_status="manual_review",
+            now=now,
+        )
 
     def list_card_to_card_invoices(self, status: str = None, limit: int = 50):
         limit = max(1, min(int(limit or 50), 200))
@@ -6076,12 +6197,11 @@ class Database:
 
     def purge_old_card_to_card_invoices(self, days: int = 7):
         cutoff = (datetime.utcnow() - timedelta(days=days)).isoformat()
-        with self._get_conn() as conn:
-            conn.execute(
-                "DELETE FROM card_to_card_invoices WHERE status IN ('completed','manual_review') "
-                "AND COALESCE(updated_at, created_at) < ?",
-                (cutoff,),
-            )
+        self._guarded_bulk_invoice_delete(
+            "card_to_card_invoices",
+            "status IN ('completed','manual_review') AND COALESCE(updated_at, created_at) < ?",
+            (cutoff,),
+        )
 
     # -----------------------------------------------------------------------
     # گردونه شانس
