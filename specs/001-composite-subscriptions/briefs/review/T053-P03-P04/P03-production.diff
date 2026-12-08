@@ -1,0 +1,169 @@
+diff --git a/miniapp/server.py b/miniapp/server.py
+index 18329060..bdef7cd5 100644
+--- a/miniapp/server.py
++++ b/miniapp/server.py
+@@ -667,14 +667,23 @@ def api_custom_configs(auth=Depends(_require_custom_configs_user)):
+     ]
+ 
+ 
++def _require_delete_custom_config_user(
++    custom_config_id: int,
++    identity=Depends(_get_verified_identity),
++):
++    """پذیرش حذف کانفیگ شخصی انتخاب‌شده پیش از ثبت کاربر در دیتابیس."""
++    tg_user, db, tenant = identity
++    _select_legacy_custom_config_owned(db, custom_config_id, tg_user["id"])
++    return _persist_verified_user(tenant, tg_user)
++
++
+ @app.delete("/api/custom-configs/{custom_config_id}")
+-async def api_delete_custom_config(custom_config_id: int, auth=Depends(get_verified_user)):
++async def api_delete_custom_config(custom_config_id: int, auth=Depends(_require_delete_custom_config_user)):
+     """حذف کامل و برگشت‌ناپذیر یک کانفیگ شخصی متعلق به خود کاربر؛ قبل از حذف از
+     دیتابیس، تلاش می‌شود کاربر از روی پنل VPN هم حذف شود (best-effort - در
+     صورت خطا در ارتباط با پنل، رکورد همچنان از لیست کاربر حذف می‌شود)."""
+     tg_id, db, _ = auth
+-    rows = db.get_custom_configs_for_user(tg_id)
+-    cc_row = next((c for c in rows if c["id"] == custom_config_id), None)
++    cc_row = _select_legacy_custom_config_owned(db, custom_config_id, tg_id)
+     if not cc_row:
+         raise HTTPException(status_code=404, detail="کانفیگ یافت نشد یا متعلق به شما نیست.")
+     if cc_row["panel_server_id"]:
+@@ -1026,15 +1035,33 @@ class CustomConfigPurchase(BaseModel):
+     username: str
+     volume_gb: int
+     use_credit: bool = False  # True یعنی از اعتبار گیگ نمایندگی (رایگان) ساخته شود
++    service_kind: Optional[str] = None
+ 
+ 
+ def _valid_custom_username(username: str) -> bool:
+     return bool(re.fullmatch(r"[A-Za-z0-9_]{3,20}", username or ""))
+ 
+ 
++def _reject_composite_service_kind(payload) -> None:
++    """در صورت ارسال نشانگر composite در بدنه‌ی درخواست خطای ۴۰۳ می‌دهد."""
++    if row_is_composite({"service_kind": getattr(payload, "service_kind", None)}):
++        raise HTTPException(status_code=403, detail="composite_unsupported")
++
++
++async def _require_custom_config_create_user(
++    body: CustomConfigPurchase,
++    identity=Depends(_get_verified_identity),
++):
++    """پذیرش ساخت کانفیگ شخصی پیش از ثبت کاربر و بررسی عضویت اجباری."""
++    tg_user, _, tenant = identity
++    _reject_composite_service_kind(body)
++    return await _finalize_joined_user(tg_user, tenant)
++
++
+ @app.post("/api/custom-configs")
+-async def api_create_custom_config(body: CustomConfigPurchase, auth=Depends(require_joined)):
++async def api_create_custom_config(body: CustomConfigPurchase, auth=Depends(_require_custom_config_create_user)):
+     tg_id, db, tenant = auth
++    _reject_composite_service_kind(body)
+     username = (body.username or "").strip()
+     if not _valid_custom_username(username):
+         raise HTTPException(status_code=400, detail="نام کاربری نامعتبر است. فقط حروف انگلیسی، عدد و آندرلاین، بین ۳ تا ۲۰ کاراکتر.")
+@@ -1248,23 +1275,70 @@ def api_catalog(auth=Depends(_require_catalog_user)):
+ 
+ class TestConfigClaim(BaseModel):
+     plan_id: Optional[int] = None
++    service_kind: Optional[str] = None
+ 
+ 
+-@app.get("/api/test-config")
+-def api_test_config_status(auth=Depends(get_verified_user)):
+-    tg_id, db, _ = auth
++def _select_legacy_test_config_status(db: Database, tg_id: int):
++    """وضعیت و پلن‌های فعال کانفیگ تست کاربر را پیش از افشا از نظر composite بررسی می‌کند."""
+     user = db.get_user(tg_id)
+     used = bool(user and user["test_used"] >= MAX_TEST_PER_USER)
+     link = None
+     if used:
+         row = db.get_test_custom_config_for_user(tg_id)
+         if row:
++            if service_is_composite(db, "custom", row["id"], row=row):
++                raise HTTPException(status_code=403, detail="composite_unsupported")
+             link = row["subscription_url"]
+         else:
+             legacy = db.get_assigned_test_config(tg_id)
++            if legacy and row_is_composite(legacy):
++                raise HTTPException(status_code=403, detail="composite_unsupported")
+             link = legacy["link"] if legacy else None
+ 
+     plans = db.get_test_config_plans(active_only=True)
++    for p in plans:
++        if row_is_composite(p):
++            raise HTTPException(status_code=403, detail="composite_unsupported")
++    return used, link, plans
++
++
++def _require_test_config_status_user(identity=Depends(_get_verified_identity)):
++    """پذیرش وضعیت کانفیگ تست پیش از ثبت کاربر در دیتابیس."""
++    tg_user, db, tenant = identity
++    _select_legacy_test_config_status(db, tg_user["id"])
++    return _persist_verified_user(tenant, tg_user)
++
++
++def _select_legacy_test_config_claim(db: Database, payload: TestConfigClaim):
++    """درخواست و پلن انتخابی کانفیگ تست را پیش از ثبت کاربر یا رزرو بررسی می‌کند."""
++    _reject_composite_service_kind(payload)
++    plans = db.get_test_config_plans(active_only=True)
++    if not plans:
++        return plans, None
++    plan = None
++    if payload.plan_id is not None:
++        plan = next((p for p in plans if p["id"] == payload.plan_id), None)
++    elif len(plans) == 1:
++        plan = plans[0]
++    if plan and row_is_composite(plan):
++        raise HTTPException(status_code=403, detail="composite_unsupported")
++    return plans, plan
++
++
++async def _require_test_config_claim_user(
++    payload: TestConfigClaim,
++    identity=Depends(_get_verified_identity),
++):
++    """پذیرش درخواست دریافت کانفیگ تست پیش از ثبت کاربر و بررسی عضویت اجباری."""
++    tg_user, db, tenant = identity
++    _select_legacy_test_config_claim(db, payload)
++    return await _finalize_joined_user(tg_user, tenant)
++
++
++@app.get("/api/test-config")
++def api_test_config_status(auth=Depends(_require_test_config_status_user)):
++    tg_id, db, _ = auth
++    used, link, plans = _select_legacy_test_config_status(db, tg_id)
+     return {
+         "enabled": db.get_setting("test_enabled", "1") == "1",
+         "used": used,
+@@ -1284,8 +1358,9 @@ def api_test_config_status(auth=Depends(get_verified_user)):
+ 
+ 
+ @app.post("/api/test-config/claim")
+-async def api_test_config_claim(payload: TestConfigClaim, auth=Depends(require_joined)):
++async def api_test_config_claim(payload: TestConfigClaim, auth=Depends(_require_test_config_claim_user)):
+     tg_id, db, tenant = auth
++    plans, plan = _select_legacy_test_config_claim(db, payload)
+     if db.get_setting("test_enabled", "1") != "1":
+         raise HTTPException(status_code=400, detail="در حال حاضر امکان دریافت کانفیگ تست غیرفعال است.")
+     user = db.get_user(tg_id)
+@@ -1293,16 +1368,11 @@ async def api_test_config_claim(payload: TestConfigClaim, auth=Depends(require_j
+         raise HTTPException(status_code=400, detail="شما قبلاً کانفیگ تست خود را دریافت کرده‌اید.")
+ 
+     is_full_access = db.is_full_access_bot(not bool(tenant.tenant_id))
+-    plans = db.get_test_config_plans(active_only=True)
+     if plans:
+-        plan = None
+         if payload.plan_id is not None:
+-            plan = next((p for p in plans if p["id"] == payload.plan_id), None)
+             if not plan:
+                 raise HTTPException(status_code=400, detail="این پلن دیگر در دسترس نیست.")
+-        elif len(plans) == 1:
+-            plan = plans[0]
+-        else:
++        elif len(plans) != 1:
+             raise HTTPException(status_code=400, detail="لطفاً یک مدل کانفیگ تست انتخاب کنید.")
+ 
+         # رفع باگ ریس‌کاندیشن: قبلاً اینجا فقط چک بالای تابع (get_user) کاربر را
