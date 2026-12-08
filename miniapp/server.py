@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import aiohttp
 from fastapi import FastAPI, Header, HTTPException, UploadFile, File, Form, Depends, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 
 
@@ -49,7 +50,8 @@ class NoCacheStaticFiles(StaticFiles):
         return response
 from fastapi.responses import HTMLResponse, Response, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter, ValidationError
+from starlette.datastructures import UploadFile as StarletteUploadFile
 
 import logging
 import sqlite3
@@ -4104,70 +4106,121 @@ async def api_topup_receipt(
     return {"status": "sent"}
 
 
-@app.post("/api/orders/{order_id}/receipt")
-async def api_order_receipt(
-    order_id: int,
-    photo: UploadFile = File(...),
-    x_init_data: str = Header(...),
-    tenant: Tenant = Depends(get_tenant),
-):
-    tg_id, db, tenant = get_verified_user(x_init_data, tenant)
+_RECEIPT_PHOTO_ADAPTER = TypeAdapter(UploadFile)
+
+
+def _select_legacy_order_receipt_target(db: Database, order_id: int, tg_id: int):
+    """سفارش انتخاب‌شده را پیش از ثبت کاربر و پردازش فایل از نظر composite بررسی می‌کند."""
     order = db.get_order(order_id)
+    if order and order["user_id"] == tg_id and order_is_composite(db, order):
+        raise HTTPException(status_code=403, detail="composite_unsupported")
+    return order
+
+
+def _require_order_receipt_user(
+    order_id: int,
+    identity=Depends(_get_verified_identity),
+):
+    """پذیرش رسید سفارش انتخاب‌شده پیش از ثبت کاربر و استخراج فایل."""
+    tg_user, db, tenant = identity
+    _select_legacy_order_receipt_target(db, order_id, tg_user["id"])
+    return _persist_verified_user(tenant, tg_user)
+
+
+def _extract_receipt_photo(form) -> UploadFile:
+    """فیلد اجباری photo را پس از پذیرش سفارش از فرم multipart استخراج می‌کند."""
+    raw = form.get("photo")
+    if (
+        raw is None
+        or (isinstance(raw, str) and raw == "")
+        or (isinstance(raw, StarletteUploadFile) and raw.filename == "" and raw.size == 0)
+    ):
+        raise RequestValidationError(
+            [{"type": "missing", "loc": ("body", "photo"), "msg": "Field required", "input": None}]
+        )
+    try:
+        return _RECEIPT_PHOTO_ADAPTER.validate_python(raw)
+    except ValidationError as exc:
+        errors = []
+        for err in exc.errors(include_url=False):
+            err["loc"] = ("body", "photo", *err.get("loc", ()))
+            errors.append(err)
+        raise RequestValidationError(errors)
+
+
+def _require_legacy_pending_card_order(db: Database, order_id: int, tg_id: int):
+    """سفارش کارت‌به‌کارت در انتظار تایید را پیش از اثر تایید و بررسی می‌کند."""
+    order = _select_legacy_order_receipt_target(db, order_id, tg_id)
     if not order or order["user_id"] != tg_id:
         raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
     if order["status"] != "pending":
         raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
     _require_payment_method_allowed(db, order["final_price"], "card", order["product_id"], order=order)
-    if not photo.content_type or not photo.content_type.startswith("image/"):
-        raise HTTPException(status_code=400, detail="فقط عکس رسید پذیرفته می‌شود.")
+    return order
 
-    photo_bytes = await photo.read()
-    if len(photo_bytes) > 10 * 1024 * 1024:
-        raise HTTPException(status_code=400, detail="حجم عکس بیش از حد مجاز است.")
 
-    user = db.get_user(tg_id)
-    qty = order["quantity"] or 1
-    if order["is_custom_config"]:
-        product_line = f"🛠 کانفیگ شخصی «{order['custom_username']}» ({order['custom_volume_gb']} گیگ)\n"
-    else:
-        product = db.get_product(order["product_id"])
-        product_line = f"📦 محصول: {product['name'] if product else '---'}" + (f" × {qty}\n" if qty > 1 else "\n")
-    caption = (
-        f"🧾 سفارش #{order_id}\n"
-        f"👤 کاربر: {(user['first_name'] if user else '') or ''} (@{(user['username'] if user else '') or '---'})\n"
-        f"🆔 آیدی عددی: {tg_id}\n"
-        f"{product_line}"
-        f"💰 قیمت پایه: {order['base_price']:,} تومان\n"
-    )
-    if order["discount_amount"]:
-        caption += f"🎟 تخفیف کد: {order['discount_amount']:,} تومان\n"
-    if order["wallet_used"]:
-        caption += f"👛 استفاده از کیف پول: {order['wallet_used']:,} تومان\n"
-    caption += f"💵 مبلغ قابل پرداخت: {order['final_price']:,} تومان"
+@app.post("/api/orders/{order_id}/receipt")
+async def api_order_receipt(
+    order_id: int,
+    request: Request,
+    auth=Depends(_require_order_receipt_user),
+):
+    tg_id, db, tenant = auth
+    async with request.form() as form:
+        photo = _extract_receipt_photo(form)
+        order = _require_legacy_pending_card_order(db, order_id, tg_id)
+        if not photo.content_type or not photo.content_type.startswith("image/"):
+            raise HTTPException(status_code=400, detail="فقط عکس رسید پذیرفته می‌شود.")
 
-    reply_markup = json.dumps({
-        "inline_keyboard": [[
-            {"text": "✅ تایید و ارسال کانفیگ", "callback_data": f"order_approve:{order_id}"},
-            {"text": "❌ رد کردن", "callback_data": f"order_reject:{order_id}"},
-        ]]
-    })
+        photo_bytes = await photo.read()
+        if len(photo_bytes) > 10 * 1024 * 1024:
+            raise HTTPException(status_code=400, detail="حجم عکس بیش از حد مجاز است.")
 
-    admin_ids = db.list_admins()
-    if not admin_ids:
-        raise HTTPException(status_code=500, detail="هیچ ادمینی برای بررسی رسید ثبت نشده است.")
+        order = _require_legacy_pending_card_order(db, order_id, tg_id)
 
-    sent_file_id, delivered, results = await send_photo_to_admins(
-        db, tenant.bot_token, caption, reply_markup, photo_bytes, photo.filename or "receipt.jpg", photo.content_type
-    )
-    if delivered == 0:
-        raise HTTPException(status_code=502, detail="ارسال رسید به ادمین ناموفق بود. دوباره تلاش کنید.")
+        user = db.get_user(tg_id)
+        qty = order["quantity"] or 1
+        if order["is_custom_config"]:
+            product_line = f"🛠 کانفیگ شخصی «{order['custom_username']}» ({order['custom_volume_gb']} گیگ)\n"
+        else:
+            product = db.get_product(order["product_id"])
+            product_line = f"📦 محصول: {product['name'] if product else '---'}" + (f" × {qty}\n" if qty > 1 else "\n")
+        caption = (
+            f"🧾 سفارش #{order_id}\n"
+            f"👤 کاربر: {(user['first_name'] if user else '') or ''} (@{(user['username'] if user else '') or '---'})\n"
+            f"🆔 آیدی عددی: {tg_id}\n"
+            f"{product_line}"
+            f"💰 قیمت پایه: {order['base_price']:,} تومان\n"
+        )
+        if order["discount_amount"]:
+            caption += f"🎟 تخفیف کد: {order['discount_amount']:,} تومان\n"
+        if order["wallet_used"]:
+            caption += f"👛 استفاده از کیف پول: {order['wallet_used']:,} تومان\n"
+        caption += f"💵 مبلغ قابل پرداخت: {order['final_price']:,} تومان"
 
-    for admin_id, message_id in results:
-        db.set_order_admin_message(order_id, admin_id, message_id)
-    if sent_file_id:
-        db.set_order_receipt(order_id, sent_file_id)
+        reply_markup = json.dumps({
+            "inline_keyboard": [[
+                {"text": "✅ تایید و ارسال کانفیگ", "callback_data": f"order_approve:{order_id}"},
+                {"text": "❌ رد کردن", "callback_data": f"order_reject:{order_id}"},
+            ]]
+        })
 
-    return {"status": "sent"}
+        admin_ids = db.list_admins()
+        if not admin_ids:
+            raise HTTPException(status_code=500, detail="هیچ ادمینی برای بررسی رسید ثبت نشده است.")
+
+        sent_file_id, delivered, results = await send_photo_to_admins(
+            db, tenant.bot_token, caption, reply_markup, photo_bytes, photo.filename or "receipt.jpg", photo.content_type
+        )
+        if delivered == 0:
+            raise HTTPException(status_code=502, detail="ارسال رسید به ادمین ناموفق بود. دوباره تلاش کنید.")
+
+        for admin_id, message_id in results:
+            db.set_order_admin_message(order_id, admin_id, message_id)
+        if sent_file_id:
+            db.set_order_receipt(order_id, sent_file_id)
+
+        return {"status": "sent"}
 
 
 # ---------------------------------------------------------------------------
