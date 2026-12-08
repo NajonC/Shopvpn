@@ -1,0 +1,44 @@
+{
+  "reviewed": "accepted both packet implementations, no orchestrator production correction",
+  "entry_head": "39b3abe2ead309bd61fb818747e603e9d46f3027",
+  "P05_allowed_changes": "receipt handler + adjacent admission/form helpers and installed validation imports only",
+  "P06_changed_functions": [
+    "api_order_crypto_invoice",
+    "api_order_abangateway_invoice",
+    "api_order_blupal_invoice",
+    "api_order_noapay_invoice",
+    "api_order_extra_gateway_invoice",
+    "api_order_custom_gateway_invoice",
+    "api_order_card_auto_invoice"
+  ],
+  "P06_added_functions": [
+    "_select_legacy_order_invoice_target",
+    "_require_order_invoice_user",
+    "_require_legacy_pending_invoice_order"
+  ],
+  "P05_protected_hashes_verified": 5585,
+  "P06_protected_hashes_verified": 5599,
+  "staged_sensitive_tests_unchanged_by_coders": true,
+  "original_characterization_untouched": true,
+  "shared_classifier_reused_unchanged": true,
+  "P05_focus": 115,
+  "P06_focus": 374,
+  "new_owner_cases": 240,
+  "new_owner_case_source_hashes": {
+    "tests/integration/test_composite_t053_p05_receipt_origins.py": "92eca52fa83def0cfb5814799ace19a22a5477fdda149fe2d8166ddcd7075e29",
+    "tests/integration/test_composite_t053_p06_invoice_origins.py": "8c4abdac8df0b9a048a9cf8c4cb49c3d4f8ed365eb7530c151b010a18c9a208c"
+  },
+  "all_post_verification_changes_are_documentation_or_local_git_records": true,
+  "boundary_refinement": "boundary-refinement.json",
+  "requirements": [
+    "FR-005",
+    "FR-081",
+    "FR-084",
+    "FR-086",
+    "NG-01",
+    "NG-02",
+    "NG-06",
+    "NG-07",
+    "SC-012"
+  ]
+}

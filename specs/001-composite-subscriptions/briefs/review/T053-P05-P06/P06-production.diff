@@ -1,0 +1,164 @@
+--- P05-reviewed
++++ P06-current
+@@ -2130,6 +2130,34 @@
+ 
+ 
+ 
++def _select_legacy_order_invoice_target(db: Database, order_id: int, tg_id: int):
++    """سفارش انتخاب‌شده را پیش از ثبت کاربر و صدور فاکتور از نظر composite بررسی می‌کند."""
++    order = db.get_order(order_id)
++    if order and order["user_id"] == tg_id and order_is_composite(db, order):
++        raise HTTPException(status_code=403, detail="composite_unsupported")
++    return order
++
++
++async def _require_order_invoice_user(
++    order_id: int,
++    identity=Depends(_get_verified_identity),
++):
++    """پذیرش سفارش انتخاب‌شده برای صدور فاکتور پیش از ثبت کاربر و بررسی عضویت اجباری."""
++    tg_user, db, tenant = identity
++    _select_legacy_order_invoice_target(db, order_id, tg_user["id"])
++    return await _finalize_joined_user(tg_user, tenant)
++
++
++def _require_legacy_pending_invoice_order(db: Database, order, tg_id: int, method_key: str):
++    """سفارش در انتظار پرداخت را پس از پذیرش از نظر مالکیت، وضعیت و روش پرداخت بررسی می‌کند."""
++    if not order or order["user_id"] != tg_id:
++        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
++    if order["status"] != "pending":
++        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
++    _require_payment_method_allowed(db, order["final_price"], method_key, order["product_id"], order=order)
++    return order
++
++
+ # ---------------------------------------------------------------------------
+ # پرداخت کریپتو (Plisio)
+ # ---------------------------------------------------------------------------
+@@ -2165,14 +2193,10 @@
+ 
+ 
+ @app.post("/api/orders/{order_id}/crypto-invoice")
+-async def api_order_crypto_invoice(order_id: int, auth=Depends(require_joined)):
++async def api_order_crypto_invoice(order_id: int, auth=Depends(_require_order_invoice_user)):
+     tg_id, db, tenant = auth
+-    order = db.get_order(order_id)
+-    if not order or order["user_id"] != tg_id:
+-        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
+-    if order["status"] != "pending":
+-        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
+-    _require_payment_method_allowed(db, order["final_price"], "crypto", order["product_id"], order=order)
++    order = _select_legacy_order_invoice_target(db, order_id, tg_id)
++    _require_legacy_pending_invoice_order(db, order, tg_id, "crypto")
+     if order["is_custom_config"]:
+         order_label = f"کانفیگ شخصی #{order_id} - {order['custom_username']}"
+     else:
+@@ -2227,14 +2251,10 @@
+ 
+ 
+ @app.post("/api/orders/{order_id}/abangateway-invoice")
+-async def api_order_abangateway_invoice(order_id: int, auth=Depends(require_joined)):
++async def api_order_abangateway_invoice(order_id: int, auth=Depends(_require_order_invoice_user)):
+     tg_id, db, tenant = auth
+-    order = db.get_order(order_id)
+-    if not order or order["user_id"] != tg_id:
+-        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
+-    if order["status"] != "pending":
+-        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
+-    _require_payment_method_allowed(db, order["final_price"], "abangateway", order["product_id"], order=order)
++    order = _select_legacy_order_invoice_target(db, order_id, tg_id)
++    _require_legacy_pending_invoice_order(db, order, tg_id, "abangateway")
+     if order["is_custom_config"]:
+         order_label = f"کانفیگ شخصی #{order_id} - {order['custom_username']}"
+     else:
+@@ -2501,14 +2521,10 @@
+ 
+ 
+ @app.post("/api/orders/{order_id}/blupal-invoice")
+-async def api_order_blupal_invoice(order_id: int, auth=Depends(require_joined)):
++async def api_order_blupal_invoice(order_id: int, auth=Depends(_require_order_invoice_user)):
+     tg_id, db, tenant = auth
+-    order = db.get_order(order_id)
+-    if not order or order["user_id"] != tg_id:
+-        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
+-    if order["status"] != "pending":
+-        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
+-    _require_payment_method_allowed(db, order["final_price"], "blupal", order["product_id"], order=order)
++    order = _select_legacy_order_invoice_target(db, order_id, tg_id)
++    _require_legacy_pending_invoice_order(db, order, tg_id, "blupal")
+     if order["is_custom_config"]:
+         order_label = f"کانفیگ شخصی #{order_id} - {order['custom_username']}"
+     else:
+@@ -2771,14 +2787,10 @@
+ 
+ 
+ @app.post("/api/orders/{order_id}/noapay-invoice")
+-async def api_order_noapay_invoice(order_id: int, auth=Depends(require_joined)):
++async def api_order_noapay_invoice(order_id: int, auth=Depends(_require_order_invoice_user)):
+     tg_id, db, tenant = auth
+-    order = db.get_order(order_id)
+-    if not order or order["user_id"] != tg_id:
+-        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
+-    if order["status"] != "pending":
+-        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
+-    _require_payment_method_allowed(db, order["final_price"], "noapay", order["product_id"], order=order)
++    order = _select_legacy_order_invoice_target(db, order_id, tg_id)
++    _require_legacy_pending_invoice_order(db, order, tg_id, "noapay")
+     if order["is_custom_config"]:
+         order_label = f"کانفیگ شخصی #{order_id} - {order['custom_username']}"
+     else:
+@@ -2881,15 +2893,11 @@
+ 
+ 
+ @app.post("/api/orders/{order_id}/extra-invoice/{gateway}")
+-async def api_order_extra_gateway_invoice(order_id: int, gateway: str, auth=Depends(require_joined)):
++async def api_order_extra_gateway_invoice(order_id: int, gateway: str, auth=Depends(_require_order_invoice_user)):
+     tg_id, db, tenant = auth
++    order = _select_legacy_order_invoice_target(db, order_id, tg_id)
+     _require_extra_gateway(db, tenant, gateway)
+-    order = db.get_order(order_id)
+-    if not order or order["user_id"] != tg_id:
+-        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
+-    if order["status"] != "pending":
+-        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
+-    _require_payment_method_allowed(db, order["final_price"], gateway, order["product_id"], order=order)
++    _require_legacy_pending_invoice_order(db, order, tg_id, gateway)
+     return await _create_extra_gateway_invoice(
+         db, tenant, tg_id, gateway, "order", order_id, order["final_price"], _extra_order_label(db, order),
+     )
+@@ -3511,14 +3519,10 @@
+ 
+ 
+ @app.post("/api/orders/{order_id}/custom-invoice/{gateway_key}")
+-async def api_order_custom_gateway_invoice(order_id: int, gateway_key: str, auth=Depends(require_joined)):
++async def api_order_custom_gateway_invoice(order_id: int, gateway_key: str, auth=Depends(_require_order_invoice_user)):
+     tg_id, db, tenant = auth
+-    order = db.get_order(order_id)
+-    if not order or order["user_id"] != tg_id:
+-        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
+-    if order["status"] != "pending":
+-        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
+-    _require_payment_method_allowed(db, order["final_price"], f"custom:{gateway_key}", order["product_id"], order=order)
++    order = _select_legacy_order_invoice_target(db, order_id, tg_id)
++    _require_legacy_pending_invoice_order(db, order, tg_id, f"custom:{gateway_key}")
+     if order["is_custom_config"]:
+         order_label = f"کانفیگ شخصی #{order_id} - {order['custom_username']}"
+     else:
+@@ -3638,14 +3642,10 @@
+ 
+ 
+ @app.post("/api/orders/{order_id}/card-auto-invoice")
+-async def api_order_card_auto_invoice(order_id: int, auth=Depends(require_joined)):
++async def api_order_card_auto_invoice(order_id: int, auth=Depends(_require_order_invoice_user)):
+     tg_id, db, tenant = auth
+-    order = db.get_order(order_id)
+-    if not order or order["user_id"] != tg_id:
+-        raise HTTPException(status_code=404, detail="سفارش یافت نشد.")
+-    if order["status"] != "pending":
+-        raise HTTPException(status_code=400, detail="این سفارش قبلاً بررسی شده است.")
+-    _require_payment_method_allowed(db, order["final_price"], "card_auto", order["product_id"], order=order)
++    order = _select_legacy_order_invoice_target(db, order_id, tg_id)
++    _require_legacy_pending_invoice_order(db, order, tg_id, "card_auto")
+     return _create_card_to_card_invoice_for(db, "order", order_id, tg_id, order["final_price"])
+ 
+ 

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "receipt-missing-guard",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "2ecdc8509a9d2f06d6a43090e5b5a1241fb577679c24366eca0c62e6e47e1757",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-bank_reverse]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "receipt-overstrict-legacy",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "aacec36fd7815cad1395e3f7b03bf1f960d5bc5835dfab34b0bff5b0b184d348",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[legacy-bank_reverse]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "receipt-ignore-selected-owner",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "1fd26d2ab71930199ac6290dd414921a3819f8097ee9694a54fb69a48e35836d",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[foreign_request-bank_reverse]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-missing-guard",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "2825ccdaa2616f027cb9d8d2d37d36d71db5ab8acd337ba06404a58426256ab6",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-overstrict-legacy",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "350cf68178101d8a0f0a4af3dde801560750c32cee4fad00b8cb2f0324ee0ad2",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-legacy]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-ignore-selected-owner",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "ac261a81d2bca875aad95dff8a04c2408c9103d935fcea2434ccc29554dd65c9",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-foreign_request]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "receipt-missing-preauth-admission",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "020d7ec6e5d2ca9d330a501f70599da938043cf57a08a6ddf3c2c6471aa1a1c8",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-bank_reverse]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "receipt-late-auth",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "c9bd613f52ff5c313f48b5a095945d2f5ab66487d1cf37d375ae3b651e97a11a",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-bank_reverse]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "receipt-multipart-before-admission",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "145e7bf8558c9c0b412414548277403c6329d8f19202491c9d6b58750383fc2b",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-bank_reverse]",
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[bad_signature-bank_reverse]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "receipt-missing-postread-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "2e5dc56b5240fd33494e8ec8ba284d226cc05afaf7fb32808edab33544570d7e",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_validation_and_recheck[origin_during_read]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "receipt-lost-save",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "1049c4899bc9bd2e20f6cb6d9c7200968e302a0859bd73aaad5a6e1b40099bba",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[legacy-bank_reverse]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-late-auth-membership",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "d9861edf9ae98ca044b57a9f46f044c9d7f4159e7219a3c0e0fd8352482302ba",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-crypto-missing-preauth-dependency",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "3558ae1950e0e44a8c0f80cdbcfd4213cdab39c0de28ed212a19dea9533796a7",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-crypto-missing-postmembership-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "13459af832fe22fc49d56763716b35b892783b3c86bd462b9d08dba283a5846d",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_during_membership]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-abangateway-missing-preauth-dependency",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "29ce3456011d652d432d26e728a428bfc9c761a75983480948491857e0a087f8",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[abangateway-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-abangateway-missing-postmembership-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "57160bfd777479954665a6bb6f9d5620a78a29b7833d0d14b959eff058a51ff0",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[abangateway-bank_reverse-origin_during_membership]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-blupal-missing-preauth-dependency",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "ded072e2f082f1d6c6b9da9ee6952a768eeb9fe89e2c707dc48a0c27d716f0fb",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[blupal-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-blupal-missing-postmembership-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "3c36925e687b57525abb2c0837f338c9af0d3f50211ba2f0c1efec630bdc8216",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[blupal-bank_reverse-origin_during_membership]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-noapay-missing-preauth-dependency",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "37094947004b2a16942248b501f7e7f378a7265a41bb036086f304617921a244",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[noapay-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-noapay-missing-postmembership-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "532cbe00abd7aaed75ed441345d8eb1771bee2396c180100da93ac1a31bff2d7",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[noapay-bank_reverse-origin_during_membership]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-extra-missing-preauth-dependency",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "ecf0378425643a8e54108019a32c51f4a67c5a1f80e16d07161dcf2bc9dfb98e",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[extra-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-extra-missing-postmembership-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "e0d0f4fb4314a1526edeb3e0242236880637a6507108f2b1c6d7e9078f6a7a83",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[extra-bank_reverse-origin_during_membership]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-custom-missing-preauth-dependency",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "ce83f3fb70ab70ea834056342c55c9dbadf2d1fc6e027d36be71789eedfef3e7",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[custom-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-custom-missing-postmembership-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "bb09a594f9d150c3070827f64a28d86960c6e7779f0eb4f90f06f9424d21784b",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[custom-bank_reverse-origin_during_membership]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-card_auto-missing-preauth-dependency",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "c3e02a1c1738a9de46976860f2e4a9ffc8bf5f0823de912496486f849e83be03",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[card_auto-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-card_auto-missing-postmembership-recheck",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "90d48c9c91adb2fd06c3c1ae2e9983b7db62a63257c1392db12a7adf1ef5f4b9",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[card_auto-bank_reverse-origin_during_membership]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-missing-method-validation",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "980361736f5704140fb5f7ce88efcc9811155480480a790679d0ce0fd74405e9",
+    "tests": [
+      "tests/integration/test_composite_selected_signed_invoices.py::test_selected_signed_invoice[card_auto-legacy]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "invoice-missing-ownership-validation",
+    "path": "miniapp/server.py",
+    "mutated_source_sha256": "8a5196a39b0dd1bf0436f2f990297cae5d8ec0ef1eef4e2cada1782c1229bd54",
+    "tests": [
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-foreign_request]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-ignore-order-marker",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "43151d8b40ca26e8e72e5d0f1c5c58eec0f14e24477e09cc5eba2ef69bc74776",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-custom]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-ignore-custom-purchase-product",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "49067680c5cd735f998ae1f72b18334adf4cea50c948ce8b841e2c0d9d41a4dc",
+    "tests": [
+      "tests/integration/test_composite_typed_order_receipt_delivery.py::test_miniapp_order_receipt_typed_associations_composite_refused[custom_product]",
+      "tests/integration/test_composite_typed_order_receipt_delivery.py::test_miniapp_order_receipt_typed_associations_composite_refused[renewal_custom_product]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-ignore-origin-stock-product",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "7efbebccd268e354c6e8eeb09b76aaee59e6ff3dcfafa0a772a6aad96a26faa6",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_product-bank_reverse]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_product]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-ignore-renewal-target",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "249d952e4f4166f2bf36a4162ebddd428b7da1caea8e3353a7c2403a5fc2462d",
+    "tests": [
+      "tests/integration/test_composite_typed_order_receipt_delivery.py::test_miniapp_order_receipt_typed_associations_composite_refused[renewal_custom_row]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-ignore-custom-origin",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "db9e6a2377cd650defab87824e55cde9a2a1c730f44723b9a1d9d4280a99eeea",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-custom]",
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_product-test]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-custom-origin_order]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-ignore-forward-bank-origin",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "214e00dfb7b41e4485c734a682040b94bcd4fbea3f3667415e9807a65e7b6a11",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-bank_forward]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_forward-origin_product]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-ignore-reverse-bank-origin",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "8b8457da8966cccab7d8acec912696c74c00b524e84a0206cb2c339f29176fca",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[origin_order-bank_reverse]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_product]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-foreign-origin-taints-owned",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[foreign_origin-bank_reverse]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-custom-foreign_origin]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-test-uses-custom-namespace",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "546e49010d093b8088f2325b83053a695dcc39d81d3328485a5f8817c954d108",
+    "tests": [
+      "tests/integration/test_composite_typed_order_receipt_delivery.py::test_miniapp_order_receipt_typed_associations_composite_refused[renewal_custom_test_plan]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-custom-purchase-uses-catalog-namespace",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "891cbbe652137ccb7dd9ae4c732677f441fd993d5886806bc60c6c1ff03e046d",
+    "tests": [
+      "tests/integration/test_composite_typed_order_receipt_delivery.py::test_miniapp_order_receipt_typed_controls_and_nondisclosure[custom_product_collision_with_composite_catalog]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-native-absent-kind-rejected",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "a3d4e635837f514f9cc3d8975dee658479c1d0dddd65f29254529eca282ac1b9",
+    "tests": [
+      "tests/integration/test_composite_t053_p05_receipt_origins.py::test_signed_receipt_origin_admission[premigration-bank_reverse]",
+      "tests/integration/test_composite_t053_p06_invoice_origins.py::test_signed_invoice_origin_admission[crypto-bank_reverse-premigration]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  },
+  {
+    "id": "classifier-null-product-rejected",
+    "path": "composite/identification.py",
+    "mutated_source_sha256": "034faa9cd70a45278b9a4c804b1c9468e88bd365ba5b1cf89408f0137518ea23",
+    "tests": [
+      "tests/integration/test_composite_selected_signed_invoices.py::test_selected_signed_invoice[crypto-null_product]"
+    ],
+    "rule": "origin/authority/rejection ordering and permitted legacy compatibility"
+  }
+]

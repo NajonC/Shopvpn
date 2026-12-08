@@ -1,0 +1,386 @@
+{
+  "run_id": "4c75d4a16d0b42da93b538d6c3628eac",
+  "review": "accepted; all real edits applied, baseline passed, each kill is a relevant assertion",
+  "baseline_passes": 39,
+  "mutations": 40,
+  "valid_kills": 40,
+  "survivors": 0,
+  "invalids": 0,
+  "prechange_cases": 240,
+  "prechange_expected_failures": 78,
+  "prechange_controls": 162,
+  "source_stable": true,
+  "scratch_cleaned": true,
+  "raw_diagnostics": "/home/nojan/.local/state/t053-batch3-mutations-cirqi9sx",
+  "records": [
+    {
+      "id": "receipt-missing-guard",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "2ecdc8509a9d2f06d6a43090e5b5a1241fb577679c24366eca0c62e6e47e1757",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-bank_reverse]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 4 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "receipt-overstrict-legacy",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "aacec36fd7815cad1395e3f7b03bf1f960d5bc5835dfab34b0bff5b0b184d348",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[legacy-bank_reverse]": "AssertionError: assert (403, {'detai...unsupported'}) == (200, {'status': 'sent'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "receipt-ignore-selected-owner",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "1fd26d2ab71930199ac6290dd414921a3819f8097ee9694a54fb69a48e35836d",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[foreign_request-bank_reverse]": "assert (403 == 404)"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-missing-guard",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "2825ccdaa2616f027cb9d8d2d37d36d71db5ab8acd337ba06404a58426256ab6",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 3 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-overstrict-legacy",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "350cf68178101d8a0f0a4af3dde801560750c32cee4fad00b8cb2f0324ee0ad2",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-legacy]": "AssertionError: assert (403, {'detai...unsupported'}) == (200, {'synth...e': 'crypto'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-ignore-selected-owner",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "ac261a81d2bca875aad95dff8a04c2408c9103d935fcea2434ccc29554dd65c9",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-foreign_request]": "assert (403 == 404)"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "receipt-missing-preauth-admission",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "020d7ec6e5d2ca9d330a501f70599da938043cf57a08a6ddf3c2c6471aa1a1c8",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-bank_reverse]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...), ('write',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "receipt-late-auth",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "c9bd613f52ff5c313f48b5a095945d2f5ab66487d1cf37d375ae3b651e97a11a",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-bank_reverse]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...1', 'U'), {})] == []\n  \n  Left contains one more item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "receipt-multipart-before-admission",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "145e7bf8558c9c0b412414548277403c6329d8f19202491c9d6b58750383fc2b",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-bank_reverse]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('write',)] == []\n  \n  Left contains one more item: ('write',)\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "receipt-missing-postread-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "2e5dc56b5240fd33494e8ec8ba284d226cc05afaf7fb32808edab33544570d7e",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_validation_and_recheck[origin_during_read]": "AssertionError: (200, {'status': 'sent'})\nassert 200 == 403"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "receipt-lost-save",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "1049c4899bc9bd2e20f6cb6d9c7200968e302a0859bd73aaad5a6e1b40099bba",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[legacy-bank_reverse]": "AssertionError: assert ('pending', N...to', 9001, 77) == ('pending', '...to', 9001, 77)\n  \n  At index 1 diff: None != 'synthetic-receipt-file'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-late-auth-membership",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "d9861edf9ae98ca044b57a9f46f044c9d7f4159e7219a3c0e0fd8352482302ba",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-crypto-missing-preauth-dependency",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "3558ae1950e0e44a8c0f80cdbcfd4213cdab39c0de28ed212a19dea9533796a7",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-crypto-missing-postmembership-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "13459af832fe22fc49d56763716b35b892783b3c86bd462b9d08dba283a5846d",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_during_membership]": "AssertionError: recheck selected origin after controlled membership interleaving and before invoice effect\nassert ['auth', 'member', 'invoice'] == ['auth', 'member']\n  \n  Left contains one more item: 'invoice'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-abangateway-missing-preauth-dependency",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "29ce3456011d652d432d26e728a428bfc9c761a75983480948491857e0a087f8",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[abangateway-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-abangateway-missing-postmembership-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "57160bfd777479954665a6bb6f9d5620a78a29b7833d0d14b959eff058a51ff0",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[abangateway-bank_reverse-origin_during_membership]": "AssertionError: recheck selected origin after controlled membership interleaving and before invoice effect\nassert ['auth', 'member', 'invoice'] == ['auth', 'member']\n  \n  Left contains one more item: 'invoice'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-blupal-missing-preauth-dependency",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "ded072e2f082f1d6c6b9da9ee6952a768eeb9fe89e2c707dc48a0c27d716f0fb",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[blupal-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-blupal-missing-postmembership-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "3c36925e687b57525abb2c0837f338c9af0d3f50211ba2f0c1efec630bdc8216",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[blupal-bank_reverse-origin_during_membership]": "AssertionError: recheck selected origin after controlled membership interleaving and before invoice effect\nassert ['auth', 'member', 'invoice'] == ['auth', 'member']\n  \n  Left contains one more item: 'invoice'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-noapay-missing-preauth-dependency",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "37094947004b2a16942248b501f7e7f378a7265a41bb036086f304617921a244",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[noapay-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-noapay-missing-postmembership-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "532cbe00abd7aaed75ed441345d8eb1771bee2396c180100da93ac1a31bff2d7",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[noapay-bank_reverse-origin_during_membership]": "AssertionError: recheck selected origin after controlled membership interleaving and before invoice effect\nassert ['auth', 'member', 'invoice'] == ['auth', 'member']\n  \n  Left contains one more item: 'invoice'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-extra-missing-preauth-dependency",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "ecf0378425643a8e54108019a32c51f4a67c5a1f80e16d07161dcf2bc9dfb98e",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[extra-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-extra-missing-postmembership-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "e0d0f4fb4314a1526edeb3e0242236880637a6507108f2b1c6d7e9078f6a7a83",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[extra-bank_reverse-origin_during_membership]": "AssertionError: recheck selected origin after controlled membership interleaving and before invoice effect\nassert ['auth', 'member', 'invoice'] == ['auth', 'member']\n  \n  Left contains one more item: 'invoice'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-custom-missing-preauth-dependency",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "ce83f3fb70ab70ea834056342c55c9dbadf2d1fc6e027d36be71789eedfef3e7",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[custom-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-custom-missing-postmembership-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "bb09a594f9d150c3070827f64a28d86960c6e7779f0eb4f90f06f9424d21784b",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[custom-bank_reverse-origin_during_membership]": "AssertionError: recheck selected origin after controlled membership interleaving and before invoice effect\nassert ['auth', 'member', 'invoice'] == ['auth', 'member']\n  \n  Left contains one more item: 'invoice'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-card_auto-missing-preauth-dependency",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "c3e02a1c1738a9de46976860f2e4a9ffc8bf5f0823de912496486f849e83be03",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[card_auto-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51..., ('member',)] == []\n  \n  Left contains 2 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-card_auto-missing-postmembership-recheck",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "90d48c9c91adb2fd06c3c1ae2e9983b7db62a63257c1392db12a7adf1ef5f4b9",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[card_auto-bank_reverse-origin_during_membership]": "AssertionError: recheck selected origin after controlled membership interleaving and before invoice effect\nassert ['auth', 'member', 'invoice'] == ['auth', 'member']\n  \n  Left contains one more item: 'invoice'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-missing-method-validation",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "980361736f5704140fb5f7ce88efcc9811155480480a790679d0ce0fd74405e9",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[card_auto-legacy]": "AssertionError: selected signed exact auth membership method dispatch order\nassert ['auth', 'member', 'card'] == ['auth', 'mem...thod', 'card']\n  \n  At index 2 diff: 'card' != 'method'\n  Right contains one more item: 'card'\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "invoice-missing-ownership-validation",
+      "source_path": "miniapp/server.py",
+      "mutated_source_sha256": "8a5196a39b0dd1bf0436f2f990297cae5d8ec0ef1eef4e2cada1782c1229bd54",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-foreign_request]": "assert (200 == 404)"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-ignore-order-marker",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "43151d8b40ca26e8e72e5d0f1c5c58eec0f14e24477e09cc5eba2ef69bc74776",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-custom]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 4 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 3 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-ignore-custom-purchase-product",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "49067680c5cd735f998ae1f72b18334adf4cea50c948ce8b841e2c0d9d41a4dc",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_typed_order_receipt_delivery::test_miniapp_order_receipt_typed_associations_composite_refused[custom_product]": "AssertionError: (200, {'status': 'sent'})\nassert (200 == 403)"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-ignore-origin-stock-product",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "7efbebccd268e354c6e8eeb09b76aaee59e6ff3dcfafa0a772a6aad96a26faa6",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_product-bank_reverse]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 4 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_product]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 3 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-ignore-renewal-target",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "249d952e4f4166f2bf36a4162ebddd428b7da1caea8e3353a7c2403a5fc2462d",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_typed_order_receipt_delivery::test_miniapp_order_receipt_typed_associations_composite_refused[renewal_custom_row]": "AssertionError: (200, {'status': 'sent'})\nassert (200 == 403)",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 3 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-ignore-custom-origin",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "db9e6a2377cd650defab87824e55cde9a2a1c730f44723b9a1d9d4280a99eeea",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-custom]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 4 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_product-test]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 4 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-custom-origin_order]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 3 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-ignore-forward-bank-origin",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "214e00dfb7b41e4485c734a682040b94bcd4fbea3f3667415e9807a65e7b6a11",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-bank_forward]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 4 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_forward-origin_product]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 3 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-ignore-reverse-bank-origin",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "8b8457da8966cccab7d8acec912696c74c00b524e84a0206cb2c339f29176fca",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[origin_order-bank_reverse]": "AssertionError: receipt must refuse before auth, multipart upload/write, read or forwarding\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 4 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-origin_product]": "AssertionError: invoice admission precedes first auth upsert, membership call and payment effect\nassert [('auth', (51...r\\');', ...])] == []\n  \n  Left contains 3 more items, first extra item: ('auth', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-foreign-origin-taints-owned",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[foreign_origin-bank_reverse]": "AssertionError: assert (403, {'detai...unsupported'}) == (200, {'status': 'sent'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-custom-foreign_origin]": "AssertionError: assert (403, {'detai...unsupported'}) == (200, {'synth...e': 'crypto'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-test-uses-custom-namespace",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "546e49010d093b8088f2325b83053a695dcc39d81d3328485a5f8817c954d108",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_typed_order_receipt_delivery::test_miniapp_order_receipt_typed_associations_composite_refused[renewal_custom_test_plan]": "AssertionError: (200, {'status': 'sent'})\nassert (200 == 403)"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-custom-purchase-uses-catalog-namespace",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "891cbbe652137ccb7dd9ae4c732677f441fd993d5886806bc60c6c1ff03e046d",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_typed_order_receipt_delivery::test_miniapp_order_receipt_typed_controls_and_nondisclosure[custom_product_collision_with_composite_catalog]": "AssertionError: (403, {'detail': 'composite_unsupported'})\nassert (403 == 200)"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-native-absent-kind-rejected",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "a3d4e635837f514f9cc3d8975dee658479c1d0dddd65f29254529eca282ac1b9",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_t053_p05_receipt_origins::test_signed_receipt_origin_admission[premigration-bank_reverse]": "AssertionError: assert (403, {'detai...unsupported'}) == (200, {'status': 'sent'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p06_invoice_origins::test_signed_invoice_origin_admission[crypto-bank_reverse-premigration]": "AssertionError: assert (403, {'detai...unsupported'}) == (200, {'synth...e': 'crypto'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff"
+      },
+      "disposition": "killed"
+    },
+    {
+      "id": "classifier-null-product-rejected",
+      "source_path": "composite/identification.py",
+      "mutated_source_sha256": "034faa9cd70a45278b9a4c804b1c9468e88bd365ba5b1cf89408f0137518ea23",
+      "relevant_failed_assertions": {
+        "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[crypto-null_product]": "AssertionError: permitted selected signed invoice succeeds\nassert 403 == 200"
+      },
+      "disposition": "killed"
+    }
+  ]
+}

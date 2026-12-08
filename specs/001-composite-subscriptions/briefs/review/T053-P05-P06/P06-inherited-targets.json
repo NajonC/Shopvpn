@@ -1,0 +1,2470 @@
+{
+  "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[crypto-protected]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected signed pre-request SQL including sqlite_sequence before auth\nassert ([('/tmp/t052-...1', 'U'), {})] == []\n  \n  Left contains one more item: ('/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-5/test_selected_signed_invoice_c0/reseller_dbs/r1.db', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_require_payment_method_allowed",
+        "line": 1631,
+        "source_sha256": "e05a06f28032f554700a73ad11778f8b64d34d8b238093071255d033e34064f8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_abangateway_invoice",
+        "line": 1910,
+        "source_sha256": "b67305d5423555262d325c6fc3ef57ccae43c38f86a57f7918b116d01e337da2"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_blupal_invoice",
+        "line": 2184,
+        "source_sha256": "d75f379162332c82e9ef052c5b54add97c6ac12ecc053276956e4f23e14d6676"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_card_auto_invoice",
+        "line": 3310,
+        "source_sha256": "dba9943ae7c5ecbd19635ac7d29d9f85b1953e58de15b43740e67c6258b7207e"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_crypto_invoice",
+        "line": 1848,
+        "source_sha256": "0d74d42cf7900f53b9d9ca431239939f791db6015494d2c42b62a565c50a98da"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_custom_gateway_invoice",
+        "line": 3183,
+        "source_sha256": "9f7b0eb09171eecb2c50bc3acd612e619493ce8b8ce9fa83849d89d0c8b0f2e0"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_extra_gateway_invoice",
+        "line": 2564,
+        "source_sha256": "7623eb13ff07a3b223496eeff4aac0b72b6d257acc56c5d4813bc9c5232c7c43"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_noapay_invoice",
+        "line": 2454,
+        "source_sha256": "54f13c6f6e53432ed9d34adda18b3e776cb106af7321c8acd06b803ee76ec3db"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_signed_invoices.py",
+      "function": "test_selected_signed_invoice",
+      "line": 26,
+      "source_sha256": "94ac746eaf72c7cfc2dfac4dc15b022f9e6363cf44f67e7f2682fe9ef3981923"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[abangateway-protected]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected signed pre-request SQL including sqlite_sequence before auth\nassert ([('/tmp/t052-...1', 'U'), {})] == []\n  \n  Left contains one more item: ('/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-5/test_selected_signed_invoice_a0/reseller_dbs/r1.db', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_require_payment_method_allowed",
+        "line": 1631,
+        "source_sha256": "e05a06f28032f554700a73ad11778f8b64d34d8b238093071255d033e34064f8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_abangateway_invoice",
+        "line": 1910,
+        "source_sha256": "b67305d5423555262d325c6fc3ef57ccae43c38f86a57f7918b116d01e337da2"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_blupal_invoice",
+        "line": 2184,
+        "source_sha256": "d75f379162332c82e9ef052c5b54add97c6ac12ecc053276956e4f23e14d6676"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_card_auto_invoice",
+        "line": 3310,
+        "source_sha256": "dba9943ae7c5ecbd19635ac7d29d9f85b1953e58de15b43740e67c6258b7207e"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_crypto_invoice",
+        "line": 1848,
+        "source_sha256": "0d74d42cf7900f53b9d9ca431239939f791db6015494d2c42b62a565c50a98da"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_custom_gateway_invoice",
+        "line": 3183,
+        "source_sha256": "9f7b0eb09171eecb2c50bc3acd612e619493ce8b8ce9fa83849d89d0c8b0f2e0"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_extra_gateway_invoice",
+        "line": 2564,
+        "source_sha256": "7623eb13ff07a3b223496eeff4aac0b72b6d257acc56c5d4813bc9c5232c7c43"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_noapay_invoice",
+        "line": 2454,
+        "source_sha256": "54f13c6f6e53432ed9d34adda18b3e776cb106af7321c8acd06b803ee76ec3db"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_signed_invoices.py",
+      "function": "test_selected_signed_invoice",
+      "line": 26,
+      "source_sha256": "94ac746eaf72c7cfc2dfac4dc15b022f9e6363cf44f67e7f2682fe9ef3981923"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[blupal-protected]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected signed pre-request SQL including sqlite_sequence before auth\nassert ([('/tmp/t052-...1', 'U'), {})] == []\n  \n  Left contains one more item: ('/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-5/test_selected_signed_invoice_b0/reseller_dbs/r1.db', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_require_payment_method_allowed",
+        "line": 1631,
+        "source_sha256": "e05a06f28032f554700a73ad11778f8b64d34d8b238093071255d033e34064f8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_abangateway_invoice",
+        "line": 1910,
+        "source_sha256": "b67305d5423555262d325c6fc3ef57ccae43c38f86a57f7918b116d01e337da2"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_blupal_invoice",
+        "line": 2184,
+        "source_sha256": "d75f379162332c82e9ef052c5b54add97c6ac12ecc053276956e4f23e14d6676"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_card_auto_invoice",
+        "line": 3310,
+        "source_sha256": "dba9943ae7c5ecbd19635ac7d29d9f85b1953e58de15b43740e67c6258b7207e"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_crypto_invoice",
+        "line": 1848,
+        "source_sha256": "0d74d42cf7900f53b9d9ca431239939f791db6015494d2c42b62a565c50a98da"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_custom_gateway_invoice",
+        "line": 3183,
+        "source_sha256": "9f7b0eb09171eecb2c50bc3acd612e619493ce8b8ce9fa83849d89d0c8b0f2e0"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_extra_gateway_invoice",
+        "line": 2564,
+        "source_sha256": "7623eb13ff07a3b223496eeff4aac0b72b6d257acc56c5d4813bc9c5232c7c43"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_noapay_invoice",
+        "line": 2454,
+        "source_sha256": "54f13c6f6e53432ed9d34adda18b3e776cb106af7321c8acd06b803ee76ec3db"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_signed_invoices.py",
+      "function": "test_selected_signed_invoice",
+      "line": 26,
+      "source_sha256": "94ac746eaf72c7cfc2dfac4dc15b022f9e6363cf44f67e7f2682fe9ef3981923"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[noapay-protected]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected signed pre-request SQL including sqlite_sequence before auth\nassert ([('/tmp/t052-...1', 'U'), {})] == []\n  \n  Left contains one more item: ('/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-5/test_selected_signed_invoice_n0/reseller_dbs/r1.db', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_require_payment_method_allowed",
+        "line": 1631,
+        "source_sha256": "e05a06f28032f554700a73ad11778f8b64d34d8b238093071255d033e34064f8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_abangateway_invoice",
+        "line": 1910,
+        "source_sha256": "b67305d5423555262d325c6fc3ef57ccae43c38f86a57f7918b116d01e337da2"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_blupal_invoice",
+        "line": 2184,
+        "source_sha256": "d75f379162332c82e9ef052c5b54add97c6ac12ecc053276956e4f23e14d6676"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_card_auto_invoice",
+        "line": 3310,
+        "source_sha256": "dba9943ae7c5ecbd19635ac7d29d9f85b1953e58de15b43740e67c6258b7207e"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_crypto_invoice",
+        "line": 1848,
+        "source_sha256": "0d74d42cf7900f53b9d9ca431239939f791db6015494d2c42b62a565c50a98da"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_custom_gateway_invoice",
+        "line": 3183,
+        "source_sha256": "9f7b0eb09171eecb2c50bc3acd612e619493ce8b8ce9fa83849d89d0c8b0f2e0"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_extra_gateway_invoice",
+        "line": 2564,
+        "source_sha256": "7623eb13ff07a3b223496eeff4aac0b72b6d257acc56c5d4813bc9c5232c7c43"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_noapay_invoice",
+        "line": 2454,
+        "source_sha256": "54f13c6f6e53432ed9d34adda18b3e776cb106af7321c8acd06b803ee76ec3db"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_signed_invoices.py",
+      "function": "test_selected_signed_invoice",
+      "line": 26,
+      "source_sha256": "94ac746eaf72c7cfc2dfac4dc15b022f9e6363cf44f67e7f2682fe9ef3981923"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[extra-protected]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected signed pre-request SQL including sqlite_sequence before auth\nassert ([('/tmp/t052-...1', 'U'), {})] == []\n  \n  Left contains one more item: ('/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-5/test_selected_signed_invoice_e0/main.db', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_require_payment_method_allowed",
+        "line": 1631,
+        "source_sha256": "e05a06f28032f554700a73ad11778f8b64d34d8b238093071255d033e34064f8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_abangateway_invoice",
+        "line": 1910,
+        "source_sha256": "b67305d5423555262d325c6fc3ef57ccae43c38f86a57f7918b116d01e337da2"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_blupal_invoice",
+        "line": 2184,
+        "source_sha256": "d75f379162332c82e9ef052c5b54add97c6ac12ecc053276956e4f23e14d6676"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_card_auto_invoice",
+        "line": 3310,
+        "source_sha256": "dba9943ae7c5ecbd19635ac7d29d9f85b1953e58de15b43740e67c6258b7207e"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_crypto_invoice",
+        "line": 1848,
+        "source_sha256": "0d74d42cf7900f53b9d9ca431239939f791db6015494d2c42b62a565c50a98da"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_custom_gateway_invoice",
+        "line": 3183,
+        "source_sha256": "9f7b0eb09171eecb2c50bc3acd612e619493ce8b8ce9fa83849d89d0c8b0f2e0"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_extra_gateway_invoice",
+        "line": 2564,
+        "source_sha256": "7623eb13ff07a3b223496eeff4aac0b72b6d257acc56c5d4813bc9c5232c7c43"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_noapay_invoice",
+        "line": 2454,
+        "source_sha256": "54f13c6f6e53432ed9d34adda18b3e776cb106af7321c8acd06b803ee76ec3db"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_signed_invoices.py",
+      "function": "test_selected_signed_invoice",
+      "line": 26,
+      "source_sha256": "94ac746eaf72c7cfc2dfac4dc15b022f9e6363cf44f67e7f2682fe9ef3981923"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[custom-protected]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected signed pre-request SQL including sqlite_sequence before auth\nassert ([('/tmp/t052-...1', 'U'), {})] == []\n  \n  Left contains one more item: ('/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-5/test_selected_signed_invoice_c5/reseller_dbs/r1.db', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_require_payment_method_allowed",
+        "line": 1631,
+        "source_sha256": "e05a06f28032f554700a73ad11778f8b64d34d8b238093071255d033e34064f8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_abangateway_invoice",
+        "line": 1910,
+        "source_sha256": "b67305d5423555262d325c6fc3ef57ccae43c38f86a57f7918b116d01e337da2"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_blupal_invoice",
+        "line": 2184,
+        "source_sha256": "d75f379162332c82e9ef052c5b54add97c6ac12ecc053276956e4f23e14d6676"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_card_auto_invoice",
+        "line": 3310,
+        "source_sha256": "dba9943ae7c5ecbd19635ac7d29d9f85b1953e58de15b43740e67c6258b7207e"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_crypto_invoice",
+        "line": 1848,
+        "source_sha256": "0d74d42cf7900f53b9d9ca431239939f791db6015494d2c42b62a565c50a98da"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_custom_gateway_invoice",
+        "line": 3183,
+        "source_sha256": "9f7b0eb09171eecb2c50bc3acd612e619493ce8b8ce9fa83849d89d0c8b0f2e0"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_extra_gateway_invoice",
+        "line": 2564,
+        "source_sha256": "7623eb13ff07a3b223496eeff4aac0b72b6d257acc56c5d4813bc9c5232c7c43"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_noapay_invoice",
+        "line": 2454,
+        "source_sha256": "54f13c6f6e53432ed9d34adda18b3e776cb106af7321c8acd06b803ee76ec3db"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_signed_invoices.py",
+      "function": "test_selected_signed_invoice",
+      "line": 26,
+      "source_sha256": "94ac746eaf72c7cfc2dfac4dc15b022f9e6363cf44f67e7f2682fe9ef3981923"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_selected_signed_invoices::test_selected_signed_invoice[card_auto-protected]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected signed pre-request SQL including sqlite_sequence before auth\nassert ([('/tmp/t052-...1', 'U'), {})] == []\n  \n  Left contains one more item: ('/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-5/test_selected_signed_invoice_c10/reseller_dbs/r1.db', (5101, 'u5101', 'U'), {})\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_require_payment_method_allowed",
+        "line": 1631,
+        "source_sha256": "e05a06f28032f554700a73ad11778f8b64d34d8b238093071255d033e34064f8"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_abangateway_invoice",
+        "line": 1910,
+        "source_sha256": "b67305d5423555262d325c6fc3ef57ccae43c38f86a57f7918b116d01e337da2"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_blupal_invoice",
+        "line": 2184,
+        "source_sha256": "d75f379162332c82e9ef052c5b54add97c6ac12ecc053276956e4f23e14d6676"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_card_auto_invoice",
+        "line": 3310,
+        "source_sha256": "dba9943ae7c5ecbd19635ac7d29d9f85b1953e58de15b43740e67c6258b7207e"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_crypto_invoice",
+        "line": 1848,
+        "source_sha256": "0d74d42cf7900f53b9d9ca431239939f791db6015494d2c42b62a565c50a98da"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_custom_gateway_invoice",
+        "line": 3183,
+        "source_sha256": "9f7b0eb09171eecb2c50bc3acd612e619493ce8b8ce9fa83849d89d0c8b0f2e0"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_extra_gateway_invoice",
+        "line": 2564,
+        "source_sha256": "7623eb13ff07a3b223496eeff4aac0b72b6d257acc56c5d4813bc9c5232c7c43"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_order_noapay_invoice",
+        "line": 2454,
+        "source_sha256": "54f13c6f6e53432ed9d34adda18b3e776cb106af7321c8acd06b803ee76ec3db"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_signed_invoices.py",
+      "function": "test_selected_signed_invoice",
+      "line": 26,
+      "source_sha256": "94ac746eaf72c7cfc2dfac4dc15b022f9e6363cf44f67e7f2682fe9ef3981923"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[crypto-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[crypto-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[crypto-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[crypto-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[abangateway-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[abangateway-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[abangateway-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[abangateway-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[blupal-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[blupal-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[blupal-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[blupal-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[noapay-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[noapay-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[noapay-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[noapay-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[custom:synthetic-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[custom:synthetic-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[custom:synthetic-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[custom:synthetic-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[card_auto-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[card_auto-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[card_auto-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[card_auto-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:zarinpal-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:zarinpal-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:zarinpal-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:zarinpal-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:aqayepardakht-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:aqayepardakht-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:aqayepardakht-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:aqayepardakht-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tetra98-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tetra98-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tetra98-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tetra98-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:cubepay-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:cubepay-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:cubepay-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:cubepay-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:nowpayments-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:nowpayments-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:nowpayments-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:nowpayments-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tgstars-product-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tgstars-product-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tgstars-order-dict]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  },
+  "tests.integration.test_composite_miniapp_purchase_invoice_guards::test_composite_miniapp_purchase_invoice_refused[extra:tgstars-order-sqlite]": {
+    "packet": "T053-P06",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_card_to_card_invoice_for",
+        "line": 3301,
+        "source_sha256": "b80786963b0bf12936f4a08aa8e799f4d5a94a685a439dfeb21dfc61aad84d14"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_custom_gateway_invoice_for",
+        "line": 3136,
+        "source_sha256": "1f580359405a3d727f60e07296b416a523c546bf41a4eb15c13ba25ad5652275"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "_create_extra_gateway_invoice",
+        "line": 2543,
+        "source_sha256": "512868b86a3af5cea8037a9372698f4c39c588fb714b1049606fae14a2eca7d8"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_purchase_invoice_guards.py",
+      "function": "test_composite_miniapp_purchase_invoice_refused",
+      "line": 61,
+      "source_sha256": "5663833b1e1a673846bfb830acae6198134dfe85bb8d86159f96a9178f5af18d"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "previous_packet": "T053-P11",
+  "accepted_packet": "T053-P06",
+  "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+  "test_function": "test_p13_miniapp_order_invoice_originating_order",
+  "source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+  "source_lines": "906-998",
+  "cases": [
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[abangateway-custom_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[abangateway-pool_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[blupal-custom_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[blupal-pool_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[card_auto-custom_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[card_auto-pool_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[crypto-custom_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[crypto-pool_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[custom-custom_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[custom-pool_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[extra-custom_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[extra-pool_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[noapay-custom_orig_composite]",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_order_invoice_originating_order[noapay-pool_orig_composite]"
+  ],
+  "reason": "Independent source review: these14 are signed invoice origin-only custom/pool cases (7bindings x2), rather than callback/finalizer cases. They assert HTTP403, zero auth/dispatch/reservation, identical SQL and secret nondisclosure. Same P06production guards resolve them; no additional code changed. Legacy/foreign-origin controls also pass in the complete suite. Findings1-2 callback continuations and Finding3 status/race remain P07-P11."
+}

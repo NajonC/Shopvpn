@@ -1,0 +1,99 @@
+# Brief T053-P05: Signed custom and typed receipt admission
+
+- **Status**: approved
+- **Tasks**: T053 partial; keep unchecked
+- **Packet type**: implementation
+- **Orchestrator**: actual/recommended codex/gpt-6.1-sol/xhigh; authority, multipart IO and receipt effects
+- **Coder**: antigravity/gemini-4-hydrogen
+- **Coder options**: thought_level=xhigh
+- **Tests written by**: orchestrator (authority, money, repeat safety and secrets)
+
+## Goal
+
+Refuse selected composite order receipts before the first authentication UPSERT, multipart file processing, photo read, forwarding or receipt/admin-message save. Include typed custom/test/bank targets and originating purchase-only markers. Preserve ordinary signed receipt behavior and all supported legacy schemas.
+
+## What already exists
+
+`miniapp/server.py` has `_get_verified_identity` (220), `_verify_user_identity` (204), `_persist_verified_user` (211), and the signed receipt handler `api_order_receipt` (4107–4190). The latter currently uses File parsing followed by `get_verified_user` and has no composite guard.
+`composite/identification.py` provides `order_is_composite(db, order, *, conn=None)`. It resolves the explicit order marker, products, custom_config_products for custom purchases, and owned renewal target metadata. Target classifiers follow custom/test namespaces, originating orders/products, forward configs.order_id, and same-owner reverse orders.config_id even with NULL configs.order_id. It supports dict/sqlite rows and absent service_kind. Reuse it; do not duplicate classifiers.
+
+## Rules
+
+1. “Server-side checks MUST reject unsupported Mini App/reseller-store/supply/direct endpoint paths and unauthorized staff/customer actions, rather than merely hide controls.” [spec FR-005]
+2. “Preserve affected legacy single-panel, stock-link, custom/test/gift, payment, reminder, provider and reseller behavior, including separate manual carryover versus automatic replacement renewal and existing add-ons/naming/transfers.” [spec FR-081]
+3. “Composite records MUST NOT accidentally enter legacy single-panel renewal, connection-alert, delete, supply or grant logic.” [spec FR-081]
+4. “Existing legacy surfaces remain compatible.” [spec NG-01]
+5. “Protected actions MUST authenticate and enforce role, resource ownership and tenant boundaries server-side using established helpers where applicable; client-supplied IDs/tenant selectors or hidden UI confer no authority.” [spec FR-084]
+
+## Files
+
+Change only `miniapp/server.py`: api_order_receipt (4107–4190), its signature/registration and a small immediately adjacent admission/form helper if necessary. Existing shared imports may be extended if necessary. No other routes or production files.
+
+Read only:
+- `composite/identification.py` classifier above.
+- `tests/integration/test_composite_miniapp_custom_receipt_guards.py` receipt tests/prepare.
+- `tests/integration/test_composite_typed_order_receipt_delivery.py:53–599`: real migrated/native receipt setup and Mini App tests only.
+- `tests/integration/test_composite_t053_p05_receipt_origins.py`: staged sensitive owner tests, all protected.
+- `tests/characterization/test_unsupported_surfaces.py`: T029, signature helpers.
+- `specs/001-composite-subscriptions/briefs/review/T053-P05-P06/focus.py` and `P05-targets.json` only (check commands).
+- This brief and every existing test/evidence artifact are read-only.
+
+## Interfaces
+
+Keep POST `/api/orders/{order_id}/receipt`, X-Init-Data and multipart field `photo`; keep exact legacy success, ownership/status/payment-method/content-type/size/delivery errors and receipt/caption/callback/persistence values. Auth must still happen exactly once for permitted legacy requests and valid foreign selections; a foreign order retains404 without composite disclosure, an invalid signature retains401 with no write/disclosure.
+First verify identity without persistence. Look up only the selected order; classify it only when its user_id equals the signed actor. If shared `order_is_composite(db, order)` is true, raise HTTP403 with exact detail `composite_unsupported` before auth or any file processing. Only then perform the ordinary authentication write and ordinary ownership/status checks.
+FastAPI File(...) parsing occurs before handler execution and writes multipart UploadFile contents. Use Request and defer request.form()/file extraction until selected-order admission to avoid this early write. Preserve the required-photo422 response and non-image400 semantics; do not globally change auth or middleware. Retain resource cleanup for parsed uploads on success and errors. Use installed Starlette/FastAPI types only; no dependency additions.
+Recheck the selected order with shared classification before its first business effect when necessary. Do not block unmarked native rows, NULL products, typed numeric collisions, unrelated siblings, foreign originating purchases/targets or source='test' merely for being test. Keep the native photo bytes/filename/content type and forwarding behavior.
+
+## Tests
+
+Already written and staged. Never change tests.
+Inherited14 failures: eight receipt_stock/custom/renewal order/product dict/sqlite cases, six typed selected receipt targets. Existing controls cover pre-migration/custom/test/bank and typed collisions, foreign target/owner, invalid signatures, exact receipt state and T029.
+New28 cases: custom/test/bank-forward/bank-reverse × origin-order/origin-product/legacy/foreign-origin/bad-signature/foreign-request/premigration. Protected requests replay twice; first upload.write/auth/read/send must never occur, full SQL including sqlite_sequence remains identical and secrets absent. Bank reverse has NULL configs.order_id and same-owner orders.config_id; bank own product remains unmarked when only originating product is composite. Valid legacy receipts forward exactly once with one auth UPSERT and exact persisted state. Foreign-origin markers must not classify an owned legacy target.
+
+## How to check
+
+From `/home/nojan/projects/shopvpn-develop/Shopvpn`:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T053-P05-P06/focus.py P05 --output /tmp/t053-p05-coder-check`
+All selected cases must pass,0errors/skips. Do not run the full suite; other inherited T053 failures are out of scope.
+Expected tree: HEAD39b3abe2; staged new owner test; untracked P05 brief and T053-P05-P06 review artifacts; exact17historical exclusions. All are protected. Only the listed receipt production area may change. No code from P01–P04 may be altered.
+
+## Out of scope
+
+Invoice creation P06, callback/finalizer Findings1–2 P07–P11, Finding3 card-status cross-user expiry/race P11, Finding4 already P02; Telegram/AI/admin/reseller, new classifiers, git mutations/worktrees/pushes, skills/integration/configs, dependencies and live services.
+
+## Open points
+
+None.
+
+---
+
+## Rules for this job
+
+You are the coder for the brief above. It has everything you need.
+
+1. **Stay inside the brief.** Read the files it names, and files those import if you need to. Don't read anything else under `specs/`, `docs/`, `.specify/`, `.claude/` or `.agents/`: those files are large and you don't need them. If something seems to be missing, stop and say what.
+2. **Change only the files listed under Files.** Create no other files in the repository; pytest's cache and `__pycache__` folders are fine.
+3. **Tests first.** Write the tests assigned to you and check they fail for the intended missing behavior, then implement until they pass when implementation is in scope. If tests are already written, run them but never change them.
+   - **Test-only packets:** stop after writing and running the assigned tests; the production implementation/DDL belongs to a later task. Report failing test IDs and reasons, distinguishing intended missing behavior from fixture, collection or assertion errors. Do not add production stubs, skips or fake passing implementations to make this packet green. Missing tables or `NotImplementedError` alone do not establish test quality: the orchestrator independently validates against a reference and mutations before acceptance.
+   - **Characterization tests** are different. When the brief says its tests characterize existing code, that code is already there and you write no code: the tests must pass against it as it is. Fake only what the brief says to fake; the code under test runs for real. If a test fails because the code does something other than the brief says, don't change the expected value and don't touch the code: stop and report what the code actually does.
+4. **Never weaken a test.** Don't change, skip, delete or loosen any existing test, don't add `skip` or `xfail` marks, and don't make a test pass by changing what it checks. If an existing test fails because of what the brief asks for, and the brief doesn't say that test was changed for this job, leave it as it is: stop and report the test and the conflict.
+5. **Leave git alone.** `git status` and `git diff` are fine. Don't run `git add`, `commit`, `stash`, `checkout`, `restore`, `reset`, `clean` or anything else that changes git state.
+6. **No network, no real services.** Don't contact real servers, VPN panels, payment services or Telegram. Don't install packages unless the brief says to, and never add a dependency it doesn't list.
+7. **No real secrets.** Use the fake values from the brief, or obviously fake ones. Never print or log a token or password.
+8. **Match the surrounding code**: naming, docstrings, comments and error handling.
+9. **Fix nothing else.** No refactors, renames or fixes outside the brief, even if something looks wrong. Mention it in your report instead.
+10. **Don't guess.** If the brief contradicts the code, is unclear or seems impossible, stop and report. Stopping with a clear question is a good result.
+    Do the work yourself; do not start subagents, child tasks or new threads. Do not inspect or edit the orchestrator's reviewer-only reference/mutation artifacts unless the brief explicitly permits a particular file.
+11. **Finish with the checks.** Run every command under "How to check", then end your reply with this report:
+
+## Report
+
+- Status: done | stopped (why)
+- Files changed: <paths>
+- Commands run: <command>: <result, with the last lines of output>
+- Tests: <N> passed, <N> failed
+- Expected pending failures: <test IDs/reasons and implementing task from the brief, or "none">
+- Unexpected failures: <test IDs/reasons, or "none">
+- Assumptions: <what you decided that the brief didn't say, or "none">
+- Concerns: <anything that looked wrong, or "none">
