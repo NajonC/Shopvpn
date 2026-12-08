@@ -1,0 +1,1598 @@
+{
+  "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[config]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...g_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-3/test_bank_delete_config_0/main.db')\n  Use -v to get more diff",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_bank_delete.py",
+      "function": "test_bank_delete",
+      "line": 16,
+      "source_sha256": "a852be65f13710dd303429ae7b6d375d4a6394d548f0126f9dd6c213ae44cff0"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...r_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-3/test_bank_delete_order_0/main.db')\n  Use -v to get more diff",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_bank_delete.py",
+      "function": "test_bank_delete",
+      "line": 16,
+      "source_sha256": "a852be65f13710dd303429ae7b6d375d4a6394d548f0126f9dd6c213ae44cff0"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...t_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-3/test_bank_delete_product_0/main.db')\n  Use -v to get more diff",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_bank_delete.py",
+      "function": "test_bank_delete",
+      "line": 16,
+      "source_sha256": "a852be65f13710dd303429ae7b6d375d4a6394d548f0126f9dd6c213ae44cff0"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_bank_product_marked]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-2/test_miniapp_bank_delete_rever0/main.db')])",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_delete_order_config",
+        "line": 565,
+        "source_sha256": "398c966e28a817a55f31e84e0a712efc31d9082a413563a1de7466acecf79aa5"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_expiring",
+        "line": 1356,
+        "source_sha256": "12ad06e13cdb025c2b9668d9262c07d73be3881267935f7a09680cecf99fc8d6"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_list_public_gateways",
+        "line": 2959,
+        "source_sha256": "bcf6747a07a52043026469cff6cfc1b2b144e6e89cd9aa3aeca19128fb091fac"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_orders",
+        "line": 506,
+        "source_sha256": "1cdf4eab4ddb5f890097a24b69da46ebceb650d95c57c98d0b51b8e1da80321f"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py",
+      "function": "test_miniapp_bank_delete_reverse_order_and_bank_product_refused",
+      "line": 617,
+      "source_sha256": "7a1ad57adcff43f4df1481022b812d55694ac6aa6c557956346325d9a8ace447"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-2/test_miniapp_bank_delete_rever1/main.db')])",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_delete_order_config",
+        "line": 565,
+        "source_sha256": "398c966e28a817a55f31e84e0a712efc31d9082a413563a1de7466acecf79aa5"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_expiring",
+        "line": 1356,
+        "source_sha256": "12ad06e13cdb025c2b9668d9262c07d73be3881267935f7a09680cecf99fc8d6"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_list_public_gateways",
+        "line": 2959,
+        "source_sha256": "bcf6747a07a52043026469cff6cfc1b2b144e6e89cd9aa3aeca19128fb091fac"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_orders",
+        "line": 506,
+        "source_sha256": "1cdf4eab4ddb5f890097a24b69da46ebceb650d95c57c98d0b51b8e1da80321f"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py",
+      "function": "test_miniapp_bank_delete_reverse_order_and_bank_product_refused",
+      "line": 617,
+      "source_sha256": "7a1ad57adcff43f4df1481022b812d55694ac6aa6c557956346325d9a8ace447"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_product_marked]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t052-batch6-full-source-072cKnJ4/pytest-state-2/test_miniapp_bank_delete_rever2/main.db')])",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_is_channel_member_http",
+        "line": 285,
+        "source_sha256": "1e9cab07c7772cde7d964829db13733dec757fab458a2842461f7fcac1a9836a"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_delete_order_config",
+        "line": 565,
+        "source_sha256": "398c966e28a817a55f31e84e0a712efc31d9082a413563a1de7466acecf79aa5"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_expiring",
+        "line": 1356,
+        "source_sha256": "12ad06e13cdb025c2b9668d9262c07d73be3881267935f7a09680cecf99fc8d6"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_list_public_gateways",
+        "line": 2959,
+        "source_sha256": "bcf6747a07a52043026469cff6cfc1b2b144e6e89cd9aa3aeca19128fb091fac"
+      },
+      {
+        "path": "miniapp/server.py",
+        "function": "api_orders",
+        "line": 506,
+        "source_sha256": "1cdf4eab4ddb5f890097a24b69da46ebceb650d95c57c98d0b51b8e1da80321f"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py",
+      "function": "test_miniapp_bank_delete_reverse_order_and_bank_product_refused",
+      "line": 617,
+      "source_sha256": "7a1ad57adcff43f4df1481022b812d55694ac6aa6c557956346325d9a8ace447"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-custom-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-custom-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-order-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-order-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-product-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-product-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-custom-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-custom-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-order-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-order-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-product-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-product-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-custom-dict]": {
+    "packet": "T053-P03",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-custom-sqlite]": {
+    "packet": "T053-P03",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-order-dict]": {
+    "packet": "T053-P03",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-order-sqlite]": {
+    "packet": "T053-P03",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-product-dict]": {
+    "packet": "T053-P03",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-product-sqlite]": {
+    "packet": "T053-P03",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-custom-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-custom-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-order-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-order-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-product-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-product-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-custom-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-custom-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-order-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-order-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-product-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-product-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-custom-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-custom-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-order-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-order-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-product-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-product-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_mutation_guards.py",
+      "function": "test_composite_miniapp_mutation_refused",
+      "line": 71,
+      "source_sha256": "a6b2cef43a3f1ff0dfd444a30be0e32c722b15659f5166ce2beff4d8de0f733f"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-100000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (409 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-100000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (409 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-100000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (409 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-100000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (409 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-100000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (409 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-100000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (409 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-100000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-100000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-100000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-100000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-custom-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-custom-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-order-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-order-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-parent_product-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-parent_product-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-selected-30000-dict]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-selected-30000-sqlite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "assert (200 == 403)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_miniapp_renewal_guards.py",
+      "function": "test_composite_miniapp_renewal_refused",
+      "line": 67,
+      "source_sha256": "d27e4f61568b890c0b9f73446cc5b4605b8e1611b665f24d03dac55af8a803bd"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P06"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 3 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_mutations.py",
+      "function": "test_selected_mutations",
+      "line": 21,
+      "source_sha256": "63d98db7a676e0ffb222423107261a8b7e8716dd4357bfca957eecc9aa4b581c"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 5 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_mutations.py",
+      "function": "test_selected_mutations",
+      "line": 21,
+      "source_sha256": "63d98db7a676e0ffb222423107261a8b7e8716dd4357bfca957eecc9aa4b581c"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": {
+    "packet": "T053-P03",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...ustom_config'] == ['auth']\n  \n  Left contains 4 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_mutations.py",
+      "function": "test_selected_mutations",
+      "line": 21,
+      "source_sha256": "63d98db7a676e0ffb222423107261a8b7e8716dd4357bfca957eecc9aa4b581c"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 5 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_mutations.py",
+      "function": "test_selected_mutations",
+      "line": 21,
+      "source_sha256": "63d98db7a676e0ffb222423107261a8b7e8716dd4357bfca957eecc9aa4b581c"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 5 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_mutations.py",
+      "function": "test_selected_mutations",
+      "line": 21,
+      "source_sha256": "63d98db7a676e0ffb222423107261a8b7e8716dd4357bfca957eecc9aa4b581c"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary\nassert (['auth', 'ups...'publication'] == ['auth']\n  \n  Left contains 4 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_payment_flags",
+        "line": 1655,
+        "source_sha256": "b432abd27c3d00eed601b87352de62c3faf9994ca00de64c3455fbb3a9c26861"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_transfer_renewal.py",
+      "function": "test_selected_transfer_renewal",
+      "line": 22,
+      "source_sha256": "c9258f7694dda65ec00592b2544515de3973bc13227c1acc235cc9c5a621f274"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary\nassert (['auth', 'upsert'] == ['auth']\n  \n  Left contains one more item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_payment_flags",
+        "line": 1655,
+        "source_sha256": "b432abd27c3d00eed601b87352de62c3faf9994ca00de64c3455fbb3a9c26861"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_transfer_renewal.py",
+      "function": "test_selected_transfer_renewal",
+      "line": 22,
+      "source_sha256": "c9258f7694dda65ec00592b2544515de3973bc13227c1acc235cc9c5a621f274"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  },
+  "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": {
+    "packet": "T053-P04",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary\nassert (['auth', 'ups...notification'] == ['auth']\n  \n  Left contains 4 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_payment_flags",
+        "line": 1655,
+        "source_sha256": "b432abd27c3d00eed601b87352de62c3faf9994ca00de64c3455fbb3a9c26861"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_selected_service_transfer_renewal.py",
+      "function": "test_selected_transfer_renewal",
+      "line": 22,
+      "source_sha256": "c9258f7694dda65ec00592b2544515de3973bc13227c1acc235cc9c5a621f274"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "previously_planned_packet": "T053-P04"
+  }
+}

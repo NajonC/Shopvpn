@@ -1,0 +1,1140 @@
+{
+  "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[config]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...g_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/t053-batch1-full-source-roEGioOT/pytest-state-2/test_bank_delete_config_0/main.db')\n  Use -v to get more diff",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...r_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/t053-batch1-full-source-roEGioOT/pytest-state-2/test_bank_delete_order_0/main.db')\n  Use -v to get more diff",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[product]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...t_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'owner')], ...}, '/tmp/t053-batch1-full-source-roEGioOT/pytest-state-2/test_bank_delete_product_0/main.db')\n  Use -v to get more diff",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_custom_receipt_guards::test_composite_miniapp_custom_receipt_refused[purchase-request-100000-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_custom_receipt_guards::test_composite_miniapp_custom_receipt_refused[purchase-request-100000-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_custom_receipt_guards::test_composite_miniapp_custom_receipt_refused[purchase-request-30000-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_custom_receipt_guards::test_composite_miniapp_custom_receipt_refused[purchase-request-30000-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_bank_product_marked]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch1-full-source-roEGioOT/pytest-state-2/test_miniapp_bank_delete_rever0/main.db')])",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch1-full-source-roEGioOT/pytest-state-2/test_miniapp_bank_delete_rever1/main.db')])",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_product_marked]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch1-full-source-roEGioOT/pytest-state-2/test_miniapp_bank_delete_rever2/main.db')])",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-custom-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-custom-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-order-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-order-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-product-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-product-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-custom-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-custom-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-order-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-order-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-product-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-product-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-custom-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-custom-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-order-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-order-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-product-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-product-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-custom-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-custom-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-order-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-order-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-product-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-product-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-custom-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-custom-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-order-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-order-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-product-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-product-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-custom-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-custom-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-order-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-order-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-product-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-product-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-100000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (409 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-100000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (409 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-custom-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-100000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (409 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-100000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (409 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-order-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-100000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (409 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-100000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (409 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-parent_product-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-100000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-100000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-100000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-100000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-custom-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-custom-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-order-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-order-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-parent_product-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-parent_product-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-selected-30000-dict]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-selected-30000-sqlite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_explicit-plan-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_explicit-plan-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_explicit-request-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_explicit-request-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_implicit-plan-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_implicit-plan-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_implicit-request-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_implicit-request-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_stock-request-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_stock-request-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_custom-custom-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_custom-custom-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_plan-plan-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_plan-plan-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_stock-stock-dict]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_stock-stock-sqlite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "assert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_polymorphic_test_source_composite_refused[delete-active_plan]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T052",
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: (200, {'status': 'ok'})\nassert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_polymorphic_test_source_composite_refused[delete-inactive_plan]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T052",
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: (200, {'status': 'ok'})\nassert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_test_config_status_inactive_composite_plan_refused[unused_active_composite_plan_mixed_with_legacy]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T052",
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: (200, {'enabled': True, 'used': False, 'available': 0, 'link': None, ...})\nassert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_test_config_status_inactive_composite_plan_refused[used_active_composite_plan_native]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T052",
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: (200, {'enabled': True, 'used': True, 'available': 0, 'link': 'https://sub.example.invalid/SECRET-P6-TRIAL-USED_ACTIVE_COMPOSITE_PLAN_NATIVE', ...})\nassert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_test_config_status_inactive_composite_plan_refused[used_inactive_composite_plan]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T052",
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: (200, {'enabled': True, 'used': True, 'available': 0, 'link': 'https://sub.example.invalid/SECRET-P6-TRIAL-USED_INACTIVE_COMPOSITE_PLAN', ...})\nassert (200 == 403)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[auto-renew-composite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 3 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[cut-access-composite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 5 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[delete-composite]": {
+    "packet": "T053-P03",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...ustom_config'] == ['auth']\n  \n  Left contains 4 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected composite before first authentication upsert/checkout effect"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[rename-composite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 5 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 5 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[checkout-composite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary\nassert (['auth', 'ups...'publication'] == ['auth']\n  \n  Left contains 4 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[plans-composite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary\nassert (['auth', 'upsert'] == ['auth']\n  \n  Left contains one more item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  },
+  "tests.integration.test_composite_selected_service_transfer_renewal::test_selected_transfer_renewal[transfer-composite]": {
+    "packet": "T053-P04",
+    "historical_tasks": [
+      "T053"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "before": "AssertionError: selected custom transfer/renewal crossed auth/SQL/publication boundary\nassert (['auth', 'ups...notification'] == ['auth']\n  \n  Left contains 4 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+    "resolution": "Reject selected service, typed product/origin before first auth upsert/fetch/export; preserve omitted selections"
+  }
+}

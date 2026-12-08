@@ -1,0 +1,505 @@
+{
+  "baseline_passes": 116,
+  "valid_kills": 44,
+  "survivors": 0,
+  "invalids": 0,
+  "raw_xml_log_hashes_verified": true,
+  "mutated_real_source_hashes_regenerated": true,
+  "prechange_new_cases": 64,
+  "prechange_intended_failures": 20,
+  "prechange_controls": 44,
+  "records": [
+    {
+      "name": "late-api_delete_custom_config",
+      "source_sha256": "47a7e1c5cca73fabb811797c7f58629dbc592244ab145e9c5dfb3ff5c5dce685",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-order-dict]": "assert ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',3);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);'\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_create_custom_config",
+      "source_sha256": "5b327aa167d568b327944dddc6c6840b1c0c388a9d1e96d52b77013bf12e8e44",
+      "selected_cases": 6,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-pending-main]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-api_create_custom_config/test_custom_purchase_admission0/main.db', 5101)\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-pending-tenant]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-api_create_custom_config/test_custom_purchase_admission1/reseller_dbs/r1.db', 5101)\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-main]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-api_create_custom_config/test_custom_purchase_admission2/main.db', 5101)\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-tenant]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-api_create_custom_config/test_custom_purchase_admission3/reseller_dbs/r1.db', 5101)\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-wallet-main]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-api_create_custom_config/test_custom_purchase_admission4/main.db', 5101)\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-wallet-tenant]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-api_create_custom_config/test_custom_purchase_admission5/reseller_dbs/r1.db', 5101)\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_test_config_status",
+      "source_sha256": "521df9fee3d6414c05d55b78db53a2ea82a3abf236df6907e77101dac02851ef",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_plan-plan-dict]": "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 310 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',1);'\n  Use -v to get more diff)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_test_config_claim",
+      "source_sha256": "d1a2e4a10cf20180b1d192a5419483f0c8cd5c91f4efa1c01eadc733d48937a3",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_explicit-plan-dict]": "assert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 310 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',1);'\n  Use -v to get more diff)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_delete_order_config",
+      "source_sha256": "707625af4965e28d8a88000647ff9549e921b99c4381ed2251b59233028e0e7d",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-api_delete_order_config/test_miniapp_bank_delete_rever0/main.db')])"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_custom_config_renewal_full_plans",
+      "source_sha256": "1aec9239438ad55007514149bc73cdae986949029e8da7a92a6ce52b7012ad2e",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-selected-30000-dict]": "assert ([] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',1);'\n  Use -v to get more diff)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_custom_config_renew_full",
+      "source_sha256": "f39e20dbab600d913e563872da8d6499d830d0234eb61898ea06e20dcb2996c0",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-100000-dict]": "assert ([] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',1);'\n  Use -v to get more diff)",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-30000-dict]": "assert ([] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and [] == []\n  \n  Use -v to get more diff and ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',1);'\n  Use -v to get more diff)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_custom_config_toggle",
+      "source_sha256": "8f0c6532c5368235239b1e16ea7dc95a53e5afed2cec61bbbd00111fee731c8d",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-order-dict]": "assert ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',3);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);'\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_custom_config_rename",
+      "source_sha256": "3078f93d64cf77271ceae6df6ca6fb8caef2b05042b3d18671b88ce5debb6503",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-order-dict]": "assert ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',3);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);'\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_custom_config_auto_renew",
+      "source_sha256": "0ea0de948d97aa3c89f5ad99307f5aed382aa97e77b5bb6f3cc4c0d23f971ce0",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-order-dict]": "assert ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',3);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);'\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_custom_config_transfer",
+      "source_sha256": "a6a2731702dde69b43f0e425faf16ec43e2c6e84ce0b56670e94cadf02f15295",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-order-dict]": "assert ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',3);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);'\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-api_custom_config_cut_access",
+      "source_sha256": "a6d6428abf59b9d7c9000d1399cd3d661ea027cfa0270d04345d762d19013d4d",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-order-dict]": "assert ['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 315 diff: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',3);' != 'INSERT INTO \"sqlite_sequence\" VALUES(\\'users\\',2);'\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-model-marker-CustomConfigPurchase",
+      "source_sha256": "6f8528dbff06e817aa67719555afdc40b84d31130b68a49e14419fad941a536e",
+      "selected_cases": 6,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-pending-main]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...0-0000', ...}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-pending-tenant]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...0-0000', ...}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-main]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...it_left': 15}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-tenant]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...it_left': 15}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-wallet-main]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...-P03-CUSTOM'}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-wallet-tenant]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...-P03-CUSTOM'}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-model-marker-TestConfigClaim",
+      "source_sha256": "5cb460a91f16dec1589cfb16250a75cb3ef2d6289de6209f9f5288e83e6765c5",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_stock-request-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-model-marker-RenewFullBody",
+      "source_sha256": "49f4e681e8e7f4550255a3ab8890cf33276dd863411af473bfaca99377268fd9",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-100000-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-30000-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-explicit-request-marker",
+      "source_sha256": "47ffe0a1f61e96c3dc80a4796d7ce67b1e27b27d7c902154629c8a50277bd26f",
+      "selected_cases": 9,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-pending-main]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...0-0000', ...}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-pending-tenant]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...0-0000', ...}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-main]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...it_left': 15}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-tenant]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...it_left': 15}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-wallet-main]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...-P03-CUSTOM'}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-wallet-tenant]": "AssertionError: custom purchase must refuse before admission\nassert (200, {'statu...-P03-CUSTOM'}) == (403, {'detai...unsupported'})\n  \n  At index 0 diff: 200 != 403\n  Use -v to get more diff",
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_stock-request-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-100000-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-request-30000-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-omitted-request-marker",
+      "source_sha256": "a24eb52010f0329e28d916b699a6bd259e6cbef9d53a6acf2db6ba024a69ed9c",
+      "selected_cases": 6,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[None-pending-main]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[None-pending-tenant]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[None-reseller-main]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[None-reseller-tenant]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[None-wallet-main]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[None-wallet-tenant]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-legacy-request-marker",
+      "source_sha256": "fee239d431760dce2e3db40136bb017500057c01314157d945ab05074495e688",
+      "selected_cases": 6,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[legacy-pending-main]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[legacy-pending-tenant]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[legacy-reseller-main]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[legacy-reseller-tenant]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[legacy-wallet-main]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[legacy-wallet-tenant]": "AssertionError: {'detail': 'composite_unsupported'}\nassert 403 == 200"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "late-reseller-credit-admission",
+      "source_sha256": "79928f2c8aa59b0886a00ead09582698fea53560383b9f7657ee1cad129fdb46",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-main]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-reseller-credit-admission/test_custom_purchase_admission0/main.db', 5101)\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p03_custom_admission::test_custom_purchase_admission[composite-reseller-tenant]": "AssertionError: no auth upsert, join check or provider effect before refusal\nassert [('upsert', '...1), ('join',)] == []\n  \n  Left contains 2 more items, first extra item: ('upsert', '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-late-reseller-credit-admission/test_custom_purchase_admission1/reseller_dbs/r1.db', 5101)\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-status-retained-custom",
+      "source_sha256": "bccad6bf6e59301ba5c35317c2f1593c107dda20ebc6092f703b7b2e4a619b4e",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_custom-custom-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_test_config_status_inactive_composite_plan_refused[used_inactive_composite_plan]": "AssertionError: (200, {'enabled': True, 'used': True, 'available': 0, 'link': 'https://sub.example.invalid/SECRET-P6-TRIAL-USED_INACTIVE_COMPOSITE_PLAN', ...})\nassert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-status-retained-stock",
+      "source_sha256": "4b85a505c24ad7bf2432303ecde1eebe216b90ed75b6d329d4398dbcfd26d94a",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_stock-stock-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-status-active-plan",
+      "source_sha256": "a17a2c1da0f89ee937c495a937053bd0f88b9b57252512647420262c8ba2efad",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[status_plan-plan-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-selected-trial-plan",
+      "source_sha256": "4bf3cac2e2cad84b449d591a7d604a2e4eeb1e622c30d6c32665e768cdbec15d",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_explicit-plan-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_trial_guards::test_composite_miniapp_trial_refused[claim_implicit-plan-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-retained-trial",
+      "source_sha256": "245e02ba0555fcf08fe4860a441391aa9b4bbc5018740a16bf1dfc7f8c90f007",
+      "selected_cases": 4,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_custom-False-None-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_custom-False-None-sqlite]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_custom-False-legacy-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_custom-False-legacy-sqlite]": "assert 403 == 200"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-trial-catalog",
+      "source_sha256": "9cbad12841da90e51bf56e81fd2fc2abf419ca1970289aa0a723d0df3076b1e6",
+      "selected_cases": 4,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_plan-False-None-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_plan-False-None-sqlite]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_plan-False-legacy-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[status_plan-False-legacy-sqlite]": "assert 403 == 200"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-explicit-trial-selection",
+      "source_sha256": "86b41fcb57aef543a7476120cf2c0cbeb8acef993e3a38540b3a53566da32a46",
+      "selected_cases": 4,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[claim_explicit-True-None-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[claim_explicit-True-None-sqlite]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[claim_explicit-True-legacy-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_trial_guards::test_legacy_miniapp_trial_preserved[claim_explicit-True-legacy-sqlite]": "assert 403 == 200"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-owned-custom-service-guard",
+      "source_sha256": "ad10568d412b367e032fdcd08b53f1f5e7dbcbce1bc9bfe5b43c1f690824ecfb",
+      "selected_cases": 13,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[auto-renew-custom-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[cut-access-custom-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[delete-custom-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[rename-custom-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[toggle-custom-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_composite_miniapp_mutation_refused[transfer-custom-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-auto-renew]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-checkout]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-cut-access]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-plans]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-rename]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-toggle]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-transfer]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-owned-custom-service",
+      "source_sha256": "f28f873e43d24a578b46aeace1a8eeb6a0c517bdeddf85d34c05822c823be166",
+      "selected_cases": 16,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-None-False-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-None-False-sqlite]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-None-True-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-None-True-sqlite]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-legacy-False-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-legacy-False-sqlite]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-legacy-True-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[delete-legacy-True-sqlite]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-None-False-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-None-False-sqlite]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-None-True-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-None-True-sqlite]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-legacy-False-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-legacy-False-sqlite]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-legacy-True-dict]": "assert (403 == 200)",
+        "tests.integration.test_composite_miniapp_mutation_guards::test_legacy_miniapp_mutation_preserved[toggle-legacy-True-sqlite]": "assert (403 == 200)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-bank-service-guard",
+      "source_sha256": "d5a7f35717f6eebfc5c5c7909ef96737d0705ebdc3e627172bb8a8328c3cf4c9",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[config]": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...g_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'own... ...}, '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-missing-bank-service-guard/test_bank_delete_config_0/main.db')\n  Use -v to get more diff",
+        "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-missing-bank-service-guard/test_miniapp_bank_delete_rever0/main.db')])"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-native-bank",
+      "source_sha256": "037b77ab887627abe4ba9e3a2a9f4f7865aceebee2000da9272dd9ef2ccfad13",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_bank_delete::test_native_bank_delete": "AssertionError: exact single signed bank authentication args and database\nassert (0 == 1)\n +  where 0 = len([])"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "disclose-foreign-bank-composite",
+      "source_sha256": "4c90e1ee63c5dd94fbfb7c20ba6f2a32c11f5d2745ecb56918cf48ad134f4964",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_foreign_selection": "AssertionError: foreign bank selection cannot disclose composite status\nassert (403 == 404)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-renewal-offer-marker",
+      "source_sha256": "fbac99f90a234346d1da948a4740b26adb3a8945970c1281e4f8f426b1e0c095",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[plans-selected-30000-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-renewal-offer-marker",
+      "source_sha256": "38fb852c17f9161fee365fb6a190953b7574e1b17fc792d981c7d9e6efc1f4a9",
+      "selected_cases": 8,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-False-None-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-False-None-sqlite]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-False-legacy-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-False-legacy-sqlite]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-True-None-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-True-None-sqlite]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-True-legacy-dict]": "assert 403 == 200",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_legacy_miniapp_renewal_preserved[plans-30000-True-legacy-sqlite]": "assert 403 == 200"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-selected-renewal-product",
+      "source_sha256": "8161e0e3409042037cdbd6aaa4bcfed5318cef009846919e5d8b674f2316064f",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-100000-dict]": "assert (200 == 403)",
+        "tests.integration.test_composite_miniapp_renewal_guards::test_composite_miniapp_renewal_refused[checkout-selected-30000-dict]": "assert (200 == 403)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-catalog-scope-inactive",
+      "source_sha256": "9910217225f55933fa611dd4032344fa12358227c6d6bfbbd8e164a7e77a5003",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_renewal_selection_scope[inactive_offer]": "assert (403 == 200)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-catalog-scope-off-panel",
+      "source_sha256": "4cd96e0194d60e76f565e917dc04d4b828afdc20560b63101ebf293f5f7060f5",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_renewal_selection_scope[off_panel_offer]": "assert (403 == 200)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-unselected-renewal-offer",
+      "source_sha256": "1ffe5b4f7020e48276a871d8690f4bc1bf756053efdb6697fc31ee86f39d184d",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_renewal_selection_scope[unselected_offer]": "assert (403 == 200)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-bank-own-product-proof",
+      "source_sha256": "f07cb30a14a6aaa3b80ec905e54f4fbb1e9c03fdb245c03a1923f0d83f001114",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_bank_product_marked]": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-missing-bank-own-product-proof/test_miniapp_bank_delete_rever0/main.db')])"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-forward-bank-origin",
+      "source_sha256": "f403a7b083a5f82be77ef6853cd6d38d70b6052c15621fb6da6672113a9e4ee9",
+      "selected_cases": 1,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_bank_delete::test_bank_delete[order]": "AssertionError: composite bank deletion authenticated before refusal\nassert [((5001, 'u50...r_0/main.db')] == []\n  \n  Left contains one more item: ((5001, 'u5001', 'U'), {}, {'abangateway_invoices': [], 'admin_logs': [], 'admin_presence': [], 'admins': [(9001, 'own... ...}, '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-missing-forward-bank-origin/test_bank_delete_order_0/main.db')\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-reverse-bank-origin",
+      "source_sha256": "8b8457da8966cccab7d8acec912696c74c00b524e84a0206cb2c339f29176fca",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-missing-reverse-bank-origin/test_miniapp_bank_delete_rever0/main.db')])",
+        "tests.integration.test_composite_miniapp_gets_and_reverse_delete::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_product_marked]": "AssertionError: p4 api_delete_order_config executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5101, 'u5101', 'U'), {}, '/tmp/t053-batch2-mutation-source-QD7R9eV2/pytest-missing-reverse-bank-origin/test_miniapp_bank_delete_rever1/main.db')])"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "overstrict-foreign-reverse-origin",
+      "source_sha256": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d",
+      "selected_cases": 2,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_foreign_reverse_order_does_not_mark_owned_bank[order]": "AssertionError: reverse origin proof requires the same owner\nassert (403, {'detai...unsupported'}) == (200, {'status': 'ok'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_foreign_reverse_order_does_not_mark_owned_bank[product]": "AssertionError: reverse origin proof requires the same owner\nassert (403, {'detai...unsupported'}) == (200, {'status': 'ok'})\n  \n  At index 0 diff: 403 != 200\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "wrong-test-source-namespace",
+      "source_sha256": "546e49010d093b8088f2325b83053a695dcc39d81d3328485a5f8817c954d108",
+      "selected_cases": 14,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[legacy_test-auto-renew]": "AssertionError: assert (403, {'detai...unsupported'}) == (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'})\n  \n  At index 1 diff: {'detail': 'composite_unsupported'} != {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[legacy_test-checkout]": "AssertionError: assert (403, {'detai...unsupported'}) == (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'})\n  \n  At index 1 diff: {'detail': 'composite_unsupported'} != {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[legacy_test-cut-access]": "AssertionError: assert (403, {'detai...unsupported'}) == (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'})\n  \n  At index 1 diff: {'detail': 'composite_unsupported'} != {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[legacy_test-plans]": "AssertionError: assert (403, {'detai...unsupported'}) == (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'})\n  \n  At index 1 diff: {'detail': 'composite_unsupported'} != {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[legacy_test-rename]": "AssertionError: assert (403, {'detai...unsupported'}) == (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'})\n  \n  At index 1 diff: {'detail': 'composite_unsupported'} != {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[legacy_test-toggle]": "AssertionError: assert (403, {'detai...unsupported'}) == (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'})\n  \n  At index 1 diff: {'detail': 'composite_unsupported'} != {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[legacy_test-transfer]": "AssertionError: assert (403, {'detai...unsupported'}) == (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'})\n  \n  At index 1 diff: {'detail': 'composite_unsupported'} != {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "wrong-custom-source-namespace",
+      "source_sha256": "8acf3bb4cd7eb947298f2256419e82d2a3028fdcd6e29c26b840bbb3569bda15",
+      "selected_cases": 5,
+      "relevant_failures": {
+        "tests.integration.test_composite_selected_service_mutations::test_selected_mutations[toggle-composite]": "AssertionError: selected custom product mutation crossed auth/provider/SQL/history boundary\nassert (['auth', 'ups...nfig_history'] == ['auth']\n  \n  Left contains 5 more items, first extra item: 'upsert'\n  Use -v to get more diff)",
+        "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-customs]": "assert (403 == 200)",
+        "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-delete]": "assert (403 == 200)",
+        "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-history]": "assert (403 == 200)",
+        "tests.integration.test_composite_polymorphic_test_source_guards::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-sub_info]": "assert (403 == 200)"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    },
+    {
+      "name": "missing-custom-origin-purchase",
+      "source_sha256": "db9e6a2377cd650defab87824e55cde9a2a1c730f44723b9a1d9d4280a99eeea",
+      "selected_cases": 7,
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-auto-renew]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-checkout]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-cut-access]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-plans]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-rename]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-toggle]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p04_typed_mutations::test_typed_test_mutation_admission[origin-transfer]": "AssertionError: typed composite origin must refuse explicitly before auth\nassert (403, {'detai...\u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'}) == (403, {'detai...unsupported'})\n  \n  At index 1 diff: {'detail': '\u0627\u06cc\u0646 \u0642\u0627\u0628\u0644\u06cc\u062a \u0628\u0631\u0627\u06cc \u06a9\u0627\u0646\u0641\u06cc\u06af \u062a\u0633\u062a \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0646\u06cc\u0633\u062a.'} != {'detail': 'composite_unsupported'}\n  Use -v to get more diff"
+      },
+      "disposition": "valid killed by required response/auth/state/legacy assertion; no setup/import/fixture error"
+    }
+  ]
+}

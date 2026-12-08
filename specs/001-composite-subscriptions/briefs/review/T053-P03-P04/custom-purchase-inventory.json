@@ -1,0 +1,239 @@
+{
+  "entry": {
+    "route": "POST /api/custom-configs",
+    "function": "api_create_custom_config",
+    "branches": [
+      "ordinary pending-payment (wallet partly spent)",
+      "ordinary fully wallet-funded",
+      "reseller GB-credit (main/tenant backend)"
+    ],
+    "selected_catalog_product": false,
+    "request_marker_missing_guard": true,
+    "owner_tests": "tests/integration/test_composite_t053_p03_custom_admission.py"
+  },
+  "settings": "GET /api/custom-config/info exposes generic legacy pricing/settings, has no selected composite entity or request marker; reseller overview/supply P12",
+  "continuations": [
+    {
+      "function": "api_delete_order_config",
+      "line": 616,
+      "decorators": [
+        "app.delete(\"/api/orders/configs/{config_id}\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_custom_configs",
+      "line": 645,
+      "decorators": [
+        "app.get(\"/api/custom-configs\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_delete_custom_config",
+      "line": 671,
+      "decorators": [
+        "app.delete(\"/api/custom-configs/{custom_config_id}\")"
+      ],
+      "packet": "T053-P03"
+    },
+    {
+      "function": "api_custom_config_toggle",
+      "line": 730,
+      "decorators": [
+        "app.post(\"/api/custom-configs/{custom_config_id}/toggle\")"
+      ],
+      "packet": "T053-P04"
+    },
+    {
+      "function": "api_custom_config_rename",
+      "line": 749,
+      "decorators": [
+        "app.post(\"/api/custom-configs/{custom_config_id}/rename\")"
+      ],
+      "packet": "T053-P04"
+    },
+    {
+      "function": "api_custom_config_auto_renew",
+      "line": 780,
+      "decorators": [
+        "app.post(\"/api/custom-configs/{custom_config_id}/auto-renew\")"
+      ],
+      "packet": "T053-P04"
+    },
+    {
+      "function": "api_custom_config_transfer",
+      "line": 792,
+      "decorators": [
+        "app.post(\"/api/custom-configs/{custom_config_id}/transfer\")"
+      ],
+      "packet": "T053-P04"
+    },
+    {
+      "function": "api_custom_config_history",
+      "line": 841,
+      "decorators": [
+        "app.get(\"/api/custom-configs/{custom_config_id}/history\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_custom_config_cut_access",
+      "line": 855,
+      "decorators": [
+        "app.post(\"/api/custom-configs/{custom_config_id}/cut-access\")"
+      ],
+      "packet": "T053-P04"
+    },
+    {
+      "function": "api_custom_config_renewal_full_plans",
+      "line": 900,
+      "decorators": [
+        "app.get(\"/api/custom-configs/{custom_config_id}/renewal-full-plans\")"
+      ],
+      "packet": "T053-P04"
+    },
+    {
+      "function": "api_custom_config_renew_full",
+      "line": 925,
+      "decorators": [
+        "app.post(\"/api/custom-configs/{custom_config_id}/renew-full\")"
+      ],
+      "packet": "T053-P04"
+    },
+    {
+      "function": "api_custom_config_info",
+      "line": 992,
+      "decorators": [
+        "app.get(\"/api/custom-config/info\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_create_custom_config",
+      "line": 1036,
+      "decorators": [
+        "app.post(\"/api/custom-configs\")"
+      ],
+      "packet": "T053-P03"
+    },
+    {
+      "function": "api_order_crypto_invoice",
+      "line": 2024,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/crypto-invoice\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_order_abangateway_invoice",
+      "line": 2086,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/abangateway-invoice\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_order_blupal_invoice",
+      "line": 2360,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/blupal-invoice\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_order_noapay_invoice",
+      "line": 2630,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/noapay-invoice\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_order_extra_gateway_invoice",
+      "line": 2740,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/extra-invoice/{gateway}\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_order_custom_gateway_invoice",
+      "line": 3370,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/custom-invoice/{gateway_key}\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_order_card_auto_invoice",
+      "line": 3497,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/card-auto-invoice\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_card_auto_invoice_status",
+      "line": 3527,
+      "decorators": [
+        "app.get(\"/api/card-auto-invoice/{invoice_id}/status\")"
+      ],
+      "packet": "T053-P06"
+    },
+    {
+      "function": "api_order_receipt",
+      "line": 3966,
+      "decorators": [
+        "app.post(\"/api/orders/{order_id}/receipt\")"
+      ],
+      "packet": "T053-P05"
+    },
+    {
+      "function": "api_admin_get_custom_config_settings",
+      "line": 4543,
+      "decorators": [
+        "app.get(\"/api/admin/custom-config/settings\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_admin_update_custom_config_settings",
+      "line": 4549,
+      "decorators": [
+        "app.post(\"/api/admin/custom-config/settings\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_admin_user_custom_configs",
+      "line": 6405,
+      "decorators": [
+        "app.get(\"/api/admin/users/{telegram_id}/custom-configs\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_admin_custom_config_toggle",
+      "line": 6438,
+      "decorators": [
+        "app.post(\"/api/admin/custom-configs/{custom_config_id}/toggle\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    },
+    {
+      "function": "api_admin_custom_config_delete",
+      "line": 6463,
+      "decorators": [
+        "app.delete(\"/api/admin/custom-configs/{custom_config_id}\")"
+      ],
+      "packet": "previously accepted or other explicit packet"
+    }
+  ],
+  "carry_forwards": {
+    "Finding1": "P05/P06 and provider P07-P11 origin-only purchase marker",
+    "Finding2": "P05/P06 and provider P07-P11 NULL-forward same-owner reverse bank link",
+    "Finding3": "P11 card-status expiry cross-user secondary/race",
+    "Finding4": "accepted P02"
+  }
+}

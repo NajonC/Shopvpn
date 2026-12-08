@@ -1,0 +1,501 @@
+[
+  {
+    "name": "late-api_delete_custom_config",
+    "source": "miniapp/server.py",
+    "source_sha256": "47a7e1c5cca73fabb811797c7f58629dbc592244ab145e9c5dfb3ff5c5dce685",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[delete-order-dict]"
+    ],
+    "rule": "late api_delete_custom_config"
+  },
+  {
+    "name": "late-api_create_custom_config",
+    "source": "miniapp/server.py",
+    "source_sha256": "5b327aa167d568b327944dddc6c6840b1c0c388a9d1e96d52b77013bf12e8e44",
+    "tests": [
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-pending-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-pending-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-wallet-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-wallet-tenant]"
+    ],
+    "rule": "late api_create_custom_config"
+  },
+  {
+    "name": "late-api_test_config_status",
+    "source": "miniapp/server.py",
+    "source_sha256": "521df9fee3d6414c05d55b78db53a2ea82a3abf236df6907e77101dac02851ef",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[status_plan-plan-dict]"
+    ],
+    "rule": "late api_test_config_status"
+  },
+  {
+    "name": "late-api_test_config_claim",
+    "source": "miniapp/server.py",
+    "source_sha256": "d1a2e4a10cf20180b1d192a5419483f0c8cd5c91f4efa1c01eadc733d48937a3",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[claim_explicit-plan-dict]"
+    ],
+    "rule": "late api_test_config_claim"
+  },
+  {
+    "name": "late-api_delete_order_config",
+    "source": "miniapp/server.py",
+    "source_sha256": "707625af4965e28d8a88000647ff9549e921b99c4381ed2251b59233028e0e7d",
+    "tests": [
+      "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]"
+    ],
+    "rule": "late api_delete_order_config"
+  },
+  {
+    "name": "late-api_custom_config_renewal_full_plans",
+    "source": "miniapp/server.py",
+    "source_sha256": "1aec9239438ad55007514149bc73cdae986949029e8da7a92a6ce52b7012ad2e",
+    "tests": [
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[plans-selected-30000-dict]"
+    ],
+    "rule": "late api_custom_config_renewal_full_plans"
+  },
+  {
+    "name": "late-api_custom_config_renew_full",
+    "source": "miniapp/server.py",
+    "source_sha256": "f39e20dbab600d913e563872da8d6499d830d0234eb61898ea06e20dcb2996c0",
+    "tests": [
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-selected-100000-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-selected-30000-dict]"
+    ],
+    "rule": "late api_custom_config_renew_full"
+  },
+  {
+    "name": "late-api_custom_config_toggle",
+    "source": "miniapp/server.py",
+    "source_sha256": "8f0c6532c5368235239b1e16ea7dc95a53e5afed2cec61bbbd00111fee731c8d",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[toggle-order-dict]"
+    ],
+    "rule": "late api_custom_config_toggle"
+  },
+  {
+    "name": "late-api_custom_config_rename",
+    "source": "miniapp/server.py",
+    "source_sha256": "3078f93d64cf77271ceae6df6ca6fb8caef2b05042b3d18671b88ce5debb6503",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[rename-order-dict]"
+    ],
+    "rule": "late api_custom_config_rename"
+  },
+  {
+    "name": "late-api_custom_config_auto_renew",
+    "source": "miniapp/server.py",
+    "source_sha256": "0ea0de948d97aa3c89f5ad99307f5aed382aa97e77b5bb6f3cc4c0d23f971ce0",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[auto-renew-order-dict]"
+    ],
+    "rule": "late api_custom_config_auto_renew"
+  },
+  {
+    "name": "late-api_custom_config_transfer",
+    "source": "miniapp/server.py",
+    "source_sha256": "a6a2731702dde69b43f0e425faf16ec43e2c6e84ce0b56670e94cadf02f15295",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[transfer-order-dict]"
+    ],
+    "rule": "late api_custom_config_transfer"
+  },
+  {
+    "name": "late-api_custom_config_cut_access",
+    "source": "miniapp/server.py",
+    "source_sha256": "a6d6428abf59b9d7c9000d1399cd3d661ea027cfa0270d04345d762d19013d4d",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[cut-access-order-dict]"
+    ],
+    "rule": "late api_custom_config_cut_access"
+  },
+  {
+    "name": "missing-model-marker-CustomConfigPurchase",
+    "source": "miniapp/server.py",
+    "source_sha256": "6f8528dbff06e817aa67719555afdc40b84d31130b68a49e14419fad941a536e",
+    "tests": [
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-pending-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-pending-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-wallet-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-wallet-tenant]"
+    ],
+    "rule": "missing model marker CustomConfigPurchase"
+  },
+  {
+    "name": "missing-model-marker-TestConfigClaim",
+    "source": "miniapp/server.py",
+    "source_sha256": "5cb460a91f16dec1589cfb16250a75cb3ef2d6289de6209f9f5288e83e6765c5",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[claim_stock-request-dict]"
+    ],
+    "rule": "missing model marker TestConfigClaim"
+  },
+  {
+    "name": "missing-model-marker-RenewFullBody",
+    "source": "miniapp/server.py",
+    "source_sha256": "49f4e681e8e7f4550255a3ab8890cf33276dd863411af473bfaca99377268fd9",
+    "tests": [
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-request-100000-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-request-30000-dict]"
+    ],
+    "rule": "missing model marker RenewFullBody"
+  },
+  {
+    "name": "missing-explicit-request-marker",
+    "source": "miniapp/server.py",
+    "source_sha256": "47ffe0a1f61e96c3dc80a4796d7ce67b1e27b27d7c902154629c8a50277bd26f",
+    "tests": [
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-pending-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-pending-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-wallet-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-wallet-tenant]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[claim_stock-request-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-request-100000-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-request-30000-dict]"
+    ],
+    "rule": "missing explicit request marker"
+  },
+  {
+    "name": "overstrict-omitted-request-marker",
+    "source": "miniapp/server.py",
+    "source_sha256": "a24eb52010f0329e28d916b699a6bd259e6cbef9d53a6acf2db6ba024a69ed9c",
+    "tests": [
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[None-pending-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[None-pending-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[None-reseller-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[None-reseller-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[None-wallet-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[None-wallet-tenant]"
+    ],
+    "rule": "overstrict omitted request marker"
+  },
+  {
+    "name": "overstrict-legacy-request-marker",
+    "source": "miniapp/server.py",
+    "source_sha256": "fee239d431760dce2e3db40136bb017500057c01314157d945ab05074495e688",
+    "tests": [
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[legacy-pending-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[legacy-pending-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[legacy-reseller-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[legacy-reseller-tenant]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[legacy-wallet-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[legacy-wallet-tenant]"
+    ],
+    "rule": "overstrict legacy request marker"
+  },
+  {
+    "name": "late-reseller-credit-admission",
+    "source": "miniapp/server.py",
+    "source_sha256": "79928f2c8aa59b0886a00ead09582698fea53560383b9f7657ee1cad129fdb46",
+    "tests": [
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-main]",
+      "tests/integration/test_composite_t053_p03_custom_admission.py::test_custom_purchase_admission[composite-reseller-tenant]"
+    ],
+    "rule": "late reseller credit admission"
+  },
+  {
+    "name": "missing-status-retained-custom",
+    "source": "miniapp/server.py",
+    "source_sha256": "bccad6bf6e59301ba5c35317c2f1593c107dda20ebc6092f703b7b2e4a619b4e",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[status_custom-custom-dict]",
+      "tests/integration/test_composite_polymorphic_test_source_guards.py::test_miniapp_test_config_status_inactive_composite_plan_refused[used_inactive_composite_plan]"
+    ],
+    "rule": "missing status retained custom"
+  },
+  {
+    "name": "missing-status-retained-stock",
+    "source": "miniapp/server.py",
+    "source_sha256": "4b85a505c24ad7bf2432303ecde1eebe216b90ed75b6d329d4398dbcfd26d94a",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[status_stock-stock-dict]"
+    ],
+    "rule": "missing status retained stock"
+  },
+  {
+    "name": "missing-status-active-plan",
+    "source": "miniapp/server.py",
+    "source_sha256": "a17a2c1da0f89ee937c495a937053bd0f88b9b57252512647420262c8ba2efad",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[status_plan-plan-dict]"
+    ],
+    "rule": "missing status active plan"
+  },
+  {
+    "name": "missing-selected-trial-plan",
+    "source": "miniapp/server.py",
+    "source_sha256": "4bf3cac2e2cad84b449d591a7d604a2e4eeb1e622c30d6c32665e768cdbec15d",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[claim_explicit-plan-dict]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_composite_miniapp_trial_refused[claim_implicit-plan-dict]"
+    ],
+    "rule": "missing selected trial plan"
+  },
+  {
+    "name": "overstrict-retained-trial",
+    "source": "miniapp/server.py",
+    "source_sha256": "245e02ba0555fcf08fe4860a441391aa9b4bbc5018740a16bf1dfc7f8c90f007",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_custom-False-None-dict]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_custom-False-None-sqlite]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_custom-False-legacy-dict]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_custom-False-legacy-sqlite]"
+    ],
+    "rule": "overstrict retained trial"
+  },
+  {
+    "name": "overstrict-trial-catalog",
+    "source": "miniapp/server.py",
+    "source_sha256": "9cbad12841da90e51bf56e81fd2fc2abf419ca1970289aa0a723d0df3076b1e6",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_plan-False-None-dict]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_plan-False-None-sqlite]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_plan-False-legacy-dict]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[status_plan-False-legacy-sqlite]"
+    ],
+    "rule": "overstrict trial catalog"
+  },
+  {
+    "name": "overstrict-explicit-trial-selection",
+    "source": "miniapp/server.py",
+    "source_sha256": "86b41fcb57aef543a7476120cf2c0cbeb8acef993e3a38540b3a53566da32a46",
+    "tests": [
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[claim_explicit-True-None-dict]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[claim_explicit-True-None-sqlite]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[claim_explicit-True-legacy-dict]",
+      "tests/integration/test_composite_miniapp_trial_guards.py::test_legacy_miniapp_trial_preserved[claim_explicit-True-legacy-sqlite]"
+    ],
+    "rule": "overstrict explicit trial selection"
+  },
+  {
+    "name": "missing-owned-custom-service-guard",
+    "source": "miniapp/server.py",
+    "source_sha256": "ad10568d412b367e032fdcd08b53f1f5e7dbcbce1bc9bfe5b43c1f690824ecfb",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[auto-renew-custom-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[cut-access-custom-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[delete-custom-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[rename-custom-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[toggle-custom-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_composite_miniapp_mutation_refused[transfer-custom-dict]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-auto-renew]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-checkout]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-cut-access]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-plans]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-rename]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-toggle]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-transfer]"
+    ],
+    "rule": "missing owned custom service guard"
+  },
+  {
+    "name": "overstrict-owned-custom-service",
+    "source": "miniapp/server.py",
+    "source_sha256": "f28f873e43d24a578b46aeace1a8eeb6a0c517bdeddf85d34c05822c823be166",
+    "tests": [
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-None-False-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-None-False-sqlite]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-None-True-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-None-True-sqlite]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-legacy-False-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-legacy-False-sqlite]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-legacy-True-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[delete-legacy-True-sqlite]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-None-False-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-None-False-sqlite]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-None-True-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-None-True-sqlite]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-legacy-False-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-legacy-False-sqlite]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-legacy-True-dict]",
+      "tests/integration/test_composite_miniapp_mutation_guards.py::test_legacy_miniapp_mutation_preserved[toggle-legacy-True-sqlite]"
+    ],
+    "rule": "overstrict owned custom service"
+  },
+  {
+    "name": "missing-bank-service-guard",
+    "source": "miniapp/server.py",
+    "source_sha256": "d5a7f35717f6eebfc5c5c7909ef96737d0705ebdc3e627172bb8a8328c3cf4c9",
+    "tests": [
+      "tests/integration/test_composite_miniapp_bank_delete.py::test_bank_delete[config]",
+      "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]"
+    ],
+    "rule": "missing bank service guard"
+  },
+  {
+    "name": "overstrict-native-bank",
+    "source": "miniapp/server.py",
+    "source_sha256": "037b77ab887627abe4ba9e3a2a9f4f7865aceebee2000da9272dd9ef2ccfad13",
+    "tests": [
+      "tests/integration/test_composite_miniapp_bank_delete.py::test_native_bank_delete"
+    ],
+    "rule": "overstrict native bank"
+  },
+  {
+    "name": "disclose-foreign-bank-composite",
+    "source": "miniapp/server.py",
+    "source_sha256": "4c90e1ee63c5dd94fbfb7c20ba6f2a32c11f5d2745ecb56918cf48ad134f4964",
+    "tests": [
+      "tests/integration/test_composite_miniapp_bank_delete.py::test_bank_foreign_selection"
+    ],
+    "rule": "disclose foreign bank composite"
+  },
+  {
+    "name": "missing-renewal-offer-marker",
+    "source": "miniapp/server.py",
+    "source_sha256": "fbac99f90a234346d1da948a4740b26adb3a8945970c1281e4f8f426b1e0c095",
+    "tests": [
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[plans-selected-30000-dict]"
+    ],
+    "rule": "missing renewal offer marker"
+  },
+  {
+    "name": "overstrict-renewal-offer-marker",
+    "source": "miniapp/server.py",
+    "source_sha256": "38fb852c17f9161fee365fb6a190953b7574e1b17fc792d981c7d9e6efc1f4a9",
+    "tests": [
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-False-None-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-False-None-sqlite]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-False-legacy-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-False-legacy-sqlite]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-True-None-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-True-None-sqlite]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-True-legacy-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_legacy_miniapp_renewal_preserved[plans-30000-True-legacy-sqlite]"
+    ],
+    "rule": "overstrict renewal offer marker"
+  },
+  {
+    "name": "missing-selected-renewal-product",
+    "source": "miniapp/server.py",
+    "source_sha256": "8161e0e3409042037cdbd6aaa4bcfed5318cef009846919e5d8b674f2316064f",
+    "tests": [
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-selected-100000-dict]",
+      "tests/integration/test_composite_miniapp_renewal_guards.py::test_composite_miniapp_renewal_refused[checkout-selected-30000-dict]"
+    ],
+    "rule": "missing selected renewal product"
+  },
+  {
+    "name": "overstrict-catalog-scope-inactive",
+    "source": "miniapp/server.py",
+    "source_sha256": "9910217225f55933fa611dd4032344fa12358227c6d6bfbbd8e164a7e77a5003",
+    "tests": [
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_renewal_selection_scope[inactive_offer]"
+    ],
+    "rule": "overstrict catalog scope inactive"
+  },
+  {
+    "name": "overstrict-catalog-scope-off-panel",
+    "source": "miniapp/server.py",
+    "source_sha256": "4cd96e0194d60e76f565e917dc04d4b828afdc20560b63101ebf293f5f7060f5",
+    "tests": [
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_renewal_selection_scope[off_panel_offer]"
+    ],
+    "rule": "overstrict catalog scope off panel"
+  },
+  {
+    "name": "overstrict-unselected-renewal-offer",
+    "source": "miniapp/server.py",
+    "source_sha256": "1ffe5b4f7020e48276a871d8690f4bc1bf756053efdb6697fc31ee86f39d184d",
+    "tests": [
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_renewal_selection_scope[unselected_offer]"
+    ],
+    "rule": "overstrict unselected renewal offer"
+  },
+  {
+    "name": "missing-bank-own-product-proof",
+    "source": "composite/identification.py",
+    "source_sha256": "f07cb30a14a6aaa3b80ec905e54f4fbb1e9c03fdb245c03a1923f0d83f001114",
+    "tests": [
+      "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_bank_product_marked]"
+    ],
+    "rule": "missing bank own product proof"
+  },
+  {
+    "name": "missing-forward-bank-origin",
+    "source": "composite/identification.py",
+    "source_sha256": "f403a7b083a5f82be77ef6853cd6d38d70b6052c15621fb6da6672113a9e4ee9",
+    "tests": [
+      "tests/integration/test_composite_miniapp_bank_delete.py::test_bank_delete[order]"
+    ],
+    "rule": "missing forward bank origin"
+  },
+  {
+    "name": "missing-reverse-bank-origin",
+    "source": "composite/identification.py",
+    "source_sha256": "8b8457da8966cccab7d8acec912696c74c00b524e84a0206cb2c339f29176fca",
+    "tests": [
+      "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_marked]",
+      "tests/integration/test_composite_miniapp_gets_and_reverse_delete.py::test_miniapp_bank_delete_reverse_order_and_bank_product_refused[null_order_id_reverse_order_product_marked]"
+    ],
+    "rule": "missing reverse bank origin"
+  },
+  {
+    "name": "overstrict-foreign-reverse-origin",
+    "source": "composite/identification.py",
+    "source_sha256": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d",
+    "tests": [
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_foreign_reverse_order_does_not_mark_owned_bank[order]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_foreign_reverse_order_does_not_mark_owned_bank[product]"
+    ],
+    "rule": "overstrict foreign reverse origin"
+  },
+  {
+    "name": "wrong-test-source-namespace",
+    "source": "composite/identification.py",
+    "source_sha256": "546e49010d093b8088f2325b83053a695dcc39d81d3328485a5f8817c954d108",
+    "tests": [
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[plan-auto-renew]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[plan-checkout]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[plan-cut-access]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[plan-plans]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[plan-rename]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[plan-toggle]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[plan-transfer]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[legacy_test-auto-renew]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[legacy_test-checkout]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[legacy_test-cut-access]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[legacy_test-plans]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[legacy_test-rename]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[legacy_test-toggle]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[legacy_test-transfer]"
+    ],
+    "rule": "wrong test source namespace"
+  },
+  {
+    "name": "wrong-custom-source-namespace",
+    "source": "composite/identification.py",
+    "source_sha256": "8acf3bb4cd7eb947298f2256419e82d2a3028fdcd6e29c26b840bbb3569bda15",
+    "tests": [
+      "tests/integration/test_composite_selected_service_mutations.py::test_selected_mutations[toggle-composite]",
+      "tests/integration/test_composite_polymorphic_test_source_guards.py::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-customs]",
+      "tests/integration/test_composite_polymorphic_test_source_guards.py::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-delete]",
+      "tests/integration/test_composite_polymorphic_test_source_guards.py::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-history]",
+      "tests/integration/test_composite_polymorphic_test_source_guards.py::test_miniapp_polymorphic_test_source_numeric_collision_controls[custom_collides_with_composite_testplan-sub_info]"
+    ],
+    "rule": "wrong custom source namespace"
+  },
+  {
+    "name": "missing-custom-origin-purchase",
+    "source": "composite/identification.py",
+    "source_sha256": "db9e6a2377cd650defab87824e55cde9a2a1c730f44723b9a1d9d4280a99eeea",
+    "tests": [
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-auto-renew]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-checkout]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-cut-access]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-plans]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-rename]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-toggle]",
+      "tests/integration/test_composite_t053_p04_typed_mutations.py::test_typed_test_mutation_admission[origin-transfer]"
+    ],
+    "rule": "missing custom origin purchase"
+  }
+]

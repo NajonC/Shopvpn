@@ -1,0 +1,261 @@
+{
+  "status": "accepted",
+  "entry_head": "a11f9d96b4e32e9cc4061ceb6175c44875c58b1e",
+  "worker_thread_id": "mcp:launch:36a163bcfb4ab6ff42ac8033a3ee842908e57db6232ad9eda7048d469c33fb63",
+  "worker_link": "[T053 batch 2](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:36a163bcfb4ab6ff42ac8033a3ee842908e57db6232ad9eda7048d469c33fb63)",
+  "branch": "001-composite-subscriptions-impl",
+  "packets": {
+    "T053-P03": {
+      "status": "accepted",
+      "commit": "d5e4023e5d429700e48bee82ed397f1bf9f04def",
+      "resolved": 32,
+      "new_owner_cases": 24
+    },
+    "T053-P04": {
+      "status": "accepted",
+      "commit": "containing commit (resolve with git log for this artifact)",
+      "resolved": 71,
+      "new_owner_cases": 40
+    }
+  },
+  "final_head": "containing T053-P04 commit; post_commit.py prints literal HEAD after commit",
+  "production_paths": [
+    "miniapp/server.py"
+  ],
+  "production_sha256": "a28eb169c9cef3ecf6c64ffd773a97f75bb41820b7888dbc55a37db07e76782c",
+  "summary": {
+    "cases": 24148,
+    "passes": 22709,
+    "remaining_failures": 1439,
+    "resolved_failures": 103,
+    "resolved_by_packet": {
+      "T053-P04": 71,
+      "T053-P03": 32
+    },
+    "new_tests": 64,
+    "new_failures": 0,
+    "reviewed_downstream_diagnostic_changes": 0,
+    "reviewed_path_only_diagnostic_deltas": 0,
+    "remaining_by_task": {
+      "T053": 1439
+    },
+    "remaining_by_packet": {
+      "T053-P05": 14,
+      "T053-P06": 55,
+      "T053-P07": 76,
+      "T053-P08": 52,
+      "T053-P09": 52,
+      "T053-P10": 197,
+      "T053-P11": 107,
+      "T053-P12": 29,
+      "T053-P13": 30,
+      "T053-P14": 80,
+      "T053-P15": 185,
+      "T053-P16": 211,
+      "T053-P17": 92,
+      "T053-P18": 48,
+      "T053-P19": 36,
+      "T053-P20": 175
+    },
+    "partitions": [
+      3019,
+      3019,
+      3019,
+      3019,
+      3017,
+      3019,
+      3018,
+      3018
+    ],
+    "ids_sha256": "330fce26f756f41eed7f35e95208c7668da2602afb980bce7e793f1ebb989a8d",
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "errors": 0,
+    "skips": 0,
+    "production_mutation_baseline_passes": 116,
+    "valid_mutants_killed": 44,
+    "survivors": 0,
+    "invalid_mutations": 0,
+    "prepacket_new_cases": 64,
+    "prepacket_new_expected_failures": 20,
+    "prepacket_new_controls": 44,
+    "runtime_stable": true,
+    "scratch_cleaned": true,
+    "diagnostics": "/home/nojan/.local/state/t053-batch2-offline-evidence-pwcci4y3",
+    "full_inputs_sha256": "615951f2ad334c81f9dc7ff64e9d9dc4b849f1f6084444926ca39850f2fea3c7",
+    "mutation_evidence_sha256": "84f4e4006c6bdda7939b5e0da625ec7171823ff1fd8b2354b5a2a4ba2df136a5",
+    "all_prior_passing_cases_preserved": true
+  },
+  "coders": {
+    "P03": {
+      "task_id": "node:delegated-task:command%3Amcp%3A42ca489c-57cf-4589-8460-6694910f40bc%3Adelegate-task%3A001-composite-subscriptions-T053-P03-r1",
+      "requested_provider": "antigravity",
+      "requested_model": "gemini-4-hydrogen",
+      "returned_model": "gemini-4-hydrogen",
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "rounds": 1,
+      "status": "completed",
+      "has_pending_child_runs": false,
+      "protected_hashes_unchanged": true,
+      "staged_diff_unchanged": true,
+      "own_focused_passes": 118
+    },
+    "P04": {
+      "task_id": "node:delegated-task:command%3Amcp%3A96e43007-d888-4fc0-ac91-ca2b9eb5fd69%3Adelegate-task%3A001-composite-subscriptions-T053-P04-r1",
+      "requested_provider": "antigravity",
+      "requested_model": "gemini-4-hydrogen",
+      "returned_model": "gemini-4-hydrogen",
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "rounds": 1,
+      "status": "completed",
+      "has_pending_child_runs": false,
+      "has_pending_question": false,
+      "protected_hashes_unchanged": true,
+      "staged_diff_unchanged": true,
+      "own_focused_passes": 254
+    }
+  },
+  "runners": {
+    "19ae073bed8340b3bf8f6276ee38ab56": {
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/19ae073bed8340b3bf8f6276ee38ab56",
+      "kind": "complete eight-partition offline",
+      "disposition": "reviewed: independent eight-partition exact union24148=22709pass+1439inherited;103resolved;588char53factory;0newfailures/errors/skips or semantic full-message changes; source/runtime stable; scratch cleaned",
+      "acknowledged": true
+    },
+    "bc2df04e7ea24b169ca49df217ab2611": {
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/bc2df04e7ea24b169ca49df217ab2611",
+      "kind": "real-code mutation",
+      "disposition": "reviewed:116 baseline passes,44/44 valid real-production kills,0survivors/invalids;64 original new cases=44controls+20intended failures; source unchanged, scratch cleaned",
+      "acknowledged": true
+    },
+    "834f055c4ca543869660f94ebca4b7cf": {
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/834f055c4ca543869660f94ebca4b7cf",
+      "kind": "final independent reconciliation and preservation audit",
+      "disposition": "reviewed: independent raw XML collection/mutation reconciliation and preservation pass;12002 restored files and8322 prior external files rehashed;0 mismatches,17 exclusions intact,5514 baseline tracked paths protected; source/runtime unchanged",
+      "acknowledged": true
+    }
+  },
+  "all_coders_and_runners_settled": true,
+  "preservation": {
+    "entry_head": "a11f9d96b4e32e9cc4061ceb6175c44875c58b1e",
+    "tracked_baseline_paths": 5514,
+    "changed_baseline_paths": [
+      "miniapp/server.py"
+    ],
+    "unrelated_tracked_bytes_preserved": true,
+    "17_exclusions_preserved": true,
+    "restored_files_rehashed": 12002,
+    "restored_bytes": 1241807891,
+    "restored_mismatches": [],
+    "prior_evidence_manifests_preserved": true,
+    "prior_external_files_rehashed": 8322,
+    "prior_external_bytes": 1169710485,
+    "prior_external_mismatches": [],
+    "all_entry_commits_preserved_by_ancestry": true,
+    "no_agent_environment_configuration_changes": true,
+    "runtime_baseline_reused": "runtime-baseline-batch5.json",
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "root_checkout_only": true,
+    "no_worktrees_or_pushes": true,
+    "no_live_service_checks": true
+  },
+  "final_working_tree_requirement": "tracked clean and exact17 preserved exclusions; verified by post_commit.py after containing commit",
+  "tasks": {
+    "T050": "[X]",
+    "T051": "[X]",
+    "T052": "[X]",
+    "T053": "[ ]"
+  },
+  "carry_forwards": {
+    "Finding1": "P05/P06 and P07-P11 signed origin-only invoice/receipt/callback authority",
+    "Finding2": "P05/P06 and P07-P11 NULL configs.order_id/same-owner reverse orders.config_id proof before auth/upload/invoice/payment",
+    "Finding3": "P11 ordinary signed card-status cross-user secondary reseller item and eligibility race",
+    "Finding4": "accepted P02, preserved"
+  },
+  "next": "P05/P06; Sol/xhigh, antigravity/gemini-4-hydrogen thought_level=xhigh; no successor launched",
+  "blockers": [],
+  "artifacts": {
+    "reconciled-offline-review.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/reconciled-offline-review.json",
+      "sha256": "8cd9debde6d58d6a453970bf1558c6d56ffa3a2a4967a4325e75b12edb0700da"
+    },
+    "resolved-failures.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/resolved-failures.json",
+      "sha256": "89a209faf639dc2b5d068b27f6fe83cd63f248406c53d61907f12988fe0ea280"
+    },
+    "offline-failures.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/offline-failures.json",
+      "sha256": "d679cc43f0d5c7a3f5ee2449a0cd2818ab1df2863b246775a63afb7b39db0216"
+    },
+    "remaining-task-map.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/remaining-task-map.json",
+      "sha256": "394e00e78d676134b02983a9bd8e13000e6fae82769d5702c23457fdba1b5474"
+    },
+    "remaining-packet-plan.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/remaining-packet-plan.json",
+      "sha256": "a17e0882b9fa9edff2805cba91402dfa61d5be39cb7a8d080b5f8d9bdfbf6bfd"
+    },
+    "packet-plan.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/packet-plan.json",
+      "sha256": "98505a332b19acf12f12e72fa9cdf3a682933caa5db333061d665eccab249447"
+    },
+    "resolution-attribution.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/resolution-attribution.json",
+      "sha256": "06f7359a31fce385dae8c17c55eb9932ab2709e6a402da3e4c8ad285cc1709ad"
+    },
+    "mutation-evidence.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/mutation-evidence.json",
+      "sha256": "84f4e4006c6bdda7939b5e0da625ec7171823ff1fd8b2354b5a2a4ba2df136a5"
+    },
+    "mutation-review.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/mutation-review.json",
+      "sha256": "5e695564f8411ce16ede25a0e77d3c5aac8292ae80520b85d42c2d8b0b7dcc85"
+    },
+    "mutation-plan.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/mutation-plan.json",
+      "sha256": "0fb2c8895ff0a45ea4aa5bdc40984ccd30237fc83b1d01ef1ded9713b0e0d2f6"
+    },
+    "preservation.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/preservation.json",
+      "sha256": "0083b20fa264a1c6ea036d9a84928aee336afeb5d394240bcd1926b0325d51dd"
+    },
+    "code-review.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/code-review.json",
+      "sha256": "a6502b8a598e8e6c3650b9d5a6ddb45acd9dcb5b56687d3334c0b8aeb6ad8172"
+    },
+    "runner-settlement.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/runner-settlement.json",
+      "sha256": "50338e63903841c4abd712078e0e740cf12fa540f7d8a898dd6f87e90ce7446d"
+    },
+    "delegation-settlement.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/delegation-settlement.json",
+      "sha256": "7a0e2f3fb8c6fdc0caedbbee042412aba2b1ecc86f2f7619496f01c4f4400131"
+    },
+    "saved-diagnostics.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/saved-diagnostics.json",
+      "sha256": "e875b54a6a5cca0b84b4571113aa8ab8cf669b4c7b6d0b41eb557bd15e2a8df6"
+    },
+    "prechange-diagnostics.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/prechange-diagnostics.json",
+      "sha256": "fd99b31fe965d46fe499d22c2fa8402af8afbbeeae9b9d0f4fd726381db980f5"
+    },
+    "full-inputs.json": {
+      "path": "specs/001-composite-subscriptions/briefs/review/T053-P03-P04/full-inputs.json",
+      "sha256": "615951f2ad334c81f9dc7ff64e9d9dc4b849f1f6084444926ca39850f2fea3c7"
+    }
+  },
+  "raw_evidence": {
+    "full": "/home/nojan/.local/state/t053-batch2-offline-evidence-pwcci4y3",
+    "mutations": "/home/nojan/.local/state/t053-batch2-mutations-ga5blsnx",
+    "prechange": "/home/nojan/.local/state/shopvpn-t053-batch2-prechange"
+  },
+  "no_push_worktree_live_service_or_config_changes": true,
+  "staged_whitespace_check": "non-diff files pass; raw .diff evidence preserves required single-space unified-diff context lines",
+  "terminal_marker": "BATCH_COMPLETE + T053_REMAINING"
+}
