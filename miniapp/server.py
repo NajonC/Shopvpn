@@ -90,6 +90,7 @@ from test_config_provision import provision_test_plan, format_plan_amount, Provi
 from direct_panel_provision import provision_direct, ProvisionError as DirectProvisionError
 from renewal_engine import execute_renewal, RenewalError
 from admin_panel.telegram_notify import send_message as _tg_notify, fetch_telegram_file as _tg_fetch_file
+from composite.identification import row_is_composite
 
 app = FastAPI(title="V2Ray Shop Mini App API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -199,6 +200,36 @@ def get_reseller_backend(tg_id: int, db: Database, tenant: Tenant):
         row = None
     return main_db, (row["owner_telegram_id"] if row else None)
 
+def _verify_user_identity(x_init_data: str, tenant: Tenant):
+    """initData را بدون نوشتن در دیتابیس با توکن همان مستأجر تایید می‌کند."""
+    result = validate_init_data(x_init_data, tenant.bot_token)
+    if not result or "user" not in result:
+        raise HTTPException(status_code=401, detail="initData نامعتبر است.")
+    return result["user"], tenant.db, tenant
+
+
+def _persist_verified_user(tenant: Tenant, tg_user: dict):
+    """کاربر تاییدشده را در جدول users همان مستأجر ثبت/به‌روزرسانی می‌کند."""
+    try:
+        tenant.db.add_or_update_user(tg_user["id"], tg_user.get("username"), tg_user.get("first_name"))
+    except Exception:
+        logging.getLogger("miniapp.auth").exception("ثبت/به‌روزرسانی کاربر %s ناموفق بود.", tg_user.get("id"))
+    return tg_user["id"], tenant.db, tenant
+
+
+def _get_verified_identity(x_init_data: str = Header(...), tenant: Tenant = Depends(get_tenant)):
+    """وابستگی احراز هویتِ فقط‌خواندنی پیش از پذیرش مسیرهای حساس."""
+    return _verify_user_identity(x_init_data, tenant)
+
+
+async def _finalize_joined_user(tg_user: dict, tenant: Tenant):
+    """کاربر تاییدشده را ثبت کرده و سپس عضویت اجباری کانال را بررسی می‌کند."""
+    auth = _persist_verified_user(tenant, tg_user)
+    tg_id, db, _ = auth
+    await _force_join_check(tg_id, db, tenant)
+    return auth
+
+
 def get_verified_user(x_init_data: str = Header(...), tenant: Tenant = Depends(get_tenant)):
     """initData را با توکن همان مستأجر تایید می‌کند. خروجی: (tg_id, db, tenant)
 
@@ -207,15 +238,8 @@ def get_verified_user(x_init_data: str = Header(...), tenant: Tenant = Depends(g
     قبلاً /start را در بات زده باشد. بدون این کار، پیام‌های چت زنده/تیکت چنین
     کاربری در دیتابیس ثبت می‌شد ولی چون ردیفی در users نداشت، سمت ادمین
     (هم مینی‌اپ و هم پنل وب) با خطای «کاربر یافت نشد» مواجه می‌شد."""
-    result = validate_init_data(x_init_data, tenant.bot_token)
-    if not result or "user" not in result:
-        raise HTTPException(status_code=401, detail="initData نامعتبر است.")
-    tg_user = result["user"]
-    try:
-        tenant.db.add_or_update_user(tg_user["id"], tg_user.get("username"), tg_user.get("first_name"))
-    except Exception:
-        logging.getLogger("miniapp.auth").exception("ثبت/به‌روزرسانی کاربر %s ناموفق بود.", tg_user.get("id"))
-    return tg_user["id"], tenant.db, tenant
+    tg_user, _, _ = _verify_user_identity(x_init_data, tenant)
+    return _persist_verified_user(tenant, tg_user)
 
 
 def require_admin(auth=Depends(get_verified_user)):
@@ -1114,14 +1138,31 @@ async def api_create_custom_config(body: CustomConfigPurchase, auth=Depends(requ
 
 
 
+def _load_legacy_catalog_rows(db: Database):
+    """دسته‌ها و محصولات فعال کاتالوگ را پیش از خواندن موجودی از نظر composite بررسی می‌کند."""
+    rows = []
+    for c in db.get_categories(active_only=True):
+        products = list(db.get_products(c["id"], active_only=True))
+        for p in products:
+            if row_is_composite(p):
+                raise HTTPException(status_code=403, detail="composite_unsupported")
+        rows.append((c, products))
+    return rows
+
+
+def _require_catalog_user(identity=Depends(_get_verified_identity)):
+    """پذیرش کاتالوگ فعال پیش از ثبت کاربر در دیتابیس."""
+    tg_user, db, tenant = identity
+    _load_legacy_catalog_rows(db)
+    return _persist_verified_user(tenant, tg_user)
+
+
 @app.get("/api/catalog")
-def api_catalog(auth=Depends(get_verified_user)):
+def api_catalog(auth=Depends(_require_catalog_user)):
     tg_id, db, _ = auth
-    categories = db.get_categories(active_only=True)
-    result = []
-    for c in categories:
-        products = db.get_products(c["id"], active_only=True)
-        result.append({
+    catalog_rows = _load_legacy_catalog_rows(db)
+    return [
+        {
             "id": c["id"],
             "name": c["name"],
             "products": [
@@ -1135,8 +1176,9 @@ def api_catalog(auth=Depends(get_verified_user)):
                 }
                 for p in products
             ],
-        })
-    return result
+        }
+        for c, products in catalog_rows
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -1680,29 +1722,61 @@ class OrderCreate(BaseModel):
     product_id: int
     quantity: int = 1
     discount_code: Optional[str] = None
+    service_kind: Optional[str] = None
 
 
 class TopupCreate(BaseModel):
     amount: int
 
 
-@app.get("/api/tier-quote")
-def api_tier_quote(product_id: int, quantity: int = 1, auth=Depends(get_verified_user)):
-    tg_id, db, tenant = auth
+def _reject_composite_product(db: Database, product_id: Optional[int]):
+    """در صورت انتخاب محصول عادی با نشانگر composite خطای ۴۰۳ می‌دهد."""
+    if product_id is None:
+        return None
     product = db.get_product(product_id)
+    if row_is_composite(product):
+        raise HTTPException(status_code=403, detail="composite_unsupported")
+    return product
+
+
+def _reject_composite_order_request(db: Database, body: OrderCreate):
+    """نوع درخواست سفارش و محصول انتخاب‌شده را پیش از ثبت سفارش بررسی می‌کند."""
+    if row_is_composite({"service_kind": getattr(body, "service_kind", None)}):
+        raise HTTPException(status_code=403, detail="composite_unsupported")
+    return _reject_composite_product(db, body.product_id)
+
+
+def _require_tier_quote_user(product_id: int, identity=Depends(_get_verified_identity)):
+    """پذیرش محصول انتخابی برای استعلام قیمت پلکانی پیش از ثبت کاربر."""
+    tg_user, db, tenant = identity
+    _reject_composite_product(db, product_id)
+    return _persist_verified_user(tenant, tg_user)
+
+
+async def _require_order_create_user(body: OrderCreate, identity=Depends(_get_verified_identity)):
+    """پذیرش سفارش عادی پیش از ثبت کاربر و بررسی عضویت اجباری."""
+    tg_user, db, tenant = identity
+    _reject_composite_order_request(db, body)
+    return await _finalize_joined_user(tg_user, tenant)
+
+
+@app.get("/api/tier-quote")
+def api_tier_quote(product_id: int, quantity: int = 1, auth=Depends(_require_tier_quote_user)):
+    tg_id, db, tenant = auth
+    product = _reject_composite_product(db, product_id)
     if not product:
         raise HTTPException(status_code=404, detail="محصول یافت نشد.")
     return db.get_tier_price_info(tg_id, product["price"], max(1, quantity))
 
 
 @app.post("/api/orders")
-async def api_create_order(body: OrderCreate, auth=Depends(require_joined)):
+async def api_create_order(body: OrderCreate, auth=Depends(_require_order_create_user)):
     tg_id, db, tenant = auth
+    product = _reject_composite_order_request(db, body)
     user_row = db.get_user(tg_id)
     if user_row and user_row["is_blocked"]:
         raise HTTPException(status_code=403, detail="حساب شما مسدود شده است.")
     quantity = max(1, body.quantity)
-    product = db.get_product(body.product_id)
     if not product:
         raise HTTPException(status_code=400, detail="این محصول موجود نیست.")
     if product["is_auto_provision"]:
@@ -2955,14 +3029,25 @@ def api_admin_list_c2c_invoices(status: Optional[str] = None, auth=Depends(requi
     return [dict(r) for r in db.list_card_to_card_invoices(status=status)]
 
 
+async def _require_public_gateways_user(
+    product_id: int = None,
+    identity=Depends(_get_verified_identity),
+):
+    """پذیرش محصول انتخابی درگاه‌های عمومی پیش از ثبت کاربر و عضویت اجباری."""
+    tg_user, db, tenant = identity
+    _reject_composite_product(db, product_id)
+    return await _finalize_joined_user(tg_user, tenant)
+
+
 @app.get("/api/gateways")
-def api_list_public_gateways(auth=Depends(require_joined), amount: int = None, product_id: int = None,
+def api_list_public_gateways(auth=Depends(_require_public_gateways_user), amount: int = None, product_id: int = None,
                              custom_config: bool = False):
     """لیست درگاه‌های فعال، برای نمایش به‌عنوان یک روش پرداخت در مینی‌اپ.
     اگر amount/product_id داده شود، همان محدودیت «حداقل مبلغ درگاه» و
     «روش‌های مجاز این محصول» که در چک‌اوت اعمال می‌شود، این‌جا هم برای فیلترکردن
     لیست (پیش از نمایش به کاربر) اعمال می‌شود - دقیقاً مثل payment_choice_kb ربات."""
     _, db, _ = auth
+    _reject_composite_product(db, product_id)
     rows = db.list_custom_gateways(only_enabled=True)
     out = []
     for r in rows:
