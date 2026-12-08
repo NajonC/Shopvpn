@@ -1,0 +1,229 @@
+{
+  "status": "accepted",
+  "packets": [
+    "T052-P11",
+    "T052-P12"
+  ],
+  "branch": "001-composite-subscriptions-impl",
+  "entry_head": "c46cfe4ee35047a46043e001d727c5ed3a60bb51",
+  "worker_thread_id": "mcp:launch:13c48dba27a0f3fa92b102ce5f98fb31352d05754a83e00b3712f38bfda2eb0c",
+  "worker_link": "[T052 batch 6](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:13c48dba27a0f3fa92b102ce5f98fb31352d05754a83e00b3712f38bfda2eb0c)",
+  "supervisor_thread_id": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "P11_commit": "6a12c0f2c998ab50da9aeeb24d70ea6df9c6817e",
+  "P12_commit": "commit containing this record; resolve with git log -1 --format=%H -- specs/001-composite-subscriptions/briefs/review/T052-P11-P12/batch-acceptance.json",
+  "verification": {
+    "execution_run_id": "740f1e9e3e5d4cce8d9d969b2b62b256",
+    "execution_command_outcome": "failed after all partitions, comparison support artifact missing",
+    "accepted_saved_execution_after_independent_reconciliation": true,
+    "comparator_only_amendment": "full-config support_files includes prior failure ledger; source/tests/runtime unchanged",
+    "source_and_tests_unchanged": true,
+    "cases": 24071,
+    "passes": 22472,
+    "remaining_failures": 1599,
+    "resolved_failures": 53,
+    "resolved_by_packet": {
+      "T052-P11": 25,
+      "T052-P12": 28
+    },
+    "new_tests": 35,
+    "new_failures": 0,
+    "reviewed_downstream_diagnostic_changes": 0,
+    "historical_remaining_by_task": {
+      "T053": 1482,
+      "T052": 15,
+      "T052/T053": 102
+    },
+    "effective_remaining_T052_obligations": 0,
+    "effective_remaining_by_task": {
+      "T053": 1599
+    },
+    "partitions": [
+      3008,
+      3010,
+      3008,
+      3009,
+      3007,
+      3010,
+      3010,
+      3009
+    ],
+    "ids_sha256": "d37913981f15e670d1a68cf910330f0035b5f903cc399383e088cfa2a6f4805e",
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "errors": 0,
+    "skips": 0,
+    "production_mutation_baseline_passes": 83,
+    "valid_mutants_killed": 46,
+    "survivors": 0,
+    "invalid_mutations": 0,
+    "prepacket_new_cases": 35,
+    "prepacket_new_expected_failures": 19,
+    "prepacket_new_controls": 16,
+    "runtime_stable": true,
+    "scratch_cleaned": true,
+    "diagnostics": "/home/nojan/.local/state/t052-batch6-offline-evidence-f55vhkz6",
+    "full_inputs_sha256": "7114cd9ab40bb122e516ecc836f3490c36214b6cef7e0b14800a20f7a05da294",
+    "mutation_evidence_sha256": "18474bb148b3c7b4f8a93d9a1327e2aa42880ca18483d02654ff8fdf90d86591",
+    "all_prior_passing_cases_preserved": true,
+    "closure_audit_sha256": "4226161bc4aa752314539c1b521561dfae972a1862e8c9f2a4fb3de7cfdb355b"
+  },
+  "closure": {
+    "remaining_T052_obligations": 0,
+    "remaining_T053_failures": 1599,
+    "historical_remaining_labels": {
+      "T052": 15,
+      "T052/T053": 102,
+      "T053": 1482
+    },
+    "excluded_historical_T052_shared_caller_ids": 117,
+    "T052_findings_1_2_3_verified": true,
+    "all_T052_task_bullets_verified": true,
+    "concrete_AI_dispatch_caller_proofs_corrected_without_relabel": 76
+  },
+  "coder_delegation": {
+    "coders": [
+      {
+        "packet": "T052-P11",
+        "rounds": 1,
+        "task_id": "node:delegated-task:command%3Amcp%3A2d11f408-03a9-45b1-8298-d6cb1f58e38b%3Adelegate-task%3A001-composite-subscriptions-T052-P11-r1",
+        "child_thread_id": "thread:delegated-task:command%3Amcp%3A2d11f408-03a9-45b1-8298-d6cb1f58e38b%3Adelegate-task%3A001-composite-subscriptions-T052-P11-r1",
+        "child_link": "[T052-P11: Dedicated reseller continuation and fulfillment](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A2d11f408-03a9-45b1-8298-d6cb1f58e38b%3Adelegate-task%3A001-composite-subscriptions-T052-P11-r1)",
+        "requested_provider": "antigravity",
+        "returned_provider": "antigravity",
+        "requested_model": "gemini-4-hydrogen",
+        "returned_model": "gemini-4-hydrogen",
+        "executed_model": "gemini-4-hydrogen-xhigh",
+        "options": {
+          "thought_level": "xhigh"
+        },
+        "status": "completed",
+        "has_pending_child_runs": false,
+        "has_pending_question": false,
+        "pending_approval": null,
+        "read_after_completion": true,
+        "production_fixes_by_orchestrator": []
+      },
+      {
+        "packet": "T052-P12",
+        "rounds": 1,
+        "task_id": "node:delegated-task:command%3Amcp%3A2c412fae-b926-41d4-851b-9a7d342793ce%3Adelegate-task%3A001-composite-subscriptions-T052-P12-r1",
+        "child_thread_id": "thread:delegated-task:command%3Amcp%3A2c412fae-b926-41d4-851b-9a7d342793ce%3Adelegate-task%3A001-composite-subscriptions-T052-P12-r1",
+        "child_link": "[T052-P12: Telegram deletion admission](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A2c412fae-b926-41d4-851b-9a7d342793ce%3Adelegate-task%3A001-composite-subscriptions-T052-P12-r1)",
+        "requested_provider": "antigravity",
+        "returned_provider": "antigravity",
+        "requested_model": "gemini-4-hydrogen",
+        "returned_model": "gemini-4-hydrogen",
+        "executed_model": "gemini-4-hydrogen-xhigh",
+        "options": {
+          "thought_level": "xhigh"
+        },
+        "status": "completed",
+        "has_pending_child_runs": false,
+        "has_pending_question": false,
+        "pending_approval": null,
+        "read_after_completion": true,
+        "production_fixes_by_orchestrator": []
+      }
+    ],
+    "one_coder_at_a_time": true,
+    "all_settled": true,
+    "no_replacement_or_successor_threads": true
+  },
+  "verification_runners": {
+    "5f90b5d9d9e04c1caf86ab7f61fb6835": {
+      "kind": "real production mutation campaign",
+      "disposition": "reviewed and acknowledged; accepted",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/5f90b5d9d9e04c1caf86ab7f61fb6835",
+      "source_changed": false,
+      "outcome": "passed",
+      "baseline_passes": 83,
+      "valid_kills": 46,
+      "survivors": 0,
+      "invalids": 0,
+      "reviewed": true,
+      "acknowledged": true,
+      "finished_at": "2026-12-08T16:03:25.239647+00:00",
+      "manifest_sha256": "5ab852ec9facc93885fecba8cc450c700f2b081ac45986eec5d0ad530543ade2",
+      "result_sha256": "b580548ee8933cae9e5ade5ceb05711feaae03c8925f97cb08bfb6966c5d1b4a",
+      "reviewed_sha256": "d1ed1ed6b4bc1d03cfb72e0a725ebde203a5933db497aa9c415771d1b785fab1"
+    },
+    "740f1e9e3e5d4cce8d9d969b2b62b256": {
+      "kind": "complete8partition offline execution",
+      "outcome": "failed",
+      "source_changed": false,
+      "disposition": "reviewed and acknowledged; comparison-only wrapper failure retained transparently; complete raw8partition test execution accepted by final independent reconciliation5a526b5fa8b0487e8df92a6353fa1bc2",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/740f1e9e3e5d4cce8d9d969b2b62b256",
+      "reviewed": true,
+      "acknowledged": true,
+      "finished_at": "2026-12-08T16:13:42.246061+00:00",
+      "manifest_sha256": "744305ea92ba937c8dfa27ab060510291c4cc034d4c7d336561281e45321e789",
+      "result_sha256": "7444f2b2998bb1437b2541030fa948f1c634094893b0aa20f568a589b432f07c",
+      "reviewed_sha256": "5b62cd5c1b6646c406f392732983ed5c7296bf99ff6dfc4fc4826c9e88568cf3"
+    },
+    "5f111a04f47e46c78e39a39cac588bae": {
+      "kind": "saved suite reconciliation plus closure/preservation",
+      "outcome": "failed",
+      "source_changed": false,
+      "disposition": "reviewed/acknowledged; independent XML/mutation reconciliation passed, closure proof builder needed exact imported/dynamic handler mappings; no production failure or counts reused from an incomplete test execution",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/5f111a04f47e46c78e39a39cac588bae",
+      "reviewed": true,
+      "acknowledged": true,
+      "finished_at": "2026-12-08T16:17:42.728220+00:00",
+      "manifest_sha256": "20f4509c93ca981ba5466ddd2a727a62e1d9aa8b2bc9f82776eac58f02631084",
+      "result_sha256": "7c84a1bf21c30aaa590e532e49b1d81c05b142de2092d4a388f4b829523c391d",
+      "reviewed_sha256": "3d2ad6181b9c11a43323bc2c7385994e2ca3571f3e26277bca1117e19729edba"
+    },
+    "5a526b5fa8b0487e8df92a6353fa1bc2": {
+      "kind": "final saved-suite reconciliation closure and preservation",
+      "outcome": "passed",
+      "source_changed": false,
+      "disposition": "reviewed and acknowledged; accepted",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/5a526b5fa8b0487e8df92a6353fa1bc2",
+      "reviewed": true,
+      "acknowledged": true,
+      "finished_at": "2026-12-08T16:20:08.055379+00:00",
+      "manifest_sha256": "2203c0a2a6ff6cf3915ef01eb4d1a47bd879d8fc07022975f1f91bafb9d41111",
+      "result_sha256": "6e02cb7c1d3c91ca7b0defdd61904217afcd6eda78c0d58a35251e708077b1c4",
+      "reviewed_sha256": "8fe2c1fe0f7a2fc6c1c8452dbe373c274ddbcad2ec01df2d021e4fcf57727452"
+    }
+  },
+  "tasks": {
+    "T050": "[X]",
+    "T051": "[X]",
+    "T052": "[X]",
+    "T053": "[ ]"
+  },
+  "preservation": {
+    "entry_head": "c46cfe4ee35047a46043e001d727c5ed3a60bb51",
+    "tracked_baseline_paths": 5397,
+    "changed_baseline_paths": [
+      "handlers_user.py",
+      "specs/001-composite-subscriptions/tasks.md"
+    ],
+    "unrelated_tracked_bytes_preserved": true,
+    "17_exclusions_preserved": true,
+    "restored_files_rehashed": 12002,
+    "restored_bytes": 1241807891,
+    "restored_mismatches": [],
+    "prior_evidence_manifests_preserved": true,
+    "prior_external_files_rehashed": 8322,
+    "prior_external_bytes": 1169710485,
+    "prior_external_mismatches": [],
+    "all_entry_commits_preserved_by_ancestry": true,
+    "no_agent_environment_configuration_changes": true,
+    "runtime_baseline_reused": "runtime-baseline-batch5.json",
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "root_checkout_only": true,
+    "no_worktrees_or_pushes": true,
+    "no_live_service_checks": true
+  },
+  "post_commit_check_script": "specs/001-composite-subscriptions/briefs/review/T052-P11-P12/post_commit.py",
+  "post_commit_record": "/home/nojan/.local/state/shopvpn-t052-batch6-final.json",
+  "original_full_command_failed_status_retained": true,
+  "complete_saved_raw_test_execution_accepted_by_independent_reconciliation": true,
+  "no_production_fixes_after_full_suite": true,
+  "no_push_worktree_live_service_or_config_changes": true,
+  "blockers": [],
+  "terminal_marker": "BATCH_COMPLETE + T052_COMPLETE",
+  "all_coders_and_runners_settled": true
+}
