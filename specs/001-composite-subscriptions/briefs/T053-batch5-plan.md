@@ -28,3 +28,5 @@ All17exclusions,12,002restored files and prior unpublished commits are preserved
 Next recommendation:P11/P12 | Orchestrator:codex/gpt-6.1-sol/xhigh | Coder:antigravity/gemini-4-hydrogen,thought_level=xhigh | Why:remaining payment/authority callbacks and ordinary card-status eligibility race, then reseller unsupported surfaces | Verification:sensitive regressions first, real-code missing/late/overstrict mutations, final unchanged-tree8partition reconciliation | Blockers:none in authorized offline scope. Batch5 stops here; no successor thread/worktree/push/live-service/config changes.
 
 P09 local commit `e18a2b759a455338122a2c580dbbeb151ac25153`; P10 is the containing implementation commit. Metadata-only settlement records both commit IDs.
+
+Local implementation commits:P09`e18a2b759a455338122a2c580dbbeb151ac25153`;P10`9ea0381198c66ffd856ca73c1b19418b67e05595`. Metadata-only settlement follows; exact tested production/test bytes unchanged.
