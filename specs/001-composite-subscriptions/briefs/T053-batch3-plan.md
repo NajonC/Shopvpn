@@ -1,6 +1,6 @@
 # T053 batch 3 accepted scope and remaining packet plan
 
-Entry HEAD: `39b3abe2ead309bd61fb818747e603e9d46f3027`. P05 and P06 accepted after independent code review, real-production mutation verification, exact eight-partition offline reconciliation and preservation. P05 commit: `509fb93853ce7eed248cb850a0508b3ede6bd310`; P06 commit is recorded in batch-acceptance.json and local git history.
+Entry HEAD: `39b3abe2ead309bd61fb818747e603e9d46f3027`. P05 and P06 accepted after independent code review, real-production mutation verification, exact eight-partition offline reconciliation and preservation. P05 commit: `509fb93853ce7eed248cb850a0508b3ede6bd310`; P06 commit: `53a8fd4b635c1c4344dbf8f1a68b022cccf99fa3`.
 
 P05 resolves 14 inherited IDs: signed custom/typed order receipts reject composites before the first auth UPSERT, multipart upload/write, read, forwarding or receipt save. P06 resolves 69 inherited IDs: the seven signed order-invoice bindings reject before auth/membership/payment and recheck after membership. This includes 55 assigned P06 IDs and 14 signed invoice origin-only IDs originally mapped to P11. Independent source review found those 14 exercise these same invoice handlers (seven bindings × custom/pool origin), rather than callback continuations; exact source/IDs/reasons are in review/T053-P05-P06/boundary-refinement.json and resolution-attribution.json. No callback/status code changed.
 
