@@ -28,3 +28,5 @@ Exact1,218remaining IDs/reasons/callers join through `review/T053-P07-P08/offlin
 Findings1–2 remain mandatory inP09–P11; Finding3 remainsP11; Finding4 stays acceptedP02. T050/T051/T052 remain[X],T053 remains[ ]until every criterion/carry-forward and0totalfailures/errors/skips. All17exclusions,12,002restoredfiles and prior evidence are preserved;8,322prior and734later external files were rehashed with0mismatches. Current root checkout only; no pushes, worktrees, integration/skill/config edits, live-service work or successor thread.
 
 Next recommendation: P09/P10 | Orchestrator: codex/gpt-6.1-sol/xhigh | Coder: antigravity/gemini-4-hydrogen, thought_level=xhigh | Why: callback payment/authority boundaries and inherited origin-only proof | Verification: sensitive regressions first, real-code mutations, final unchanged-tree eight-partition reconciliation | Blockers: none within authorized offline scope. Batch4 stops here.
+
+Local implementation commits: P07`31c766d52556e722965b82e3dd6879b2c2a76265`;P08`0208ee8e17b46fcbdde74e2200f15dd0282c4182`. Subsequent metadata-only settlement retains the exact tested production/test tree.
