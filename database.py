@@ -4482,6 +4482,10 @@ class Database:
         result = {"invite_bonus": None, "free_config_product_id": None}
         if self.get_setting("referral_button_enabled", "1") != "1":
             return result
+        free_product_id = (
+            self.get_setting("referral_free_config_product_id", "") or ""
+        ) if self.get_setting("referral_free_config_enabled", "0") == "1" else ""
+        free_product = self.get_product(int(free_product_id)) if free_product_id else None
         with self._get_conn() as conn:
             referrer = conn.execute(
                 "SELECT referral_free_config_given FROM users WHERE telegram_id=?", (referrer_tg_id,)
@@ -4514,16 +4518,19 @@ class Database:
                 and not referrer["referral_free_config_given"]
             ):
                 threshold = int(self.get_setting("referral_free_config_threshold", "0") or 0)
-                product_id = self.get_setting("referral_free_config_product_id", "") or ""
+                product_id = free_product_id
                 if threshold > 0 and product_id:
                     invited_count = conn.execute(
                         "SELECT COUNT(*) c FROM users WHERE referred_by=?", (referrer_tg_id,)
                     ).fetchone()["c"]
                     if invited_count >= threshold:
-                        conn.execute(
-                            "UPDATE users SET referral_free_config_given=1 WHERE telegram_id=?",
-                            (referrer_tg_id,),
-                        )
+                        # A refused composite gift must not consume a later legacy claim.
+                        stored_product = conn.execute("SELECT * FROM products WHERE id=?", (int(product_id),)).fetchone()
+                        if not row_is_composite(free_product) and not row_is_composite(stored_product):
+                            conn.execute(
+                                "UPDATE users SET referral_free_config_given=1 WHERE telegram_id=?",
+                                (referrer_tg_id,),
+                            )
                         result["free_config_product_id"] = int(product_id)
 
         return result

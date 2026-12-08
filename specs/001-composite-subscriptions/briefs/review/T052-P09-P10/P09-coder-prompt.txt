@@ -1,0 +1,104 @@
+# Brief T052-P09: Telegram purchase, receipt and payment status admission
+
+- **Status**: approved
+- **Tasks**: T052 partial; leave its checkbox unchecked until the batch closure audit
+- **Packet type**: implementation
+- **Orchestrator**: actual/recommended codex/gpt-6.1-sol, reasoningEffort=xhigh; interacting money, receipt authority and reward boundaries
+- **Coder**: antigravity/gemini-4-hydrogen
+- **Coder options**: thought_level=xhigh
+- **Tests written by**: orchestrator (authority, money, repeat safety and secrets); existing accepted T050 cases plus new caller-origin regressions
+
+## Goal
+
+Refuse composite records in supported Telegram purchase, receipt, payment-entry/status and referral-gift callers before legacy effects. Reuse `composite.identification` and retain ordinary legacy behavior, typed namespaces and owned-origin rules. P10 handles reseller FSM/cancellation and custom gateway engines; pure Mini App/AI/unsupported user entry points remain T053.
+
+## What already exists
+
+`composite/identification.py` provides `row_is_composite(row)`, `order_is_composite(db, order, *, conn=None)`, `reseller_request_is_composite(db, request, *, conn=None)`, and `invoice_is_composite(db, invoice, *, conn=None)`. They accept dict/SQLite rows and pre-migration schemas. Renewal classification follows owned custom/config/stock targets and same-owner originating purchases, including reverse `orders.config_id` when `configs.order_id IS NULL`, and unassigned bank targets. Fixed-product reseller classification includes all valid primary/secondary request-text items. Non-fixed requests and typed numeric collisions stay allowed.
+
+## Rules
+
+1. "Composite records MUST NOT accidentally enter legacy single-panel renewal, connection-alert, delete, supply or grant logic." [spec FR-081]
+2. "Preserve observable commands, callbacks/deep links, stored conversation state, API/configuration meanings and customer data unless an explicitly specified composite safeguard changes a directly dependent path." [spec FR-081]
+3. "Composite purchases/renewals create no purchase-based referral rewards, referring-reseller commissions, deferred payout promises or first-purchase referral consumption. Existing invite-only rewards/relationships/earned wallet credit and later qualifying legacy purchase eligibility remain." [spec NG-05]
+4. "When only the owned target's originating purchase identifies a composite, verify refusal at the caller before claim/refund, receipt read/save/forward, link delivery, gateway I/O or Stars metadata writes, as applicable." [tasks T052 Findings 1/2]
+5. "An eligible ordinary invoice moves to `manual_review`. Another owner's invoice with only a secondary composite reseller item keeps its status and timestamp, including when it becomes eligible between selection and update." [tasks T052 Finding 3; SQL guard already implemented, preserve it through ordinary status entry]
+
+## Files
+
+Change only `handlers_user.py`, in these original-baseline areas:
+
+- `_send_card_auto_details` 246, `_send_customgw_invoice` 301 and `cb_check_card_auto` 334: typed selected payment admission before invoice creation, status rendering or housekeeping.
+- `_open_product_from_deeplink` 488, `_handle_referral_invite_rewards` 507, `_apply_pending_discount` 660, `cb_product`/`_cb_qty_change`/`cb_enter_code`/`process_discount_code` 680–800: selected product guard before stock/pricing/coupon/FSM/effects. Composite free-config gifts give a sanitized `composite_unsupported` refusal while retaining invite-only bonus notification and bookkeeping.
+- `cb_check_abangateway`/`cb_check_blupal`/`cb_check_noapay` 923–1030: selected invoice guard after ordinary owner admission and before callback acknowledgement/engine invocation. Keep foreign/missing responses and ordinary result texts.
+- `_buy_start` 1038, `cb_buy_random_config_name` 1256 and `buy_receive_config_name` 1266: before stock reads, name prefix/availability/progress, debit, coupon consumption, creation, fulfillment, stock alerts and purchase referral rewards.
+- `cb_pay_card_auto_order`, `cb_pay_crypto_order`, `cb_pay_abangateway_order`, `cb_pay_blupal_order`, `cb_pay_noapay_order`, `cb_pay_customgw_order`, `receive_customgw_phone_order` 1289–1540: selected order admission before legacy policy, callback/message/FSM, invoice or gateway work. Keep `cb_pay_card2card_order` manual card details unchanged: those read-only details remain permitted even for marked rows (FR-005/014; `test_order_card_crypto_entry`). Do not change cancellation or other custom/renewal/topup entry functions.
+- `receive_receipt` 1560 and `reseller_request_receipt_catch` 5127–5265: refuse before receipt file-id read, save/forward or topup fallback; include fixed-product reseller requests before their receipt branch. Preserve ordinary media/FSM, retry, failure handling and notification behavior.
+
+Read only: `composite/identification.py`; `tests/characterization/test_buy_start.py`, `test_order_approval.py`, `test_direct_provision.py`, `test_referral_and_block.py`; all selected integration files named in `review/T052-P09-P10/P09-targets.json`; new `tests/integration/test_composite_t052_p09_receipt_origins.py`; this brief; review `focus.py` and `P09-targets.json` only to execute their selector. Do not read other review artifacts.
+
+## Interfaces
+
+Use exact `ValueError("composite_unsupported")` for purchase/receipt/invoice-entry refusals required by the tests. Status callbacks instead give one sanitized explicit composite alert and return before progress/engine/housekeeping. Keep fixed-request/receipt helpers' ordinary behavior. Do not add global admission to `_order_payment_method_error`: existing tests deliberately exercise that read-only policy independently of fulfillment authority. Do not duplicate or alter classifiers.
+
+For receipt classification, active-connection mode of the shared classifier is available to preserve legacy getter event/fault contracts while classifying the stored associations read-only; do not suppress classification faults.
+
+The fallback database getter already raises `ValueError("composite_unsupported")`; propagate that sanitized refusal instead of swallowing it in broad logging/fallback handling. Also classify the selected returned row independently: caller tests deliberately bypass the getter's admission while retaining real stored associations. Merely moving the save guard into the database is insufficient. Check media presence as needed for legacy empty-media behavior, but do not access a file ID before composite admission.
+
+Keep ordinary exact event traces. If an extra classifier read conflicts with a legacy fault/trace contract, preserve that contract without hiding classification faults or ignoring projected composite markers; report any unresolved conflict. Never catch an admission exception and then refund, consume state, send a receipt, or fall through to topup.
+
+## Tests
+
+Already written by the orchestrator; do not modify any tests. `test_composite_t052_p09_receipt_origins.py` covers both receipt handlers, photo/document, custom/config/stock forward and reverse originating order/product markers, unassigned bank rows, two repeated refusals with zero file-ID reads/writes/Telegram/state changes, foreign-origin and pre-migration save/forward controls. The fallback selector is bypassed only to test the caller's independent guard; all associations remain real SQLite.
+
+Existing selected cases cover purchase/name/coupon branches, card/crypto/provider/phone callbacks, typed selected status, multi-item requests, renewal origins, referral gifts and positive legacy controls. All must pass. The baseline failure identities/reasons are recorded by the orchestrator before delegation; missing safeguards are the intended failures, not fixture/import errors.
+
+## How to check
+
+From `/home/nojan/projects/shopvpn-develop/Shopvpn`:
+
+`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T052-P09-P10/focus.py P09 --output /tmp/t052-p09-coder-r1`
+
+`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest tests/characterization/test_buy_start.py tests/characterization/test_order_approval.py tests/characterization/test_direct_provision.py tests/characterization/test_referral_and_block.py --network=deny -q -p no:cacheprovider`
+
+No full suite or mutations by coder. Expected entry: staged new origin test; untracked this brief and `review/T052-P09-P10/`; the exact 17 historical untracked exclusions. Existing production files unchanged. All orchestrator-owned files stay read-only; no git mutations.
+
+## Out of scope
+
+No `miniapp/server.py`, `ai_support.py`, admin files, database changes, `custom_gateway_payment.py`, pure unsupported gift/custom/add-on/automatic-renewal/transfer/rename/AI entry points, or tests/skill/config/integration edits. In particular leave `_ai_finalize_wallet_purchase` unchanged: its eight historically T052-labelled inline-stock failures are actual AI callers and require explicit T053 boundary disposition. The signed NowPayments IPN's two historically T052-labelled failures also belong to Mini App T053. No live services, dependencies, worktrees, pushes or commits.
+
+## Open points
+
+None.
+
+---
+
+## Rules for this job
+
+You are the coder for the brief above. It has everything you need.
+
+1. **Stay inside the brief.** Read the files it names, and files those import if you need to. Don't read anything else under `specs/`, `docs/`, `.specify/`, `.claude/` or `.agents/`: those files are large and you don't need them. If something seems to be missing, stop and say what.
+2. **Change only the files listed under Files.** Create no other files in the repository; pytest's cache and `__pycache__` folders are fine.
+3. **Tests first.** Write the tests assigned to you and check they fail for the intended missing behavior, then implement until they pass when implementation is in scope. If tests are already written, run them but never change them.
+   - **Test-only packets:** stop after writing and running the assigned tests; the production implementation/DDL belongs to a later task. Report failing test IDs and reasons, distinguishing intended missing behavior from fixture, collection or assertion errors. Do not add production stubs, skips or fake passing implementations to make this packet green. Missing tables or `NotImplementedError` alone do not establish test quality: the orchestrator independently validates against a reference and mutations before acceptance.
+   - **Characterization tests** are different. When the brief says its tests characterize existing code, that code is already there and you write no code: the tests must pass against it as it is. Fake only what the brief says to fake; the code under test runs for real. If a test fails because the code does something other than the brief says, don't change the expected value and don't touch the code: stop and report what the code actually does.
+4. **Never weaken a test.** Don't change, skip, delete or loosen any existing test, don't add `skip` or `xfail` marks, and don't make a test pass by changing what it checks. If an existing test fails because of what the brief asks for, and the brief doesn't say that test was changed for this job, leave it as it is: stop and report the test and the conflict.
+5. **Leave git alone.** `git status` and `git diff` are fine. Don't run `git add`, `commit`, `stash`, `checkout`, `restore`, `reset`, `clean` or anything else that changes git state.
+6. **No network, no real services.** Don't contact real servers, VPN panels, payment services or Telegram. Don't install packages unless the brief says to, and never add a dependency it doesn't list.
+7. **No real secrets.** Use the fake values from the brief, or obviously fake ones. Never print or log a token or password.
+8. **Match the surrounding code**: naming, docstrings, comments and error handling.
+9. **Fix nothing else.** No refactors, renames or fixes outside the brief, even if something looks wrong. Mention it in your report instead.
+10. **Don't guess.** If the brief contradicts the code, is unclear or seems impossible, stop and report. Stopping with a clear question is a good result.
+    Do the work yourself; do not start subagents, child tasks or new threads. Do not inspect or edit the orchestrator's reviewer-only reference/mutation artifacts unless the brief explicitly permits a particular file.
+11. **Finish with the checks.** Run every command under "How to check", then end your reply with this report:
+
+## Report
+
+- Status: done | stopped (why)
+- Files changed: <paths>
+- Commands run: <command>: <result, with the last lines of output>
+- Tests: <N> passed, <N> failed
+- Expected pending failures: <test IDs/reasons and implementing task from the brief, or "none">
+- Unexpected failures: <test IDs/reasons, or "none">
+- Assumptions: <what you decided that the brief didn't say, or "none">
+- Concerns: <anything that looked wrong, or "none">

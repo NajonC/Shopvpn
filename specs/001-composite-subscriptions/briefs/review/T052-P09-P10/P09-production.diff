@@ -1,0 +1,365 @@
+diff --git a/database.py b/database.py
+index 2736641c..a2764f24 100644
+--- a/database.py
++++ b/database.py
+@@ -4482,6 +4482,8 @@ class Database:
+         result = {"invite_bonus": None, "free_config_product_id": None}
+         if self.get_setting("referral_button_enabled", "1") != "1":
+             return result
++        free_product_id = self.get_setting("referral_free_config_product_id", "") or ""
++        free_product = self.get_product(int(free_product_id)) if free_product_id else None
+         with self._get_conn() as conn:
+             referrer = conn.execute(
+                 "SELECT referral_free_config_given FROM users WHERE telegram_id=?", (referrer_tg_id,)
+@@ -4514,16 +4516,19 @@ class Database:
+                 and not referrer["referral_free_config_given"]
+             ):
+                 threshold = int(self.get_setting("referral_free_config_threshold", "0") or 0)
+-                product_id = self.get_setting("referral_free_config_product_id", "") or ""
++                product_id = free_product_id
+                 if threshold > 0 and product_id:
+                     invited_count = conn.execute(
+                         "SELECT COUNT(*) c FROM users WHERE referred_by=?", (referrer_tg_id,)
+                     ).fetchone()["c"]
+                     if invited_count >= threshold:
+-                        conn.execute(
+-                            "UPDATE users SET referral_free_config_given=1 WHERE telegram_id=?",
+-                            (referrer_tg_id,),
+-                        )
++                        # A refused composite gift must not consume a later legacy claim.
++                        stored_product = conn.execute("SELECT * FROM products WHERE id=?", (int(product_id),)).fetchone()
++                        if not row_is_composite(free_product) and not row_is_composite(stored_product):
++                            conn.execute(
++                                "UPDATE users SET referral_free_config_given=1 WHERE telegram_id=?",
++                                (referrer_tg_id,),
++                            )
+                         result["free_config_product_id"] = int(product_id)
+ 
+         return result
+diff --git a/handlers_user.py b/handlers_user.py
+index 7c6f9742..e1913f58 100644
+--- a/handlers_user.py
++++ b/handlers_user.py
+@@ -48,6 +48,13 @@ from panel_providers import get_provider, PanelError, PanelUsernameTakenError
+ from reseller_auto_provision import provision_auto_config, provision_test_config, provision_reseller_fixed_product, ProvisionError
+ from direct_panel_provision import provision_direct, planned_usernames, ProvisionError as DirectProvisionError
+ from test_config_provision import provision_test_plan, format_plan_amount, ProvisionError as TestPlanProvisionError
++from composite.identification import (
++    invoice_is_composite,
++    order_is_composite,
++    payment_ref_is_composite,
++    reseller_request_is_composite,
++    row_is_composite,
++)
+ 
+ 
+ async def _send_admin_notification(bot, admin_id, send_coro_factory, context_label: str, ref_id: int):
+@@ -135,6 +142,38 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             return message.document.file_id, "document"
+         return None, None
+ 
++    def _has_receipt_media(message: Message) -> bool:
++        """Return whether *message* carries photo or document media without reading ``file_id``."""
++        return bool(message.photo or message.document)
++
++    def _classify_with_conn(row, classifier) -> bool:
++        """Classify *row* using an active connection to preserve legacy getter call/fault traces."""
++        if row is None:
++            return False
++        get_conn = getattr(db, "_get_conn", None)
++        if not callable(get_conn):
++            return classifier(db, row)
++        with get_conn() as conn:
++            return classifier(None, row, conn=conn)
++
++    async def _require_non_composite_order(order) -> None:
++        """Raise ``ValueError('composite_unsupported')`` when *order* classifies as composite."""
++        if order is not None and (await asyncio.to_thread(order_is_composite, db, order)):
++            raise ValueError("composite_unsupported")
++
++    async def _require_non_composite_product(product_id: int) -> None:
++        """Raise ``ValueError('composite_unsupported')`` when *product_id* is composite."""
++        product = await asyncio.to_thread(db.get_product, product_id)
++        if row_is_composite(product):
++            raise ValueError("composite_unsupported")
++
++    async def _refuse_if_composite_invoice(call: CallbackQuery, invoice_row) -> bool:
++        """Emit a sanitized alert and return ``True`` when *invoice_row* is composite."""
++        if invoice_row and (await asyncio.to_thread(invoice_is_composite, db, invoice_row)):
++            await call.answer("composite_unsupported", show_alert=True)
++            return True
++        return False
++
+     async def _order_payment_method_error(order, method_key: str) -> str:
+         """اگر برای این سفارش (به‌خاطر محدودیت روش پرداخت محصول یا حداقل مبلغ
+         این درگاه) روش پرداخت انتخاب‌شده مجاز نباشد، متن خطا را برمی‌گرداند؛
+@@ -250,6 +289,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         پیامک بانک (از اپ BankSmsForwarder) به وب‌هوک سرور، بدون دخالت ادمین
+         تایید و تحویل داده می‌شود. مبلغ هم به تومان هم به ریال به‌صورت کد
+         (قابل کپی با یک لمس، بدون ویرگول) نمایش داده می‌شود."""
++        if await asyncio.to_thread(payment_ref_is_composite, db, kind, ref_id):
++            raise ValueError("composite_unsupported")
+         try:
+             invoice = await asyncio.to_thread(
+                 card_to_card_payment.create_invoice, db, kind, ref_id, user_id, base_amount,
+@@ -306,6 +347,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         """فاکتور درگاه سفارشی را می‌سازد و پیام نتیجه را ارسال می‌کند (مشترک بین
+         فلوی سفارش/تمدید/شارژ کیف پول). noun/verb برای متن پیام نهایی است، مثلاً
+         noun='سفارش' verb='تحویل داده می‌شود'، یا noun='کیف پول' verb='شارژ می‌شود'."""
++        if await asyncio.to_thread(payment_ref_is_composite, db, kind, ref_id):
++            raise ValueError("composite_unsupported")
+         tenant_id = (await asyncio.to_thread(db.get_setting, "miniapp_tenant_id", ""))
+         try:
+             result = await custom_gateway_payment.create_invoice_for(
+@@ -341,6 +384,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not invoice or invoice["user_id"] != call.from_user.id:
+             await call.answer("فاکتور یافت نشد.", show_alert=True)
+             return
++        if await _refuse_if_composite_invoice(call, invoice):
++            return
+         await asyncio.to_thread(db.expire_stale_card_to_card_invoices)
+         invoice = (await asyncio.to_thread(db.get_card_to_card_invoice, invoice_id))
+         if invoice["status"] == "completed":
+@@ -489,6 +534,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         """معادلِ کلیک روی یک محصول از منو، ولی به‌صورت پیام جدید (برای بازکردن
+         مستقیم صفحه‌ی یک محصول خاص از طریق دیپ‌لینک ?start=prod_<id>)."""
+         product = (await asyncio.to_thread(db.get_product, product_id))
++        if row_is_composite(product):
++            raise ValueError("composite_unsupported")
+         if not product or not product["is_active"]:
+             await message.answer("⛔️ محصول موردنظر یافت نشد یا دیگر فعال نیست.")
+             return
+@@ -524,6 +571,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         free_product_id = reward_info.get("free_config_product_id")
+         if free_product_id:
+             product = (await asyncio.to_thread(db.get_product, free_product_id))
++            if row_is_composite(product):
++                try:
++                    await bot.send_message(referrer_id, "composite_unsupported")
++                except Exception:
++                    pass
++                return
+             if not product or not product["is_auto_provision"] or not product["provision_server_id"]:
+                 try:
+                     await bot.send_message(
+@@ -662,6 +715,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         همین‌جا اعمالش می‌کند و مبلغ تخفیف/برچسب را برمی‌گرداند. اگر کد به این
+         محصول/مبلغ نخورد (مثلاً مخصوص محصول دیگری یا زیر حداقل خرید است)، ساکت
+         نادیده گرفته می‌شود (کاربر می‌تواند دستی هم امتحان کند)."""
++        if product_id is not None:
++            await _require_non_composite_product(product_id)
+         data = await state.get_data()
+         pending_id = data.get("pending_discount_code_id")
+         if not pending_id:
+@@ -681,6 +736,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not product:
+             await call.answer("محصول یافت نشد.", show_alert=True)
+             return
++        if row_is_composite(product):
++            raise ValueError("composite_unsupported")
+         stock = (await asyncio.to_thread(db.count_available_configs, product_id))
+         wallet_credit = (await asyncio.to_thread(db.get_wallet_credit, call.from_user.id))
+         if stock <= 0:
+@@ -703,6 +760,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not product:
+             await call.answer("محصول یافت نشد.", show_alert=True)
+             return
++        if row_is_composite(product):
++            raise ValueError("composite_unsupported")
+         stock = (await asyncio.to_thread(db.count_available_configs, product_id))
+         if stock <= 0:
+             await call.answer("این محصول در حال حاضر موجود نیست.", show_alert=True)
+@@ -730,7 +789,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+     @router.callback_query(F.data.startswith("enter_code:"))
+     async def cb_enter_code(call: CallbackQuery, state: FSMContext):
+         _, product_id, quantity = call.data.split(":")
+-        await state.update_data(discount_product_id=int(product_id), discount_quantity=int(quantity))
++        product_id_int = int(product_id)
++        await _require_non_composite_product(product_id_int)
++        await state.update_data(discount_product_id=product_id_int, discount_quantity=int(quantity))
+         await state.set_state(DiscountEntry.waiting_code)
+         await _safe_edit(call.message, "🎟 کد تخفیف را ارسال کنید:", reply_markup=kb.cancel_kb())
+         await call.answer()
+@@ -745,6 +806,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             await message.answer("محصول معتبر نیست. لطفاً دوباره از منو شروع کنید.")
+             await state.clear()
+             return
++        if row_is_composite(product):
++            raise ValueError("composite_unsupported")
+ 
+         stock = (await asyncio.to_thread(db.count_available_configs, product_id))
+         quantity = max(1, min(quantity, stock)) if stock > 0 else quantity
+@@ -930,6 +993,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not invoice_row or invoice_row["user_id"] != call.from_user.id:
+             await call.answer("فاکتور یافت نشد.", show_alert=True)
+             return
++        if await _refuse_if_composite_invoice(call, invoice_row):
++            return
+ 
+         await call.answer("در حال بررسی وضعیت پرداخت...")
+         result = await abangateway_payment.try_verify_and_finalize(db, invoice_row)
+@@ -967,6 +1032,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not invoice_row or invoice_row["user_id"] != call.from_user.id:
+             await call.answer("فاکتور یافت نشد.", show_alert=True)
+             return
++        if await _refuse_if_composite_invoice(call, invoice_row):
++            return
+ 
+         await call.answer("در حال بررسی وضعیت پرداخت...")
+         result = await blupal_payment.try_verify_and_finalize(db, invoice_row)
+@@ -1004,6 +1071,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not invoice_row or invoice_row["user_id"] != call.from_user.id:
+             await call.answer("فاکتور یافت نشد.", show_alert=True)
+             return
++        if await _refuse_if_composite_invoice(call, invoice_row):
++            return
+ 
+         await call.answer("در حال بررسی وضعیت پرداخت...")
+         result = await noapay_payment.try_verify_and_finalize(db, invoice_row)
+@@ -1037,6 +1106,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     async def _buy_start(call, state: FSMContext, bot: Bot, product_id: int, quantity: int, config_name: str = None):
+         product = (await asyncio.to_thread(db.get_product, product_id))
++        if row_is_composite(product):
++            raise ValueError("composite_unsupported")
+         stock = (await asyncio.to_thread(db.count_available_configs, product_id))
+         if not product or stock <= 0:
+             await call.answer("این محصول در حال حاضر موجود نیست.", show_alert=True)
+@@ -1260,6 +1331,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             await state.clear()
+             await call.answer("این مرحله منقضی شده؛ دوباره از منو اقدام کنید.", show_alert=True)
+             return
++        await _require_non_composite_product(int(product_id))
+         await _buy_start(call, state, bot, int(product_id), int(data.get("buy_name_quantity") or 1), config_name="")
+ 
+     @router.message(BuyFlow.waiting_config_name)
+@@ -1270,6 +1342,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             await state.clear()
+             await message.answer("این مرحله منقضی شده؛ دوباره از منو اقدام کنید.")
+             return
++        await _require_non_composite_product(int(product_id))
+         quantity = int(data.get("buy_name_quantity") or 1)
+         max_len = 20 if quantity == 1 else 16
+         suffix = (message.text or "").strip()
+@@ -1321,6 +1394,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not order or order["status"] != "pending":
+             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+             return
++        await _require_non_composite_order(order)
+         err = await _order_payment_method_error(order, "card_auto")
+         if err:
+             await call.answer(err, show_alert=True)
+@@ -1356,6 +1430,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not order or order["status"] != "pending":
+             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+             return
++        await _require_non_composite_order(order)
+         err = await _order_payment_method_error(order, "crypto")
+         if err:
+             await call.answer(err, show_alert=True)
+@@ -1388,6 +1463,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not order or order["status"] != "pending":
+             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+             return
++        await _require_non_composite_order(order)
+         err = await _order_payment_method_error(order, "abangateway")
+         if err:
+             await call.answer(err, show_alert=True)
+@@ -1423,6 +1499,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not order or order["status"] != "pending":
+             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+             return
++        await _require_non_composite_order(order)
+         err = await _order_payment_method_error(order, "blupal")
+         if err:
+             await call.answer(err, show_alert=True)
+@@ -1458,6 +1535,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not order or order["status"] != "pending":
+             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+             return
++        await _require_non_composite_order(order)
+         err = await _order_payment_method_error(order, "noapay")
+         if err:
+             await call.answer(err, show_alert=True)
+@@ -1493,6 +1571,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not order or order["status"] != "pending":
+             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+             return
++        await _require_non_composite_order(order)
+         gw_row = (await asyncio.to_thread(db.get_custom_gateway, int(call.data.split(":", 1)[1])))
+         if not gw_row or not gw_row["enabled"]:
+             await call.answer("این درگاه در دسترس نیست.", show_alert=True)
+@@ -1525,7 +1604,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         gw_id = data.get("customgw_gateway_id")
+         order = (await asyncio.to_thread(db.get_order, order_id)) if order_id else None
+         gw_row = (await asyncio.to_thread(db.get_custom_gateway, gw_id)) if gw_id else None
+-        if not order or order["status"] != "pending" or not gw_row or not gw_row["enabled"]:
++        if not order or order["status"] != "pending":
++            await message.answer("سفارش معتبر یافت نشد.", reply_markup=ReplyKeyboardRemove())
++            await state.clear()
++            return
++        await _require_non_composite_order(order)
++        if not gw_row or not gw_row["enabled"]:
+             await message.answer("سفارش معتبر یافت نشد.", reply_markup=ReplyKeyboardRemove())
+             await state.clear()
+             return
+@@ -1565,6 +1649,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             await message.answer("سفارش معتبر یافت نشد. لطفاً دوباره از منو شروع کنید.")
+             await state.clear()
+             return
++        if await asyncio.to_thread(_classify_with_conn, order, order_is_composite):
++            raise ValueError("composite_unsupported")
+ 
+         file_id, receipt_type = _receipt_payload(message)
+         if not file_id:
+@@ -5136,6 +5222,10 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+         req = (await asyncio.to_thread(db.get_open_reseller_request, message.from_user.id))
+         if req and req["status"] == "awaiting_payment" and (req["payment_method"] or "card") == "card":
++            if await asyncio.to_thread(_classify_with_conn, req, reseller_request_is_composite):
++                raise ValueError("composite_unsupported")
++            if not _has_receipt_media(message):
++                return
+             file_id, receipt_type = _receipt_payload(message)
+             if not file_id:
+                 return
+@@ -5165,17 +5255,26 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         # به ادمین می‌رسید، نه کاربر می‌فهمید. اینجا با پیدا کردن آخرین
+         # سفارش pending این کاربر که هنوز رسید ندارد، رسید را به همان سفارش
+         # می‌چسبانیم - دقیقاً همان مسیر عادی receive_receipt.
+-        file_id, receipt_type = _receipt_payload(message)
+-        if not file_id:
++        if not _has_receipt_media(message):
+             return
+ 
+         try:
+             order = (await asyncio.to_thread(db.get_latest_pending_order_awaiting_receipt, message.from_user.id))
++        except ValueError as exc:
++            if str(exc) == "composite_unsupported":
++                raise
++            log.exception("خطا در جست‌وجوی سفارش pending برای fallback رسید کاربر %s", message.from_user.id)
++            order = None
+         except Exception:
+             log.exception("خطا در جست‌وجوی سفارش pending برای fallback رسید کاربر %s", message.from_user.id)
+             order = None
+ 
+         if order:
++            if await asyncio.to_thread(_classify_with_conn, order, order_is_composite):
++                raise ValueError("composite_unsupported")
++            file_id, receipt_type = _receipt_payload(message)
++            if not file_id:
++                return
+             try:
+                 (await asyncio.to_thread(db.set_order_receipt, order["id"], file_id, receipt_type))
+                 await _notify_admins_of_order(
+@@ -5201,6 +5300,10 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             await _send_inline_main_menu(message, message.from_user.id)
+             return
+ 
++        file_id, receipt_type = _receipt_payload(message)
++        if not file_id:
++            return
++
+         # هیچ سفارش/درخواست pending‌ای برای این کاربر پیدا نشد. برای شارژ کیف‌پول
+         # نمی‌توان بازیابی کرد چون مبلغ فقط داخل state نگه داشته می‌شود، نه دیتابیس؛
+         # پس حداقل کاربر را از سکوت کامل نجات می‌دهیم و راهنمایی می‌کنیم.
