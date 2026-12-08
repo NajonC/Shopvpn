@@ -1,0 +1,93 @@
+# Brief T052-P12: Telegram deletion admission and T052 closure
+
+- **Status**: approved
+- **Tasks**: T052 partial; final batch6 P12
+- **Packet type**: implementation
+- **Orchestrator**: actual/recommended codex/gpt-6.1-sol, reasoningEffort=xhigh; destructive lifecycle and ownership/origin boundaries
+- **Coder**: antigravity/gemini-4-hydrogen
+- **Coder options**: {"thought_level":"xhigh"}
+- **Tests written by**: orchestrator (destruction, authority, secret and repeat safety)
+
+## Goal
+
+Refuse composite targets before Telegram deletion confirmation, remote deletion or owned-row deletion. Preserve all supported legacy ownership, hidden-row deletion, remote-failure ordering, repeats and pre-migration behavior. The orchestrator owns the later T052 closure audit and checkbox.
+
+## What already exists
+
+`handlers_user.py:3197–3260` contains `cb_my_orders_delete_ask(call)` and `cb_my_orders_delete_confirm(call)`. Imports `service_is_composite`, `order_is_composite`, `row_is_composite` already exist. `composite/identification.py:317–349` exposes `service_is_composite(db, kind, service_id, *, row=None, conn=None)` for `config` and `custom`; it resolves typed product/origin metadata with current-owner filtering, forward and reverse bank order links. `_my_orders_items` optionally filters composite lists, but `_find_my_orders_item` is intentionally unfiltered and disabled/hidden bank configs are not listed. `db.get_config_by_id(id)` reads raw bank rows; `assigned_user_id` proves ownership.
+
+## Rules
+
+- **FR-081 — Brownfield compatibility**: Preserve affected legacy single-panel, stock-link, custom/test/gift, payment, reminder, provider and reseller behavior, including separate manual carryover versus automatic replacement renewal and existing add-ons/naming/transfers. Preserve observable commands, callbacks/deep links, stored conversation state, API/configuration meanings and customer data unless an explicitly specified composite safeguard changes a directly dependent path. Composite records MUST NOT accidentally enter legacy single-panel renewal, connection-alert, delete, supply or grant logic. Required rejection of unsupported composite channels and protected destructive/restore paths is explicit scope; it does not enable composite reseller/Mini App support or justify unrelated modernization. (PC-003, PC-006–PC-010, PC-024, PC-052–PC-055, PC-066, PC-100–PC-103, PC-108–PC-109, PC-117–PC-119; constitution I)
+
+[User batch6] Guard `cb_my_orders_delete_ask` and `cb_my_orders_delete_confirm` before confirmation publication, provider deletion or owned-row deletion. Cover custom/config/order and `source=test` namespaces, originating purchases (Findings1/2), reverse bank links (`configs.order_id IS NULL` with same-owner `orders.config_id`) and disabled/hidden bank rows. Preserve legacy ownership/repeat, T013/T015/T021, pre-migration schemas with no `service_kind`, and secret non-disclosure.
+
+## Files
+
+Change only `handlers_user.py` within `async def cb_my_orders_delete_ask(call: CallbackQuery)` and `async def cb_my_orders_delete_confirm(call: CallbackQuery)` (3197–3260). Reuse shared classification; no classifier/database/global helper rewrite.
+
+Read only: `composite/identification.py`; `database.py` getters/deletion and ownership columns; `tests/integration/test_composite_telegram_service_destruction.py`, `test_composite_telegram_service_and_ai_parent_guards.py`, `test_composite_t052_p12_deletion_origins.py` and their fixture imports. The listed check wrappers may be read. This brief is read-only; the orchestrator updates only its delegation log while you run.
+
+## Interfaces
+
+Owned composite target: raise exactly `ValueError('composite_unsupported')` before any Telegram events, provider factory call or deletion call. Do not catch that refusal in the existing provider-error handler. Verify ownership before classification; foreign/missing rows keep existing opaque legacy errors and list behavior. Bank ownership is `configs.assigned_user_id == call.from_user.id`; custom rows come from the current user's list.
+
+Use shared `service_is_composite` with the selected row, including projected dict/sqlite markers. For displayed bank items also inspect their owned selected order if needed (tests project only order metadata); do not lose Finding1/2 origin checks. Hidden bank rows require direct owned-row resolution before the delete call, including on ask; a hidden ordinary ask still reports not-found as before. Preserve deletion's existing behavior when the visibility feature is disabled (ask refuses; confirm legacy behavior stays unchanged).
+
+Ordinary/null/missing-kind, unrelated markers, foreign-owner origins, transferred custom services, custom/test/ordinary product numeric collisions and pre-migration rows remain allowed. Keep ordinary callback text/markup, remote-error handling and row/history/order updates exactly. Repeats do not repeat custom provider deletion. No secret names/links/tokens in refusal or logs.
+
+## Tests
+
+All tests already exist and are orchestrator-owned; change none. New P12 file is staged. Existing tests independently cover28remaining T052 overlap IDs (12projected+16real parent schema cases), namespace collisions, source=test inactive/active plans, hidden bank rows, foreign callbacks, exact legacy delete/remote failure ordering and pre-migration schemas. New22cases add same-owner reverse order/product-only markers versus foreign origins, visible/hidden rows, actual custom transfer and deletion repeats.
+
+## How to check
+
+From `/home/nojan/projects/shopvpn-develop/Shopvpn`:
+
+`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T052-P11-P12/focus.py P12 --output /tmp/t052-p12-coder-r1`
+
+`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T052-P11-P12/focus.py P11 --output /tmp/t052-p12-p11-coder-r1`
+
+P12all88cases and P11all100cases must pass. Pre-change P12=50passes+38intended failures (28inherited+10new),0errors/skips. T053unsupported actions are deselected by the wrapper and remain outside scope. The orchestrator owns full suite/mutations.
+
+Expected checkout: branch `001-composite-subscriptions-impl`, HEAD `c46cfe4e`; P11production edits in handlers_user.py are protected, staged P11/P12newtests, briefs/review tooling/evidence and17historic exclusions. No git mutations or new repo files. Preserve P11exact diff outside the two deletion functions.
+
+## Out of scope
+
+No edits to other handlers (especially cut/toggle/rename/transfer/gift/custom/add-on/auto-renew/AI), classifiers, database, admin, MiniApp, AI support, tests, tasks/spec documents, skill/integration/configs, dependencies or live services. No worktrees, pushes or commits. Work yourself without agents.
+
+## Open points
+
+None.
+
+---
+
+## Rules for this job
+
+You are the coder for the brief above. It has everything you need.
+
+1. **Stay inside the brief.** Read the files it names, and files those import if you need to. Don't read anything else under `specs/`, `docs/`, `.specify/`, `.claude/` or `.agents/`: those files are large and you don't need them. If something seems to be missing, stop and say what.
+2. **Change only the files listed under Files.** Create no other files in the repository; pytest's cache and `__pycache__` folders are fine.
+3. **Tests first.** Write the tests assigned to you and check they fail for the intended missing behavior, then implement until they pass when implementation is in scope. If tests are already written, run them but never change them.
+   - **Test-only packets:** stop after writing and running the assigned tests; the production implementation/DDL belongs to a later task. Report failing test IDs and reasons, distinguishing intended missing behavior from fixture, collection or assertion errors. Do not add production stubs, skips or fake passing implementations to make this packet green. Missing tables or `NotImplementedError` alone do not establish test quality: the orchestrator independently validates against a reference and mutations before acceptance.
+   - **Characterization tests** are different. When the brief says its tests characterize existing code, that code is already there and you write no code: the tests must pass against it as it is. Fake only what the brief says to fake; the code under test runs for real. If a test fails because the code does something other than the brief says, don't change the expected value and don't touch the code: stop and report what the code actually does.
+4. **Never weaken a test.** Don't change, skip, delete or loosen any existing test, don't add `skip` or `xfail` marks, and don't make a test pass by changing what it checks. If an existing test fails because of what the brief asks for, and the brief doesn't say that test was changed for this job, leave it as it is: stop and report the test and the conflict.
+5. **Leave git alone.** `git status` and `git diff` are fine. Don't run `git add`, `commit`, `stash`, `checkout`, `restore`, `reset`, `clean` or anything else that changes git state.
+6. **No network, no real services.** Don't contact real servers, VPN panels, payment services or Telegram. Don't install packages unless the brief says to, and never add a dependency it doesn't list.
+7. **No real secrets.** Use the fake values from the brief, or obviously fake ones. Never print or log a token or password.
+8. **Match the surrounding code**: naming, docstrings, comments and error handling.
+9. **Fix nothing else.** No refactors, renames or fixes outside the brief, even if something looks wrong. Mention it in your report instead.
+10. **Don't guess.** If the brief contradicts the code, is unclear or seems impossible, stop and report. Stopping with a clear question is a good result.
+    Do the work yourself; do not start subagents, child tasks or new threads. Do not inspect or edit the orchestrator's reviewer-only reference/mutation artifacts unless the brief explicitly permits a particular file.
+11. **Finish with the checks.** Run every command under "How to check", then end your reply with this report:
+
+## Report
+
+- Status: done | stopped (why)
+- Files changed: <paths>
+- Commands run: <command>: <result, with the last lines of output>
+- Tests: <N> passed, <N> failed
+- Expected pending failures: <test IDs/reasons and implementing task from the brief, or "none">
+- Unexpected failures: <test IDs/reasons, or "none">
+- Assumptions: <what you decided that the brief didn't say, or "none">
+- Concerns: <anything that looked wrong, or "none">

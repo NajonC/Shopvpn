@@ -1,0 +1,112 @@
+diff --git a/handlers_user.py b/handlers_user.py
+index 94ece6e1..5fe43fef 100644
+--- a/handlers_user.py
++++ b/handlers_user.py
+@@ -5531,6 +5531,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not req or req["user_id"] != call.from_user.id or req["status"] != "awaiting_bot_info":
+             await call.answer("این مرحله دیگر معتبر نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         await state.set_state(ResellerRequestFlow.waiting_bot_token)
+         await state.update_data(resreq_request_id=request_id)
+         await call.answer()
+@@ -5538,6 +5541,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     @router.message(ResellerRequestFlow.waiting_bot_token)
+     async def reseller_request_bot_token(message: Message, state: FSMContext):
++        data = await state.get_data()
++        request_id = data.get("resreq_request_id")
++        req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await message.answer("composite_unsupported")
++            return
+         token = (message.text or "").strip()
+         temp_bot = Bot(token=token)
+         try:
+@@ -5550,8 +5559,6 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if (await asyncio.to_thread(db.get_reseller_bot_by_token, token)):
+             await message.answer("⛔️ این توکن قبلاً برای یک بات نمایندگی دیگر ثبت شده است.")
+             return
+-        data = await state.get_data()
+-        request_id = data.get("resreq_request_id")
+         # رفع باگ: توکن/یوزرنیم قبلاً فقط داخل FSM state خودِ درخواست‌دهنده نگه
+         # داشته می‌شد. مسیر تایید مالکیت «بیرونی» (وقتی آیدی مالک با آیدی
+         # درخواست‌دهنده فرق دارد - ر.ک. reseller_request_owner_id) باید بتواند
+@@ -5568,14 +5575,17 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     @router.message(ResellerRequestFlow.waiting_owner_id)
+     async def reseller_request_owner_id(message: Message, state: FSMContext):
++        data = await state.get_data()
++        request_id = data.get("resreq_request_id")
++        req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await message.answer("composite_unsupported")
++            return
+         raw = (message.text or "").strip()
+         if not raw.isdigit():
+             await message.answer("لطفاً فقط آیدی عددی ارسال کنید.")
+             return
+         owner_id = int(raw)
+-        data = await state.get_data()
+-        request_id = data.get("resreq_request_id")
+-        req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
+         if not req or req["status"] != "awaiting_bot_info":
+             await state.clear()
+             await message.answer("این درخواست دیگر معتبر نیست.")
+@@ -5647,6 +5657,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         دکمه‌ی تایید را زده). عمداً همه‌چیز (توکن/یوزرنیم/آیدی مالک) را از خودِ ردیف
+         دیتابیسِ درخواست می‌خواند، نه از FSM state، چون در مسیر بیرونی این تابع از
+         چتِ مالک صدا زده می‌شود که اصلاً به state چتِ درخواست‌دهنده دسترسی ندارد."""
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            try:
++                await bot.send_message(req["user_id"], "composite_unsupported")
++            except Exception:
++                pass
++            return
+         if not (await asyncio.to_thread(db.claim_reseller_request_finalization, req["id"])):
+             return
+         req = await asyncio.to_thread(db.get_reseller_request, req["id"])
+@@ -5832,6 +5848,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         data = await state.get_data()
+         request_id = data.get("resreq_request_id")
+         req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         if not req or req["status"] != "awaiting_bot_info" or not req["owner_telegram_id"] or not req["bot_token"]:
+             await state.clear()
+             await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
+@@ -5846,7 +5865,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         امکان ثبتِ نمایندگی روی آیدیِ شخص ثالث بدون رضایت او."""
+         request_id = int(call.data.split(":")[1])
+         req = (await asyncio.to_thread(db.get_reseller_request, request_id))
+-        if not req or req["status"] != "awaiting_bot_info" or not req["owner_telegram_id"] or not req["bot_token"]:
++        if not req or req["status"] != "awaiting_bot_info" or not req["owner_telegram_id"]:
+             await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
+             return
+         if req["owner_telegram_id"] != call.from_user.id:
+@@ -5854,6 +5873,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             # (مثلاً با فوروارد) دیده باشد.
+             await call.answer("این تاییدیه برای شما نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
++        if not req["bot_token"]:
++            await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
++            return
+         await call.answer()
+         try:
+             await call.message.edit_reply_markup(reply_markup=None)
+@@ -5871,6 +5896,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if req["owner_telegram_id"] != call.from_user.id:
+             await call.answer("این تاییدیه برای شما نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         await call.answer()
+         rejected_owner_id = req["owner_telegram_id"]
+         (await asyncio.to_thread(

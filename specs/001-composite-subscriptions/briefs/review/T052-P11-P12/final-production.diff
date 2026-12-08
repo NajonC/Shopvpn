@@ -1,0 +1,197 @@
+diff --git a/handlers_user.py b/handlers_user.py
+index 94ece6e1..b9ec2e45 100644
+--- a/handlers_user.py
++++ b/handlers_user.py
+@@ -3199,10 +3199,39 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             await call.answer("این قابلیت غیرفعال است.", show_alert=True)
+             return
+         cb_id = call.data.split(":", 1)[1]
+-        item = _find_my_orders_item(call.from_user.id, cb_id)
++        user_tg_id = call.from_user.id
++        item = _find_my_orders_item(user_tg_id, cb_id)
++        if item and item["kind"] == "custom":
++            cc_row = item["custom"]
++            if (cc_row["user_id"] if "user_id" in cc_row.keys() else None) == user_tg_id:
++                if await asyncio.to_thread(service_is_composite, db, "custom", cc_row["id"], row=cc_row):
++                    raise ValueError("composite_unsupported")
++        elif (item and item["kind"] == "config") or (not item and cb_id.startswith("c")):
++            if item:
++                cfg = item["config"]
++                cfg_id = cfg["id"]
++                selected_order = item.get("order")
++            else:
++                try:
++                    cfg_id = int(cb_id[1:])
++                except ValueError:
++                    cfg_id = None
++                cfg = (await asyncio.to_thread(db.get_config_by_id, cfg_id)) if cfg_id is not None else None
++                selected_order = None
++            cfg_owner = cfg["assigned_user_id"] if (cfg is not None and "assigned_user_id" in cfg.keys()) else None
++            if cfg is not None and cfg_owner == user_tg_id:
++                is_comp = await asyncio.to_thread(service_is_composite, db, "config", cfg_id, row=cfg)
++                if (
++                    not is_comp
++                    and selected_order is not None
++                    and (selected_order["user_id"] if "user_id" in selected_order.keys() else None) == user_tg_id
++                ):
++                    is_comp = await asyncio.to_thread(order_is_composite, db, selected_order)
++                if is_comp:
++                    raise ValueError("composite_unsupported")
+         if not item or item["kind"] not in ("config", "custom"):
+             await call.answer("این مورد یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
+-            await _show_my_orders_list(call.message, call.from_user.id, edit=True)
++            await _show_my_orders_list(call.message, user_tg_id, edit=True)
+             return
+         await call.answer()
+         await _safe_edit(
+@@ -3218,7 +3247,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+     async def cb_my_orders_delete_confirm(call: CallbackQuery):
+         cb_id = call.data.split(":", 1)[1]
+         user_tg_id = call.from_user.id
+-        kind = cb_id[0]
++        kind = cb_id[:1]
+         try:
+             item_id = int(cb_id[1:])
+         except ValueError:
+@@ -3226,6 +3255,24 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             return
+ 
+         if kind == "c":
++            item = _find_my_orders_item(user_tg_id, f"c{item_id}")
++            if item and item["kind"] == "config":
++                cfg = item["config"]
++                selected_order = item.get("order")
++            else:
++                cfg = await asyncio.to_thread(db.get_config_by_id, item_id)
++                selected_order = None
++            cfg_owner = cfg["assigned_user_id"] if (cfg is not None and "assigned_user_id" in cfg.keys()) else None
++            if cfg is not None and cfg_owner == user_tg_id:
++                is_comp = await asyncio.to_thread(service_is_composite, db, "config", item_id, row=cfg)
++                if (
++                    not is_comp
++                    and selected_order is not None
++                    and (selected_order["user_id"] if "user_id" in selected_order.keys() else None) == user_tg_id
++                ):
++                    is_comp = await asyncio.to_thread(order_is_composite, db, selected_order)
++                if is_comp:
++                    raise ValueError("composite_unsupported")
+             removed = (await asyncio.to_thread(db.delete_owned_config, item_id, user_tg_id))
+             if not removed:
+                 await call.answer("این کانفیگ یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
+@@ -3237,6 +3284,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             if not cc_row:
+                 await call.answer("این کانفیگ یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
+             else:
++                if await asyncio.to_thread(service_is_composite, db, "custom", item_id, row=cc_row):
++                    raise ValueError("composite_unsupported")
+                 if cc_row["panel_server_id"]:
+                     server = (await asyncio.to_thread(db.get_panel_server, cc_row["panel_server_id"]))
+                     if server:
+@@ -5531,6 +5580,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not req or req["user_id"] != call.from_user.id or req["status"] != "awaiting_bot_info":
+             await call.answer("این مرحله دیگر معتبر نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         await state.set_state(ResellerRequestFlow.waiting_bot_token)
+         await state.update_data(resreq_request_id=request_id)
+         await call.answer()
+@@ -5538,6 +5590,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     @router.message(ResellerRequestFlow.waiting_bot_token)
+     async def reseller_request_bot_token(message: Message, state: FSMContext):
++        data = await state.get_data()
++        request_id = data.get("resreq_request_id")
++        req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await message.answer("composite_unsupported")
++            return
+         token = (message.text or "").strip()
+         temp_bot = Bot(token=token)
+         try:
+@@ -5550,8 +5608,6 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if (await asyncio.to_thread(db.get_reseller_bot_by_token, token)):
+             await message.answer("⛔️ این توکن قبلاً برای یک بات نمایندگی دیگر ثبت شده است.")
+             return
+-        data = await state.get_data()
+-        request_id = data.get("resreq_request_id")
+         # رفع باگ: توکن/یوزرنیم قبلاً فقط داخل FSM state خودِ درخواست‌دهنده نگه
+         # داشته می‌شد. مسیر تایید مالکیت «بیرونی» (وقتی آیدی مالک با آیدی
+         # درخواست‌دهنده فرق دارد - ر.ک. reseller_request_owner_id) باید بتواند
+@@ -5568,14 +5624,17 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     @router.message(ResellerRequestFlow.waiting_owner_id)
+     async def reseller_request_owner_id(message: Message, state: FSMContext):
++        data = await state.get_data()
++        request_id = data.get("resreq_request_id")
++        req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await message.answer("composite_unsupported")
++            return
+         raw = (message.text or "").strip()
+         if not raw.isdigit():
+             await message.answer("لطفاً فقط آیدی عددی ارسال کنید.")
+             return
+         owner_id = int(raw)
+-        data = await state.get_data()
+-        request_id = data.get("resreq_request_id")
+-        req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
+         if not req or req["status"] != "awaiting_bot_info":
+             await state.clear()
+             await message.answer("این درخواست دیگر معتبر نیست.")
+@@ -5647,6 +5706,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         دکمه‌ی تایید را زده). عمداً همه‌چیز (توکن/یوزرنیم/آیدی مالک) را از خودِ ردیف
+         دیتابیسِ درخواست می‌خواند، نه از FSM state، چون در مسیر بیرونی این تابع از
+         چتِ مالک صدا زده می‌شود که اصلاً به state چتِ درخواست‌دهنده دسترسی ندارد."""
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            try:
++                await bot.send_message(req["user_id"], "composite_unsupported")
++            except Exception:
++                pass
++            return
+         if not (await asyncio.to_thread(db.claim_reseller_request_finalization, req["id"])):
+             return
+         req = await asyncio.to_thread(db.get_reseller_request, req["id"])
+@@ -5832,6 +5897,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         data = await state.get_data()
+         request_id = data.get("resreq_request_id")
+         req = (await asyncio.to_thread(db.get_reseller_request, request_id)) if request_id else None
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         if not req or req["status"] != "awaiting_bot_info" or not req["owner_telegram_id"] or not req["bot_token"]:
+             await state.clear()
+             await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
+@@ -5846,7 +5914,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         امکان ثبتِ نمایندگی روی آیدیِ شخص ثالث بدون رضایت او."""
+         request_id = int(call.data.split(":")[1])
+         req = (await asyncio.to_thread(db.get_reseller_request, request_id))
+-        if not req or req["status"] != "awaiting_bot_info" or not req["owner_telegram_id"] or not req["bot_token"]:
++        if not req or req["status"] != "awaiting_bot_info" or not req["owner_telegram_id"]:
+             await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
+             return
+         if req["owner_telegram_id"] != call.from_user.id:
+@@ -5854,6 +5922,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             # (مثلاً با فوروارد) دیده باشد.
+             await call.answer("این تاییدیه برای شما نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
++        if not req["bot_token"]:
++            await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
++            return
+         await call.answer()
+         try:
+             await call.message.edit_reply_markup(reply_markup=None)
+@@ -5871,6 +5945,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if req["owner_telegram_id"] != call.from_user.id:
+             await call.answer("این تاییدیه برای شما نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         await call.answer()
+         rejected_owner_id = req["owner_telegram_id"]
+         (await asyncio.to_thread(

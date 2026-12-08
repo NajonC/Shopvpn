@@ -1,0 +1,96 @@
+# Brief T052-P11: Dedicated reseller continuation and fulfillment
+
+- **Status**: approved
+- **Tasks**: T052 partial; final batch6 P11
+- **Packet type**: implementation
+- **Orchestrator**: actual/recommended codex/gpt-6.1-sol, reasoningEffort=xhigh (dense authority, secrets, fulfillment)
+- **Coder**: antigravity/gemini-4-hydrogen
+- **Coder options**: {"thought_level":"xhigh"}
+- **Tests written by**: orchestrator (money, secrets, authority and repeat safety)
+
+## Goal
+
+Refuse composite fixed-product requests independently at all seven dedicated continuation/fulfillment functions. Preserve supported legacy behavior, including the accepted compact-list primary-only allocation. Keep the existing fulfillment decoder unchanged.
+
+## What already exists
+
+`handlers_user.py` imports `reseller_request_is_composite`; `_send_reseller_payment_menu` at4802 shows the refusal style. `composite/identification.py:351–429` classifies primary product, explicit request and compact secondary items, with a non-fixed exemption. Reuse it without duplicating policy.
+
+## Rules
+
+- **FR-081 — Brownfield compatibility**: Preserve affected legacy single-panel, stock-link, custom/test/gift, payment, reminder, provider and reseller behavior, including separate manual carryover versus automatic replacement renewal and existing add-ons/naming/transfers. Preserve observable commands, callbacks/deep links, stored conversation state, API/configuration meanings and customer data unless an explicitly specified composite safeguard changes a directly dependent path. Composite records MUST NOT accidentally enter legacy single-panel renewal, connection-alert, delete, supply or grant logic. Required rejection of unsupported composite channels and protected destructive/restore paths is explicit scope; it does not enable composite reseller/Mini App support or justify unrelated modernization. (PC-003, PC-006–PC-010, PC-024, PC-052–PC-055, PC-066, PC-100–PC-103, PC-108–PC-109, PC-117–PC-119; constitution I)
+
+- **NG-05 — Extra rewards/grants**: Composite purchases/renewals create no purchase-based referral rewards, referring-reseller commissions, deferred payout promises or first-purchase referral consumption. Existing invite-only rewards/relationships/earned wallet credit and later qualifying legacy purchase eligibility remain. Referral composite gifts and ad hoc single/bulk off-catalog free issuance are deferred; approved tests/campaigns/configurable future tests and valid-discount catalog orders remain included. (PC-053, PC-055–PC-064, PC-097, PC-100)
+
+[User batch6] Guard all seven functions below before secret/input access, FSM mutation, remote token validation, owner prompt, claim, directories/registration, settings/start, grants/logs or completion. A minimal FSM read of `resreq_request_id` is required to resolve the request; classify immediately thereafter, before message text or stored token reads. Preserve opaque authority/status rejection, checking nominated-owner authority before composite disclosure or token access at external callbacks.
+
+## Files
+
+Change only `handlers_user.py` inside these functions (current lines5528–5895):
+- `async def reseller_request_continue(call, state)`
+- `async def reseller_request_bot_token(message, state)`
+- `async def reseller_request_owner_id(message, state)`
+- `async def _finalize_dedicated_bot_reseller(req, bot, dispatcher)`
+- `async def reseller_request_owner_id_confirmed(call, state, bot, dispatcher)`
+- `async def reseller_request_owner_confirm_external(call, bot, dispatcher)`
+- `async def reseller_request_owner_reject_external(call, bot, dispatcher)`
+
+Read only: `composite/identification.py`, `tests/integration/test_composite_dedicated_{preparation,selectors,fulfillment,request_discriminator}.py`, `tests/integration/test_composite_t052_p11_dedicated_admission.py` and their fixture imports. `specs/001-composite-subscriptions/briefs/review/T052-P11-P12/focus.py` and `P11-targets.json` may be read to run checks. This brief is read-only; the orchestrator may update its delegation log while you run. No other edit is allowed.
+
+## Interfaces
+
+Use `await asyncio.to_thread(reseller_request_is_composite, db, req)`. Owned composite continuations return after answering exactly `composite_unsupported`, no markup, through `call.answer` or `message.answer`. The finalizer returns after `bot.send_message(req['user_id'], 'composite_unsupported')`, before claim or token access. No token, username, link or secret disclosure. Preserve ordinary/null/missing-kind/unrelated/non-fixed, status/ownership/error/repeat controls and exact post-admission legacy order. Check each caller separately even when the finalizer is permissive. No new legacy activity/authority policy.
+
+## Tests
+
+All tests already exist and are orchestrator-owned; change none. New P11 tests are staged. Four dedicated suites pin all seven entries with primary/explicit/secondary composite markers, ordinary/null/nonfixed/unrelated controls, exact grants/logs/registration/completion and compact allocation. New cases prove refusal before token/owner text access, opaque foreign callbacks and repeated completion without duplicate registration or credit.
+
+## How to check
+
+From `/home/nojan/projects/shopvpn-develop/Shopvpn`:
+
+`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T052-P11-P12/focus.py P11 --output /tmp/t052-p11-coder-r1`
+
+All97cases must pass. Pre-change66passes+31intended failures (25inherited+6new),0errors/skips. The orchestrator owns full suite/mutations. T053 failures elsewhere stay outside scope.
+
+Expected checkout: branch `001-composite-subscriptions-impl`, HEAD `c46cfe4ee35047a46043e001d727c5ed3a60bb51`; staged new P11 test, untracked brief and `review/T052-P11-P12/` tooling/evidence plus17historic exclusions. All are protected. No git mutations or new repository files.
+
+## Out of scope
+
+No deletion handlers(P12), classifier/database/admin/MiniApp/AI changes, unsupported cut/toggle/rename/transfer/gift/custom/add-on/auto-renew actions, tests, skills/config/integration changes, dependencies, live services, worktrees, pushes or commits. Work yourself without agents.
+
+## Open points
+
+None.
+
+---
+
+## Rules for this job
+
+You are the coder for the brief above. It has everything you need.
+
+1. **Stay inside the brief.** Read the files it names, and files those import if you need to. Don't read anything else under `specs/`, `docs/`, `.specify/`, `.claude/` or `.agents/`: those files are large and you don't need them. If something seems to be missing, stop and say what.
+2. **Change only the files listed under Files.** Create no other files in the repository; pytest's cache and `__pycache__` folders are fine.
+3. **Tests first.** Write the tests assigned to you and check they fail for the intended missing behavior, then implement until they pass when implementation is in scope. If tests are already written, run them but never change them.
+   - **Test-only packets:** stop after writing and running the assigned tests; the production implementation/DDL belongs to a later task. Report failing test IDs and reasons, distinguishing intended missing behavior from fixture, collection or assertion errors. Do not add production stubs, skips or fake passing implementations to make this packet green. Missing tables or `NotImplementedError` alone do not establish test quality: the orchestrator independently validates against a reference and mutations before acceptance.
+   - **Characterization tests** are different. When the brief says its tests characterize existing code, that code is already there and you write no code: the tests must pass against it as it is. Fake only what the brief says to fake; the code under test runs for real. If a test fails because the code does something other than the brief says, don't change the expected value and don't touch the code: stop and report what the code actually does.
+4. **Never weaken a test.** Don't change, skip, delete or loosen any existing test, don't add `skip` or `xfail` marks, and don't make a test pass by changing what it checks. If an existing test fails because of what the brief asks for, and the brief doesn't say that test was changed for this job, leave it as it is: stop and report the test and the conflict.
+5. **Leave git alone.** `git status` and `git diff` are fine. Don't run `git add`, `commit`, `stash`, `checkout`, `restore`, `reset`, `clean` or anything else that changes git state.
+6. **No network, no real services.** Don't contact real servers, VPN panels, payment services or Telegram. Don't install packages unless the brief says to, and never add a dependency it doesn't list.
+7. **No real secrets.** Use the fake values from the brief, or obviously fake ones. Never print or log a token or password.
+8. **Match the surrounding code**: naming, docstrings, comments and error handling.
+9. **Fix nothing else.** No refactors, renames or fixes outside the brief, even if something looks wrong. Mention it in your report instead.
+10. **Don't guess.** If the brief contradicts the code, is unclear or seems impossible, stop and report. Stopping with a clear question is a good result.
+    Do the work yourself; do not start subagents, child tasks or new threads. Do not inspect or edit the orchestrator's reviewer-only reference/mutation artifacts unless the brief explicitly permits a particular file.
+11. **Finish with the checks.** Run every command under "How to check", then end your reply with this report:
+
+## Report
+
+- Status: done | stopped (why)
+- Files changed: <paths>
+- Commands run: <command>: <result, with the last lines of output>
+- Tests: <N> passed, <N> failed
+- Expected pending failures: <test IDs/reasons and implementing task from the brief, or "none">
+- Unexpected failures: <test IDs/reasons, or "none">
+- Assumptions: <what you decided that the brief didn't say, or "none">
+- Concerns: <anything that looked wrong, or "none">
