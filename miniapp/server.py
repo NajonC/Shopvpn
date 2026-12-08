@@ -2321,13 +2321,16 @@ async def api_abangateway_webhook(request: Request, tenant: Tenant = Depends(get
                               raw_body=json.dumps(body, ensure_ascii=False))
         return {"status": "ignored"}
 
+    _reject_composite_callback_invoice(db, invoice)
+
     result = await abangateway_payment.try_verify_and_finalize(db, invoice)
+    current_invoice = _get_callback_invoice_for_admission(db, "abangateway", invoice_id)
+    _reject_composite_callback_invoice(db, current_invoice or invoice)
     db.log_webhook_event(gateway="abangateway", txn_id=invoice_id, verified=(result == "verified_now"),
                           status=result, raw_body=json.dumps(body, ensure_ascii=False))
     if result != "verified_now":
         # already_delivered / not_paid_yet / expired / cancelled / error:...
         return {"status": result}
-
     if invoice["kind"] == "reseller_request":
         await _complete_reseller_gateway_payment(db, tenant, invoice)
         return {"status": "ok"}
