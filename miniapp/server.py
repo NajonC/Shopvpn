@@ -90,7 +90,7 @@ from test_config_provision import provision_test_plan, format_plan_amount, Provi
 from direct_panel_provision import provision_direct, ProvisionError as DirectProvisionError
 from renewal_engine import execute_renewal, RenewalError
 from admin_panel.telegram_notify import send_message as _tg_notify, fetch_telegram_file as _tg_fetch_file
-from composite.identification import row_is_composite
+from composite.identification import order_is_composite, row_is_composite, service_is_composite
 
 app = FastAPI(title="V2Ray Shop Mini App API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -526,16 +526,15 @@ def api_reseller_overview(auth=Depends(get_verified_user)):
         logging.getLogger("miniapp.reseller").exception("داشبورد نمایندگی ناموفق بود.")
         raise HTTPException(500, "اطلاعات داشبورد نمایندگی موقتاً در دسترس نیست.")
 
-@app.get("/api/orders")
-def api_orders(auth=Depends(get_verified_user)):
-    tg_id, db, _ = auth
+def _select_legacy_orders(db: Database, tg_id: int):
+    """سفارش‌های نمایشی کاربر را پیش از افشا از نظر composite بررسی می‌کند."""
     orders = db.get_user_orders(tg_id)
     # محصولات is_auto_provision به‌جای بانک کانفیگ، مستقیماً یک ردیف در
     # custom_configs می‌سازند (تا حجم/انقضا قابل پیگیری باشد)؛ سفارششان هیچ‌وقت
     # configs مرتبط ندارد. بدون این استثنا، همان خرید هم این‌جا (ناقص، بدون
     # لینک/انقضا) و هم در /api/custom-configs (کامل) نمایش داده می‌شد.
     custom_order_ids = {cc["order_id"] for cc in db.get_custom_configs_for_user(tg_id) if cc["order_id"]}
-    result = []
+    selected = []
     for o in orders:
         if o["is_renewal"]:
             # سفارش «تمدید سرویس» فقط رکورد داخلی پرداخت است (product_id=0
@@ -545,6 +544,38 @@ def api_orders(auth=Depends(get_verified_user)):
             continue
         if o["status"] == "approved" and not o["is_custom_config"] and o["id"] in custom_order_ids:
             continue
+        if order_is_composite(db, o):
+            raise HTTPException(status_code=403, detail="composite_unsupported")
+        if o["is_custom_config"]:
+            selected.append((o, None, None, []))
+            continue
+        product = db.get_product(o["product_id"])
+        cfg = db.get_config_by_id(o["config_id"]) if o["config_id"] else None
+        configs = db.get_order_configs(o["id"]) if o["status"] == "approved" else []
+        items = configs if configs else ([cfg] if cfg else [])
+        configs_to_check = list(items)
+        if cfg is not None and all(c["id"] != cfg["id"] for c in items):
+            configs_to_check.append(cfg)
+        for c in configs_to_check:
+            if service_is_composite(db, "config", c["id"], row=c):
+                raise HTTPException(status_code=403, detail="composite_unsupported")
+        selected.append((o, product, cfg, items))
+    return selected
+
+
+def _require_orders_user(identity=Depends(_get_verified_identity)):
+    """پذیرش لیست سفارش‌های کاربر پیش از ثبت کاربر در دیتابیس."""
+    tg_user, db, tenant = identity
+    _select_legacy_orders(db, tg_user["id"])
+    return _persist_verified_user(tenant, tg_user)
+
+
+@app.get("/api/orders")
+def api_orders(auth=Depends(_require_orders_user)):
+    tg_id, db, _ = auth
+    selected = _select_legacy_orders(db, tg_id)
+    result = []
+    for o, product, cfg, items in selected:
         if o["is_custom_config"]:
             result.append({
                 "id": o["id"],
@@ -558,10 +589,6 @@ def api_orders(auth=Depends(get_verified_user)):
                 "is_custom_config": True,
             })
             continue
-        product = db.get_product(o["product_id"])
-        cfg = db.get_config_by_id(o["config_id"]) if o["config_id"] else None
-        configs = db.get_order_configs(o["id"]) if o["status"] == "approved" else []
-        items = configs if configs else ([cfg] if cfg else [])
         # کانفیگ‌هایی که ادمین غیرفعال کرده، لینک‌شان به کاربر نمایش داده نمی‌شود
         # (خودِ ردیف/سفارش همچنان دیده می‌شود تا کاربر گیج نشود که سفارشش کجا رفت).
         cfg_disabled = bool(cfg["is_disabled"]) if cfg and "is_disabled" in cfg.keys() else False
@@ -598,14 +625,30 @@ def api_delete_order_config(config_id: int, auth=Depends(get_verified_user)):
     return {"status": "ok"}
 
 
+def _select_legacy_custom_configs(db: Database, tg_id: int):
+    """کانفیگ‌های شخصی کاربر را پیش از افشا از نظر composite بررسی می‌کند."""
+    configs = db.get_custom_configs_for_user(tg_id)
+    for c in configs:
+        if service_is_composite(db, "custom", c["id"], row=c):
+            raise HTTPException(status_code=403, detail="composite_unsupported")
+    return configs
+
+
+def _require_custom_configs_user(identity=Depends(_get_verified_identity)):
+    """پذیرش لیست کانفیگ‌های شخصی پیش از ثبت کاربر در دیتابیس."""
+    tg_user, db, tenant = identity
+    _select_legacy_custom_configs(db, tg_user["id"])
+    return _persist_verified_user(tenant, tg_user)
+
+
 @app.get("/api/custom-configs")
-def api_custom_configs(auth=Depends(get_verified_user)):
+def api_custom_configs(auth=Depends(_require_custom_configs_user)):
     """کانفیگ‌های ساخته‌شده مستقیم روی پنل VPN (خرید شخصی/کانفیگ تست پنلی).
     کانفیگ‌های تست هم اینجا برمی‌گردند (is_test=True) تا در «سرویس‌های من» دیده
     شوند، ولی فرانت باید برایشان اکشن‌های سرویس خریداری‌شده (تمدید و مشابه) را
     نمایش ندهد."""
     tg_id, db, _ = auth
-    configs = db.get_custom_configs_for_user(tg_id)
+    configs = _select_legacy_custom_configs(db, tg_id)
     return [
         {
             "id": c["id"],
@@ -776,11 +819,29 @@ async def api_custom_config_transfer(custom_config_id: int, body: SvcTransferBod
     return {"status": "ok"}
 
 
-@app.get("/api/custom-configs/{custom_config_id}/history")
-def api_custom_config_history(custom_config_id: int, auth=Depends(get_verified_user)):
-    tg_id, db, _ = auth
-    _require_svc_feature(db, "svc_show_history")
+def _select_legacy_custom_config_owned(db: Database, custom_config_id: int, tg_id: int):
+    """کانفیگ شخصی متعلق به کاربر را پیش از افشا از نظر composite بررسی می‌کند."""
     cc = db.get_custom_config_owned(custom_config_id, tg_id)
+    if cc and service_is_composite(db, "custom", cc["id"], row=cc):
+        raise HTTPException(status_code=403, detail="composite_unsupported")
+    return cc
+
+
+def _require_custom_config_history_user(
+    custom_config_id: int,
+    identity=Depends(_get_verified_identity),
+):
+    """پذیرش تاریخچه کانفیگ شخصی انتخاب‌شده پیش از ثبت کاربر در دیتابیس."""
+    tg_user, db, tenant = identity
+    _select_legacy_custom_config_owned(db, custom_config_id, tg_user["id"])
+    return _persist_verified_user(tenant, tg_user)
+
+
+@app.get("/api/custom-configs/{custom_config_id}/history")
+def api_custom_config_history(custom_config_id: int, auth=Depends(_require_custom_config_history_user)):
+    tg_id, db, _ = auth
+    cc = _select_legacy_custom_config_owned(db, custom_config_id, tg_id)
+    _require_svc_feature(db, "svc_show_history")
     if not cc:
         raise HTTPException(status_code=404, detail="کانفیگ یافت نشد یا متعلق به شما نیست.")
     rows = db.get_custom_config_history(cc["id"])
@@ -1357,32 +1418,43 @@ def _compute_connect_status(settings: dict, info: dict, assigned_at_raw) -> Opti
     return {"state": "pending", "used_gb": used_gb}
 
 
-@app.get("/api/sub-info")
-async def api_sub_info(link: str = Query(...), auth=Depends(get_verified_user)):
-    tg_id, db, _ = auth
+def _select_legacy_sub_info_target(db: Database, tg_id: int, link: str):
+    """مالکیت لینک اشتراک را بررسی و سرویس انتخاب‌شده را از نظر composite رد می‌کند."""
     orders = db.get_user_orders(tg_id)
-    owns_link = False
-    assigned_at_raw = None
     for o in orders:
         configs = db.get_order_configs(o["id"]) if o["status"] == "approved" else []
         if configs:
             match = next((c for c in configs if c["link"] == link), None)
-            if match:
-                owns_link = True
-                assigned_at_raw = match["assigned_at"]
-                break
         else:
             cfg = db.get_config_by_id(o["config_id"]) if o["config_id"] else None
-            if cfg and cfg["link"] == link:
-                owns_link = True
-                assigned_at_raw = cfg["assigned_at"]
-                break
-    if not owns_link:
-        custom_configs = db.get_custom_configs_for_user(tg_id)
-        match = next((c for c in custom_configs if c["subscription_url"] == link), None)
+            match = cfg if (cfg and cfg["link"] == link) else None
         if match:
-            owns_link = True
-            assigned_at_raw = match["created_at"]
+            if order_is_composite(db, o) or service_is_composite(db, "config", match["id"], row=match):
+                raise HTTPException(status_code=403, detail="composite_unsupported")
+            return True, match["assigned_at"]
+    custom_configs = db.get_custom_configs_for_user(tg_id)
+    match = next((c for c in custom_configs if c["subscription_url"] == link), None)
+    if match:
+        if service_is_composite(db, "custom", match["id"], row=match):
+            raise HTTPException(status_code=403, detail="composite_unsupported")
+        return True, match["created_at"]
+    return False, None
+
+
+def _require_sub_info_user(
+    link: str = Query(...),
+    identity=Depends(_get_verified_identity),
+):
+    """پذیرش سرویس مالکیت‌دارِ انتخاب‌شده برای استعلام اشتراک پیش از ثبت کاربر."""
+    tg_user, db, tenant = identity
+    _select_legacy_sub_info_target(db, tg_user["id"], link)
+    return _persist_verified_user(tenant, tg_user)
+
+
+@app.get("/api/sub-info")
+async def api_sub_info(link: str = Query(...), auth=Depends(_require_sub_info_user)):
+    tg_id, db, _ = auth
+    owns_link, assigned_at_raw = _select_legacy_sub_info_target(db, tg_id, link)
     if not owns_link:
         raise HTTPException(status_code=403, detail="forbidden")
 
@@ -1394,10 +1466,40 @@ async def api_sub_info(link: str = Query(...), auth=Depends(get_verified_user)):
     return info
 
 
-@app.get("/api/expiring")
-async def api_expiring(auth=Depends(get_verified_user)):
-    tg_id, db, _ = auth
+def _expiring_row_is_custom(row) -> bool:
+    """تشخیص ردیف custom_configs از ردیف configs در خروجی اتحادی get_expiring_configs_for_user."""
+    return "custom_username" in row.keys() and row["custom_username"] is not None
+
+
+def _select_legacy_expiring_rows(db: Database, tg_id: int):
+    """ردیف‌های در حال انقضای کاربر را پیش از استعلام پنل از نظر composite بررسی می‌کند."""
     rows = db.get_expiring_configs_for_user(tg_id)
+    for r in rows:
+        if row_is_composite(r):
+            raise HTTPException(status_code=403, detail="composite_unsupported")
+        if _expiring_row_is_custom(r):
+            owned_cc = db.get_custom_config_owned(r["config_id"], tg_id)
+            if service_is_composite(db, "custom", r["config_id"], row=owned_cc or r):
+                raise HTTPException(status_code=403, detail="composite_unsupported")
+        else:
+            if r["product_id"] and row_is_composite(db.get_product(r["product_id"])):
+                raise HTTPException(status_code=403, detail="composite_unsupported")
+            if service_is_composite(db, "config", r["config_id"], row=r):
+                raise HTTPException(status_code=403, detail="composite_unsupported")
+    return rows
+
+
+def _require_expiring_user(identity=Depends(_get_verified_identity)):
+    """پذیرش ردیف‌های در حال انقضا پیش از ثبت کاربر و استعلام از پنل."""
+    tg_user, db, tenant = identity
+    _select_legacy_expiring_rows(db, tg_user["id"])
+    return _persist_verified_user(tenant, tg_user)
+
+
+@app.get("/api/expiring")
+async def api_expiring(auth=Depends(_require_expiring_user)):
+    tg_id, db, _ = auth
+    rows = _select_legacy_expiring_rows(db, tg_id)
     if not rows:
         return []
 
