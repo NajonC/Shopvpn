@@ -1,0 +1,19 @@
+{
+  "packet": "P10-supplement",
+  "revision": "728122a0ba15b1c38057529e2b96f23f834afe32",
+  "cases": 18,
+  "passes": 10,
+  "failures": {
+    "tests.integration.test_composite_provider_multiitem_request_text::test_p12_miniapp_webhooks_and_status_multiitem[custom_webhook-secondary_composite]": "AssertionError: p12 api_custom_gateway_webhook must refuse multi-item/request composite before log/complete\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+    "tests.integration.test_composite_provider_multiitem_request_text::test_p12_miniapp_webhooks_and_status_multiitem[custom_webhook-request_only_composite]": "AssertionError: p12 api_custom_gateway_webhook must refuse multi-item/request composite before log/complete\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+    "tests.integration.test_composite_provider_multiitem_request_text::test_p12_miniapp_webhooks_and_status_multiitem[custom_return-secondary_composite]": "AssertionError: p12 api_custom_gateway_return must refuse multi-item/request composite before remote verify\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+    "tests.integration.test_composite_provider_multiitem_request_text::test_p12_miniapp_webhooks_and_status_multiitem[custom_return-request_only_composite]": "AssertionError: p12 api_custom_gateway_return must refuse multi-item/request composite before remote verify\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_provider_routes_origin[custom_webhook-custom_orig_composite]": "AssertionError: p13 api_custom_gateway_webhook must refuse composite originating order before log/complete\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_provider_routes_origin[custom_webhook-pool_orig_composite]": "AssertionError: p13 api_custom_gateway_webhook must refuse composite originating order before log/complete\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_provider_routes_origin[custom_return-custom_orig_composite]": "AssertionError: p13 api_custom_gateway_return must refuse composite originating order before remote verify\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_provider_routes_origin[custom_return-pool_orig_composite]": "AssertionError: p13 api_custom_gateway_return must refuse composite originating order before remote verify\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code"
+  },
+  "errors": 0,
+  "skips": 0,
+  "exit_code": 1
+}

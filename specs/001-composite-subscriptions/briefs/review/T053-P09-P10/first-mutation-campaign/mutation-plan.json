@@ -1,0 +1,464 @@
+[
+  {
+    "id": "blupal-missing-early",
+    "edits": {
+      "miniapp/server.py": "333c8f7d41cb11f19a75ad7af8195101d7f349e4b6bae0fb33352b6b7f6c16e9"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 before provider/payment"
+  },
+  {
+    "id": "blupal-late-after-provider",
+    "edits": {
+      "miniapp/server.py": "20c334d8727cf0664ef11fe6d1c3894bfa336d53872024afe8b262823b725500"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 early admission before provider"
+  },
+  {
+    "id": "blupal-missing-post-await",
+    "edits": {
+      "miniapp/server.py": "e8b56954b051134b658dff05a61fc32b5f89ada69b941ec761e8f1c9ffc49e6b"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_during_verify-dict-pending]"
+    ],
+    "rule": "FR084 origin change during provider await"
+  },
+  {
+    "id": "blupal-stale-invoice",
+    "edits": {
+      "miniapp/server.py": "2f4bd98b17742498e4c9ba14a52f49dd617c16d15aceb9331029e34683bbf839"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]"
+    ],
+    "rule": "FR084 fresh invoice marker after await"
+  },
+  {
+    "id": "blupal-reject-disappeared-legacy",
+    "edits": {
+      "miniapp/server.py": "a081071724a19a2043e9b5704e2ea5476b8343a5c308b9751f3711f421987d42"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-invoice_disappears-dict-pending]"
+    ],
+    "rule": "FR081 verified legacy snapshot survives disappearance"
+  },
+  {
+    "id": "blupal-extra-public-getter",
+    "edits": {
+      "miniapp/server.py": "742bc5fa87f405a73a539830e414c8cd55c1bb7130dd2f35662637a3a3b77414"
+    },
+    "tests": [
+      "tests/integration/test_composite_provider_callbacks_later.py::test_callbacks_later[legacy-blupal]"
+    ],
+    "rule": "FR081 native public getter order"
+  },
+  {
+    "id": "custom-missing-admission",
+    "edits": {
+      "miniapp/server.py": "a37b6e53a87eb47171de09bcd24800801c02c0ce28aa0275baaff469b6681322"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[custom-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 each wrapper independently admits before effects"
+  },
+  {
+    "id": "custom-wrong-reseller-error",
+    "edits": {
+      "miniapp/server.py": "f57c8c32f26d58b02526679a37ba687215bc26ec892997e857e62d6c689c952d"
+    },
+    "tests": [
+      "tests/integration/test_composite_settlement_wrappers_later.py::test_wrappers_later[later-custom]"
+    ],
+    "rule": "FR005 wrapper-specific explicit reseller refusal"
+  },
+  {
+    "id": "generic-missing-admission",
+    "edits": {
+      "miniapp/server.py": "695d299e2ce7d5023c87b17d656a6c6935a489958ed975ff3ef03ff6f27ae429"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[generic-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 each wrapper independently admits before effects"
+  },
+  {
+    "id": "generic-wrong-reseller-error",
+    "edits": {
+      "miniapp/server.py": "5da98c5c29ce87dc9bc4603e4bd7fd980807cd12fb103dbc1ab0c34883265d08"
+    },
+    "tests": [
+      "tests/integration/test_composite_settlement_wrappers_later.py::test_wrappers_later[later-generic]"
+    ],
+    "rule": "FR005 wrapper-specific explicit reseller refusal"
+  },
+  {
+    "id": "custom-late-after-status",
+    "edits": {
+      "miniapp/server.py": "a7c053e76113fafc180e36630f19da1d8fbffb0dbed62d4431c8c7a06a429b5d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[custom-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 before invoice completion write"
+  },
+  {
+    "id": "custom-completed-bypass",
+    "edits": {
+      "miniapp/server.py": "3cf8e499594e56edf0b09b5f209c15ad59bfdaf330b7fe1e5e14d38fa23b3644"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[custom-bank_reverse-origin_order-dict-completed]"
+    ],
+    "rule": "FR005 completed wrapper admission"
+  },
+  {
+    "id": "generic-terminal-origin-bypass",
+    "edits": {
+      "miniapp/server.py": "828641eeeb2e871bdb6696ccea9b800bc441ee1ac2c301b06e248f58e59bdbc1"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_generic_terminal_admission_without_new_parent_getters[dict-origin_order-bank_reverse]"
+    ],
+    "rule": "FR005 terminal orders retain origin protection"
+  },
+  {
+    "id": "generic-terminal-new-getter-fault-swallow",
+    "edits": {
+      "miniapp/server.py": "208bf77fc30548e67e8b69c2a158ac145f58f933014938d4b3072f93796dcdca"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_generic_terminal_admission_without_new_parent_getters[dict-legacy-bank_forward]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_generic_terminal_admission_without_new_parent_getters[dict-legacy-bank_reverse]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_generic_terminal_admission_without_new_parent_getters[dict-legacy-custom]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_generic_terminal_admission_without_new_parent_getters[dict-legacy-test]"
+    ],
+    "rule": "FR081 avoid introducing and swallowing terminal parent getter faults"
+  },
+  {
+    "id": "webhook-missing-admission",
+    "edits": {
+      "miniapp/server.py": "327fa44514b908dd282c06e2c5d7cfd783bbe08b195d11108ad6538a7c88e2b4"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[webhook-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 webhook before log/status"
+  },
+  {
+    "id": "webhook-late-after-log",
+    "edits": {
+      "miniapp/server.py": "0d8c231a4e473c4c737c3323e35f7d9d3ed404472ab07a7c887b5b7e5a0df820"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[webhook-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 webhook first SQL log must follow admission"
+  },
+  {
+    "id": "webhook-completed-bypass",
+    "edits": {
+      "miniapp/server.py": "87fc42c195310987a5e1782324364fcafaf1ddc5f4bc32de5ceb7d5f9a3be6bc"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[webhook-bank_reverse-origin_order-dict-completed]"
+    ],
+    "rule": "FR005 terminal callback must reject"
+  },
+  {
+    "id": "webhook-skip-authenticity",
+    "edits": {
+      "miniapp/server.py": "555be4b36154184e445428329fa75c9a39a9e8aa19fdc200e43d3dfae354ac17"
+    },
+    "tests": [
+      "tests/integration/test_composite_custom_webhook_upstream.py::test_custom_webhook_controls[invalid_auth]"
+    ],
+    "rule": "FR084 preserve webhook authentication"
+  },
+  {
+    "id": "return-missing-initial",
+    "edits": {
+      "miniapp/server.py": "719fcbc13b12fe16d5638906109341164d122987f56f9e2ecf5afd2dead29b5e"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[return-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 return admission before amount compute"
+  },
+  {
+    "id": "return-missing-compute-recheck",
+    "edits": {
+      "miniapp/server.py": "489da48518f11f07be2a5b35b5d514956031ed1911d170defd226213b097c090"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_origin_interleavings[origin_during_compute-dict-bank_reverse]"
+    ],
+    "rule": "FR084 compute await eligibility before provider"
+  },
+  {
+    "id": "return-missing-verify-recheck",
+    "edits": {
+      "miniapp/server.py": "ee62c67633e1eeb95947feccec627d2e781d764a288750323438b8204da0b60a"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_origin_interleavings[origin_low_verify-dict-bank_reverse]"
+    ],
+    "rule": "FR084 provider await before amount/admin/status"
+  },
+  {
+    "id": "return-missing-error-recheck",
+    "edits": {
+      "miniapp/server.py": "1897e01b56f1f4b332e16e2856dcd1cf016fbfd0eca9d1b8917ac87fcd93d7c4"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_origin_interleavings[origin_error_verify-dict-bank_reverse]"
+    ],
+    "rule": "FR084 verification errors recheck before failure write"
+  },
+  {
+    "id": "return-stale-invoice-recheck",
+    "edits": {
+      "miniapp/server.py": "25037f7494d35524113709eccc0c46bd30d83e0bef6d8409ff1a74f2b9b387f7"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_origin_interleavings[invoice_during_verify-dict-bank_reverse]"
+    ],
+    "rule": "FR084 current invoice marker"
+  },
+  {
+    "id": "return-no-admin-await-recheck",
+    "edits": {
+      "miniapp/server.py": "eb8f688d3c9a5032f3c28968ec4379c46c34b17a8f476971e123b30cb61fdf9f"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_recheck_fallback_and_each_admin_await[admin_send]"
+    ],
+    "rule": "FR084 each notification await before next effect"
+  },
+  {
+    "id": "return-no-fallback-recheck",
+    "edits": {
+      "miniapp/server.py": "27656822b0f4313c541c99a2133ae8e70094afb1b79eb34730fd4587b902010d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_recheck_fallback_and_each_admin_await[compute_fallback]"
+    ],
+    "rule": "FR084 amount fallback cannot bypass eligibility"
+  },
+  {
+    "id": "return-reject-disappeared-legacy",
+    "edits": {
+      "miniapp/server.py": "32d0708160415278d75e96f342043176a8d99b1bda0193b266c80e25cb88fd86"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_origin_interleavings[invoice_disappears-dict-bank_reverse]"
+    ],
+    "rule": "FR081 original verified snapshot fallback"
+  },
+  {
+    "id": "custom-recheck-wrong-configured-gateway",
+    "edits": {
+      "miniapp/server.py": "14160afb4a05de64165fd3e4c0cf62e04fa89dc65e071cf49907bb8567c60672"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_fresh_invoice_keeps_configured_gateway_scope[decoy]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_fresh_invoice_keeps_configured_gateway_scope[selected]"
+    ],
+    "rule": "FR084 current invoice remains scoped to configured gateway"
+  },
+  {
+    "id": "callback-skip-order-domain",
+    "edits": {
+      "miniapp/server.py": "a2c42a586b3183409ff786edbd1cef6861734cef468464c7ea56dec59aaa9b6b"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[webhook-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 typed order domain"
+  },
+  {
+    "id": "callback-skip-reseller-domain",
+    "edits": {
+      "miniapp/server.py": "abce410ae7f5d59d881c630e543ef87a7a4d8f33e808066c312dfc8935050101"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_blupal_reseller.py::test_composite_reseller_refused_before_settlement[complete_reseller_request_gateway_payment-product-dict]",
+      "tests/integration/test_composite_miniapp_blupal_reseller.py::test_composite_reseller_refused_before_settlement[success-product-dict]"
+    ],
+    "rule": "FR005 reseller classification before provider/settlement"
+  },
+  {
+    "id": "invoice-marker-combined-loss",
+    "edits": {
+      "miniapp/server.py": "1ceebc737eeb24f23dafdfce8dcfc9fa15dbaabb74aa96b548ae8a01e5f66578",
+      "composite/identification.py": "c50ea450d44f474fd51156940c22b9683df70276ab9940b52a3b9bf9a069c9e8"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_return_origin_interleavings[invoice_during_verify-dict-bank_reverse]"
+    ],
+    "rule": "FR005 explicit invoice marker redundant protections removed together"
+  },
+  {
+    "id": "classifier-ignore-order-marker",
+    "edits": {
+      "composite/identification.py": "43151d8b40ca26e8e72e5d0f1c5c58eec0f14e24477e09cc5eba2ef69bc74776"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[custom-origin_order-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[custom-custom-origin_order-dict-pending]"
+    ],
+    "rule": "Findings1 originating order only"
+  },
+  {
+    "id": "classifier-ignore-origin-product",
+    "edits": {
+      "composite/identification.py": "7efbebccd268e354c6e8eeb09b76aaee59e6ff3dcfafa0a772a6aad96a26faa6"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_product-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[return-bank_reverse-origin_product-dict-pending]"
+    ],
+    "rule": "Findings1 originating bank product only"
+  },
+  {
+    "id": "classifier-ignore-custom-product",
+    "edits": {
+      "composite/identification.py": "49067680c5cd735f998ae1f72b18334adf4cea50c948ce8b841e2c0d9d41a4dc"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[test-origin_product-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[generic-custom-origin_product-dict-pending]"
+    ],
+    "rule": "Findings1 custom/test originating product"
+  },
+  {
+    "id": "classifier-ignore-renewal-target",
+    "edits": {
+      "composite/identification.py": "249d952e4f4166f2bf36a4162ebddd428b7da1caea8e3353a7c2403a5fc2462d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[return-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR005 owned renewal target"
+  },
+  {
+    "id": "classifier-ignore-custom-origin",
+    "edits": {
+      "composite/identification.py": "db9e6a2377cd650defab87824e55cde9a2a1c730f44723b9a1d9d4280a99eeea"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[custom-origin_order-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[custom-test-origin_order-dict-pending]"
+    ],
+    "rule": "Findings1 custom/test originating purchase"
+  },
+  {
+    "id": "classifier-ignore-forward-origin",
+    "edits": {
+      "composite/identification.py": "214e00dfb7b41e4485c734a682040b94bcd4fbea3f3667415e9807a65e7b6a11"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_forward-origin_order-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[webhook-bank_forward-origin_order-dict-pending]"
+    ],
+    "rule": "Findings1 bank forward origin"
+  },
+  {
+    "id": "classifier-ignore-reverse-origin",
+    "edits": {
+      "composite/identification.py": "8b8457da8966cccab7d8acec912696c74c00b524e84a0206cb2c339f29176fca"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[return-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "Findings2 NULL-forward same-owner reverse orders.config_id"
+  },
+  {
+    "id": "classifier-ignore-origin-owner",
+    "edits": {
+      "composite/identification.py": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-foreign_origin-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[custom-custom-foreign_origin-dict-pending]"
+    ],
+    "rule": "FR084 foreign origin must not taint owned target"
+  },
+  {
+    "id": "callback-overstrict-legacy",
+    "edits": {
+      "miniapp/server.py": "174763fec9449e544160bd31307cc2772410383c32101955eaca1a7a76317ec1"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[return-bank_reverse-legacy-dict-pending]"
+    ],
+    "rule": "FR081 native callback remains allowed"
+  },
+  {
+    "id": "classifier-overstrict-premigration",
+    "edits": {
+      "composite/identification.py": "a3d4e635837f514f9cc3d8975dee658479c1d0dddd65f29254529eca282ac1b9"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-premigration-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[return-bank_reverse-premigration-dict-pending]"
+    ],
+    "rule": "FR081 pre-migration rows without service_kind"
+  },
+  {
+    "id": "classifier-overstrict-null-forward",
+    "edits": {
+      "composite/identification.py": "0a56a03ac34511f4e392a03b58cfe02e24503c9ac9dafff72c7822d15c3d1759"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[return-bank_reverse-legacy-dict-pending]"
+    ],
+    "rule": "FR081 valid legacy NULL-forward bank"
+  },
+  {
+    "id": "callback-overstrict-topup-domain",
+    "edits": {
+      "miniapp/server.py": "a73623b64c2cf4b4db4f6b4154ab5b12e27c18951ff90c125ffc18d71a5ab820"
+    },
+    "tests": [
+      "tests/integration/test_composite_generic_topup.py::test_generic_topup_credit_message_isolation_repeat[1234-None-dict]",
+      "tests/integration/test_composite_generic_topup.py::test_generic_topup_credit_message_isolation_repeat[1234-composite-dict]",
+      "tests/integration/test_composite_generic_topup.py::test_generic_topup_credit_message_isolation_repeat[1234-legacy-dict]"
+    ],
+    "rule": "FR081 topup with unrelated composite order remains allowed"
+  },
+  {
+    "id": "callback-disclose-reference",
+    "edits": {
+      "miniapp/server.py": "b876fdbecaea6b6f45cc9f04938f60ecc0f1f3bb763d1679082e6fd0a2b9dee9"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p09_blupal_origins.py::test_blupal_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]",
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[webhook-bank_reverse-origin_order-dict-pending]"
+    ],
+    "rule": "FR084 refusal excludes selected resource fields"
+  },
+  {
+    "id": "custom-lost-repeat-barrier",
+    "edits": {
+      "miniapp/server.py": "414fb5981e5cca504df77acb92c67b3d1e85d6f6fef2d211d02f81b3dce9dc21"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p10_custom_origins.py::test_custom_origin_admission[custom-bank_reverse-legacy-dict-pending]"
+    ],
+    "rule": "FR081 completed custom duplicate has no status or handoff effects"
+  }
+]

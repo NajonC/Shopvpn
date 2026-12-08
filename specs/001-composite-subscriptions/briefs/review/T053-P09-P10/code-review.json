@@ -1,0 +1,56 @@
+{
+  "functions": {
+    "api_blupal_webhook": {
+      "path": "miniapp/server.py",
+      "line": 2565,
+      "sha256": "c17240a1effaee2ec5d6394004f69b35e46b5b43a883b0f6dcdd5095fd27fb28"
+    },
+    "_complete_custom_gateway_payment": {
+      "path": "miniapp/server.py",
+      "line": 3324,
+      "sha256": "45cf7d54cd76ebd733fbdafae299c532d2e9d90dc9d38a28e39802d57f5428fd"
+    },
+    "_complete_generic_gateway_payment": {
+      "path": "miniapp/server.py",
+      "line": 3376,
+      "sha256": "67ee4de836662047222cf920221a61c2c32393197fb5db88e8a93eef6d61ca82"
+    },
+    "api_custom_gateway_webhook": {
+      "path": "miniapp/server.py",
+      "line": 3597,
+      "sha256": "b9c48028112b7dfa3541715e9cdb3f1d4d0de4e9a703472bd4cb61321d6ee9ce"
+    },
+    "api_custom_gateway_return": {
+      "path": "miniapp/server.py",
+      "line": 3774,
+      "sha256": "30a59e122f12554dc70f8983562615e7a594d7c93d3c0b7b8805e9d46a70c6bd"
+    },
+    "_get_callback_invoice_for_admission": {
+      "path": "miniapp/server.py",
+      "line": 3858,
+      "sha256": "26cdb54f03c172ba12eb48138bec24107820a29cc4d3d9ca3b4f2e98992c688d"
+    }
+  },
+  "shared_classifier": "composite/identification.py;unchanged",
+  "source_rules": [
+    "T053",
+    "Findings1-4",
+    "FR005",
+    "FR081",
+    "FR084",
+    "FR086",
+    "NG01",
+    "NG02",
+    "NG06",
+    "NG07",
+    "SC012",
+    "constitutionI/II/III/VI"
+  ],
+  "independent_review": "Allchangedlinesandnewtestsreviewed; typed source/origin authority, earlyandlate admission, native publicgetterorder/terminal/fault/repeats, configuredgatewayscope and secret-free refusals verified. No broad exception suppression remains in new admission.",
+  "real_code_mutations": 44,
+  "survivors": 0,
+  "invalids": 0,
+  "no_new_skips_xfails_or_weakened_tests": true,
+  "entry_tracked_paths": 5726,
+  "preserved_exclusions": 17
+}

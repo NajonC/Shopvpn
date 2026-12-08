@@ -1,0 +1,24 @@
+diff --git a/miniapp/server.py b/miniapp/server.py
+index 1b997173..73024af1 100644
+--- a/miniapp/server.py
++++ b/miniapp/server.py
+@@ -2594,7 +2594,11 @@ async def api_blupal_webhook(request: Request, tenant: Tenant = Depends(get_tena
+                               raw_body=json.dumps(body, ensure_ascii=False))
+         return {"status": "ignored"}
+ 
++    _reject_composite_callback_invoice(db, invoice)
++
+     result = await blupal_payment.try_verify_and_finalize(db, invoice)
++    current_invoice = _get_callback_invoice_for_admission(db, "blupal", invoice_id)
++    _reject_composite_callback_invoice(db, current_invoice or invoice)
+     db.log_webhook_event(gateway="blupal", txn_id=invoice_id, verified=(result == "verified_now"),
+                           status=result, raw_body=json.dumps(body, ensure_ascii=False))
+     if result != "verified_now":
+@@ -3798,6 +3802,7 @@ def _get_callback_invoice_for_admission(db: Database, gateway: str, reference):
+     table, column, getter = {
+         "plisio": ("crypto_invoices", "txn_id", "get_crypto_invoice_by_txn"),
+         "abangateway": ("abangateway_invoices", "invoice_id", "get_abangateway_invoice_by_invoice_id"),
++        "blupal": ("blupal_invoices", "invoice_id", "get_blupal_invoice_by_invoice_id"),
+     }[gateway]
+     get_conn = getattr(db, "_get_conn", None)
+     if callable(get_conn):

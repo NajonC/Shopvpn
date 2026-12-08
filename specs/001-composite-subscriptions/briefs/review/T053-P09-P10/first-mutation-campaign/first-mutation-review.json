@@ -1,0 +1,17 @@
+{
+  "runner": "c4582fe2490b4799b4b1f4e10d50d239",
+  "disposition": "incomplete; no final acceptance credit",
+  "prechange_cases": 517,
+  "prechange_expected_failures": 244,
+  "prechange_controls": 273,
+  "baseline_passes": 49,
+  "executed_mutations": 21,
+  "diagnostic_kills": 20,
+  "survivor": "return-missing-verify-recheck",
+  "finding": "Low-amount interleaving notification spy asserted payload before recording attempted side effect; the assertion was caught by native best-effort notification handling, and the later per-admin admission guard masked removal of the earlier verification guard. Move the notify event before payload assertions to make any forbidden admin attempt observable. This is a test-observability correction; no production change currently required. Re-run full suite and mutation campaign on final changed tests.",
+  "raw_diagnostics": "/home/nojan/.local/state/t053-batch5-mutations-_behumju",
+  "raw_hashes_reviewed": true,
+  "source_stable": true,
+  "scratch_cleaned": true,
+  "remaining_runner": "e6479b6ceedc4442aadc504ef48f9b9d; keep pinned source stable until its notification"
+}

@@ -1,0 +1,101 @@
+# Brief T053-P09: BluPal callbacks and finalizers
+
+- **Status**: approved
+- **Tasks**: T053 partial; keep unchecked
+- **Packet type**: implementation
+- **Orchestrator**: actual/recommended codex/gpt-6.1-sol/xhigh; payment and authority across callback branches
+- **Coder**: antigravity/gemini-4-hydrogen
+- **Coder options**: thought_level=xhigh
+- **Tests written by**: orchestrator (money, authority/secrets and repeat safety)
+
+## Goal
+
+Reject composite BluPal Mini App callbacks before payment verification/log/claim/fulfillment effects. Cover target-origin-only markers and NULL-forward same-owner reverse bank orders; preserve native callback results and fault/repeat behavior. Recheck eligibility after awaited provider verification before subsequent local effects.
+
+## What already exists
+
+`miniapp/server.py:api_blupal_webhook(request, tenant)` at2565–2777 parses the selected invoice, awaits `blupal_payment.try_verify_and_finalize`, logs and dispatches reseller/topup/renewal/custom/auto/direct/stock finalizer branches. `_reject_composite_callback_invoice(db: Database, invoice) -> None` at3809 is the shared typed invoice admission helper. `_get_callback_invoice_for_admission(db, gateway, reference)` at3796 reads fresh metadata without changing legacy public getter order; its whitelist currently covers Plisio and Aban. Reuse these helpers, adding the BluPal mapping only. Production baseline HEAD728122a0; P09 focus580=475pass+105intendedfailures (57inherited +48new); topup controls added to final focus.
+
+`composite/identification.py:invoice_is_composite(db, invoice, *, conn=None)` resolves explicit invoice markers and typed order/reseller references, including owned target-origin custom/test/bank forward/reverse classifiers. P07 helper uses a connection for reseller references to preserve settlement getter/fault ordering; normal order classification preserves owned-getter views. No duplicate classifier needed.
+
+## Rules
+
+1. “Server-side checks MUST reject unsupported Mini App/reseller-store/supply/direct endpoint paths and unauthorized staff/customer actions, rather than merely hide controls.” [spec FR-005]
+2. “Preserve affected legacy single-panel, stock-link, custom/test/gift, payment, reminder, provider and reseller behavior, including separate manual carryover versus automatic replacement renewal and existing add-ons/naming/transfers.” [spec FR-081]
+3. “Composite records MUST NOT accidentally enter legacy single-panel renewal, connection-alert, delete, supply or grant logic.” [spec FR-081]
+4. “Existing legacy surfaces remain compatible.” [spec NG-01]
+5. “Preserve callback authenticity.” [spec FR-084]
+
+## Files
+
+Change only `miniapp/server.py:api_blupal_webhook` at2565–2777 for admission and post-await recheck, and add BluPal to the whitelist of `_get_callback_invoice_for_admission` at3796–3806. All other functions/imports/helpers stay unchanged.
+
+Read only:
+- `composite/identification.py`, existing callback admission helper in `miniapp/server.py`.
+- `blupal_payment.py:try_verify_and_finalize` at135–183 (provider verification boundary, already T052guarded).
+- `tests/integration/test_composite_miniapp_blupal_auto.py`, `test_composite_miniapp_blupal_custom_renewal.py`, `test_composite_miniapp_blupal_direct.py`, `test_composite_miniapp_blupal_inline_stock.py`, `test_composite_miniapp_blupal_pool_renewal.py`, `test_composite_miniapp_blupal_reseller.py`, `test_composite_miniapp_blupal_topup.py` and their imported harness dependencies.
+- `tests/integration/test_composite_t053_p09_blupal_origins.py`: staged sensitive owner tests; never edit.
+- `tests/characterization/test_unsupported_surfaces.py`, `tests/contract/test_provider_factory_legacy.py`.
+- `specs/001-composite-subscriptions/briefs/review/T053-P09-P10/focus.py`, `P09-targets.json` only; prior `review/T053-P07-P08/focus.py` and `P08-targets.json` for the required Aban regression check.
+- This brief and all existing tests/evidence are protected/read-only.
+
+## Interfaces
+
+Preserve the route/signature/body-form-query invoice selection, missing400/unknown ignored logs, provider verification authenticity and return values. Call the existing helper on the selected invoice after successful lookup and before `try_verify_and_finalize` or any log/auth/payment/claim/fulfillment effect. This applies to pending and completed invoices. After the awaited provider call, re-read the selected invoice using `_get_callback_invoice_for_admission(db, "blupal", invoice_id)` and apply the helper again to `current_invoice or invoice` before the first subsequent local webhook log or business dispatch. Keep dispatch on the original verified invoice snapshot; disappearance of a legacy invoice must retain original dispatch behavior. No extra public invoice getter call is allowed. This prevents an origin becoming composite during provider await from reaching local claim/fulfillment. The external provider boundary keeps its existing behavior; do not modify it.
+
+Unsupported selection must raise HTTP403 detail exactly `composite_unsupported`. Only the selected typed invoice is classified; keep wallet topups and unrelated composite rows allowed. Preserve foreign-origin ownership filtering, NULL bank forward links with same-owner reverse orders.config_id, custom/test parents, dict/sqlite mappings and pre-migration rows without service_kind. No secret/resource fields in refusal.
+
+Retain all existing exact native verifier/log/status/claim/renewal/stock/provision/custom-notification/reseller/topup/referral/delivery/fault/repeat sequences. Do not swallow operational errors, impose a service_kind requirement, change the classifier or other callbacks.
+
+## Tests
+
+Already written and staged; never change tests. The six inherited suites have52missing-T053IDs; actual BluPal callback bindings add5more originally grouped underP11. New104 owner cases: four targets × five modes(origin-order/origin-product/legacy/foreign-origin/pre-migration) × dict/sqlite × pending/completed invoice; plus eight deterministic origin-during-provider interleavings and16invoice-marked/disappeared controls. Protected callbacks replay twice with403,noeffects and full unchangedSQLdump. Native cases assert exact provider handoff/status/order/notification/repeat results. Interleavings mark only the originating purchase during the await and assert only the provider event occurs, with no local log/payment/claim/auth or fulfillment afterward.
+
+## How to check
+
+From `/home/nojan/projects/shopvpn-develop/Shopvpn`:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T053-P09-P10/focus.py P09 --output /tmp/t053-p09-coder-check`
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T053-P07-P08/focus.py P08 --output /tmp/t053-p09-aban-check`
+All selected cases must pass, including unchanged P08's580cases,0errors/skips. Do not run the full suite. Other inherited T053failures remain outside scope.
+
+Expected tree: HEAD728122a0; staged new P09owner test; untracked P09brief/review/T053-P09-P10 artifacts; exact17historical exclusions. Only the two specified server functions may change. Orchestrator may update this read-only brief's delegation log while you run.
+
+## Out of scope
+
+P01–P08 implementations; payment/verifier module changes; custom callbacks P10; Noapay/card/SMS/card-status Findings1–3 P11; Telegram/AI/admin/reseller entry points; tests; git mutations/worktrees/pushes; skills/integration/config/dependencies/live services. Finding4 stays accepted P02.
+
+## Open points
+
+None.
+
+---
+
+## Rules for this job
+
+You are the coder for the brief above. It has everything you need.
+
+1. **Stay inside the brief.** Read the files it names, and files those import if you need to. Don't read anything else under `specs/`, `docs/`, `.specify/`, `.claude/` or `.agents/`: those files are large and you don't need them. If something seems to be missing, stop and say what.
+2. **Change only the files listed under Files.** Create no other files in the repository; pytest's cache and `__pycache__` folders are fine.
+3. **Tests first.** Write the tests assigned to you and check they fail for the intended missing behavior, then implement until they pass when implementation is in scope. If tests are already written, run them but never change them.
+   - **Test-only packets:** stop after writing and running the assigned tests; the production implementation/DDL belongs to a later task. Report failing test IDs and reasons, distinguishing intended missing behavior from fixture, collection or assertion errors. Do not add production stubs, skips or fake passing implementations to make this packet green. Missing tables or `NotImplementedError` alone do not establish test quality: the orchestrator independently validates against a reference and mutations before acceptance.
+   - **Characterization tests** are different. When the brief says its tests characterize existing code, that code is already there and you write no code: the tests must pass against it as it is. Fake only what the brief says to fake; the code under test runs for real. If a test fails because the code does something other than the brief says, don't change the expected value and don't touch the code: stop and report what the code actually does.
+4. **Never weaken a test.** Don't change, skip, delete or loosen any existing test, don't add `skip` or `xfail` marks, and don't make a test pass by changing what it checks. If an existing test fails because of what the brief asks for, and the brief doesn't say that test was changed for this job, leave it as it is: stop and report the test and the conflict.
+5. **Leave git alone.** `git status` and `git diff` are fine. Don't run `git add`, `commit`, `stash`, `checkout`, `restore`, `reset`, `clean` or anything else that changes git state.
+6. **No network, no real services.** Don't contact real servers, VPN panels, payment services or Telegram. Don't install packages unless the brief says to, and never add a dependency it doesn't list.
+7. **No real secrets.** Use the fake values from the brief, or obviously fake ones. Never print or log a token or password.
+8. **Match the surrounding code**: naming, docstrings, comments and error handling.
+9. **Fix nothing else.** No refactors, renames or fixes outside the brief, even if something looks wrong. Mention it in your report instead.
+10. **Don't guess.** If the brief contradicts the code, is unclear or seems impossible, stop and report. Stopping with a clear question is a good result.
+    Do the work yourself; do not start subagents, child tasks or new threads. Do not inspect or edit the orchestrator's reviewer-only reference/mutation artifacts unless the brief explicitly permits a particular file.
+11. **Finish with the checks.** Run every command under "How to check", then end your reply with this report:
+
+## Report
+
+- Status: done | stopped (why)
+- Files changed: <paths>
+- Commands run: <command>: <result, with the last lines of output>
+- Tests: <N> passed, <N> failed
+- Expected pending failures: <test IDs/reasons and implementing task from the brief, or "none">
+- Unexpected failures: <test IDs/reasons, or "none">
+- Assumptions: <what you decided that the brief didn't say, or "none">
+- Concerns: <anything that looked wrong, or "none">
