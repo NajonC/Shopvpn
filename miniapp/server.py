@@ -3324,6 +3324,16 @@ def api_list_public_gateways(auth=Depends(_require_public_gateways_user), amount
 async def _complete_custom_gateway_payment(db: Database, tenant: "Tenant", invoice) -> None:
     """بعد از تایید قطعی پرداخت یک درگاه سفارشی (چه از طریق webhook چه از طریق verify)،
     سفارش/شارژ کیف پول را همان‌طور که برای Plisio/آبان‌گیت‌وی انجام می‌شود تکمیل و تحویل می‌دهد."""
+    try:
+        kind = invoice["kind"]
+    except (KeyError, IndexError, TypeError):
+        kind = None
+    try:
+        _reject_composite_callback_invoice(db, invoice)
+    except HTTPException as exc:
+        if kind == "reseller_request" and exc.status_code == 403 and exc.detail == "composite_unsupported":
+            raise ValueError("composite_unsupported") from exc
+        raise
     if invoice["status"] == "completed":
         return
     db.update_custom_gateway_invoice_status(invoice["id"], "completed")
@@ -3368,6 +3378,27 @@ async def _complete_generic_gateway_payment(db: Database, tenant: "Tenant", invo
     درگاه‌های خودکار (درگاه سفارشی، کارت‌به‌کارت خودکار و ...) بعد از این‌که
     خودشان وضعیت invoice را در جدول مخصوص خودشان 'completed' کردند، صدا می‌زنند.
     invoice فقط باید کلیدهای kind/ref_id/user_id/amount_toman را داشته باشد."""
+    try:
+        kind = invoice["kind"]
+    except (KeyError, IndexError, TypeError):
+        kind = None
+    if kind == "order":
+        selected_order = db.get_order(invoice["ref_id"])
+        if selected_order and selected_order["status"] != "pending":
+            if row_is_composite(invoice) or row_is_composite(selected_order):
+                raise HTTPException(status_code=403, detail="composite_unsupported")
+            get_conn = getattr(db, "_get_conn", None)
+            if callable(get_conn):
+                with get_conn() as conn:
+                    if invoice_is_composite(db, invoice, conn=conn):
+                        raise HTTPException(status_code=403, detail="composite_unsupported")
+                return
+    try:
+        _reject_composite_callback_invoice(db, invoice)
+    except HTTPException as exc:
+        if kind == "reseller_request" and exc.status_code == 403 and exc.detail == "composite_unsupported":
+            raise ValueError("composite_unsupported") from exc
+        raise
 
     async def _notify(chat_id: int, text: str):
         try:
@@ -3601,6 +3632,14 @@ async def api_custom_gateway_webhook(gateway_key: str, request: Request, tenant:
                               error="فاکتور پیدا نشد.", raw_body=json.dumps(body, ensure_ascii=False))
         return {"status": "ignored"}
 
+    _reject_composite_callback_invoice(db, invoice)
+    try:
+        kind = invoice["kind"]
+    except (KeyError, IndexError, TypeError):
+        kind = None
+    if kind == "reseller_request" and invoice_is_composite(db, invoice):
+        raise HTTPException(status_code=403, detail="composite_unsupported")
+
     db.log_webhook_event(gateway=gw_log_name, txn_id=ref_val, verified=True,
                           status=str(parsed.get("success")), raw_body=json.dumps(body, ensure_ascii=False))
 
@@ -3743,6 +3782,21 @@ async def api_custom_gateway_return(gateway_key: str, request: Request, txn: str
     if not invoice:
         return HTMLResponse("<h3>فاکتور پیدا نشد.</h3>", status_code=404)
 
+    def _admit_invoice(candidate) -> None:
+        _reject_composite_callback_invoice(db, candidate)
+        try:
+            kind = candidate["kind"]
+        except (KeyError, IndexError, TypeError):
+            kind = None
+        if kind == "reseller_request" and invoice_is_composite(db, candidate):
+            raise HTTPException(status_code=403, detail="composite_unsupported")
+
+    def _recheck_admission() -> None:
+        current = _get_callback_invoice_for_admission(db, "custom", (row["id"], invoice["txn_id"]))
+        _admit_invoice(current if current is not None else invoice)
+
+    _admit_invoice(invoice)
+
     gw = payment_engine.GenericGateway(config)
     query = dict(request.query_params)
     success_text = "پرداخت شما تایید شد ✅"
@@ -3755,11 +3809,13 @@ async def api_custom_gateway_return(gateway_key: str, request: Request, txn: str
             except custom_gateway_payment.CustomGatewayPaymentError:
                 # اگه الان (مثلاً نبود موقت نرخ دلار) قابل‌محاسبه نبود، مثل قبل از amount_toman استفاده کن
                 verify_amount = invoice["amount_toman"]
+            _recheck_admission()
             result = await gw.verify(
                 amount=verify_amount, amount_toman=invoice["amount_toman"],
                 order_id=invoice["txn_id"], gateway_ref=invoice["gateway_ref"] or "",
                 query=query, tenant_id=tenant.tenant_id or "main",
             )
+            _recheck_admission()
             ok = bool(result.get("success"))
             if ok and not _gateway_amount_ok(config, invoice, result.get("amount")):
                 ok = False
@@ -3775,10 +3831,12 @@ async def api_custom_gateway_return(gateway_key: str, request: Request, txn: str
                             )
                     except Exception:
                         pass
+                    _recheck_admission()
         else:
             # بدون verify_request: صرفاً به وب‌هوکی که قبلاً رسیده (اگر رسیده) تکیه می‌کنیم
             ok = invoice["status"] == "completed"
     except payment_engine.PaymentEngineError as e:
+        _recheck_admission()
         ok = False
         success_text = f"خطا در استعلام پرداخت: {e}"
 
@@ -3799,12 +3857,21 @@ async def api_custom_gateway_return(gateway_key: str, request: Request, txn: str
 
 def _get_callback_invoice_for_admission(db: Database, gateway: str, reference):
     """Read admission metadata without changing legacy invoice getter ordering."""
+    get_conn = getattr(db, "_get_conn", None)
+    if gateway == "custom":
+        gateway_id, txn_id = reference
+        if callable(get_conn):
+            with get_conn() as conn:
+                return conn.execute(
+                    "SELECT * FROM custom_gateway_invoices WHERE gateway_id = ? AND txn_id = ?",
+                    (gateway_id, txn_id),
+                ).fetchone()
+        return db.get_custom_gateway_invoice_by_txn(gateway_id, txn_id)
     table, column, getter = {
         "plisio": ("crypto_invoices", "txn_id", "get_crypto_invoice_by_txn"),
         "abangateway": ("abangateway_invoices", "invoice_id", "get_abangateway_invoice_by_invoice_id"),
         "blupal": ("blupal_invoices", "invoice_id", "get_blupal_invoice_by_invoice_id"),
     }[gateway]
-    get_conn = getattr(db, "_get_conn", None)
     if callable(get_conn):
         with get_conn() as conn:
             return conn.execute(f"SELECT * FROM {table} WHERE {column} = ?", (reference,)).fetchone()
