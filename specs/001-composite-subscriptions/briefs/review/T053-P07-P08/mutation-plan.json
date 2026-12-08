@@ -1,0 +1,320 @@
+[
+  {
+    "id": "plisio-missing-admission",
+    "rule": "FR005 before all effects",
+    "edits": {
+      "miniapp/server.py": "a12867a9c2eb7e061b9df54227d13e8b3e32366766a263ac7594fef0ef972b03"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]"
+    ]
+  },
+  {
+    "id": "plisio-late-after-log",
+    "rule": "FR005 before first webhook write",
+    "edits": {
+      "miniapp/server.py": "da8ebc65948be9a824a6352147d7f5555df4e4bb25f33299e5b061c82716badc"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]"
+    ]
+  },
+  {
+    "id": "plisio-late-after-payment",
+    "rule": "FR005 before invoice completion",
+    "edits": {
+      "miniapp/server.py": "3c3d3ea4a1e9b91553f52e9595d7c6802aeb670b098f1f276dbdce3221fa8c93"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]"
+    ]
+  },
+  {
+    "id": "plisio-completed-bypass",
+    "rule": "FR005 completed invoices remain protected",
+    "edits": {
+      "miniapp/server.py": "889f62127543af8b000653a8e58fdea4e30975e14e182e60a17048a955ce557d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-completed-completed]"
+    ]
+  },
+  {
+    "id": "plisio-pending-bypass",
+    "rule": "FR005 non-paid statuses remain protected",
+    "edits": {
+      "miniapp/server.py": "f553656cdc023154fe5950201425a4f8541865cf7c34fa5100dbac055637f374"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-pending]"
+    ]
+  },
+  {
+    "id": "aban-missing-pre-verification",
+    "rule": "FR005 before provider verification/payment",
+    "edits": {
+      "miniapp/server.py": "8a78e6d28dae0d5a7c734b720da13b5ab4d619db1d1e0b222b3e19f2699a88db"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "aban-late-after-verification",
+    "rule": "FR005 no provider effect before admission",
+    "edits": {
+      "miniapp/server.py": "4fce3c38afbcc60ee32ba703ea0a7f936edad3a439b4192294565954fd708fef"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "aban-missing-post-verification",
+    "rule": "FR084 controlled origin eligibility interleaving",
+    "edits": {
+      "miniapp/server.py": "33660cca3890cad27222b50560f2bd266eb43b0067d78aaaebaad9749d55f36a"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_during_verify-dict-pending]"
+    ]
+  },
+  {
+    "id": "aban-stale-invoice-recheck",
+    "rule": "FR084 reselect invoice after await",
+    "edits": {
+      "miniapp/server.py": "4e5462f83b370ef04168a6286f31a6401c2ebfce54acb780d3ab18e13bb95b3b"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]"
+    ]
+  },
+  {
+    "id": "aban-reject-disappeared-legacy",
+    "rule": "FR081 preserve verified legacy snapshot",
+    "edits": {
+      "miniapp/server.py": "572c62e0c86a647e9fdb8c312bec6061320d9b3306c2d1397efb32e37d068129"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_disappears-dict-pending]"
+    ]
+  },
+  {
+    "id": "callback-skip-order-domain",
+    "rule": "FR005 selected order typed domain",
+    "edits": {
+      "miniapp/server.py": "8191ad1d686a958ee99b78d0d5b230b85b12e40a2043eeda8b9b42f40654b915"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "callback-skip-reseller-domain",
+    "rule": "FR005 reseller supply before settlement",
+    "edits": {
+      "miniapp/server.py": "5f3da4357ab119aa133517313ad7798955218971fe01fa9c929d3f53be3e103a"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_plisio_reseller.py::test_composite_reseller_refused_before_settlement[complete_reseller_request_gateway_payment-product-dict]",
+      "tests/integration/test_composite_miniapp_plisio_reseller.py::test_composite_reseller_refused_before_settlement[success-product-dict]",
+      "tests/integration/test_composite_miniapp_aban_reseller.py::test_composite_reseller_refused_before_settlement[complete_reseller_request_gateway_payment-product-dict]",
+      "tests/integration/test_composite_miniapp_aban_reseller.py::test_composite_reseller_refused_before_settlement[success-product-dict]"
+    ]
+  },
+  {
+    "id": "callback-invoice-marker-combined-loss",
+    "rule": "FR005 explicit invoice marker; redundant checks removed together",
+    "edits": {
+      "miniapp/server.py": "189455e6767e98af63efa9ac7560cf163b3ac89a021b148e92c61c87c66e7595",
+      "composite/identification.py": "c50ea450d44f474fd51156940c22b9683df70276ab9940b52a3b9bf9a069c9e8"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-order-marker",
+    "rule": "Findings1 origin purchase marker",
+    "edits": {
+      "composite/identification.py": "43151d8b40ca26e8e72e5d0f1c5c58eec0f14e24477e09cc5eba2ef69bc74776"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-origin_order-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[custom-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-origin-product",
+    "rule": "Findings1 originating bank product only",
+    "edits": {
+      "composite/identification.py": "7efbebccd268e354c6e8eeb09b76aaee59e6ff3dcfafa0a772a6aad96a26faa6"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_product-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_product-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-custom-product",
+    "rule": "Findings1 originating custom purchase product",
+    "edits": {
+      "composite/identification.py": "49067680c5cd735f998ae1f72b18334adf4cea50c948ce8b841e2c0d9d41a4dc"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-origin_product-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[test-origin_product-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-renewal-target",
+    "rule": "FR005 classify owned renewal target",
+    "edits": {
+      "composite/identification.py": "249d952e4f4166f2bf36a4162ebddd428b7da1caea8e3353a7c2403a5fc2462d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-custom-origin",
+    "rule": "Findings1 custom/test originating purchase",
+    "edits": {
+      "composite/identification.py": "db9e6a2377cd650defab87824e55cde9a2a1c730f44723b9a1d9d4280a99eeea"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-origin_order-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[test-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-forward-origin",
+    "rule": "Findings1 forward bank purchase",
+    "edits": {
+      "composite/identification.py": "214e00dfb7b41e4485c734a682040b94bcd4fbea3f3667415e9807a65e7b6a11"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_forward-origin_order-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_forward-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-reverse-origin",
+    "rule": "Findings2 NULL-forward same-owner reverse purchase",
+    "edits": {
+      "composite/identification.py": "8b8457da8966cccab7d8acec912696c74c00b524e84a0206cb2c339f29176fca"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-ignore-origin-owner",
+    "rule": "FR084 foreign origin must not taint target",
+    "edits": {
+      "composite/identification.py": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-foreign_origin-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[custom-foreign_origin-dict-pending]"
+    ]
+  },
+  {
+    "id": "callback-overstrict-legacy",
+    "rule": "FR081 valid native callback allowed",
+    "edits": {
+      "miniapp/server.py": "d9ffe66d1b9109ba3ddc1923fd4a1fc098893be18737d1fd622afc3d60d63615"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-overstrict-premigration",
+    "rule": "FR081 missing service_kind is valid",
+    "edits": {
+      "composite/identification.py": "a3d4e635837f514f9cc3d8975dee658479c1d0dddd65f29254529eca282ac1b9"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-premigration-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-premigration-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-overstrict-null-product",
+    "rule": "FR081 zero/NULL renewal product is valid",
+    "edits": {
+      "composite/identification.py": "ecc17b481c9e955a03d1ee6014ebe40cd2df07ef1029954d58df9c39f098ad3e"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-legacy-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[custom-legacy-dict-pending]"
+    ]
+  },
+  {
+    "id": "classifier-overstrict-null-forward",
+    "rule": "FR081 NULL-forward legacy bank remains valid",
+    "edits": {
+      "composite/identification.py": "0a56a03ac34511f4e392a03b58cfe02e24503c9ac9dafff72c7822d15c3d1759"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]"
+    ]
+  },
+  {
+    "id": "plisio-skip-authenticity",
+    "rule": "FR084 preserve callback HMAC",
+    "edits": {
+      "miniapp/server.py": "6ded4da95b9560306c502c7677053a322dbc7b7a731ecf3a5ba126b77c292667"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_plisio_upstream.py::test_auth_parser_and_lookup_controls[bad_hash-dict]"
+    ]
+  },
+  {
+    "id": "callback-disclose-reference",
+    "rule": "FR084 refusal excludes resource metadata",
+    "edits": {
+      "miniapp/server.py": "ecbacc094ae9fca9ce98ed726800f4c7c73304c5850ba809a83e1c754d36bdd5"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+      "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+    ]
+  },
+  {
+    "id": "plisio-lost-repeat-barrier",
+    "rule": "FR081 duplicate callback result/effects",
+    "edits": {
+      "miniapp/server.py": "0f5997fdd4ca0b549294e6b7198d3f4e7f818065fcdb7c1e10f1fa8368977c52"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]"
+    ]
+  },
+  {
+    "id": "plisio-admission-reorders-public-getter",
+    "rule": "FR081 public invoice getter stays after native log",
+    "edits": {
+      "miniapp/server.py": "cbed333d37ca86fe1cd9da7b720f204e29d4363fc46c79258012381d5b08f82a"
+    },
+    "tests": [
+      "tests/integration/test_composite_provider_callbacks_later.py::test_callbacks_later[legacy-plisio]"
+    ]
+  },
+  {
+    "id": "aban-recheck-adds-public-getter",
+    "rule": "FR081 no extra public getter after provider await",
+    "edits": {
+      "miniapp/server.py": "4abf08cd5bf8ab32cedfa9fee8b7d1eb32b1cec396c4d59fbccbfe83cad6c779"
+    },
+    "tests": [
+      "tests/integration/test_composite_provider_callbacks_later.py::test_callbacks_later[legacy-abangateway]"
+    ]
+  }
+]

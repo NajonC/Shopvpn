@@ -1,0 +1,146 @@
+{
+  "cases": {
+    "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-abangateway]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P08",
+      "before": "AssertionError: composite later callback reached verification/log/status/settlement\nassert (['entry', 'lo...erify', 'log'] == ['entry', 'lookup']\n  \n  Left contains 2 more items, first extra item: 'verify'\n  Use -v to get more diff)",
+      "test_source": "tests/integration/test_composite_provider_callbacks_later.py",
+      "test_source_sha256": "8e67b5cf880291dd131b90a42b7154452058754c2f2063bb44b56fd45ede581d",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_abangateway_webhook",
+        "line": 2292,
+        "sha256": "a993d7a3da1d793f1eaab39554cf5ee3a3326edafab58b90c5d34626680ddb14"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_provider_callbacks_later::test_callbacks_later[later-plisio]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P07",
+      "before": "ValueError: composite_unsupported",
+      "test_source": "tests/integration/test_composite_provider_callbacks_later.py",
+      "test_source_sha256": "8e67b5cf880291dd131b90a42b7154452058754c2f2063bb44b56fd45ede581d",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_plisio_webhook",
+        "line": 3830,
+        "sha256": "4683bb134a51b486bb07c53427caba9426df0d1cd536c213fa02b77a77272fec"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[abangateway-custom_purchase_product]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P08",
+      "before": "AssertionError: p13 api_abangateway_webhook (custom_purchase_product) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_abangateway_webhook",
+        "line": 2292,
+        "sha256": "a993d7a3da1d793f1eaab39554cf5ee3a3326edafab58b90c5d34626680ddb14"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[abangateway-custom_renewal_orig]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P08",
+      "before": "AssertionError: p13 api_abangateway_webhook (custom_renewal_orig) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_abangateway_webhook",
+        "line": 2292,
+        "sha256": "a993d7a3da1d793f1eaab39554cf5ee3a3326edafab58b90c5d34626680ddb14"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[abangateway-custom_renewal_product]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P08",
+      "before": "AssertionError: p13 api_abangateway_webhook (custom_renewal_product) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_abangateway_webhook",
+        "line": 2292,
+        "sha256": "a993d7a3da1d793f1eaab39554cf5ee3a3326edafab58b90c5d34626680ddb14"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[abangateway-pool_renewal_orig]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P08",
+      "before": "AssertionError: p13 api_abangateway_webhook (pool_renewal_orig) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_abangateway_webhook",
+        "line": 2292,
+        "sha256": "a993d7a3da1d793f1eaab39554cf5ee3a3326edafab58b90c5d34626680ddb14"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[plisio-custom_purchase_product]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P07",
+      "before": "AssertionError: p13 api_plisio_webhook (custom_purchase_product) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_plisio_webhook",
+        "line": 3830,
+        "sha256": "4683bb134a51b486bb07c53427caba9426df0d1cd536c213fa02b77a77272fec"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[plisio-custom_renewal_orig]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P07",
+      "before": "AssertionError: p13 api_plisio_webhook (custom_renewal_orig) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_plisio_webhook",
+        "line": 3830,
+        "sha256": "4683bb134a51b486bb07c53427caba9426df0d1cd536c213fa02b77a77272fec"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[plisio-custom_renewal_product]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P07",
+      "before": "AssertionError: p13 api_plisio_webhook (custom_renewal_product) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_plisio_webhook",
+        "line": 3830,
+        "sha256": "4683bb134a51b486bb07c53427caba9426df0d1cd536c213fa02b77a77272fec"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    },
+    "tests.integration.test_composite_renewal_origin_and_webhook_guards::test_p13_miniapp_webhooks_custom_product_and_origin[plisio-pool_renewal_orig]": {
+      "original_packet": "T053-P11",
+      "packet": "T053-P07",
+      "before": "AssertionError: p13 api_plisio_webhook (pool_renewal_orig) must refuse composite with HTTP 403\nassert (200 == 403)\n +  where 200 = <Response [200 OK]>.status_code",
+      "test_source": "tests/integration/test_composite_renewal_origin_and_webhook_guards.py",
+      "test_source_sha256": "806b44cef2d378877c2bb2c6022baa2eb7aa23437eeceb2ef88b945c72fd6d7a",
+      "actual_caller": {
+        "path": "miniapp/server.py",
+        "function": "api_plisio_webhook",
+        "line": 3830,
+        "sha256": "4683bb134a51b486bb07c53427caba9426df0d1cd536c213fa02b77a77272fec"
+      },
+      "reason": "Actual provider callback binding is in this batch; origin-only/custom product or later reseller item must refuse before callback effects."
+    }
+  },
+  "independent_source_review": "Read actual parameterized callback routing and assertions in the two test sources, actual Plisio/Aban handlers; original broad P11 caller candidates overgrouped these exact10 IDs. P09/P10 and remainingP11 includingFinding3 remain unchanged.",
+  "count": 10
+}

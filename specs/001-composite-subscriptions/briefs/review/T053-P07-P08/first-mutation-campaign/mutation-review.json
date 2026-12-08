@@ -1,0 +1,441 @@
+{
+  "baseline_passes": 29,
+  "valid_kills": 28,
+  "survivors": 0,
+  "invalids": 0,
+  "prechange_cases": 184,
+  "prechange_expected_failures": 104,
+  "prechange_controls": 80,
+  "redundancy": "Invoice row marker has two independent checks; combined-loss mutant removes both and is killed.",
+  "scratch_cleaned": true,
+  "logs": "/home/nojan/.local/state/t053-batch4-mutations-fxkiy8v3",
+  "mutations": [
+    {
+      "id": "plisio-missing-admission",
+      "rule": "FR005 before all effects",
+      "edits": {
+        "miniapp/server.py": "2baa3814c9d6d0c55f88f65bf497bdc602540d90eb723ff66f70c719d39d04f2"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "plisio-late-after-log",
+      "rule": "FR005 before first webhook write",
+      "edits": {
+        "miniapp/server.py": "19736c883458f00cb77619ab922fe393f2632503d5759f4e1a4473c6a10f17ae"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]": "AssertionError: origin admission precedes payment status/log, claim, renewal, delivery and auth\nassert [('log_webhoo...leted', ...})] == []\n  \n  Left contains one more item: ('log_webhook_event', (), {'gateway': 'plisio', 'txn_id': 'synthetic-t053-origin-plisio', 'verified': True, 'status': 'completed', ...})\n  Use -v to get more diff"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "plisio-late-after-payment",
+      "rule": "FR005 before invoice completion",
+      "edits": {
+        "miniapp/server.py": "5073e79c6dd8353a176995d9dea120398df00d125877dc970fb4c831a60729ed"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]": "AssertionError: origin admission precedes payment status/log, claim, renewal, delivery and auth\nassert [('log_webhoo... 'USDT_TRX'})] == []\n  \n  Left contains 2 more items, first extra item: ('log_webhook_event', (), {'gateway': 'plisio', 'txn_id': 'synthetic-t053-origin-plisio', 'verified': True, 'status': 'completed', ...})\n  Use -v to get more diff"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "plisio-completed-bypass",
+      "rule": "FR005 completed invoices remain protected",
+      "edits": {
+        "miniapp/server.py": "8a04779f49e3ccb4b4180c981733a5ba55b7ba371e34c2522bdfa4fce869c524"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-completed-completed]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-completed-completed]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "plisio-pending-bypass",
+      "rule": "FR005 non-paid statuses remain protected",
+      "edits": {
+        "miniapp/server.py": "18064d58bf0caa10b6adf82b0a8587c924962ea69bfaa94333698514b56c4a04"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "aban-missing-pre-verification",
+      "rule": "FR005 before provider verification/payment",
+      "edits": {
+        "miniapp/server.py": "f0dd23ea219e067a71440877eca0803de9be40541b92b52eb02213e4ace148cd"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]": "AssertionError: origin admission precedes verification, payment status/log, claim, renewal, notification and auth\nassert [('verify',),...pleted'), {})] == []\n  \n  Left contains 2 more items, first extra item: ('verify',)\n  Use -v to get more diff"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "aban-late-after-verification",
+      "rule": "FR005 no provider effect before admission",
+      "edits": {
+        "miniapp/server.py": "e4de2d69bd8b747f23e51b448890dacb4fa33e50f722ebde171b893e3dd62793"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]": "AssertionError: origin admission precedes verification, payment status/log, claim, renewal, notification and auth\nassert [('verify',),...pleted'), {})] == []\n  \n  Left contains 2 more items, first extra item: ('verify',)\n  Use -v to get more diff"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "aban-missing-post-verification",
+      "rule": "FR084 controlled origin eligibility interleaving",
+      "edits": {
+        "miniapp/server.py": "99de33456e668ba6712f95d93249274c748d6f0ee9ef4d02a8b53251a6e21655"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_during_verify-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_during_verify-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "aban-stale-invoice-recheck",
+      "rule": "FR084 reselect invoice after await",
+      "edits": {
+        "miniapp/server.py": "7ad0f25b3cf8f4c117025d39aaa2a078b3217e2ed7c26bf99649a03f3a822aba"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "aban-reject-disappeared-legacy",
+      "rule": "FR081 preserve verified legacy snapshot",
+      "edits": {
+        "miniapp/server.py": "e5421d884ce7a11d3c7873d94a375138242cae45029d22f8f526006b2ae1f877"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_disappears-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_disappears-dict-pending]": "AssertionError: preserve verified legacy invoice snapshot after provider handoff\nassert {'status': 'ignored'} == {'status': 'ok'}\n  \n  Differing items:\n  {'status': 'ignored'} != {'status': 'ok'}\n  Use -v to get more diff"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "callback-skip-order-domain",
+      "rule": "FR005 selected order typed domain",
+      "edits": {
+        "miniapp/server.py": "f6662080dcc413be5087e6cd7eb2649537689130bbd628b0d9ffea2f73a37370"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "callback-skip-reseller-domain",
+      "rule": "FR005 reseller supply before settlement",
+      "edits": {
+        "miniapp/server.py": "6bb56a13d4eb23f6560827b34d2d1d1928320503bd8d9091c03f209ce755b0ae"
+      },
+      "tests": [
+        "tests/integration/test_composite_miniapp_plisio_reseller.py::test_composite_reseller_refused_before_settlement[complete_reseller_request_gateway_payment-product-dict]",
+        "tests/integration/test_composite_miniapp_plisio_reseller.py::test_composite_reseller_refused_before_settlement[success-product-dict]",
+        "tests/integration/test_composite_miniapp_aban_reseller.py::test_composite_reseller_refused_before_settlement[complete_reseller_request_gateway_payment-product-dict]",
+        "tests/integration/test_composite_miniapp_aban_reseller.py::test_composite_reseller_refused_before_settlement[success-product-dict]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_plisio_reseller::test_composite_reseller_refused_before_settlement[complete_reseller_request_gateway_payment-product-dict]": "AssertionError: composite reseller settlement must refuse before business effects",
+        "tests.integration.test_composite_miniapp_plisio_reseller::test_composite_reseller_refused_before_settlement[success-product-dict]": "AssertionError: composite reseller settlement must refuse before business effects",
+        "tests.integration.test_composite_miniapp_aban_reseller::test_composite_reseller_refused_before_settlement[complete_reseller_request_gateway_payment-product-dict]": "AssertionError: composite reseller settlement must refuse before business effects",
+        "tests.integration.test_composite_miniapp_aban_reseller::test_composite_reseller_refused_before_settlement[success-product-dict]": "AssertionError: composite reseller settlement must refuse before business effects"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "callback-invoice-marker-combined-loss",
+      "rule": "FR005 explicit invoice marker; redundant checks removed together",
+      "edits": {
+        "miniapp/server.py": "017395e1b74653f8c10f4066fb399b45a9ad495fed95acb28e4b1fafef641e88",
+        "composite/identification.py": "c50ea450d44f474fd51156940c22b9683df70276ab9940b52a3b9bf9a069c9e8"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-invoice_marked_during_verify-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-order-marker",
+      "rule": "Findings1 origin purchase marker",
+      "edits": {
+        "composite/identification.py": "43151d8b40ca26e8e72e5d0f1c5c58eec0f14e24477e09cc5eba2ef69bc74776"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-origin_order-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[custom-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[custom-origin_order-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[custom-origin_order-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-origin-product",
+      "rule": "Findings1 originating bank product only",
+      "edits": {
+        "composite/identification.py": "7efbebccd268e354c6e8eeb09b76aaee59e6ff3dcfafa0a772a6aad96a26faa6"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_product-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_product-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_product-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_product-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-custom-product",
+      "rule": "Findings1 originating custom purchase product",
+      "edits": {
+        "composite/identification.py": "49067680c5cd735f998ae1f72b18334adf4cea50c948ce8b841e2c0d9d41a4dc"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-origin_product-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[test-origin_product-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[custom-origin_product-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[test-origin_product-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-renewal-target",
+      "rule": "FR005 classify owned renewal target",
+      "edits": {
+        "composite/identification.py": "249d952e4f4166f2bf36a4162ebddd428b7da1caea8e3353a7c2403a5fc2462d"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-custom-origin",
+      "rule": "Findings1 custom/test originating purchase",
+      "edits": {
+        "composite/identification.py": "db9e6a2377cd650defab87824e55cde9a2a1c730f44723b9a1d9d4280a99eeea"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-origin_order-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[test-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[custom-origin_order-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[test-origin_order-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-forward-origin",
+      "rule": "Findings1 forward bank purchase",
+      "edits": {
+        "composite/identification.py": "214e00dfb7b41e4485c734a682040b94bcd4fbea3f3667415e9807a65e7b6a11"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_forward-origin_order-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_forward-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_forward-origin_order-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_forward-origin_order-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-reverse-origin",
+      "rule": "Findings2 NULL-forward same-owner reverse purchase",
+      "edits": {
+        "composite/identification.py": "8b8457da8966cccab7d8acec912696c74c00b524e84a0206cb2c339f29176fca"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]": "Failed: DID NOT RAISE HTTPException",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]": "Failed: DID NOT RAISE HTTPException"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-ignore-origin-owner",
+      "rule": "FR084 foreign origin must not taint target",
+      "edits": {
+        "composite/identification.py": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-foreign_origin-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[custom-foreign_origin-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-foreign_origin-dict-new-completed]": "fastapi.exceptions.HTTPException: 403: composite_unsupported",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[custom-foreign_origin-dict-pending]": "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "callback-overstrict-legacy",
+      "rule": "FR081 valid native callback allowed",
+      "edits": {
+        "miniapp/server.py": "a1a3f9edcae771c0f6d231214232d6ac8a80326966aba1febb6f732690a56c54"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]": "fastapi.exceptions.HTTPException: 403: composite_unsupported",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]": "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-overstrict-premigration",
+      "rule": "FR081 missing service_kind is valid",
+      "edits": {
+        "composite/identification.py": "a3d4e635837f514f9cc3d8975dee658479c1d0dddd65f29254529eca282ac1b9"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-premigration-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-premigration-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-premigration-dict-new-completed]": "fastapi.exceptions.HTTPException: 403: composite_unsupported",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-premigration-dict-pending]": "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-overstrict-null-product",
+      "rule": "FR081 zero/NULL renewal product is valid",
+      "edits": {
+        "composite/identification.py": "ecc17b481c9e955a03d1ee6014ebe40cd2df07ef1029954d58df9c39f098ad3e"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[custom-legacy-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[custom-legacy-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[custom-legacy-dict-new-completed]": "fastapi.exceptions.HTTPException: 403: composite_unsupported",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[custom-legacy-dict-pending]": "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "classifier-overstrict-null-forward",
+      "rule": "FR081 NULL-forward legacy bank remains valid",
+      "edits": {
+        "composite/identification.py": "0a56a03ac34511f4e392a03b58cfe02e24503c9ac9dafff72c7822d15c3d1759"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]": "fastapi.exceptions.HTTPException: 403: composite_unsupported",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-legacy-dict-pending]": "fastapi.exceptions.HTTPException: 403: composite_unsupported"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "plisio-skip-authenticity",
+      "rule": "FR084 preserve callback HMAC",
+      "edits": {
+        "miniapp/server.py": "6de07c0fdcf4cd9430ddb92532d7afe42c3e2f722c237df3a68ff9eab2e43695"
+      },
+      "tests": [
+        "tests/integration/test_composite_miniapp_plisio_upstream.py::test_auth_parser_and_lookup_controls[bad_hash-dict]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_miniapp_plisio_upstream::test_auth_parser_and_lookup_controls[bad_hash-dict]": "AssertionError: assert ({'status': 'ok'} is None)"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "callback-disclose-reference",
+      "rule": "FR084 refusal excludes resource metadata",
+      "edits": {
+        "miniapp/server.py": "5cb1cc057aba3c0f15ed93f977398b1d48b2baa4ad56719a3d416a2f4d75cf84"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]",
+        "tests/integration/test_composite_t053_p08_aban_origins.py::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-origin_order-dict-new-completed]": "AssertionError: assert (403, 'compos...nsupported:2') == (403, 'composite_unsupported')\n  \n  At index 1 diff: 'composite_unsupported:2' != 'composite_unsupported'\n  Use -v to get more diff",
+        "tests.integration.test_composite_t053_p08_aban_origins::test_aban_origin_before_verification_and_claim[bank_reverse-origin_order-dict-pending]": "AssertionError: assert (403, 'compos...nsupported:2') == (403, 'composite_unsupported')\n  \n  At index 1 diff: 'composite_unsupported:2' != 'composite_unsupported'\n  Use -v to get more diff"
+      },
+      "disposition": "valid kill"
+    },
+    {
+      "id": "plisio-lost-repeat-barrier",
+      "rule": "FR081 duplicate callback result/effects",
+      "edits": {
+        "miniapp/server.py": "240fae1e51624a2109aa4bc5846af932fd3efa86e0fe7915dd661b428bce8a43"
+      },
+      "tests": [
+        "tests/integration/test_composite_t053_p07_plisio_origins.py::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]"
+      ],
+      "relevant_failures": {
+        "tests.integration.test_composite_t053_p07_plisio_origins::test_plisio_origin_before_payment_and_claim[bank_reverse-legacy-dict-new-completed]": "AssertionError: assert {'status': 'ok'} == {'status': 'a...dy_completed'}\n  \n  Differing items:\n  {'status': 'ok'} != {'status': 'already_completed'}\n  Use -v to get more diff"
+      },
+      "disposition": "valid kill"
+    }
+  ]
+}

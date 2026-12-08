@@ -1,0 +1,60 @@
+--- a/miniapp/server.py
++++ b/miniapp/server.py
+@@ -92,7 +92,7 @@
+ from direct_panel_provision import provision_direct, ProvisionError as DirectProvisionError
+ from renewal_engine import execute_renewal, RenewalError
+ from admin_panel.telegram_notify import send_message as _tg_notify, fetch_telegram_file as _tg_fetch_file
+-from composite.identification import order_is_composite, row_is_composite, service_is_composite
++from composite.identification import invoice_is_composite, order_is_composite, row_is_composite, service_is_composite
+ 
+ app = FastAPI(title="V2Ray Shop Mini App API")
+ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+@@ -3790,6 +3790,39 @@
+     )
+ 
+ 
++def _get_callback_invoice_for_admission(db: Database, gateway: str, reference):
++    """Read admission metadata without changing legacy invoice getter ordering."""
++    table, column, getter = {
++        "plisio": ("crypto_invoices", "txn_id", "get_crypto_invoice_by_txn"),
++        "abangateway": ("abangateway_invoices", "invoice_id", "get_abangateway_invoice_by_invoice_id"),
++    }[gateway]
++    get_conn = getattr(db, "_get_conn", None)
++    if callable(get_conn):
++        with get_conn() as conn:
++            return conn.execute(f"SELECT * FROM {table} WHERE {column} = ?", (reference,)).fetchone()
++    return getattr(db, getter)(reference)
++
++
++def _reject_composite_callback_invoice(db: Database, invoice) -> None:
++    """در صورت مرتبط بودن فاکتور وب‌هوک با سرویس یا سفارش composite خطای ۴۰۳ می‌دهد."""
++    if not invoice:
++        return
++    if row_is_composite(invoice):
++        raise HTTPException(status_code=403, detail="composite_unsupported")
++    try:
++        kind = invoice["kind"]
++    except (KeyError, IndexError, TypeError):
++        kind = None
++    get_conn = getattr(db, "_get_conn", None)
++    if kind == "reseller_request" and callable(get_conn):
++        with get_conn() as conn:
++            is_composite = invoice_is_composite(db, invoice, conn=conn)
++    else:
++        is_composite = invoice_is_composite(db, invoice)
++    if is_composite:
++        raise HTTPException(status_code=403, detail="composite_unsupported")
++
++
+ @app.post("/api/webhooks/plisio")
+ async def api_plisio_webhook(request: Request, tenant: Tenant = Depends(get_tenant)):
+     try:
+@@ -3821,6 +3854,8 @@
+         raise HTTPException(status_code=400, detail="داده‌ی کال‌بک ناقص است.")
+ 
+     db = tenant.db
++    admission_invoice = _get_callback_invoice_for_admission(db, "plisio", txn_id)
++    _reject_composite_callback_invoice(db, admission_invoice)
+     db.log_webhook_event(gateway="plisio", txn_id=txn_id, verified=True, status=status,
+                           raw_body=json.dumps(body, ensure_ascii=False))
+     invoice = db.get_crypto_invoice_by_txn(txn_id)
