@@ -17,6 +17,7 @@ import secrets
 from datetime import datetime, timezone
 
 from config import API_BASE_URL
+from composite.identification import payment_ref_is_composite
 import payment_engine
 import crypto_payment
 
@@ -120,6 +121,10 @@ async def create_invoice_for(db, tenant_id: str, tg_id: int, gateway_key: str, k
     اشتراک‌گذاری شماره گرفته شده اینجا پاس داده می‌شود؛ در غیر این صورت None/خالی.
     صرف‌نظر از این، آیدی عددی تلگرام کاربر همیشه و خودکار (بدون نیاز به پرسیدن
     از کاربر) به‌عنوان customer_user_id در دسترس قرار می‌گیرد."""
+    if payment_ref_is_composite(db, kind, ref_id):
+        logger.warning("Refusing composite_unsupported custom gateway invoice creation")
+        raise CustomGatewayPaymentError("composite_unsupported")
+
     if not API_BASE_URL:
         raise CustomGatewayPaymentError("آدرس مینی‌اپ (MINIAPP_URL) روی سرور تنظیم نشده است.")
 

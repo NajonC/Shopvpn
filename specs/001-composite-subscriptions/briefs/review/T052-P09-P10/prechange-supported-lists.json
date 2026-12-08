@@ -1,0 +1,14 @@
+{
+  "cases": 14,
+  "passes": 8,
+  "failures": {
+    "tests.integration.test_composite_hardening_toctou_diagnostics_referral::test_p14_telegram_mixed_list_diagnostics[show_my_orders_list-mixed]": "AssertionError: p14 show_my_orders_list must exclude composite services from mixed list\nassert ('mo_v:x2' not in ['mo_v:c2', 'mo_v:c1', 'mo_v:x2', 'mo_v:x1', 'acct:hub'])",
+    "tests.integration.test_composite_hardening_toctou_diagnostics_referral::test_p14_telegram_mixed_list_diagnostics[cb_account_orders-mixed]": "AssertionError: p14 cb_account_orders must exclude composite services from mixed list\nassert ('mo_v:x2' not in ['mo_v:c2', 'mo_v:c1', 'mo_v:x2', 'mo_v:x1', 'acct:hub'])",
+    "tests.integration.test_composite_hardening_toctou_diagnostics_referral::test_p14_telegram_mixed_list_diagnostics[cb_my_orders_back-mixed]": "AssertionError: p14 cb_my_orders_back must exclude composite services from mixed list\nassert ('mo_v:x2' not in ['mo_v:c2', 'mo_v:c1', 'mo_v:x2', 'mo_v:x1', 'acct:hub'])",
+    "tests.integration.test_composite_hardening_toctou_diagnostics_referral::test_p14_telegram_mixed_list_diagnostics[cb_service_renew_start-mixed]": "AssertionError: p14 cb_service_renew_start must exclude composite renewal plan button\nassert not True\n +  where True = any(<generator object test_p14_telegram_mixed_list_diagnostics.<locals>.<genexpr> at 0x71c545e63a00>)",
+    "tests.integration.test_composite_hardening_toctou_diagnostics_referral::test_p14_telegram_mixed_list_diagnostics[reseller_panel_open-mixed]": "AssertionError: p14 reseller_panel_open must exclude composite fixed-product inventory\nassert ('reseller_fixed:2' not in ['reseller_new_config', 'reseller_fixed:1', 'reseller_fixed:2'])",
+    "tests.integration.test_composite_hardening_toctou_diagnostics_referral::test_p14_telegram_mixed_list_diagnostics[resreq_ask_supply_product-mixed]": "AssertionError: p14 _resreq_ask_supply_product must exclude composite fixed-supply product button\nassert 'resreq_supplyprod:2' not in ['resreq_supplyprod:1', 'resreq_supplyprod:2']"
+  },
+  "errors": 0,
+  "skips": 0
+}

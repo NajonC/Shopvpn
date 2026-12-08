@@ -1,0 +1,296 @@
+{
+  "status": "accepted",
+  "packets": [
+    "T052-P09",
+    "T052-P10"
+  ],
+  "source_revision": "004f57fed5c4f23e6ed51a919dc41d0c5bc5097e",
+  "worker_thread_id": "mcp:launch:2305455bd91f77bc1428feb4f139d14be67cc826c1dd6f69c2b2fa1cdb48a6e7",
+  "worker_link": "[T052 batch 5](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:2305455bd91f77bc1428feb4f139d14be67cc826c1dd6f69c2b2fa1cdb48a6e7)",
+  "supervisor_thread_id": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "branch": "001-composite-subscriptions-impl",
+  "P09_commit": "8ac31e7fa70fc0bbe545004ea3cdab5e8cb478c8",
+  "P10_commit": "commit containing this record; resolve with git log -1 --format=%H -- specs/001-composite-subscriptions/briefs/review/T052-P09-P10/batch-acceptance.json",
+  "verification": {
+    "run_id": "caa3ef5cc5054dc1b514f7e58cd4bc65",
+    "source_and_tests_unchanged": true,
+    "cases": 24036,
+    "passes": 22384,
+    "remaining_failures": 1652,
+    "resolved_failures": 372,
+    "resolved_by_packet": {
+      "T052-P10": 174,
+      "T052-P09": 198
+    },
+    "effective_remaining_T052_obligations": 53,
+    "effective_remaining_by_task": {
+      "T052/T053": 53,
+      "T053": 1599
+    },
+    "resolved_by_task": {
+      "T052/T053": 160,
+      "T052": 176,
+      "T053": 36
+    },
+    "remaining_by_task": {
+      "T053": 1535,
+      "T052": 15,
+      "T052/T053": 102
+    },
+    "new_tests": 108,
+    "new_failures": 0,
+    "reviewed_downstream_diagnostic_changes": 44,
+    "paired_upstream_state_changes": 0,
+    "partitions": [
+      3004,
+      3004,
+      3005,
+      3003,
+      3006,
+      3006,
+      3004,
+      3004
+    ],
+    "ids_sha256": "2630babdf79add11eb5bcd63496b66c3a69140ea703302e85fd8fc13a3deebee",
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "errors": 0,
+    "skips": 0,
+    "production_mutation_baseline_passes": 801,
+    "valid_mutants_killed": 124,
+    "survivors": 0,
+    "invalid_mutations": 0,
+    "fresh_campaign_no_reused_prefix": true,
+    "prepacket_cases": 108,
+    "prepacket_expected_failures": 84,
+    "prepacket_controls": 24,
+    "runtime_stable": true,
+    "scratch_cleaned": true,
+    "diagnostics": "/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe",
+    "full_inputs_sha256": "2795a7d8354cde77c48984a2c1e7667e81fcb5e37ca9f00db0d5f8bce5dff100",
+    "mutation_evidence_sha256": "7fa44fffcc2dd3da366ef1b7f2d8e1e407271a34e3326473ac70a28c3e1bb0b0"
+  },
+  "closure": {
+    "checked_failure_ids": 1652,
+    "unclassified_or_ignored_ids": 0,
+    "historical_counts": {
+      "T053": 1535,
+      "T052": 15,
+      "T052/T053": 102
+    },
+    "audited_counts": {
+      "T053": 1599,
+      "T052/T053": 53
+    },
+    "remaining_T052_obligation_ids": 53,
+    "dedicated_fulfillment_and_preparation": 25,
+    "telegram_deletion": 28,
+    "historical_T052_boundary_ids_all_explicitly_T053": 15,
+    "T052_checkbox": "[ ]",
+    "terminal_marker": "BATCH_COMPLETE + T052_REMAINING",
+    "note": "Historical labels remain unchanged in remaining-task-map.json. Audited mapping adds53 conservative T052 fulfillment/deletion overlaps and explicitly assigns117 historical T052/shared MiniApp/AI cases to their excluded T053 callers; no silent relabel, drop or completion. T053 task untouched."
+  },
+  "tasks": {
+    "T050": "[X]",
+    "T051": "[X]",
+    "T052": "[ ]",
+    "T053": "untouched [ ]"
+  },
+  "coders": [
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A43188d51-b9b6-4360-a1bc-f3bf0fc82007%3Adelegate-task%3A001-composite-subscriptions-T052-P09-r1",
+      "childThreadId": "thread:delegated-task:command%3Amcp%3A43188d51-b9b6-4360-a1bc-f3bf0fc82007%3Adelegate-task%3A001-composite-subscriptions-T052-P09-r1",
+      "link": "[T052-P09: Telegram purchase receipt and payment status admission](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A43188d51-b9b6-4360-a1bc-f3bf0fc82007%3Adelegate-task%3A001-composite-subscriptions-T052-P09-r1)",
+      "status": "completed",
+      "workState": "result_available",
+      "providerInstanceId": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "executedModel": "gemini-4-hydrogen-xhigh",
+      "options": [
+        {
+          "id": "thought_level",
+          "value": "xhigh"
+        }
+      ],
+      "hasPendingChildRuns": false,
+      "hasPendingQuestion": false,
+      "pendingApproval": null
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A8bf96c40-c438-494f-94f9-81fad4db08f8%3Adelegate-task%3A001-composite-subscriptions-T052-P10-r1",
+      "childThreadId": "thread:delegated-task:command%3Amcp%3A8bf96c40-c438-494f-94f9-81fad4db08f8%3Adelegate-task%3A001-composite-subscriptions-T052-P10-r1",
+      "link": "[T052-P10: Telegram reseller cancellation trial and custom gateway guards](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A8bf96c40-c438-494f-94f9-81fad4db08f8%3Adelegate-task%3A001-composite-subscriptions-T052-P10-r1)",
+      "status": "completed",
+      "workState": "result_available",
+      "providerInstanceId": "antigravity",
+      "model": "gemini-4-hydrogen",
+      "executedModel": "gemini-4-hydrogen-xhigh",
+      "options": [
+        {
+          "id": "thought_level",
+          "value": "xhigh"
+        }
+      ],
+      "hasPendingChildRuns": false,
+      "hasPendingQuestion": false,
+      "pendingApproval": null
+    }
+  ],
+  "verification_runners": [
+    {
+      "run_id": "b7f92812d70b4557bd81890f1507dfec",
+      "label": "P09 original-code baseline",
+      "review": "249 intended failures (193 inherited/56 new),601passes,0errors/skips,source stable",
+      "acknowledged": true,
+      "result_outcome": "failed",
+      "result_exit_code": 1,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "66b5a60a9acf4742b1722b4d33546fe0",
+      "label": "P09 independent check and P10 baseline",
+      "review": "P09 852/852 passes; P10 411=267passes+144 intended failures (133 inherited/11 new);source stable,0errors/skips",
+      "acknowledged": true,
+      "result_outcome": "failed",
+      "result_exit_code": 1,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "21a6042105e74aba921ea0ee9c67bc05",
+      "review": "incomplete, excluded final acceptance;stable source;102original=20controls+82reds;793baselinepasses;100validkills,1survivor outer volume continuation untested;fullnotrun;scratchcleaned",
+      "acknowledged": true,
+      "result_outcome": "failed",
+      "result_exit_code": 1,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "15541b326286456f8d841e8826f608a1",
+      "review": "Cancelled premature launch after owner-test setup rejected unsupported model field; no behavioral evidence accepted; result130; source stable;owned scratch removed",
+      "scratch_removed": [],
+      "acknowledged": true,
+      "result_outcome": "cancelled",
+      "result_exit_code": 130,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "d98c83c0a09c4ef39ba7d1a2589953e0",
+      "review": "stable source;120validkills/799baselinepasses/0survivors/invalids;original108=24controls+84reds;full24036=22382passes+1654failures(2passingcase regressions);588char/53factory/0errors/skips;86changedreasons;excluded final acceptance pending scoped list-context fix;all scratch cleaned",
+      "acknowledged": true,
+      "result_outcome": "failed",
+      "result_exit_code": 1,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "43c108d828a54641bdf39bc3f49815f1",
+      "review": "stable source;124/124validkills,801baselinepasses;original108=24controls+84reds;complete24036=22384passes+1652inheritedfailures,0regressions/errors/skips,588char/53factory,44changedreasons;runtime linkedlibexpat externally upgraded0.8to0.9 at06:41:46CST during full, so final acceptance superseded and fresh run on read-only new runtime baseline required;all scratch cleaned",
+      "acknowledged": true,
+      "result_outcome": "failed",
+      "result_exit_code": 1,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "caa3ef5cc5054dc1b514f7e58cd4bc65",
+      "review": "accepted final behavioral source:124validkills/801baselinepasses/0survivors-invalids;original108=24controls+84reds;full24036=22384passes+1652inheritedfailures,372resolved,588char/53factory/0regressions/errors/skips;44changedreasons pending independent replay;stable source/currentruntime4eb4;all scratchcleaned",
+      "acknowledged": true,
+      "result_outcome": "passed",
+      "result_exit_code": 0,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "67639c00bac540ebbb5a7c747f820936",
+      "review": "paired44tests executed; comparison gated by synthetic migration applied_at_ms drift, not production behavior;source stable;scratch cleaned;no final review acceptance;normalize only fixture migration timestamp",
+      "acknowledged": true,
+      "result_outcome": "failed",
+      "result_exit_code": 1,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    },
+    {
+      "run_id": "41c7106a9fc94b228db02fb925e209b5",
+      "review": "44pairedreasonreplays pass;reconciliation metadata check had numeric typo1080 instead of actual1800;source stable,scratch cleaned;correct reviewtoolonly;strengthen rawDBdigest comparison",
+      "acknowledged": true,
+      "result_outcome": "failed",
+      "result_exit_code": 1,
+      "source_changed": false,
+      "reviewed_json_exists": true,
+      "worker_settled": true
+    }
+  ],
+  "post_review": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T052-P09-P10/post_review.py",
+    "exit_code": 0,
+    "verified_utc": "2026-12-08T13:29:23.898271+00:00",
+    "stages": [
+      "reason_review.py",
+      "reconcile.py",
+      "closure_audit.py",
+      "preserve.py"
+    ],
+    "source_and_tests_unchanged": true,
+    "paired_cases": 44,
+    "exact_within_variant_raw_database_digest_unchanged": true,
+    "migration_setup_stamp_normalization_only": true,
+    "results_sha256": {
+      "reason-review.json": "a9a6f7b79a6f4bfbca60a7995a73ab18dbbb02e997b17a6e076b6a48f7dbad44",
+      "reviewed-reason-changes.json": "2a8c3270670c028d3034237f0b59d20b5687547749e8af992b8c6e809f047494",
+      "reconciled-offline-review.json": "860a7a0738e1230214152fd9d046d6e32f1764df44ce408910e1630696b6823e",
+      "T052-closure-audit.json": "7aefe3d8aa0ad352a4f98ee0f3b420bf419706c0588b6882797cd97071cb8f3b",
+      "preservation.json": "6d9d6974542bad6e7f267a77cd1a65516cb4885023dc4d1893016501bef5e1d8"
+    },
+    "final_metadata_preservation_refresh": "Only tasks.md acceptance pointers changed after original post-review; preservation.py rechecked all restored/prior files before P10 commit."
+  },
+  "all_coder_and_runner_work_settled": true,
+  "no_live_services_worktrees_or_pushes": true,
+  "runtime_library_change": "external libexpat1 2.6.1-2ubuntu0.8->0.9; fresh final124/full suite stable on current runtime, see runtime-library-change.json",
+  "next_batch": "T052-P11 dedicated reseller continuation/finalizer + T052-P12 Telegram deletion; no successor launched",
+  "blockers": [],
+  "terminal_marker": "BATCH_COMPLETE + T052_REMAINING",
+  "preservation": {
+    "entry_head": "004f57fed5c4f23e6ed51a919dc41d0c5bc5097e",
+    "tracked_baseline_paths": 5319,
+    "changed_baseline_paths": [
+      "custom_gateway_payment.py",
+      "database.py",
+      "handlers_user.py",
+      "specs/001-composite-subscriptions/tasks.md"
+    ],
+    "unrelated_tracked_bytes_preserved": true,
+    "17_exclusions_preserved": true,
+    "restored_files_rehashed": 12002,
+    "restored_bytes": 1241807891,
+    "restored_mismatches": [],
+    "prior_evidence_manifests_preserved": true,
+    "prior_external_files_rehashed": 8322,
+    "prior_external_bytes": 1169710485,
+    "prior_external_mismatches": [],
+    "all_entry_commits_preserved_by_ancestry": true,
+    "no_agent_environment_configuration_changes": true,
+    "external_runtime_library_change_recorded": "runtime-library-change.json",
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "root_checkout_only": true,
+    "no_worktrees_or_pushes": true,
+    "no_live_service_checks": true
+  },
+  "preservation_sha256": "6d9d6974542bad6e7f267a77cd1a65516cb4885023dc4d1893016501bef5e1d8",
+  "final_production_sha256": {
+    "handlers_user.py": "57c611936c3547b6aca95b1abce007708b508d5ae5f48e386e84bd539dc2da52",
+    "database.py": "17ec430193bedec8035538f38d733411f433d0121cead4e3c22a47287174c415",
+    "custom_gateway_payment.py": "c77f790302f8544f928225862f9fb0d535f5142aaf9668d2f9a3a216320813a1",
+    "composite/identification.py": "ec564c09c5d4e3eb9765b598c5412aaf6a1d333fd31750f3f170840df036415a"
+  }
+}

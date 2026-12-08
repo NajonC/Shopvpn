@@ -1,0 +1,505 @@
+diff --git a/tmp/t052-p10-review-kf0i6brl/handlers_user.py b/handlers_user.py
+index e1913f58..13d74bc3 100644
+--- a/tmp/t052-p10-review-kf0i6brl/handlers_user.py
++++ b/handlers_user.py
+@@ -54,6 +54,7 @@ from composite.identification import (
+     payment_ref_is_composite,
+     reseller_request_is_composite,
+     row_is_composite,
++    service_is_composite,
+ )
+ 
+ 
+@@ -174,6 +175,35 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             return True
+         return False
+ 
++    def _reseller_product_is_composite(product_id: int, row=None) -> bool:
++        """Classify a reseller fixed product through ``reseller_backend``."""
++        if row_is_composite(row):
++            return True
++        return row_is_composite(reseller_backend.get_product(product_id))
++
++    def _resreq_fsm_is_composite(data: dict, default_model: str = "volume_credit") -> bool:
++        """Classify a reseller request FSM payload using the shared request classifier."""
++        candidate = {
++            "supply_model": data.get("resreq_supply_model") or default_model,
++            "supply_product_id": data.get("resreq_supply_product_id"),
++            "request_text": data.get("resreq_text") or "",
++        }
++        return reseller_request_is_composite(db, candidate)
++
++    async def _load_resreq_fixed_products() -> list:
++        """Return non-composite fixed reseller-request products; refuse an all-composite catalog."""
++        raw_products = await asyncio.to_thread(db.get_reseller_fixed_products)
++        products = [p for p in raw_products if not row_is_composite(p)]
++        excluded = len(raw_products) - len(products)
++        if excluded:
++            logging.getLogger("handlers_user").warning(
++                "Excluded %d composite_unsupported product(s) from reseller request supply menu",
++                excluded,
++            )
++        if raw_products and not products:
++            raise ValueError("composite_unsupported")
++        return products
++
+     async def _order_payment_method_error(order, method_key: str) -> str:
+         """اگر برای این سفارش (به‌خاطر محدودیت روش پرداخت محصول یا حداقل مبلغ
+         این درگاه) روش پرداخت انتخاب‌شده مجاز نباشد، متن خطا را برمی‌گرداند؛
+@@ -1416,6 +1446,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         order_id = data.get("order_id")
+         if order_id:
+             order = (await asyncio.to_thread(db.get_order, order_id))
++            await _require_non_composite_order(order)
+             if order and order["status"] == "pending":
+                 (await asyncio.to_thread(db.reject_order, order_id))
+         await state.clear()
+@@ -1628,6 +1659,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         order_id = data.get("order_id")
+         if order_id:
+             order = (await asyncio.to_thread(db.get_order, order_id))
++            await _require_non_composite_order(order)
+             if order and order["status"] == "pending":
+                 (await asyncio.to_thread(db.reject_order, order_id))
+         await state.clear()
+@@ -2299,11 +2331,20 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+         plans = (await asyncio.to_thread(db.get_test_config_plans, True))
+         if plans:
++            non_composite_plans = [p for p in plans if not row_is_composite(p)]
++            excluded = len(plans) - len(non_composite_plans)
++            if excluded:
++                logging.getLogger("handlers_user").warning(
++                    "Excluded %d composite_unsupported test plan(s) from trial selection",
++                    excluded,
++                )
++            if not non_composite_plans:
++                raise ValueError("composite_unsupported")
+             if len(plans) == 1:
+-                await _deliver_test_plan(message, plans[0])
++                await _deliver_test_plan(message, non_composite_plans[0])
+             else:
+                 await message.answer(
+-                    "🧪 کدام مدل کانفیگ تست را می‌خواهید؟", reply_markup=kb.test_plan_pick_kb(plans)
++                    "🧪 کدام مدل کانفیگ تست را می‌خواهید؟", reply_markup=kb.test_plan_pick_kb(non_composite_plans)
+                 )
+             return
+ 
+@@ -2332,6 +2373,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         await _send_test_config_link(message, result['link'], "🧪 کانفیگ تست شما:")
+ 
+     async def _deliver_test_plan(message: Message, plan) -> None:
++        if row_is_composite(plan):
++            raise ValueError("composite_unsupported")
+         # رفع باگ ریس‌کاندیشن: قبلاً اینجا فقط یک SELECT ساده (get_user) چک
+         # می‌شد و mark_test_used فقط *بعد* از ساخت واقعی کانفیگ روی پنل صدا زده
+         # می‌شد - یعنی بین چک و مصرف، کل زمانِ تماس با پنل (که می‌تواند طول
+@@ -2376,6 +2419,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not plan or not plan["is_active"]:
+             await call.answer("این پلن دیگر در دسترس نیست.", show_alert=True)
+             return
++        if row_is_composite(plan):
++            raise ValueError("composite_unsupported")
+         await call.message.delete()
+         await _deliver_test_plan(call.message, plan)
+         await call.answer()
+@@ -2392,7 +2437,19 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         credit = (await asyncio.to_thread(reseller_backend.get_reseller_credit, message.from_user.id))
+         supply = await asyncio.to_thread(reseller_backend.get_reseller_supply, message.from_user.id)
+         inventory = await asyncio.to_thread(reseller_backend.get_reseller_product_inventory, message.from_user.id)
+-        fixed = [dict(x) for x in inventory if int(x["qty_remaining"]) > 0]
++        raw_fixed = [dict(x) for x in inventory if int(x["qty_remaining"]) > 0]
++        fixed = []
++        excluded = 0
++        for item in raw_fixed:
++            if await asyncio.to_thread(_reseller_product_is_composite, int(item["product_id"]), item):
++                excluded += 1
++                continue
++            fixed.append(item)
++        if excluded:
++            logging.getLogger("handlers_user").warning(
++                "Excluded %d composite_unsupported product(s) from reseller inventory",
++                excluded,
++            )
+         if supply["model"] == "fixed_product" or fixed:
+             lines = ["🧑‍💼 پنل نمایندگی", "", "📦 موجودی محصولات شما:"]
+             if fixed:
+@@ -2420,6 +2477,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         item = next((dict(x) for x in inventory if int(x["product_id"]) == product_id), None)
+         if not item or int(item["qty_remaining"]) < 1:
+             await call.answer("موجودی این محصول تمام شده است.", show_alert=True); return
++        if await asyncio.to_thread(_reseller_product_is_composite, product_id, item):
++            raise ValueError("composite_unsupported")
+         # برای محصول آماده، خودِ محصول می‌تواند پنل ساخت کانفیگ داشته باشد؛
+         # بنابراین نبودن reseller_panel_id نباید جلوی ساخت کانفیگ را بگیرد.
+         # انتخاب نهایی پنل داخل provision_reseller_fixed_product انجام می‌شود
+@@ -2445,14 +2504,16 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     @router.callback_query(F.data == "custom_config_random_username", ResellerFlow.waiting_fixed_product_username)
+     async def cb_reseller_fixed_random_username(call: CallbackQuery, state: FSMContext):
++        data = await state.get_data()
++        product_id = int(data["fixed_product_id"])
++        if await asyncio.to_thread(_reseller_product_is_composite, product_id):
++            raise ValueError("composite_unsupported")
+         prefix = await asyncio.to_thread(db.get_custom_config_prefix)
+         for _ in range(10):
+             suffix = "r" + "".join(random.choices("abcdefghijklmnopqrstuvwxyz0123456789", k=8))
+             candidate = f"{prefix}-{suffix}" if prefix else suffix
+             if not (await asyncio.to_thread(db.is_custom_username_taken, candidate)):
+                 break
+-        data = await state.get_data()
+-        product_id = int(data["fixed_product_id"])
+         # همان پنلی که هنگام انتخاب محصول تعیین شد (ممکن است fallback محصول باشد)
+         server = None
+         panel_server_id = data.get("panel_server_id")
+@@ -2481,6 +2542,10 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     @router.message(ResellerFlow.waiting_fixed_product_username)
+     async def reseller_fixed_product_username(message: Message, state: FSMContext):
++        data=await state.get_data()
++        if data.get("fixed_product_id") is not None:
++            if await asyncio.to_thread(_reseller_product_is_composite, int(data["fixed_product_id"])):
++                raise ValueError("composite_unsupported")
+         suffix=(message.text or "").strip()
+         if not re.fullmatch(r"[A-Za-z0-9_]{3,20}", suffix):
+             await message.answer("❌ نام کاربری نامعتبر است. فقط حروف انگلیسی، عدد و آندرلاین، بین ۳ تا ۲۰ کاراکتر."); return
+@@ -2488,7 +2553,6 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         username=f"{prefix}-{suffix}" if prefix else suffix
+         if await asyncio.to_thread(db.is_custom_username_taken, username):
+             await message.answer("❌ این نام کاربری قبلاً استفاده شده است."); return
+-        data=await state.get_data()
+         product_id=int(data["fixed_product_id"])
+         # پنل واقعی انتخاب‌شده در مرحله قبل را نگه می‌داریم؛ اگر پنل نماینده
+         # نداشتیم، این مقدار همان provision_server_id محصول است.
+@@ -2771,6 +2835,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         می‌شد."""
+         custom_order_ids = {cc["order_id"] for cc in db.get_custom_configs_for_user(user_tg_id) if cc["order_id"]}
+         items = []
++        excluded_count = 0
+         for o in db.get_user_orders(user_tg_id):
+             if o["status"] == "rejected":
+                 continue
+@@ -2788,6 +2853,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+                 # با جزئیات کامل نمایش داده می‌شود؛ اینجا فقط سفارش‌های در
+                 # انتظار (که هنوز کانفیگی ندارند) را نشان می‌دهیم.
+                 if o["status"] != "approved":
++                    if order_is_composite(db, o):
++                        excluded_count += 1
++                        continue
+                     label = (
+                         f"{_MO_STATUS_ICON.get(o['status'], '')} #{o['id']} "
+                         f"کانفیگ شخصی «{o['custom_username']}» ({o['custom_volume_gb']} گیگ)"
+@@ -2810,7 +2878,11 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+                 if had_configs and not configs:
+                     continue
+                 if configs:
++                    o_composite = order_is_composite(db, o)
+                     for i, cfg in enumerate(configs, start=1):
++                        if o_composite or service_is_composite(db, "config", cfg["id"], row=cfg):
++                            excluded_count += 1
++                            continue
+                         label = base_label + (f" ({i}/{len(configs)})" if len(configs) > 1 else "")
+                         items.append({
+                             "cb_id": f"c{cfg['id']}", "kind": "config", "label": label,
+@@ -2822,12 +2894,18 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+                 # custom_configs (پایین‌تر) نمایش داده می‌شود؛ آیتم ناقصِ سفارش
+                 # را دوباره اضافه نکن.
+                 continue
++            if order_is_composite(db, o):
++                excluded_count += 1
++                continue
+             items.append({
+                 "cb_id": f"o{o['id']}", "kind": "order", "label": base_label, "order": o,
+                 "product_name": pname, "_ts": order_ts,
+             })
+ 
+         for cc in db.get_custom_configs_for_user(user_tg_id):
++            if service_is_composite(db, "custom", cc["id"], row=cc):
++                excluded_count += 1
++                continue
+             label_name = cc["display_name"] or cc["username"]
+             if cc["source"] == "test":
+                 label = f"🧪 «{label_name}» (تست، {cc['volume_gb']:g} گیگ / {cc['duration_days']:g} روز)"
+@@ -2835,6 +2913,11 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+                 label = f"🛠 «{label_name}» ({cc['volume_gb']} گیگ / {cc['duration_days']} روز)"
+             items.append({"cb_id": f"x{cc['id']}", "kind": "custom", "label": label, "custom": cc, "_ts": cc["created_at"] or ""})
+ 
++        if excluded_count:
++            logging.getLogger("handlers_user").warning(
++                "Excluded %d composite_unsupported item(s) from my-orders list",
++                excluded_count,
++            )
+         items.sort(key=lambda it: it["_ts"], reverse=True)
+         return items
+ 
+@@ -3652,7 +3735,14 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             # می‌شوند - نه پلن‌هایی با همان حجم اولیه؛ چون بعد از هر تمدید حجم/زمان
+             # سرویس تغییر می‌کند و دیگر با هیچ محصولی برابر نمی‌ماند، ولی پنل آن
+             # ثابت است.
+-            products = [p for p in all_products if p["provision_server_id"] == current_panel_id]
++            same_panel_products = [p for p in all_products if p["provision_server_id"] == current_panel_id]
++            products = [p for p in same_panel_products if not row_is_composite(p)]
++            excluded = len(same_panel_products) - len(products)
++            if excluded:
++                logging.getLogger("handlers_user").warning(
++                    "Excluded %d composite_unsupported renewal plan(s)",
++                    excluded,
++                )
+             if not products:
+                 await call.answer("در حال حاضر پلن تمدیدی روی همین پنل VPN تعریف نشده.", show_alert=True)
+                 return
+@@ -3989,6 +4079,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         order_id = data.get("order_id")
+         if order_id:
+             order = (await asyncio.to_thread(db.get_order, order_id))
++            await _require_non_composite_order(order)
+             if order and order["status"] == "pending":
+                 (await asyncio.to_thread(db.reject_order, order_id))
+         await state.clear()
+@@ -4709,6 +4800,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         return [m for m in methods if not enabled[m].get("min_amount") or enabled[m]["min_amount"] <= 10**18]
+ 
+     async def _send_reseller_payment_menu(target, req):
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await target.answer("composite_unsupported")
++            return
+         methods = await _reseller_payment_methods(req)
+         if not methods:
+             await target.answer("⚠️ هیچ روش پرداخت فعالی برای هزینه نمایندگی تنظیم نشده است. با مدیریت تماس بگیرید.")
+@@ -4795,10 +4889,13 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if tier is not None and tier["min_volume_gb"] and int(text) < tier["min_volume_gb"]:
+             await message.answer(f"حداقل خرید سطح {tier['title']} برابر {tier['min_volume_gb']:,} گیگ است.")
+             return
++        fixed_products = None
++        if tier is not None and tier["model"] == "fixed_product":
++            fixed_products = await _load_resreq_fixed_products()
+         await state.update_data(resreq_volume=int(text))
+         if tier is not None:
+             await state.update_data(resreq_text=_RESREQ_DEFAULT_TEXT)
+-            await _resreq_after_basics(message, state)
++            await _resreq_after_basics(message, state, fixed_products=fixed_products)
+             return
+         await state.set_state(ResellerRequestFlow.waiting_text)
+         await message.answer(
+@@ -4815,15 +4912,18 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             return None
+         return await asyncio.to_thread(db.get_reseller_tier, code)
+ 
+-    async def _resreq_after_basics(event, state: FSMContext):
++    async def _resreq_after_basics(event, state: FSMContext, fixed_products=None):
+         tier = await _resreq_tier(state)
+         if tier is None:
+             await _resreq_step_bot_choice(event, state)
+             return
+-        if tier["model"] == "fixed_product" and not (await asyncio.to_thread(db.get_reseller_fixed_products)):
+-            await state.clear()
+-            await _resreq_notify(event, "⚠️ فعلاً محصولی برای خرید عمده تعریف نشده است. لطفاً بعداً دوباره تلاش کنید.")
+-            return
++        if tier["model"] == "fixed_product":
++            if fixed_products is None:
++                fixed_products = await _load_resreq_fixed_products()
++            if not fixed_products:
++                await state.clear()
++                await _resreq_notify(event, "⚠️ فعلاً محصولی برای خرید عمده تعریف نشده است. لطفاً بعداً دوباره تلاش کنید.")
++                return
+         await state.update_data(
+             resreq_bot_choice="dedicated" if tier["has_dedicated_bot"] else "none",
+             resreq_wants_web_panel=tier["has_web_panel"],
+@@ -4831,7 +4931,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+             resreq_supply_model=tier["model"],
+         )
+         if tier["model"] == "fixed_product":
+-            await _resreq_ask_supply_product(event, state, prefix=f"{tier['icon']} درخواست نمایندگی {tier['title']}\n\n")
++            await _resreq_ask_supply_product(
++                event, state, prefix=f"{tier['icon']} درخواست نمایندگی {tier['title']}\n\n", products=fixed_products
++            )
+         else:
+             await _resreq_finalize(event, state)
+ 
+@@ -4841,13 +4943,20 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         "reseller_axis_supply_volume_enabled", "reseller_axis_supply_fixed_product_enabled",
+     )
+ 
++    async def _resreq_get_axes(state: FSMContext) -> tuple[dict, bool]:
++        """Read form axes from state or settings without mutating state before admission."""
++        data = await state.get_data()
++        axes = data.get("resreq_axes")
++        if axes is not None:
++            return axes, False
++        axes = {k: (await asyncio.to_thread(db.get_setting, k, "1")) == "1" for k in _RESREQ_AXIS_KEYS}
++        return axes, True
++
+     async def _resreq_axes(state: FSMContext) -> dict:
+         """کش وضعیت روشن/خاموش ۴ محور فرم (بند ۶ اسپک) داخل state، تا هر مرحله
+         دوباره از دیتابیس نخواند."""
+-        data = await state.get_data()
+-        axes = data.get("resreq_axes")
+-        if axes is None:
+-            axes = {k: (await asyncio.to_thread(db.get_setting, k, "1")) == "1" for k in _RESREQ_AXIS_KEYS}
++        axes, need_save = await _resreq_get_axes(state)
++        if need_save:
+             await state.update_data(resreq_axes=axes)
+         return axes
+ 
+@@ -4897,24 +5006,35 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         await state.set_state(ResellerRequestFlow.waiting_miniapp)
+         await _resreq_notify(event, "آیا مینی‌اپ فروشگاه می‌خواهد؟", kb.reseller_request_miniapp_kb())
+ 
+-    async def _resreq_step_supply_model(event, state: FSMContext):
+-        axes = await _resreq_axes(state)
++    async def _resreq_step_supply_model(event, state: FSMContext, fixed_products=None):
++        axes, need_save_axes = await _resreq_get_axes(state)
+         options = [o for o, key in (
+             ("volume_credit", "reseller_axis_supply_volume_enabled"),
+             ("fixed_product", "reseller_axis_supply_fixed_product_enabled"),
+         ) if axes.get(key, True)] or ["volume_credit"]
+         if len(options) == 1:
+-            await state.update_data(resreq_supply_model=options[0])
+             if options[0] == "fixed_product":
+-                await _resreq_ask_supply_product(event, state)
++                products = fixed_products if fixed_products is not None else await _load_resreq_fixed_products()
++                updates = {"resreq_supply_model": options[0]}
++                if need_save_axes:
++                    updates["resreq_axes"] = axes
++                await state.update_data(**updates)
++                await _resreq_ask_supply_product(event, state, products=products)
+             else:
++                updates = {"resreq_supply_model": options[0]}
++                if need_save_axes:
++                    updates["resreq_axes"] = axes
++                await state.update_data(**updates)
+                 await _resreq_finalize(event, state)
+             return
++        if need_save_axes:
++            await state.update_data(resreq_axes=axes)
+         await state.set_state(ResellerRequestFlow.waiting_supply_model)
+         await _resreq_notify(event, "مدل تامین این نمایندگی چه باشد؟", kb.reseller_request_supply_model_kb(options))
+ 
+-    async def _resreq_ask_supply_product(event, state: FSMContext, prefix: str = ""):
+-        products = (await asyncio.to_thread(db.get_reseller_fixed_products))
++    async def _resreq_ask_supply_product(event, state: FSMContext, prefix: str = "", products=None):
++        if products is None:
++            products = await _load_resreq_fixed_products()
+         if not products:
+             await state.update_data(resreq_supply_model="volume_credit")
+             await _resreq_notify(event, "⚠️ فعلاً محصولی برای این مدل مجاز نشده؛ به «اعتبار حجمی» تغییر یافت.")
+@@ -4933,6 +5053,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     async def _resreq_finalize(event, state: FSMContext):
+         data = await state.get_data()
++        if await asyncio.to_thread(_resreq_fsm_is_composite, data):
++            raise ValueError("composite_unsupported")
+         volume_gb = data.get("resreq_volume")
+         request_text = data.get("resreq_text")
+         bot_choice = data.get("resreq_bot_choice", "dedicated")
+@@ -5051,16 +5173,29 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+     @router.callback_query(ResellerRequestFlow.waiting_miniapp, F.data.startswith("resreq_miniapp:"))
+     async def reseller_request_miniapp(call: CallbackQuery, state: FSMContext):
+         wants_miniapp = int(call.data.split(":")[1])
+-        await state.update_data(resreq_wants_miniapp=wants_miniapp)
+-        await _resreq_step_supply_model(call, state)
++        axes, need_save_axes = await _resreq_get_axes(state)
++        options = [o for o, key in (
++            ("volume_credit", "reseller_axis_supply_volume_enabled"),
++            ("fixed_product", "reseller_axis_supply_fixed_product_enabled"),
++        ) if axes.get(key, True)] or ["volume_credit"]
++        fixed_products = None
++        if len(options) == 1 and options[0] == "fixed_product":
++            fixed_products = await _load_resreq_fixed_products()
++        updates = {"resreq_wants_miniapp": wants_miniapp}
++        if need_save_axes:
++            updates["resreq_axes"] = axes
++        await state.update_data(**updates)
++        await _resreq_step_supply_model(call, state, fixed_products=fixed_products)
+ 
+     @router.callback_query(ResellerRequestFlow.waiting_supply_model, F.data.startswith("resreq_supply:"))
+     async def reseller_request_supply_model(call: CallbackQuery, state: FSMContext):
+         supply_model = call.data.split(":")[1]
+-        await state.update_data(resreq_supply_model=supply_model)
+         if supply_model == "fixed_product":
+-            await _resreq_ask_supply_product(call, state)
++            products = await _load_resreq_fixed_products()
++            await state.update_data(resreq_supply_model=supply_model)
++            await _resreq_ask_supply_product(call, state, products=products)
+         else:
++            await state.update_data(resreq_supply_model=supply_model)
+             await _resreq_finalize(call, state)
+ 
+     @router.callback_query(ResellerRequestFlow.waiting_supply_product, F.data.startswith("resreq_supplyprod:"))
+@@ -5070,6 +5205,19 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not product:
+             await call.answer("این محصول دیگر در دسترس نیست.", show_alert=True)
+             return
++        if row_is_composite(product):
++            raise ValueError("composite_unsupported")
++        data = await state.get_data()
++        if await asyncio.to_thread(
++            reseller_request_is_composite,
++            db,
++            {
++                "supply_model": "fixed_product",
++                "supply_product_id": product_id,
++                "request_text": data.get("resreq_text") or "",
++            },
++        ):
++            raise ValueError("composite_unsupported")
+         await state.update_data(resreq_supply_product_id=product_id, resreq_supply_product_name=product["name"])
+         await state.set_state(ResellerRequestFlow.waiting_supply_qty)
+         await call.answer()
+@@ -5077,6 +5225,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+     @router.message(ResellerRequestFlow.waiting_supply_qty)
+     async def reseller_request_supply_qty(message: Message, state: FSMContext):
++        data = await state.get_data()
++        if await asyncio.to_thread(_resreq_fsm_is_composite, data, default_model="fixed_product"):
++            raise ValueError("composite_unsupported")
+         text = (message.text or "").strip()
+         if not text.isdigit() or int(text) <= 0:
+             await message.answer("لطفاً یک عدد صحیح و مثبت ارسال کنید.")
+@@ -5096,6 +5247,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not req or req["user_id"] != call.from_user.id or req["status"] != "awaiting_payment":
+             await call.answer("این درخواست دیگر معتبر نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         await call.answer()
+         await _send_reseller_payment_menu(call.message, req)
+ 
+@@ -5110,6 +5264,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if not req or req["status"] != "awaiting_payment":
+             await call.answer("این درخواست دیگر در مرحله پرداخت نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            raise ValueError("composite_unsupported")
+         allowed = await asyncio.to_thread(db.get_effective_reseller_payment_methods, req)
+         catalog = [x for x in (await asyncio.to_thread(db.get_payment_methods_catalog, True)) if x["key"] != "wallet"]
+         enabled = {x["key"]: x for x in catalog}
+@@ -5179,6 +5335,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         method = data.get("resreq_payment_method") or ""
+         if not req or req["user_id"] != message.from_user.id or req["status"] != "awaiting_payment" or not method.startswith("custom:"):
+             await state.clear(); await message.answer("این درخواست دیگر در مرحله پرداخت نیست."); return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            raise ValueError("composite_unsupported")
+         key = method.split(":", 1)[1]
+         try:
+             tenant_id = await asyncio.to_thread(db.get_setting, "miniapp_tenant_id", "")
+@@ -5205,6 +5363,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+         if req["status"] not in ("awaiting_payment", "awaiting_bot_info"):
+             await call.answer("این درخواست دیگر قابل انصراف نیست.", show_alert=True)
+             return
++        if await asyncio.to_thread(reseller_request_is_composite, db, req):
++            await call.answer("composite_unsupported", show_alert=True)
++            return
+         (await asyncio.to_thread(db.set_reseller_request_status, request_id, "cancelled"))
+         await _safe_edit(call.message, (call.message.text or "") + "\n\n❌ انصراف داده شد.")
+         await call.answer()
+@@ -5222,7 +5383,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
+ 
+         req = (await asyncio.to_thread(db.get_open_reseller_request, message.from_user.id))
+         if req and req["status"] == "awaiting_payment" and (req["payment_method"] or "card") == "card":
+-            if await asyncio.to_thread(_classify_with_conn, req, reseller_request_is_composite):
++            if await asyncio.to_thread(reseller_request_is_composite, db, req):
+                 raise ValueError("composite_unsupported")
+             if not _has_receipt_media(message):
+                 return

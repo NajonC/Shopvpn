@@ -1,0 +1,377 @@
+{
+  "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[order]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+    "test": {
+      "path": "tests/integration/test_composite_invoice_entry_effects.py",
+      "function": "test_signed_nowpayments_ipn",
+      "line": 99,
+      "source_sha256": "b92f7c5d324fb5a1a71dfde4d35e936fc05c5862534cf0c94b10a8550df37c2c"
+    },
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "api_nowpayments_ipn",
+        "line": 2611,
+        "source_sha256": "a907877c98330882ab898fd5788510834a44f7ca319a2f80e09c9a722087528c"
+      }
+    ],
+    "disposition": "Pure T053 signed Mini App NowPayments IPN before metadata merge; historical T052 label retained and explicitly disposed by actual caller."
+  },
+  "tests.integration.test_composite_invoice_entry_effects::test_signed_nowpayments_ipn[product]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: composite IPN reached metadata merge\nassert [((2, {'payme...irmed'}), {})] == []\n  \n  Left contains one more item: ((2, {'payment_id': '7351', 'payment_status': 'confirmed'}), {})\n  Use -v to get more diff",
+    "test": {
+      "path": "tests/integration/test_composite_invoice_entry_effects.py",
+      "function": "test_signed_nowpayments_ipn",
+      "line": 99,
+      "source_sha256": "b92f7c5d324fb5a1a71dfde4d35e936fc05c5862534cf0c94b10a8550df37c2c"
+    },
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "api_nowpayments_ipn",
+        "line": 2611,
+        "source_sha256": "a907877c98330882ab898fd5788510834a44f7ca319a2f80e09c9a722087528c"
+      }
+    ],
+    "disposition": "Pure T053 signed Mini App NowPayments IPN before metadata merge; historical T052 label retained and explicitly disposed by actual caller."
+  },
+  "tests.integration.test_composite_reseller_settlement_later::test_settlement_later[later-web]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: composite later settlement reached SQL/tier/notice/handoff\nassert ([('sql', (1,)...4}]]]', ...})] == []\n  \n  Left contains one more item: ('sql', (1,), {}, {'id': 1, 'user_id': 6101, 'volume_gb': 0, 'request_text': 'Synthetic initial [[RESSELLER_SUPPLY_ITEMS:[{\"product_id\":2,\"quantity\":2},{\"product_id\":1,\"quantity\":4}]]]', ...})\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_reseller_settlement_later.py",
+      "function": "test_settlement_later",
+      "line": 22,
+      "source_sha256": "e65904d21912b20d7d4c6db88eca4ebcc800c1cad3a3725b3fcba394c51e82b5"
+    },
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_complete_reseller_gateway_payment",
+        "line": 2987,
+        "source_sha256": "eff1a767cba642bd9b1fe714bcc79a6249ecd2b63d5cc21a66c774933fa3f209"
+      }
+    ],
+    "disposition": "Pure T053 Mini App settlement helper; all miniapp/server.py edits explicitly excluded. Historical T052 label retained."
+  },
+  "tests.integration.test_composite_reseller_supply_native_guards::test_native_reseller_overview_retained_composite_inventory_refused[fixed_product_native_positive_composite_inventory]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: p3 native api_reseller_overview executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5001, 'u5001', 'U'), {}, '/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-7/test_native_reseller_overview_1/rese...GER PRIMARY KEY\\n                , role TEXT DEFAULT 'admin');\", 'INSERT INTO \"admins\" VALUES(9001,\\'owner\\');', ...])])",
+    "test": {
+      "path": "tests/integration/test_composite_reseller_supply_native_guards.py",
+      "function": "test_native_reseller_overview_retained_composite_inventory_refused",
+      "line": 615,
+      "source_sha256": "e3ec95ac0b038d1c0b8a404c1c28b8b798ab9e9b34870e65d9522d30e208004e"
+    },
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "api_reseller_overview",
+        "line": 470,
+        "source_sha256": "2b1da3623a3e8f55a2c4e14bced5ce22fc6c9f2a0e15f274c175870f84d07bbb"
+      }
+    ],
+    "disposition": "Pure T053 /api/reseller/overview; both native retained-inventory IDs call this Mini App route, not the accepted Telegram inventory caller."
+  },
+  "tests.integration.test_composite_reseller_supply_native_guards::test_native_reseller_overview_retained_composite_inventory_refused[volume_credit_retained_positive_composite]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: p3 native api_reseller_overview executed auth upsert before composite refusal\nassert 1 == 0\n +  where 1 = len([((5001, 'u5001', 'U'), {}, '/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-7/test_native_reseller_overview_0/rese...GER PRIMARY KEY\\n                , role TEXT DEFAULT 'admin');\", 'INSERT INTO \"admins\" VALUES(9001,\\'owner\\');', ...])])",
+    "test": {
+      "path": "tests/integration/test_composite_reseller_supply_native_guards.py",
+      "function": "test_native_reseller_overview_retained_composite_inventory_refused",
+      "line": 615,
+      "source_sha256": "e3ec95ac0b038d1c0b8a404c1c28b8b798ab9e9b34870e65d9522d30e208004e"
+    },
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "api_reseller_overview",
+        "line": 470,
+        "source_sha256": "2b1da3623a3e8f55a2c4e14bced5ce22fc6c9f2a0e15f274c175870f84d07bbb"
+      }
+    ],
+    "disposition": "Pure T053 /api/reseller/overview; both native retained-inventory IDs call this Mini App route, not the accepted Telegram inventory caller."
+  },
+  "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-custom]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: composite later wrapper reached status/handoff\nassert (['status', 'handoff'] == []\n  \n  Left contains 2 more items, first extra item: 'status'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_settlement_wrappers_later.py",
+      "function": "test_wrappers_later",
+      "line": 25,
+      "source_sha256": "716faff47073a71ea1a057fee0abf082df4413eabf32468c7bae8a620657009f"
+    },
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_complete_custom_gateway_payment",
+        "line": 2978,
+        "source_sha256": "a10e672691ae6d9a7c8458330b8b716e9008d39c1a77a26da48b242e77cb05a1"
+      }
+    ],
+    "disposition": "Pure T053 Mini App settlement wrapper; actual function is in excluded miniapp/server.py. Historical T052 label retained."
+  },
+  "tests.integration.test_composite_settlement_wrappers_later::test_wrappers_later[later-generic]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: composite later wrapper reached status/handoff\nassert (['handoff'] == []\n  \n  Left contains one more item: 'handoff'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_settlement_wrappers_later.py",
+      "function": "test_wrappers_later",
+      "line": 25,
+      "source_sha256": "716faff47073a71ea1a057fee0abf082df4413eabf32468c7bae8a620657009f"
+    },
+    "caller_path": "miniapp/server.py",
+    "caller_candidates": [
+      {
+        "path": "miniapp/server.py",
+        "function": "_complete_generic_gateway_payment",
+        "line": 3020,
+        "source_sha256": "fde314dad99a9f7438e8522003fab7ef4e6b9f77d4f3b237c8cce9d027588879"
+      }
+    ],
+    "disposition": "Pure T053 Mini App settlement wrapper; actual function is in excluded miniapp/server.py. Historical T052 label retained."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[0-0-dict]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:54.330011\\',\\'2027-01-07T13:06:54.330011\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 2 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'orders\\',1);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[0-0-sqlite]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:54.433444\\',\\'2027-01-07T13:06:54.433444\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 2 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'orders\\',1);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[0-1-dict]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:54.542504\\',\\'2027-01-07T13:06:54.542504\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 2 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'orders\\',1);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[0-1-sqlite]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:54.684635\\',\\'2027-01-07T13:06:54.684635\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 2 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'orders\\',1);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[2-0-dict]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:54.860138\\',\\'2027-01-07T13:06:54.860138\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 3 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'configs\\',3);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[2-0-sqlite]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:54.959862\\',\\'2027-01-07T13:06:54.959862\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 3 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'configs\\',3);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[2-1-dict]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:55.060386\\',\\'2027-01-07T13:06:55.060386\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 3 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'configs\\',3);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  },
+  "tests.integration.test_composite_telegram_inline_stock_alerts::test_composite_ai_actual_execution_refuses_before_money[2-1-sqlite]": {
+    "historical_tasks": [
+      "T052"
+    ],
+    "audited_tasks": [
+      "T053"
+    ],
+    "failure_reason": "AssertionError: missing T053 AI execution composite admission before money/allocation/alert\nassert (['BEGIN TRANS...ner\\');', ...] == ['BEGIN TRANS...ner\\');', ...]\n  \n  At index 16 diff: 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',1,1001,\\'2026-12-08T13:06:55.162220\\',\\'2027-01-07T13:06:55.162220\\',0,0,1,0,0,0);' != 'INSERT INTO \"configs\" VALUES(1,1,\\'vless://stock-1\\',0,NULL,NULL,NULL,0,0,NULL,0,0,0);'\n  Left contains 3 more items, first extra item: 'INSERT INTO \"sqlite_sequence\" VALUES(\\'configs\\',3);'\n  Use -v to get more diff)",
+    "test": {
+      "path": "tests/integration/test_composite_telegram_inline_stock_alerts.py",
+      "function": "test_composite_ai_actual_execution_refuses_before_money",
+      "line": 146,
+      "source_sha256": "d963a6a5f1df2e1f987b93a610529a2f0acf9370aa20d22c214ac1509358401e"
+    },
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_purchase",
+        "line": 6119,
+        "source_sha256": "4cb8d485c637717dabd2e00eaa2f6d1e46eac22e7199a97caf533dc1b25071fd"
+      }
+    ],
+    "disposition": "Pure T053 AI purchase shortcut, explicitly excluded by batch5 authorization; historical T052 label is a caller-ownership mismatch."
+  }
+}

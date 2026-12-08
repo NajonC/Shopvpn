@@ -1,0 +1,546 @@
+{
+  "cases": 24036,
+  "passes": 22384,
+  "declared_failures": 1652,
+  "resolved_failures": 372,
+  "unexpected_failures": {},
+  "changed_declared_failures": {
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[order-dict]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[order-sqlite]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[product-dict]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[product-sqlite]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[config-dict]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[config-sqlite]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[renewal-dict]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[renewal-sqlite]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_cfg_origin_order-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_cfg_product-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_disabled_cfg_product-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_order_product-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[ccp_parent-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[ccp_parent-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_ccp-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_composite-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_composite-volume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_product-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[test_plan_active-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[test_plan_inactive-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_cfg_origin_order]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_disabled_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_order_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-ccp_parent]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-origin_order_ccp]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-origin_order_composite]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-origin_order_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-test_plan_active]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-test_plan_inactive]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-bank_cfg_origin_order]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-bank_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-bank_disabled_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-origin_order_ccp]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-origin_order_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-test_plan_active]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-config-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-config-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-renewal-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-renewal-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-config-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-config-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-renewal-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-renewal-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    }
+  },
+  "ids_sha256": "2630babdf79add11eb5bcd63496b66c3a69140ea703302e85fd8fc13a3deebee",
+  "characterization_passes": 588,
+  "provider_factory_passes": 53,
+  "errors": 0,
+  "skips": 0,
+  "stable_reason_mismatches": {
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[order-dict]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[order-sqlite]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[product-dict]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_custom_card_auto_guards::test_composite_custom_card_entry_refused[product-sqlite]": {
+      "before": "AssertionError: assert (2 == 1)\n +  where 2 = len([TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, s..., message_id=2, text='\u26a0\ufe0f composite_unsupported', parse_mode=None, reply_markup=None, show_alert=False, delivered=True)])",
+      "after": "ValueError: composite_unsupported"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[config-dict]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[config-sqlite]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[renewal-dict]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_cards::test_auto_composite_renewal_before_reservation[renewal-sqlite]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_cfg_origin_order-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_cfg_product-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_disabled_cfg_product-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[bank_order_product-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[ccp_parent-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[ccp_parent-time]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_ccp-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_composite-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_composite-volume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[origin_order_product-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[test_plan_active-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_card_auto_renewal_parent_composite_refused[test_plan_inactive-full]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_cfg_origin_order]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_disabled_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-bank_order_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-ccp_parent]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-origin_order_ccp]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-origin_order_composite]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-origin_order_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-test_plan_active]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[direct-test_plan_inactive]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-bank_cfg_origin_order]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-bank_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-bank_disabled_cfg_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-origin_order_ccp]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-origin_order_product]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_parent_guards::test_pay_customgw_and_phone_parent_composite_refused[resume-test_plan_active]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5401, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-config-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-config-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-renewal-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[dict-renewal-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-config-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-config-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-renewal-direct]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains 2 more items, first extra item: TelegramEvent(kind='callback_answer', chat_id=None, message_id=None, text=None, parse_mode=None, reply_markup=None, show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    },
+    "tests.integration.test_composite_telegram_renewal_phone::test_composite_before_phone_invoice[sqlite-renewal-resume]": {
+      "before": "Failed: DID NOT RAISE ValueError",
+      "after": "AssertionError: assert ([] == []\n  \n  Use -v to get more diff and [TelegramEven...livered=True)] == []\n  \n  Left contains one more item: TelegramEvent(kind='message_answer', chat_id=5101, message_id=2, text='\u23f3 \u062f\u0631 \u062d\u0627\u0644 \u0633\u0627\u062e\u062a \u0641\u0627\u06a9\u062a\u0648\u0631...', parse_mode=None, reply_markup=ReplyKeyboardRemove(remove_keyboard=True, selective=None), show_alert=False, delivered=True)\n  Use -v to get more diff)"
+    }
+  },
+  "commands": [
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part0.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-0",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part0.xml"
+    ],
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part1.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-1",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part1.xml"
+    ],
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part2.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-2",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part2.xml"
+    ],
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part3.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-3",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part3.xml"
+    ],
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part4.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-4",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part4.xml"
+    ],
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part5.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-5",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part5.xml"
+    ],
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part6.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-6",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part6.xml"
+    ],
+    [
+      "/home/nojan/projects/shopvpn-develop/Shopvpn/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "@/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part7.args",
+      "--network=deny",
+      "-q",
+      "-p",
+      "no:warnings",
+      "-p",
+      "no:cacheprovider",
+      "--tb=no",
+      "--no-summary",
+      "--basetemp=/tmp/t052-batch5-full-source-pDeFJaEw/pytest-state-7",
+      "--junitxml=/home/nojan/.local/state/t052-batch5-offline-evidence-c654puoe/part7.xml"
+    ]
+  ],
+  "cwd": "/tmp/t052-batch5-full-source-pDeFJaEw/source",
+  "exit_codes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "diagnostic_hashes": {
+    "part6.args": "70ff6134e2ccdf0530783ad5538f2715c021f0aab6900d2e30c2a635997cef99",
+    "part4.log": "c8fd820d35301db4a773c8dbd271dbb8d0fc5a4648e3b23dd0fdd517355b92d9",
+    "part-processes.json": "1b2ea48bb7c4998b1ea93f4b849451312800a8d804be7b7dba0586dcb302a51c",
+    "part3.args": "0b7a57e5390d1fde85ce5d29e2f4de5c753570e3e1225c694225680edf205109",
+    "part7.log": "6311f5964bb7106abc280e957feb06f9186595513503324030c255bb89e35a5c",
+    "part6.log": "5989acb7b54cb5b12e1ffa7a4c16a120b424d56ac0949f8d44d14b872e947d1e",
+    "part1.args": "6e2c36f4190830dd5b1fc7b010e899ec505f380fe3e474a8c9b9db77411451e6",
+    "part7.args": "818642a06014d27acf898def2e9cae5fae761008ae4100133108532e4674d82c",
+    "part3.xml": "48463733ada364e2d6270d7dda2db82c34694630c86e2ef8e257d7ccbd4a9ec9",
+    "part2.log": "2610a78595dcaf5db82ab6c1ae1d6322ea487be382ad0efbf80849e48e6a55ee",
+    "part3.log": "2da2f964fb9819979ee046fb0fd81a8120be2882e73efd1026f14674a06cdbec",
+    "part4.xml": "a9b78880944f982a00bad3eef2dba0e8d02118e1682930b26c623887f05f817c",
+    "part0.log": "e9396bfdc9499e62e87fb4550eadf2a5daf81d77abc2ccd297b1c82ec1cec1b1",
+    "part2.xml": "2b1264a3302c3a6b098721ba717b02456d57a94332ba6d6c18b31673d6cca14d",
+    "part5.log": "dc4ba364cb07ff8a79c7ac96c08bca9e65e8fe70d6cdfc7d3882b42d7b5c5f9b",
+    "part5.args": "563158f581b55c73ecda406c7b72a1104374e256696c06cc6e2a8359a3f0ed3a",
+    "collection.log": "b936b1d8a90e0f63d0a7ab57edb965424c461370795274b5e51b71f4c746da1e",
+    "part5.xml": "093787091e007045430dbf320546aef504e733609f6b7db9f331e1e9b93c78b7",
+    "part4.args": "4fcd7e5f67c232d07027ddcd80b2faafee773a6b3ea98caf55d3c2a8c2618af6",
+    "part2.args": "e8b8d209870a0eb5aa7d1887e414709ab8d1f8cca87fc85bc103336f34f37609",
+    "part1.log": "300a22274e96f443df6d44fe17fe281684f8fc0328b2fda88ed6fe632d9d2fa6",
+    "part0.xml": "3e6c8daf92e98517f0cfafc8b164b8171d2a292f60f01ad38aa5d752090db265",
+    "part7.xml": "c3a62a3531ab160eceff70fa70aa45ca0eabec40fcc0d7a4cf696a76b8cbcd80",
+    "collection.json": "a23154d52acb602f5a5094eab52f15f3d664bda2a4cf960fdc87d9a72e2b4306",
+    "part1.xml": "e4f54d9eb662a4d8e3958a90d033832e18eeebec2e6fc64cdeb789301f068e75",
+    "part0.args": "835c2c8fdfed1311f644c82dc7082951d8774ea63c022fe9d4b509a117a60ff4",
+    "part6.xml": "65633cc48e6d43e03f0af622e138a3cbad2a2c918ea3ff6747ca46c14965cfc4"
+  }
+}
