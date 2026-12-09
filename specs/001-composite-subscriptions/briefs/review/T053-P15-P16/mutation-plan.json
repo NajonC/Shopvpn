@@ -1,0 +1,724 @@
+[
+  {
+    "id": "01-cb_my_orders_view-missing",
+    "rule": "cb_my_orders_view: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[view-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "01-cb_my_orders_view-late",
+    "rule": "cb_my_orders_view: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[view-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "01-cb_my_orders_view-overstrict",
+    "rule": "cb_my_orders_view: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_legacy_read_exact_boundary[view-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "02-cb_my_orders_refresh-missing",
+    "rule": "cb_my_orders_refresh: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[refresh-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "02-cb_my_orders_refresh-late",
+    "rule": "cb_my_orders_refresh: admission moved after actual validation/FSM/UI/money/provider boundary text = await _my_orders_item_text(item)",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[refresh-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "02-cb_my_orders_refresh-overstrict",
+    "rule": "cb_my_orders_refresh: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_legacy_read_exact_boundary[refresh-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "03-cb_service_inquiry-missing",
+    "rule": "cb_service_inquiry: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[inquiry-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "03-cb_service_inquiry-late",
+    "rule": "cb_service_inquiry: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[inquiry-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "03-cb_service_inquiry-overstrict",
+    "rule": "cb_service_inquiry: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_legacy_read_exact_boundary[inquiry-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "04-cb_my_orders_links-missing",
+    "rule": "cb_my_orders_links: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[links-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "04-cb_my_orders_links-late",
+    "rule": "cb_my_orders_links: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[links-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "04-cb_my_orders_links-overstrict",
+    "rule": "cb_my_orders_links: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_legacy_read_exact_boundary[links-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "05-cb_service_qr-missing",
+    "rule": "cb_service_qr: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[qr-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "05-cb_service_qr-late",
+    "rule": "cb_service_qr: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[qr-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "05-cb_service_qr-overstrict",
+    "rule": "cb_service_qr: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_legacy_read_exact_boundary[qr-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "06-cb_service_history-missing",
+    "rule": "cb_service_history: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[history-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "06-cb_service_history-late",
+    "rule": "cb_service_history: admission moved after actual validation/FSM/UI/money/provider boundary db.get_custom_config_history",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[history-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "06-cb_service_history-overstrict",
+    "rule": "cb_service_history: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_legacy_read_exact_boundary[history-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "07-cb_service_cut_ask-missing",
+    "rule": "cb_service_cut_ask: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_destruction.py::test_composite_destruction_refused_before_effects[cut_ask-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "07-cb_service_cut_ask-late",
+    "rule": "cb_service_cut_ask: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_destruction.py::test_composite_destruction_refused_before_effects[cut_ask-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "07-cb_service_cut_ask-overstrict",
+    "rule": "cb_service_cut_ask: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_destruction.py::test_legacy_destruction_exact[cut_ask-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "08-cb_service_cut_confirm-missing",
+    "rule": "cb_service_cut_confirm: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_destruction.py::test_composite_destruction_refused_before_effects[cut_confirm-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "08-cb_service_cut_confirm-late",
+    "rule": "cb_service_cut_confirm: admission moved after actual validation/FSM/UI/money/provider boundary provider.revoke_credentials",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_destruction.py::test_composite_destruction_refused_before_effects[cut_confirm-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "08-cb_service_cut_confirm-overstrict",
+    "rule": "cb_service_cut_confirm: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_destruction.py::test_legacy_destruction_exact[cut_confirm-custom-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "09-cb_service_toggle-missing",
+    "rule": "cb_service_toggle: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_toggle_renew_entry.py::test_composite_entry_before_any_effect[toggle-full-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "09-cb_service_toggle-late",
+    "rule": "cb_service_toggle: admission moved after actual validation/FSM/UI/money/provider boundary provider.set_enabled",
+    "tests": [
+      "tests/integration/test_composite_telegram_toggle_renew_entry.py::test_composite_entry_before_any_effect[toggle-full-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "09-cb_service_toggle-overstrict",
+    "rule": "cb_service_toggle: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_toggle_renew_entry.py::test_legacy_toggle_exact_effects[0-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "10-cb_service_renew_start-missing",
+    "rule": "cb_service_renew_start: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_toggle_renew_entry.py::test_composite_entry_before_any_effect[renew-full-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "10-cb_service_renew_start-late",
+    "rule": "cb_service_renew_start: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_toggle_renew_entry.py::test_composite_entry_before_any_effect[renew-full-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "10-cb_service_renew_start-overstrict",
+    "rule": "cb_service_renew_start: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_toggle_renew_entry.py::test_legacy_renew_entry_exact_menu_or_state[full-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "11-cb_service_rename_ask-missing",
+    "rule": "cb_service_rename_ask: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_rename_entry_guards.py::test_composite_rename_entry_refused[matching-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "11-cb_service_rename_ask-late",
+    "rule": "cb_service_rename_ask: admission moved after actual validation/FSM/UI/money/provider boundary await state.update_data",
+    "tests": [
+      "tests/integration/test_composite_telegram_rename_entry_guards.py::test_composite_rename_entry_refused[matching-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "11-cb_service_rename_ask-overstrict",
+    "rule": "cb_service_rename_ask: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_rename_entry_guards.py::test_legacy_rename_entry_exact[matching-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "12-service_rename_receive-missing",
+    "rule": "service_rename_receive: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_t053_p15_service_boundaries.py::test_composite_submission_precedes_validation[service_rename_receive-bad name-state0]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "12-service_rename_receive-late",
+    "rule": "service_rename_receive: admission moved after actual validation/FSM/UI/money/provider boundary if not re.fullmatch",
+    "tests": [
+      "tests/integration/test_composite_t053_p15_service_boundaries.py::test_composite_submission_precedes_validation[service_rename_receive-bad name-state0]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "12-service_rename_receive-overstrict",
+    "rule": "service_rename_receive: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_rename_submit_guards.py::test_legacy_rename_submission_exact[matching-error-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "13-cb_service_autorenew_toggle-missing",
+    "rule": "cb_service_autorenew_toggle: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_autorenew_guards.py::test_composite_autorenew_refused[0-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "13-cb_service_autorenew_toggle-late",
+    "rule": "cb_service_autorenew_toggle: admission moved after actual validation/FSM/UI/money/provider boundary db.set_custom_config_auto_renew",
+    "tests": [
+      "tests/integration/test_composite_telegram_autorenew_guards.py::test_composite_autorenew_refused[0-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "13-cb_service_autorenew_toggle-overstrict",
+    "rule": "cb_service_autorenew_toggle: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_autorenew_guards.py::test_legacy_autorenew_exact_toggle[0-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "14-cb_service_transfer_ask-missing",
+    "rule": "cb_service_transfer_ask: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_transfer_entry_guards.py::test_composite_transfer_entry_refused[dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "14-cb_service_transfer_ask-late",
+    "rule": "cb_service_transfer_ask: admission moved after actual validation/FSM/UI/money/provider boundary await state.update_data",
+    "tests": [
+      "tests/integration/test_composite_telegram_transfer_entry_guards.py::test_composite_transfer_entry_refused[dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "14-cb_service_transfer_ask-overstrict",
+    "rule": "cb_service_transfer_ask: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_transfer_entry_guards.py::test_legacy_transfer_entry_exact[None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "15-service_transfer_receive-missing",
+    "rule": "service_transfer_receive: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_t053_p15_service_boundaries.py::test_composite_submission_precedes_validation[service_transfer_receive-not numeric-state1]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "15-service_transfer_receive-late",
+    "rule": "service_transfer_receive: admission moved after actual validation/FSM/UI/money/provider boundary if not text.isdigit()",
+    "tests": [
+      "tests/integration/test_composite_t053_p15_service_boundaries.py::test_composite_submission_precedes_validation[service_transfer_receive-not numeric-state1]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "15-service_transfer_receive-overstrict",
+    "rule": "service_transfer_receive: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_transfer_receive_guards.py::test_legacy_transfer_receive_exact[  005103  -None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "16-cb_service_transfer_confirm-missing",
+    "rule": "cb_service_transfer_confirm: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_transfer_confirm_guards.py::test_composite_transfer_confirm_refused[dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "16-cb_service_transfer_confirm-late",
+    "rule": "cb_service_transfer_confirm: admission moved after actual validation/FSM/UI/money/provider boundary db.transfer_custom_config",
+    "tests": [
+      "tests/integration/test_composite_telegram_transfer_confirm_guards.py::test_composite_transfer_confirm_refused[dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "16-cb_service_transfer_confirm-overstrict",
+    "rule": "cb_service_transfer_confirm: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_transfer_confirm_guards.py::test_legacy_transfer_confirm_exact[False-False-None-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "17-_process_renewal_order-missing",
+    "rule": "_process_renewal_order: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_reverse_bank_purchase_marker[composite]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "17-_process_renewal_order-late",
+    "rule": "_process_renewal_order: admission moved after actual validation/FSM/UI/money/provider boundary db.add_wallet_credit",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_reverse_bank_purchase_marker[composite]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "17-_process_renewal_order-overstrict",
+    "rule": "_process_renewal_order: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_reverse_bank_purchase_marker[legacy]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "18-receive_renewal_amount-missing",
+    "rule": "receive_renewal_amount: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_amount_composite_precedes_invalid_input[selected]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "18-receive_renewal_amount-late",
+    "rule": "receive_renewal_amount: admission moved after actual validation/FSM/UI/money/provider boundary if not text.isdigit()",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_amount_composite_precedes_invalid_input[selected]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "18-receive_renewal_amount-overstrict",
+    "rule": "receive_renewal_amount: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py::test_legacy_checkout_exact_wallet_order_state[1000-None-amount-custom-time]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "19-cb_service_renew_pick-missing",
+    "rule": "cb_service_renew_pick: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py::test_composite_target_before_wallet_order[pick-custom-full-1000-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "19-cb_service_renew_pick-late",
+    "rule": "cb_service_renew_pick: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py::test_composite_target_before_wallet_order[pick-custom-full-1000-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "19-cb_service_renew_pick-overstrict",
+    "rule": "cb_service_renew_pick: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py::test_legacy_checkout_exact_wallet_order_state[1000-None-pick-custom-full]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "20-cb_service_renew_pick-sku-missing",
+    "rule": "cb_service_renew_pick: missing selected-service/SKU admission; no effects permitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py::test_composite_selected_product_before_wallet[1000-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "20-cb_service_renew_pick-sku-late",
+    "rule": "cb_service_renew_pick: admission moved after actual validation/FSM/UI/money/provider boundary await call.answer()",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py::test_composite_selected_product_before_wallet[1000-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "20-cb_service_renew_pick-sku-overstrict",
+    "rule": "cb_service_renew_pick: valid legacy/missing marker must remain admitted",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_checkout.py::test_legacy_checkout_exact_wallet_order_state[1000-None-pick-custom-full]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "selected-custom-row-loss",
+    "rule": "Selected projected custom row cannot bypass read admission",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[view-custom-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "selected-order-row-loss",
+    "rule": "Selected projected originating purchase cannot bypass bank read admission",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_composite_read_refuses_before_effects[view-order-dict]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "independent-callback-loss",
+    "rule": "Direct checkout independently guards callback service when actual target is legacy",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_process_checks_both_independent_selections[selected]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "independent-target-loss",
+    "rule": "Direct checkout independently guards actual target when callback service is legacy",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_process_checks_both_independent_selections[stored]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "hidden-callback-fallback-loss",
+    "rule": "Hidden composite bank callback cannot enter independent helper through legacy actual target",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_hidden_callback_independent_of_legacy_target"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "owner-filter-loss",
+    "rule": "Foreign bank target must retain opaque refusal; composite marker must not disclose its identity",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_parent_guards.py::test_renewal_flow_foreign_owner_opaque[receive_amount-bank_cfg_product]"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "null-owner-context-loss",
+    "rule": "Approved bank ownership without assigned_user_id still guards hidden services",
+    "tests": [
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_hidden_callback_independent_of_legacy_target"
+    ],
+    "source_files": [
+      "handlers_user.py"
+    ]
+  },
+  {
+    "id": "typed-test-origin-loss",
+    "rule": "Inactive typed test origin still classifies composite before service reads",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_service_reads_custom_parent_composite_refused[inquiry-test_plan_inactive]"
+    ],
+    "source_files": [
+      "composite/identification.py"
+    ]
+  },
+  {
+    "id": "typed-namespace-overstrict",
+    "rule": "Legacy custom/test domain cannot borrow composite status from a numeric product-ID collision",
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_parent_guards.py::test_renewal_flow_bidirectional_numeric_id_collisions[custom_vs_comp_testplan-renew_pick]"
+    ],
+    "source_files": [
+      "composite/identification.py"
+    ]
+  },
+  {
+    "id": "foreign-reverse-origin-overstrict",
+    "rule": "Foreign composite reverse purchase cannot contaminate owned legacy bank service",
+    "tests": [
+      "tests/integration/test_composite_t053_p15_service_boundaries.py::test_reverse_bank_service_admission[foreign_composite-cb_my_orders_view-mo_v-False-False]"
+    ],
+    "source_files": [
+      "composite/identification.py"
+    ]
+  },
+  {
+    "id": "missing-marker-overstrict",
+    "rule": "Missing service_kind remains a supported legacy schema",
+    "tests": [
+      "tests/integration/test_composite_telegram_service_reads.py::test_legacy_read_exact_boundary[view-custom-None-dict]"
+    ],
+    "source_files": [
+      "composite/identification.py"
+    ]
+  },
+  {
+    "id": "reverse-origin-loss-combined",
+    "rule": "Remove redundant selected/matched-order and shared reverse-origin protections together; NULL-forward same-owner purchase still must block read and checkout",
+    "tests": [
+      "tests/integration/test_composite_t053_p15_service_boundaries.py::test_reverse_bank_service_admission[owned_composite-cb_my_orders_view-mo_v-False-False]",
+      "tests/integration/test_composite_t053_p16_checkout_boundaries.py::test_direct_reverse_bank_purchase_marker[composite]"
+    ],
+    "source_files": [
+      "handlers_user.py",
+      "composite/identification.py"
+    ]
+  }
+]

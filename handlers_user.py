@@ -3042,6 +3042,120 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             return True
         return False
 
+    _UNSET_RENEWAL_ITEM = object()
+
+    def _owned_config_context(user_tg_id: int, config_id: int):
+        """Return ``(cfg, matched_order)`` when *config_id* belongs to *user_tg_id*."""
+        cfg = db.get_config_by_id(config_id)
+        if cfg is None:
+            return None, None
+        cfg_owner = cfg["assigned_user_id"] if "assigned_user_id" in cfg.keys() else None
+        if cfg_owner is not None:
+            return (cfg, None) if cfg_owner == user_tg_id else (None, None)
+        resolved_id = cfg["id"] if "id" in cfg.keys() else config_id
+        fwd_order_id = cfg["order_id"] if "order_id" in cfg.keys() else None
+        if fwd_order_id is not None:
+            fwd_order = db.get_order(fwd_order_id)
+            if fwd_order is not None:
+                if not _row_matches_owner(fwd_order, "user_id", user_tg_id):
+                    return None, None
+                return cfg, fwd_order
+        for order in db.get_user_orders(user_tg_id):
+            if order["status"] != "approved" or order["is_renewal"] or order["is_custom_config"]:
+                continue
+            if order["config_id"] == resolved_id or any(
+                c["id"] == resolved_id for c in db.get_order_configs(order["id"])
+            ):
+                return cfg, order
+        return None, None
+
+    def _classify_renewal_target(
+        user_tg_id: int, target_kind, target_id, *, check_list_item: bool = True
+    ) -> bool:
+        """Classify a renewal target ``(target_kind, target_id)`` owned by *user_tg_id*."""
+        if not target_kind or target_id is None or isinstance(target_id, bool):
+            return False
+        candidate = {
+            "user_id": user_tg_id,
+            "is_renewal": 1,
+            "renewal_target_kind": target_kind,
+            "renewal_target_id": target_id,
+        }
+        if target_kind == "custom":
+            if order_is_composite(db, candidate):
+                return True
+            try:
+                tid_int = int(target_id)
+            except (TypeError, ValueError):
+                return False
+            for cc in db.get_custom_configs_for_user(user_tg_id):
+                if cc["id"] == tid_int and service_is_composite(db, "custom", cc["id"], row=cc):
+                    return True
+            return False
+        if target_kind in ("config", "stock"):
+            cfg, matched_order = _owned_config_context(user_tg_id, target_id)
+            if cfg is None:
+                return False
+            if row_is_composite(cfg) or order_is_composite(db, candidate):
+                return True
+            if matched_order is not None and order_is_composite(db, matched_order):
+                return True
+            if check_list_item:
+                resolved_id = cfg["id"] if "id" in cfg.keys() else target_id
+                list_item = _find_my_orders_item(user_tg_id, f"c{resolved_id}")
+                return _classify_my_orders_item(list_item, user_tg_id)
+            return False
+        return False
+
+    def _classify_renewal_service(
+        user_tg_id: int,
+        *,
+        cb_id=None,
+        item=_UNSET_RENEWAL_ITEM,
+        target_kind=None,
+        target_id=None,
+    ) -> bool:
+        """Classify both a renewal callback selection and a stored/direct target."""
+        if cb_id:
+            resolved_item = _find_my_orders_item(user_tg_id, cb_id) if item is _UNSET_RENEWAL_ITEM else item
+            if resolved_item is not None and _classify_my_orders_item(resolved_item, user_tg_id):
+                return True
+            if isinstance(cb_id, str) and len(cb_id) >= 2 and cb_id[1:].isdigit():
+                prefix, parsed_id = cb_id[:1], int(cb_id[1:])
+                check_list = resolved_item is None
+                if prefix == "c" and _classify_renewal_target(
+                    user_tg_id, "config", parsed_id, check_list_item=check_list
+                ):
+                    return True
+                if prefix == "x" and _classify_renewal_target(
+                    user_tg_id, "custom", parsed_id, check_list_item=check_list
+                ):
+                    return True
+                if prefix == "o":
+                    ord_row = db.get_order(parsed_id)
+                    if _row_matches_owner(ord_row, "user_id", user_tg_id) and order_is_composite(db, ord_row):
+                        return True
+        return _classify_renewal_target(user_tg_id, target_kind, target_id)
+
+    async def _require_non_composite_renewal_service(
+        user_tg_id: int,
+        *,
+        cb_id=None,
+        item=_UNSET_RENEWAL_ITEM,
+        target_kind=None,
+        target_id=None,
+    ) -> None:
+        """Raise ``ValueError('composite_unsupported')`` when callback or target is composite."""
+        if await asyncio.to_thread(
+            _classify_renewal_service,
+            user_tg_id,
+            cb_id=cb_id,
+            item=item,
+            target_kind=target_kind,
+            target_id=target_id,
+        ):
+            raise ValueError("composite_unsupported")
+
     def _svc_kb_kwargs(item) -> dict:
         if item["kind"] != "custom":
             return {}
@@ -3825,6 +3939,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         قیمت پلن انتخابی) و هم برای «تمدید حجم/زمان» (بر اساس نرخ ثابت هر واحد).
         edit_fn(text, **kw) پیام اصلی (وضعیت/انتخاب پرداخت) را نشان می‌دهد؛
         send_fn(text, **kw) همیشه یک پیام تازه می‌فرستد (کارت جزئیات سرویس پس از موفقیت)."""
+        await _require_non_composite_renewal_service(
+            user_tg_id,
+            cb_id=cb_id,
+            target_kind=target_kind,
+            target_id=target_id,
+        )
         wallet_credit = (await asyncio.to_thread(db.get_wallet_credit, user_tg_id))
         wallet_used = min(wallet_credit, price)
         if wallet_used > 0:
@@ -3968,24 +4088,34 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
 
     @router.message(RenewalFlow.waiting_amount)
     async def receive_renewal_amount(message: Message, state: FSMContext):
-        text = (message.text or "").strip()
-        if not text.isdigit() or int(text) <= 0:
-            await message.answer("❌ لطفاً یک عدد صحیح مثبت وارد کنید.")
-            return
-        amount = int(text)
-
+        user_tg_id = message.from_user.id
         data = await state.get_data()
         mode = data.get("renew_mode")
         cb_id = data.get("renew_cb_id")
         target_kind = data.get("renew_target_kind")
         target_id = data.get("renew_target_id")
         rate = data.get("renew_rate", 0)
+
+        item = _find_my_orders_item(user_tg_id, cb_id) if cb_id else None
+        await _require_non_composite_renewal_service(
+            user_tg_id,
+            cb_id=cb_id,
+            item=item,
+            target_kind=target_kind,
+            target_id=target_id,
+        )
+
+        text = (message.text or "").strip()
+        if not text.isdigit() or int(text) <= 0:
+            await message.answer("❌ لطفاً یک عدد صحیح مثبت وارد کنید.")
+            return
+        amount = int(text)
+
         if not mode or not cb_id or not rate:
             await message.answer("سفارش معتبر یافت نشد. لطفاً دوباره از منو شروع کنید.")
             await state.clear()
             return
 
-        item = _find_my_orders_item(message.from_user.id, cb_id)
         if not item or item["kind"] not in ("config", "custom"):
             await message.answer("این مورد یافت نشد (شاید قبلاً حذف شده).")
             await state.clear()
@@ -4004,7 +4134,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             await message.answer(t, **kw)
 
         await _process_renewal_order(
-            message.from_user.id, cb_id, mode, target_kind, target_id,
+            user_tg_id, cb_id, mode, target_kind, target_id,
             add_volume, add_days, price, summary_label, state, edit_fn, send_fn,
         )
 
@@ -4013,6 +4143,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         _, mode, cb_id, product_id = call.data.split(":", 3)
         user_tg_id = call.from_user.id
         item = _find_my_orders_item(user_tg_id, cb_id)
+        await _require_non_composite_renewal_service(user_tg_id, cb_id=cb_id, item=item)
         if not item or item["kind"] not in ("config", "custom"):
             await call.answer("این مورد یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
             return
@@ -4023,6 +4154,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not product:
             await call.answer("این پلن یافت نشد.", show_alert=True)
             return
+        if row_is_composite(product):
+            raise ValueError("composite_unsupported")
 
         add_volume = product["auto_provision_volume_gb"] if mode in ("full", "volume") else 0
         add_days = product["duration_days"] if mode in ("full", "time") else 0

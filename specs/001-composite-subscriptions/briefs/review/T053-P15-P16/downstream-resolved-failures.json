@@ -1,0 +1,1756 @@
+{
+  "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[finalize_wallet_renewal-origin_order_composite-None]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_delete_service",
+        "line": 6545,
+        "source_sha256": "0c490ecdf9ddc27e375199a5b08626ce87e61dcf1a48cfc77456aa7e88136b5e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_renewal",
+        "line": 6299,
+        "source_sha256": "e6e7e3348d9724e1d6e3f8d9151960f24d2cdebf09e7b5389fd09ba3ea2fd38e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_regenerate_service_access",
+        "line": 6497,
+        "source_sha256": "fb486e848cecf70924ce1219c6e76e0ac28090b899205680f9d62ad312ccc9f9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_rename_service",
+        "line": 6450,
+        "source_sha256": "02c0c812ea6f69adfffe4d3b60cdff4c7ed612bd32a1b3f839ded20ee48c83a2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_individual_configs",
+        "line": 6400,
+        "source_sha256": "eb29229ec6f033d64254d3a59c7c11e68bdbf5e7e9655e48f76b97246d702e1f"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_service_qr",
+        "line": 6387,
+        "source_sha256": "20ccd02f5035a1604390bb90b24f503eec0166a79aa6bd4143f7b7e9c018803d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_auto_renew",
+        "line": 6364,
+        "source_sha256": "71c1cc3f8646614c1eba82b9b8a2001c4894295c9fd3d89ae69b52933e5cedad"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_service_enabled",
+        "line": 6422,
+        "source_sha256": "4e52be61999fbc0726734d1ce8b8f49ea12f9fd4c5510fb83bf4bf411c4b0e68"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_transfer_service",
+        "line": 6518,
+        "source_sha256": "0d7f0ac9746a712d502e32bda440762906b427229c151a4e55c2bdb033183848"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_my_orders_items",
+        "line": 2821,
+        "source_sha256": "e9a66e9cd527cb114f3bd8bfcf04bd79c22d4ba434f68c537c22d154b49166d6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_show_my_orders_list",
+        "line": 3013,
+        "source_sha256": "9061809186ab71e0d917e6eb5dce48d3478a5015bede2c484ceb5eb47153d67e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_account_orders",
+        "line": 2765,
+        "source_sha256": "a5eac22bfbc77de87be2d5b8a552141cdb2d6decbf89bd3cc0b77fa5fc25dcb2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_back",
+        "line": 3030,
+        "source_sha256": "7b87104609e0baa4dbdda17ecf504e8c220c3f39887dca6d8cef25c953203193"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_links",
+        "line": 3171,
+        "source_sha256": "21fc3ebba6ea7b3e95c5ef73873af65d9f45d6815482877aee7aaecfd79cc083"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_refresh",
+        "line": 3064,
+        "source_sha256": "17e81e7d093dc10ca7bdb5453367463ce6dd4a4adfd6a025c9e106aec9b3c1d9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_view",
+        "line": 3035,
+        "source_sha256": "4357baf584d4e1083d6d51ed0413b38c4f130c045481e1680d1d575771f53f30"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_autorenew_toggle",
+        "line": 3534,
+        "source_sha256": "40032daa38f08fb70fc986ee628099c9b60c6b7cbabd1feaf8dc5916199aaca9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_ask",
+        "line": 3336,
+        "source_sha256": "50111e4de75d5106e2d4171d45c9969c685e27a6e3d463cdf09aab3ef4f37106"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_confirm",
+        "line": 3360,
+        "source_sha256": "7c65dc7dd6397ad2dda371e5239607a3deb2bc2b35302115293f904d8117ad5d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_history",
+        "line": 3650,
+        "source_sha256": "7d66e8774ef201e0caf3813f350b02f3498611242b905580ffcd427f0988d04b"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_inquiry",
+        "line": 3092,
+        "source_sha256": "5ce8ffdbdb7de2f9a5c21c03d959e6503c1d18634ed33193225c8dfc5ff6307d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_qr",
+        "line": 3314,
+        "source_sha256": "c849faf27ba14bc3c8d1dc3f646a6a063842e170fa880a1a5188eef91e816da6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_rename_ask",
+        "line": 3458,
+        "source_sha256": "ee4ce4effac00b0ba4ca3d11b3dc17b7cc59505d715f71a1b00fd11c672eca3a"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_toggle",
+        "line": 3425,
+        "source_sha256": "8b366732d4e34eae4ef02c864b74e62208fb67aee911cadef6eea4325e492bcc"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_ask",
+        "line": 3563,
+        "source_sha256": "0d3aef4b0f24abfe5793c2176f842d49968ff020dae4618ab32efa97ea85f895"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_confirm",
+        "line": 3615,
+        "source_sha256": "c529c6e2422d547abf6bd89ed4f85f858a340a2b2361fbd6a761637f45211bc7"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_rename_receive",
+        "line": 3491,
+        "source_sha256": "098be1cbe3a39b3aba3da05fc35484ffdc9a8c0711e077e594287a89fd9dfdbb"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_transfer_receive",
+        "line": 3585,
+        "source_sha256": "2962cd284e4bce27c6d9623ed1e9dc6070a8ec1eb879c51f35a0891aecee0a8b"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py",
+      "function": "test_ai_dispatch_custom_parent_composite_refused",
+      "line": 851,
+      "source_sha256": "c3ecb96a6ed5e4e955d93d0e0f6daf4b5fd5a153e1cb575264494e1cb56978c6"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[finalize_wallet_renewal-ccp_parent-None]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_delete_service",
+        "line": 6545,
+        "source_sha256": "0c490ecdf9ddc27e375199a5b08626ce87e61dcf1a48cfc77456aa7e88136b5e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_renewal",
+        "line": 6299,
+        "source_sha256": "e6e7e3348d9724e1d6e3f8d9151960f24d2cdebf09e7b5389fd09ba3ea2fd38e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_regenerate_service_access",
+        "line": 6497,
+        "source_sha256": "fb486e848cecf70924ce1219c6e76e0ac28090b899205680f9d62ad312ccc9f9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_rename_service",
+        "line": 6450,
+        "source_sha256": "02c0c812ea6f69adfffe4d3b60cdff4c7ed612bd32a1b3f839ded20ee48c83a2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_individual_configs",
+        "line": 6400,
+        "source_sha256": "eb29229ec6f033d64254d3a59c7c11e68bdbf5e7e9655e48f76b97246d702e1f"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_service_qr",
+        "line": 6387,
+        "source_sha256": "20ccd02f5035a1604390bb90b24f503eec0166a79aa6bd4143f7b7e9c018803d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_auto_renew",
+        "line": 6364,
+        "source_sha256": "71c1cc3f8646614c1eba82b9b8a2001c4894295c9fd3d89ae69b52933e5cedad"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_service_enabled",
+        "line": 6422,
+        "source_sha256": "4e52be61999fbc0726734d1ce8b8f49ea12f9fd4c5510fb83bf4bf411c4b0e68"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_transfer_service",
+        "line": 6518,
+        "source_sha256": "0d7f0ac9746a712d502e32bda440762906b427229c151a4e55c2bdb033183848"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_my_orders_items",
+        "line": 2821,
+        "source_sha256": "e9a66e9cd527cb114f3bd8bfcf04bd79c22d4ba434f68c537c22d154b49166d6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_show_my_orders_list",
+        "line": 3013,
+        "source_sha256": "9061809186ab71e0d917e6eb5dce48d3478a5015bede2c484ceb5eb47153d67e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_account_orders",
+        "line": 2765,
+        "source_sha256": "a5eac22bfbc77de87be2d5b8a552141cdb2d6decbf89bd3cc0b77fa5fc25dcb2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_back",
+        "line": 3030,
+        "source_sha256": "7b87104609e0baa4dbdda17ecf504e8c220c3f39887dca6d8cef25c953203193"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_links",
+        "line": 3171,
+        "source_sha256": "21fc3ebba6ea7b3e95c5ef73873af65d9f45d6815482877aee7aaecfd79cc083"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_refresh",
+        "line": 3064,
+        "source_sha256": "17e81e7d093dc10ca7bdb5453367463ce6dd4a4adfd6a025c9e106aec9b3c1d9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_view",
+        "line": 3035,
+        "source_sha256": "4357baf584d4e1083d6d51ed0413b38c4f130c045481e1680d1d575771f53f30"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_autorenew_toggle",
+        "line": 3534,
+        "source_sha256": "40032daa38f08fb70fc986ee628099c9b60c6b7cbabd1feaf8dc5916199aaca9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_ask",
+        "line": 3336,
+        "source_sha256": "50111e4de75d5106e2d4171d45c9969c685e27a6e3d463cdf09aab3ef4f37106"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_confirm",
+        "line": 3360,
+        "source_sha256": "7c65dc7dd6397ad2dda371e5239607a3deb2bc2b35302115293f904d8117ad5d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_history",
+        "line": 3650,
+        "source_sha256": "7d66e8774ef201e0caf3813f350b02f3498611242b905580ffcd427f0988d04b"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_inquiry",
+        "line": 3092,
+        "source_sha256": "5ce8ffdbdb7de2f9a5c21c03d959e6503c1d18634ed33193225c8dfc5ff6307d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_qr",
+        "line": 3314,
+        "source_sha256": "c849faf27ba14bc3c8d1dc3f646a6a063842e170fa880a1a5188eef91e816da6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_rename_ask",
+        "line": 3458,
+        "source_sha256": "ee4ce4effac00b0ba4ca3d11b3dc17b7cc59505d715f71a1b00fd11c672eca3a"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_toggle",
+        "line": 3425,
+        "source_sha256": "8b366732d4e34eae4ef02c864b74e62208fb67aee911cadef6eea4325e492bcc"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_ask",
+        "line": 3563,
+        "source_sha256": "0d3aef4b0f24abfe5793c2176f842d49968ff020dae4618ab32efa97ea85f895"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_confirm",
+        "line": 3615,
+        "source_sha256": "c529c6e2422d547abf6bd89ed4f85f858a340a2b2361fbd6a761637f45211bc7"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_rename_receive",
+        "line": 3491,
+        "source_sha256": "098be1cbe3a39b3aba3da05fc35484ffdc9a8c0711e077e594287a89fd9dfdbb"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_transfer_receive",
+        "line": 3585,
+        "source_sha256": "2962cd284e4bce27c6d9623ed1e9dc6070a8ec1eb879c51f35a0891aecee0a8b"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py",
+      "function": "test_ai_dispatch_custom_parent_composite_refused",
+      "line": 851,
+      "source_sha256": "c3ecb96a6ed5e4e955d93d0e0f6daf4b5fd5a153e1cb575264494e1cb56978c6"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-sqlite-composite-custom-time]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-sqlite-composite-config-time]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[finalize_wallet_renewal-origin_order_ccp-time]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_delete_service",
+        "line": 6545,
+        "source_sha256": "0c490ecdf9ddc27e375199a5b08626ce87e61dcf1a48cfc77456aa7e88136b5e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_renewal",
+        "line": 6299,
+        "source_sha256": "e6e7e3348d9724e1d6e3f8d9151960f24d2cdebf09e7b5389fd09ba3ea2fd38e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_regenerate_service_access",
+        "line": 6497,
+        "source_sha256": "fb486e848cecf70924ce1219c6e76e0ac28090b899205680f9d62ad312ccc9f9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_rename_service",
+        "line": 6450,
+        "source_sha256": "02c0c812ea6f69adfffe4d3b60cdff4c7ed612bd32a1b3f839ded20ee48c83a2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_individual_configs",
+        "line": 6400,
+        "source_sha256": "eb29229ec6f033d64254d3a59c7c11e68bdbf5e7e9655e48f76b97246d702e1f"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_service_qr",
+        "line": 6387,
+        "source_sha256": "20ccd02f5035a1604390bb90b24f503eec0166a79aa6bd4143f7b7e9c018803d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_auto_renew",
+        "line": 6364,
+        "source_sha256": "71c1cc3f8646614c1eba82b9b8a2001c4894295c9fd3d89ae69b52933e5cedad"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_service_enabled",
+        "line": 6422,
+        "source_sha256": "4e52be61999fbc0726734d1ce8b8f49ea12f9fd4c5510fb83bf4bf411c4b0e68"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_transfer_service",
+        "line": 6518,
+        "source_sha256": "0d7f0ac9746a712d502e32bda440762906b427229c151a4e55c2bdb033183848"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_my_orders_items",
+        "line": 2821,
+        "source_sha256": "e9a66e9cd527cb114f3bd8bfcf04bd79c22d4ba434f68c537c22d154b49166d6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_show_my_orders_list",
+        "line": 3013,
+        "source_sha256": "9061809186ab71e0d917e6eb5dce48d3478a5015bede2c484ceb5eb47153d67e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_account_orders",
+        "line": 2765,
+        "source_sha256": "a5eac22bfbc77de87be2d5b8a552141cdb2d6decbf89bd3cc0b77fa5fc25dcb2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_back",
+        "line": 3030,
+        "source_sha256": "7b87104609e0baa4dbdda17ecf504e8c220c3f39887dca6d8cef25c953203193"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_links",
+        "line": 3171,
+        "source_sha256": "21fc3ebba6ea7b3e95c5ef73873af65d9f45d6815482877aee7aaecfd79cc083"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_refresh",
+        "line": 3064,
+        "source_sha256": "17e81e7d093dc10ca7bdb5453367463ce6dd4a4adfd6a025c9e106aec9b3c1d9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_view",
+        "line": 3035,
+        "source_sha256": "4357baf584d4e1083d6d51ed0413b38c4f130c045481e1680d1d575771f53f30"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_autorenew_toggle",
+        "line": 3534,
+        "source_sha256": "40032daa38f08fb70fc986ee628099c9b60c6b7cbabd1feaf8dc5916199aaca9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_ask",
+        "line": 3336,
+        "source_sha256": "50111e4de75d5106e2d4171d45c9969c685e27a6e3d463cdf09aab3ef4f37106"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_confirm",
+        "line": 3360,
+        "source_sha256": "7c65dc7dd6397ad2dda371e5239607a3deb2bc2b35302115293f904d8117ad5d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_history",
+        "line": 3650,
+        "source_sha256": "7d66e8774ef201e0caf3813f350b02f3498611242b905580ffcd427f0988d04b"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_inquiry",
+        "line": 3092,
+        "source_sha256": "5ce8ffdbdb7de2f9a5c21c03d959e6503c1d18634ed33193225c8dfc5ff6307d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_qr",
+        "line": 3314,
+        "source_sha256": "c849faf27ba14bc3c8d1dc3f646a6a063842e170fa880a1a5188eef91e816da6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_rename_ask",
+        "line": 3458,
+        "source_sha256": "ee4ce4effac00b0ba4ca3d11b3dc17b7cc59505d715f71a1b00fd11c672eca3a"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_toggle",
+        "line": 3425,
+        "source_sha256": "8b366732d4e34eae4ef02c864b74e62208fb67aee911cadef6eea4325e492bcc"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_ask",
+        "line": 3563,
+        "source_sha256": "0d3aef4b0f24abfe5793c2176f842d49968ff020dae4618ab32efa97ea85f895"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_confirm",
+        "line": 3615,
+        "source_sha256": "c529c6e2422d547abf6bd89ed4f85f858a340a2b2361fbd6a761637f45211bc7"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_rename_receive",
+        "line": 3491,
+        "source_sha256": "098be1cbe3a39b3aba3da05fc35484ffdc9a8c0711e077e594287a89fd9dfdbb"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_transfer_receive",
+        "line": 3585,
+        "source_sha256": "2962cd284e4bce27c6d9623ed1e9dc6070a8ec1eb879c51f35a0891aecee0a8b"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py",
+      "function": "test_ai_dispatch_custom_parent_composite_refused",
+      "line": 851,
+      "source_sha256": "c3ecb96a6ed5e4e955d93d0e0f6daf4b5fd5a153e1cb575264494e1cb56978c6"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-sqlite-composite-custom-full]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-sqlite-composite-order-time]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_bank_parent_composite_refused[finalize_wallet_renewal-bank_order_product]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_delete_service",
+        "line": 6545,
+        "source_sha256": "0c490ecdf9ddc27e375199a5b08626ce87e61dcf1a48cfc77456aa7e88136b5e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_renewal",
+        "line": 6299,
+        "source_sha256": "e6e7e3348d9724e1d6e3f8d9151960f24d2cdebf09e7b5389fd09ba3ea2fd38e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_regenerate_service_access",
+        "line": 6497,
+        "source_sha256": "fb486e848cecf70924ce1219c6e76e0ac28090b899205680f9d62ad312ccc9f9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_rename_service",
+        "line": 6450,
+        "source_sha256": "02c0c812ea6f69adfffe4d3b60cdff4c7ed612bd32a1b3f839ded20ee48c83a2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_individual_configs",
+        "line": 6400,
+        "source_sha256": "eb29229ec6f033d64254d3a59c7c11e68bdbf5e7e9655e48f76b97246d702e1f"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_service_qr",
+        "line": 6387,
+        "source_sha256": "20ccd02f5035a1604390bb90b24f503eec0166a79aa6bd4143f7b7e9c018803d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_auto_renew",
+        "line": 6364,
+        "source_sha256": "71c1cc3f8646614c1eba82b9b8a2001c4894295c9fd3d89ae69b52933e5cedad"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_service_enabled",
+        "line": 6422,
+        "source_sha256": "4e52be61999fbc0726734d1ce8b8f49ea12f9fd4c5510fb83bf4bf411c4b0e68"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_transfer_service",
+        "line": 6518,
+        "source_sha256": "0d7f0ac9746a712d502e32bda440762906b427229c151a4e55c2bdb033183848"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_my_orders_items",
+        "line": 2821,
+        "source_sha256": "e9a66e9cd527cb114f3bd8bfcf04bd79c22d4ba434f68c537c22d154b49166d6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_show_my_orders_list",
+        "line": 3013,
+        "source_sha256": "9061809186ab71e0d917e6eb5dce48d3478a5015bede2c484ceb5eb47153d67e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_account_orders",
+        "line": 2765,
+        "source_sha256": "a5eac22bfbc77de87be2d5b8a552141cdb2d6decbf89bd3cc0b77fa5fc25dcb2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_back",
+        "line": 3030,
+        "source_sha256": "7b87104609e0baa4dbdda17ecf504e8c220c3f39887dca6d8cef25c953203193"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_links",
+        "line": 3171,
+        "source_sha256": "21fc3ebba6ea7b3e95c5ef73873af65d9f45d6815482877aee7aaecfd79cc083"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_refresh",
+        "line": 3064,
+        "source_sha256": "17e81e7d093dc10ca7bdb5453367463ce6dd4a4adfd6a025c9e106aec9b3c1d9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_view",
+        "line": 3035,
+        "source_sha256": "4357baf584d4e1083d6d51ed0413b38c4f130c045481e1680d1d575771f53f30"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_autorenew_toggle",
+        "line": 3534,
+        "source_sha256": "40032daa38f08fb70fc986ee628099c9b60c6b7cbabd1feaf8dc5916199aaca9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_ask",
+        "line": 3336,
+        "source_sha256": "50111e4de75d5106e2d4171d45c9969c685e27a6e3d463cdf09aab3ef4f37106"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_confirm",
+        "line": 3360,
+        "source_sha256": "7c65dc7dd6397ad2dda371e5239607a3deb2bc2b35302115293f904d8117ad5d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_history",
+        "line": 3650,
+        "source_sha256": "7d66e8774ef201e0caf3813f350b02f3498611242b905580ffcd427f0988d04b"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_inquiry",
+        "line": 3092,
+        "source_sha256": "5ce8ffdbdb7de2f9a5c21c03d959e6503c1d18634ed33193225c8dfc5ff6307d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_qr",
+        "line": 3314,
+        "source_sha256": "c849faf27ba14bc3c8d1dc3f646a6a063842e170fa880a1a5188eef91e816da6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_rename_ask",
+        "line": 3458,
+        "source_sha256": "ee4ce4effac00b0ba4ca3d11b3dc17b7cc59505d715f71a1b00fd11c672eca3a"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_toggle",
+        "line": 3425,
+        "source_sha256": "8b366732d4e34eae4ef02c864b74e62208fb67aee911cadef6eea4325e492bcc"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_ask",
+        "line": 3563,
+        "source_sha256": "0d3aef4b0f24abfe5793c2176f842d49968ff020dae4618ab32efa97ea85f895"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_confirm",
+        "line": 3615,
+        "source_sha256": "c529c6e2422d547abf6bd89ed4f85f858a340a2b2361fbd6a761637f45211bc7"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_rename_receive",
+        "line": 3491,
+        "source_sha256": "098be1cbe3a39b3aba3da05fc35484ffdc9a8c0711e077e594287a89fd9dfdbb"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_transfer_receive",
+        "line": 3585,
+        "source_sha256": "2962cd284e4bce27c6d9623ed1e9dc6070a8ec1eb879c51f35a0891aecee0a8b"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py",
+      "function": "test_ai_dispatch_bank_parent_composite_refused",
+      "line": 804,
+      "source_sha256": "6282aa1050614125c8d9e8b4f1c97bff23b48df8be8cf8bfb9ca3820b7d2a711"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-composite-config-time]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-composite-custom-full]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_bank_parent_composite_refused[finalize_wallet_renewal-bank_cfg_origin_order]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_delete_service",
+        "line": 6545,
+        "source_sha256": "0c490ecdf9ddc27e375199a5b08626ce87e61dcf1a48cfc77456aa7e88136b5e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_renewal",
+        "line": 6299,
+        "source_sha256": "e6e7e3348d9724e1d6e3f8d9151960f24d2cdebf09e7b5389fd09ba3ea2fd38e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_regenerate_service_access",
+        "line": 6497,
+        "source_sha256": "fb486e848cecf70924ce1219c6e76e0ac28090b899205680f9d62ad312ccc9f9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_rename_service",
+        "line": 6450,
+        "source_sha256": "02c0c812ea6f69adfffe4d3b60cdff4c7ed612bd32a1b3f839ded20ee48c83a2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_individual_configs",
+        "line": 6400,
+        "source_sha256": "eb29229ec6f033d64254d3a59c7c11e68bdbf5e7e9655e48f76b97246d702e1f"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_service_qr",
+        "line": 6387,
+        "source_sha256": "20ccd02f5035a1604390bb90b24f503eec0166a79aa6bd4143f7b7e9c018803d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_auto_renew",
+        "line": 6364,
+        "source_sha256": "71c1cc3f8646614c1eba82b9b8a2001c4894295c9fd3d89ae69b52933e5cedad"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_service_enabled",
+        "line": 6422,
+        "source_sha256": "4e52be61999fbc0726734d1ce8b8f49ea12f9fd4c5510fb83bf4bf411c4b0e68"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_transfer_service",
+        "line": 6518,
+        "source_sha256": "0d7f0ac9746a712d502e32bda440762906b427229c151a4e55c2bdb033183848"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_my_orders_items",
+        "line": 2821,
+        "source_sha256": "e9a66e9cd527cb114f3bd8bfcf04bd79c22d4ba434f68c537c22d154b49166d6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_show_my_orders_list",
+        "line": 3013,
+        "source_sha256": "9061809186ab71e0d917e6eb5dce48d3478a5015bede2c484ceb5eb47153d67e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_account_orders",
+        "line": 2765,
+        "source_sha256": "a5eac22bfbc77de87be2d5b8a552141cdb2d6decbf89bd3cc0b77fa5fc25dcb2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_back",
+        "line": 3030,
+        "source_sha256": "7b87104609e0baa4dbdda17ecf504e8c220c3f39887dca6d8cef25c953203193"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_links",
+        "line": 3171,
+        "source_sha256": "21fc3ebba6ea7b3e95c5ef73873af65d9f45d6815482877aee7aaecfd79cc083"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_refresh",
+        "line": 3064,
+        "source_sha256": "17e81e7d093dc10ca7bdb5453367463ce6dd4a4adfd6a025c9e106aec9b3c1d9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_view",
+        "line": 3035,
+        "source_sha256": "4357baf584d4e1083d6d51ed0413b38c4f130c045481e1680d1d575771f53f30"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_autorenew_toggle",
+        "line": 3534,
+        "source_sha256": "40032daa38f08fb70fc986ee628099c9b60c6b7cbabd1feaf8dc5916199aaca9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_ask",
+        "line": 3336,
+        "source_sha256": "50111e4de75d5106e2d4171d45c9969c685e27a6e3d463cdf09aab3ef4f37106"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_confirm",
+        "line": 3360,
+        "source_sha256": "7c65dc7dd6397ad2dda371e5239607a3deb2bc2b35302115293f904d8117ad5d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_history",
+        "line": 3650,
+        "source_sha256": "7d66e8774ef201e0caf3813f350b02f3498611242b905580ffcd427f0988d04b"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_inquiry",
+        "line": 3092,
+        "source_sha256": "5ce8ffdbdb7de2f9a5c21c03d959e6503c1d18634ed33193225c8dfc5ff6307d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_qr",
+        "line": 3314,
+        "source_sha256": "c849faf27ba14bc3c8d1dc3f646a6a063842e170fa880a1a5188eef91e816da6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_rename_ask",
+        "line": 3458,
+        "source_sha256": "ee4ce4effac00b0ba4ca3d11b3dc17b7cc59505d715f71a1b00fd11c672eca3a"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_toggle",
+        "line": 3425,
+        "source_sha256": "8b366732d4e34eae4ef02c864b74e62208fb67aee911cadef6eea4325e492bcc"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_ask",
+        "line": 3563,
+        "source_sha256": "0d3aef4b0f24abfe5793c2176f842d49968ff020dae4618ab32efa97ea85f895"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_confirm",
+        "line": 3615,
+        "source_sha256": "c529c6e2422d547abf6bd89ed4f85f858a340a2b2361fbd6a761637f45211bc7"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_rename_receive",
+        "line": 3491,
+        "source_sha256": "098be1cbe3a39b3aba3da05fc35484ffdc9a8c0711e077e594287a89fd9dfdbb"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_transfer_receive",
+        "line": 3585,
+        "source_sha256": "2962cd284e4bce27c6d9623ed1e9dc6070a8ec1eb879c51f35a0891aecee0a8b"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py",
+      "function": "test_ai_dispatch_bank_parent_composite_refused",
+      "line": 804,
+      "source_sha256": "6282aa1050614125c8d9e8b4f1c97bff23b48df8be8cf8bfb9ca3820b7d2a711"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-composite-custom-volume]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-sqlite-composite-custom-volume]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[finalize_wallet_renewal-origin_order_product_composite-volume]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_delete_service",
+        "line": 6545,
+        "source_sha256": "0c490ecdf9ddc27e375199a5b08626ce87e61dcf1a48cfc77456aa7e88136b5e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_renewal",
+        "line": 6299,
+        "source_sha256": "e6e7e3348d9724e1d6e3f8d9151960f24d2cdebf09e7b5389fd09ba3ea2fd38e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_regenerate_service_access",
+        "line": 6497,
+        "source_sha256": "fb486e848cecf70924ce1219c6e76e0ac28090b899205680f9d62ad312ccc9f9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_rename_service",
+        "line": 6450,
+        "source_sha256": "02c0c812ea6f69adfffe4d3b60cdff4c7ed612bd32a1b3f839ded20ee48c83a2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_individual_configs",
+        "line": 6400,
+        "source_sha256": "eb29229ec6f033d64254d3a59c7c11e68bdbf5e7e9655e48f76b97246d702e1f"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_service_qr",
+        "line": 6387,
+        "source_sha256": "20ccd02f5035a1604390bb90b24f503eec0166a79aa6bd4143f7b7e9c018803d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_auto_renew",
+        "line": 6364,
+        "source_sha256": "71c1cc3f8646614c1eba82b9b8a2001c4894295c9fd3d89ae69b52933e5cedad"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_service_enabled",
+        "line": 6422,
+        "source_sha256": "4e52be61999fbc0726734d1ce8b8f49ea12f9fd4c5510fb83bf4bf411c4b0e68"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_transfer_service",
+        "line": 6518,
+        "source_sha256": "0d7f0ac9746a712d502e32bda440762906b427229c151a4e55c2bdb033183848"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_my_orders_items",
+        "line": 2821,
+        "source_sha256": "e9a66e9cd527cb114f3bd8bfcf04bd79c22d4ba434f68c537c22d154b49166d6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_show_my_orders_list",
+        "line": 3013,
+        "source_sha256": "9061809186ab71e0d917e6eb5dce48d3478a5015bede2c484ceb5eb47153d67e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_account_orders",
+        "line": 2765,
+        "source_sha256": "a5eac22bfbc77de87be2d5b8a552141cdb2d6decbf89bd3cc0b77fa5fc25dcb2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_back",
+        "line": 3030,
+        "source_sha256": "7b87104609e0baa4dbdda17ecf504e8c220c3f39887dca6d8cef25c953203193"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_links",
+        "line": 3171,
+        "source_sha256": "21fc3ebba6ea7b3e95c5ef73873af65d9f45d6815482877aee7aaecfd79cc083"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_refresh",
+        "line": 3064,
+        "source_sha256": "17e81e7d093dc10ca7bdb5453367463ce6dd4a4adfd6a025c9e106aec9b3c1d9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_view",
+        "line": 3035,
+        "source_sha256": "4357baf584d4e1083d6d51ed0413b38c4f130c045481e1680d1d575771f53f30"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_autorenew_toggle",
+        "line": 3534,
+        "source_sha256": "40032daa38f08fb70fc986ee628099c9b60c6b7cbabd1feaf8dc5916199aaca9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_ask",
+        "line": 3336,
+        "source_sha256": "50111e4de75d5106e2d4171d45c9969c685e27a6e3d463cdf09aab3ef4f37106"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_confirm",
+        "line": 3360,
+        "source_sha256": "7c65dc7dd6397ad2dda371e5239607a3deb2bc2b35302115293f904d8117ad5d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_history",
+        "line": 3650,
+        "source_sha256": "7d66e8774ef201e0caf3813f350b02f3498611242b905580ffcd427f0988d04b"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_inquiry",
+        "line": 3092,
+        "source_sha256": "5ce8ffdbdb7de2f9a5c21c03d959e6503c1d18634ed33193225c8dfc5ff6307d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_qr",
+        "line": 3314,
+        "source_sha256": "c849faf27ba14bc3c8d1dc3f646a6a063842e170fa880a1a5188eef91e816da6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_rename_ask",
+        "line": 3458,
+        "source_sha256": "ee4ce4effac00b0ba4ca3d11b3dc17b7cc59505d715f71a1b00fd11c672eca3a"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_toggle",
+        "line": 3425,
+        "source_sha256": "8b366732d4e34eae4ef02c864b74e62208fb67aee911cadef6eea4325e492bcc"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_ask",
+        "line": 3563,
+        "source_sha256": "0d3aef4b0f24abfe5793c2176f842d49968ff020dae4618ab32efa97ea85f895"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_confirm",
+        "line": 3615,
+        "source_sha256": "c529c6e2422d547abf6bd89ed4f85f858a340a2b2361fbd6a761637f45211bc7"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_rename_receive",
+        "line": 3491,
+        "source_sha256": "098be1cbe3a39b3aba3da05fc35484ffdc9a8c0711e077e594287a89fd9dfdbb"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_transfer_receive",
+        "line": 3585,
+        "source_sha256": "2962cd284e4bce27c6d9623ed1e9dc6070a8ec1eb879c51f35a0891aecee0a8b"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py",
+      "function": "test_ai_dispatch_custom_parent_composite_refused",
+      "line": 851,
+      "source_sha256": "c3ecb96a6ed5e4e955d93d0e0f6daf4b5fd5a153e1cb575264494e1cb56978c6"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_bank_parent_composite_refused[finalize_wallet_renewal-bank_cfg_product]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_delete_service",
+        "line": 6545,
+        "source_sha256": "0c490ecdf9ddc27e375199a5b08626ce87e61dcf1a48cfc77456aa7e88136b5e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_finalize_wallet_renewal",
+        "line": 6299,
+        "source_sha256": "e6e7e3348d9724e1d6e3f8d9151960f24d2cdebf09e7b5389fd09ba3ea2fd38e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_regenerate_service_access",
+        "line": 6497,
+        "source_sha256": "fb486e848cecf70924ce1219c6e76e0ac28090b899205680f9d62ad312ccc9f9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_rename_service",
+        "line": 6450,
+        "source_sha256": "02c0c812ea6f69adfffe4d3b60cdff4c7ed612bd32a1b3f839ded20ee48c83a2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_individual_configs",
+        "line": 6400,
+        "source_sha256": "eb29229ec6f033d64254d3a59c7c11e68bdbf5e7e9655e48f76b97246d702e1f"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_send_service_qr",
+        "line": 6387,
+        "source_sha256": "20ccd02f5035a1604390bb90b24f503eec0166a79aa6bd4143f7b7e9c018803d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_auto_renew",
+        "line": 6364,
+        "source_sha256": "71c1cc3f8646614c1eba82b9b8a2001c4894295c9fd3d89ae69b52933e5cedad"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_toggle_service_enabled",
+        "line": 6422,
+        "source_sha256": "4e52be61999fbc0726734d1ce8b8f49ea12f9fd4c5510fb83bf4bf411c4b0e68"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_ai_transfer_service",
+        "line": 6518,
+        "source_sha256": "0d7f0ac9746a712d502e32bda440762906b427229c151a4e55c2bdb033183848"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_my_orders_items",
+        "line": 2821,
+        "source_sha256": "e9a66e9cd527cb114f3bd8bfcf04bd79c22d4ba434f68c537c22d154b49166d6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "_show_my_orders_list",
+        "line": 3013,
+        "source_sha256": "9061809186ab71e0d917e6eb5dce48d3478a5015bede2c484ceb5eb47153d67e"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_account_orders",
+        "line": 2765,
+        "source_sha256": "a5eac22bfbc77de87be2d5b8a552141cdb2d6decbf89bd3cc0b77fa5fc25dcb2"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_back",
+        "line": 3030,
+        "source_sha256": "7b87104609e0baa4dbdda17ecf504e8c220c3f39887dca6d8cef25c953203193"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_links",
+        "line": 3171,
+        "source_sha256": "21fc3ebba6ea7b3e95c5ef73873af65d9f45d6815482877aee7aaecfd79cc083"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_refresh",
+        "line": 3064,
+        "source_sha256": "17e81e7d093dc10ca7bdb5453367463ce6dd4a4adfd6a025c9e106aec9b3c1d9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_my_orders_view",
+        "line": 3035,
+        "source_sha256": "4357baf584d4e1083d6d51ed0413b38c4f130c045481e1680d1d575771f53f30"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_autorenew_toggle",
+        "line": 3534,
+        "source_sha256": "40032daa38f08fb70fc986ee628099c9b60c6b7cbabd1feaf8dc5916199aaca9"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_ask",
+        "line": 3336,
+        "source_sha256": "50111e4de75d5106e2d4171d45c9969c685e27a6e3d463cdf09aab3ef4f37106"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_cut_confirm",
+        "line": 3360,
+        "source_sha256": "7c65dc7dd6397ad2dda371e5239607a3deb2bc2b35302115293f904d8117ad5d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_history",
+        "line": 3650,
+        "source_sha256": "7d66e8774ef201e0caf3813f350b02f3498611242b905580ffcd427f0988d04b"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_inquiry",
+        "line": 3092,
+        "source_sha256": "5ce8ffdbdb7de2f9a5c21c03d959e6503c1d18634ed33193225c8dfc5ff6307d"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_qr",
+        "line": 3314,
+        "source_sha256": "c849faf27ba14bc3c8d1dc3f646a6a063842e170fa880a1a5188eef91e816da6"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_rename_ask",
+        "line": 3458,
+        "source_sha256": "ee4ce4effac00b0ba4ca3d11b3dc17b7cc59505d715f71a1b00fd11c672eca3a"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_toggle",
+        "line": 3425,
+        "source_sha256": "8b366732d4e34eae4ef02c864b74e62208fb67aee911cadef6eea4325e492bcc"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_ask",
+        "line": 3563,
+        "source_sha256": "0d3aef4b0f24abfe5793c2176f842d49968ff020dae4618ab32efa97ea85f895"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "cb_service_transfer_confirm",
+        "line": 3615,
+        "source_sha256": "c529c6e2422d547abf6bd89ed4f85f858a340a2b2361fbd6a761637f45211bc7"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_rename_receive",
+        "line": 3491,
+        "source_sha256": "098be1cbe3a39b3aba3da05fc35484ffdc9a8c0711e077e594287a89fd9dfdbb"
+      },
+      {
+        "path": "handlers_user.py",
+        "function": "service_transfer_receive",
+        "line": 3585,
+        "source_sha256": "2962cd284e4bce27c6d9623ed1e9dc6070a8ec1eb879c51f35a0891aecee0a8b"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py",
+      "function": "test_ai_dispatch_bank_parent_composite_refused",
+      "line": 804,
+      "source_sha256": "6282aa1050614125c8d9e8b4f1c97bff23b48df8be8cf8bfb9ca3820b7d2a711"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-composite-custom-time]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  },
+  "tests.integration.test_composite_ai_renewal_dispatch::test_ai_renewal_dispatch[5000-dict-composite-order-time]": {
+    "packet": "T053-P16",
+    "tasks": [
+      "T053"
+    ],
+    "baseline_reason": "Failed: DID NOT RAISE ValueError",
+    "caller_path": "handlers_user.py",
+    "caller_candidates": [
+      {
+        "path": "handlers_user.py",
+        "function": "ai_chat_receive",
+        "line": 6085,
+        "source_sha256": "d8bde35693c55df16abe20c16fdaacdb7176c5e045f2b8b6c542bae475e80063"
+      }
+    ],
+    "test_source": {
+      "path": "tests/integration/test_composite_ai_renewal_dispatch.py",
+      "function": "test_ai_renewal_dispatch",
+      "line": 14,
+      "source_sha256": "713df1ea08791c6b83b07621e53614bec616b6f3a68b1347ac8c94e2a9ce271a"
+    },
+    "historical_tasks": [
+      "T053"
+    ],
+    "batch2_disposition": "remaining",
+    "batch3_disposition": "remaining",
+    "batch4_disposition": "remaining",
+    "batch5_disposition": "remaining",
+    "batch6_disposition": "remaining",
+    "batch7_disposition": "remaining",
+    "batch8_disposition": "resolved",
+    "resolution": "P15 service entry or P16 renewal/add-on checkout, including downstream AI helper calls, refuses before provider/FSM/money/order/publication effects",
+    "entry_packet": "T053-P20"
+  }
+}
