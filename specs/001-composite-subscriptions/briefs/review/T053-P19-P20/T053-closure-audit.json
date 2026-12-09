@@ -1,0 +1,329 @@
+{
+  "status": "all T053 criteria and Findings 1-4 pass against production",
+  "scope": "T053 closure only; separate cross-task T051-T053 final independent review not performed",
+  "criteria": {
+    "Mini App purchase/invoice/retrieval": {
+      "case_count": 302,
+      "test_modules": [
+        "test_composite_miniapp_purchase_invoice_guards",
+        "test_composite_miniapp_retrieval_guards",
+        "test_composite_t053_p03_custom_admission",
+        "test_composite_t053_p04_typed_mutations",
+        "test_composite_selected_signed_invoices",
+        "test_composite_selected_signed_webhooks"
+      ],
+      "ids_sha256": "01123007ca82d86e9cdcec1f4a408f195ac902c512716ad80b84a93e99197b70",
+      "all_pass_against_production": true
+    },
+    "reseller self-supply": {
+      "case_count": 18,
+      "test_modules": [
+        "test_composite_t053_p12_reseller_supply"
+      ],
+      "ids_sha256": "b8f1ad1afab0856fd58a40620eb7937cb545a4a60a5076baa7d15a10992416a9",
+      "all_pass_against_production": true
+    },
+    "AI shortcuts": {
+      "case_count": 475,
+      "test_modules": [
+        "test_composite_ai_wallet_guards",
+        "test_composite_ai_purchase_dispatch",
+        "test_composite_ai_confirmation_dispatch",
+        "test_composite_ai_renewal_guards",
+        "test_composite_ai_service_guards",
+        "test_composite_ai_parent_resolution_guards",
+        "test_composite_t053_p19_ai_admission",
+        "test_composite_t053_p20_ai_parent_admission"
+      ],
+      "ids_sha256": "70fbc6b29b7f7d9770de4f273a1e3708069d1e9577b07b4be0c9d012e17823ab",
+      "all_pass_against_production": true
+    },
+    "Telegram gift/custom/add-on/autorenew/transfer/rename": {
+      "case_count": 284,
+      "test_modules": [
+        "test_composite_t053_p13_entry_boundaries",
+        "test_composite_t053_p14_payment_boundaries",
+        "test_composite_t053_p15_service_boundaries",
+        "test_composite_t053_p16_checkout_boundaries",
+        "test_composite_t053_p17_payment_boundaries",
+        "test_composite_telegram_service_and_ai_parent_guards"
+      ],
+      "ids_sha256": "69b03e894f7a3297e5946328d7a17476fe2d9bc0b7704a4a9c40d25fba9796c9",
+      "all_pass_against_production": true
+    }
+  },
+  "findings_1_to_4": {
+    "1": {
+      "case_count": 1127,
+      "test_modules": [
+        "test_composite_t053_p05_receipt_origins",
+        "test_composite_t053_p06_invoice_origins",
+        "test_composite_t053_p07_plisio_origins",
+        "test_composite_t053_p08_aban_origins",
+        "test_composite_t053_p09_blupal_origins",
+        "test_composite_t053_p10_custom_origins",
+        "test_composite_t053_p11_callback_origins"
+      ],
+      "ids_sha256": "81ade55cd82be5cd7a049ffc16bf28d4692c74497d7e184d0b72e285f5c05cd6",
+      "all_pass_against_production": true,
+      "criterion": "Signed receipt, all seven invoice bindings and provider callbacks reject originating-purchase/product-only composites before auth/upload/payment effects."
+    },
+    "2": {
+      "case_count": 426,
+      "test_modules": [
+        "test_composite_t053_p05_receipt_origins",
+        "test_composite_t053_p06_invoice_origins",
+        "test_composite_t053_p11_callback_origins"
+      ],
+      "ids_sha256": "8838e82690d9e9fe69545a3c8658a3d366081b99faa43e4619e47be93ec1112c",
+      "all_pass_against_production": true,
+      "criterion": "The same boundaries cover configs.order_id=NULL with same-owner reverse orders.config_id; typed origins and foreign-origin controls preserved."
+    },
+    "3": {
+      "case_count": 201,
+      "test_modules": [
+        "test_composite_card_expiry_finding3",
+        "test_composite_t053_p11_callback_origins"
+      ],
+      "ids_sha256": "20ad11a9eb17757dd2a71a96e4e0d06b82608bb5807fdc7aad6991a7e913dc66",
+      "all_pass_against_production": true,
+      "criterion": "Ordinary signed Mini App card status expires eligible ordinary invoices while other-owner protected secondary invoices retain status and updated_at, including enumeration races."
+    },
+    "4": {
+      "case_count": 13,
+      "test_modules": [
+        "test_composite_t053_p02_selected_bank_reads"
+      ],
+      "ids_sha256": "2b9c3935b1aadd18a9baaaad45f41e8904bbd83174eb4b06e99cb6e3d79f9b3b",
+      "all_pass_against_production": true,
+      "criterion": "api_orders/api_sub_info classify selected bank config own product before user upsert/export/fetch; omitted approved direct-provision composite order retains ordinary listing."
+    }
+  },
+  "production_sources": {
+    "miniapp/server.py:_select_legacy_orders": {
+      "line": 597,
+      "function_sha256": "11bfca1573860b0d5475ca1c413bc2e719b00c3335305cb27029876f6845a913",
+      "guard_contract": [
+        "order_is_composite",
+        "service_is_composite",
+        "custom_order_ids"
+      ]
+    },
+    "miniapp/server.py:_require_orders_user": {
+      "line": 634,
+      "function_sha256": "4c3e04a261b84befe73f332efe560ed150b9d0ec2b69c347cf5c6f51ae113dca",
+      "guard_contract": [
+        "_select_legacy_orders",
+        "_persist_verified_user"
+      ]
+    },
+    "miniapp/server.py:_select_legacy_sub_info_target": {
+      "line": 1631,
+      "function_sha256": "34af46217b3c8709470cee607b67bd79880edf1ab2d546f94198c36362cdbf82",
+      "guard_contract": [
+        "order_is_composite",
+        "service_is_composite"
+      ]
+    },
+    "miniapp/server.py:api_sub_info": {
+      "line": 1665,
+      "function_sha256": "4445e3595e30a61c11bd2b5fc31bc4adc8086899bf9433c6dfc8a915320808be",
+      "guard_contract": [
+        "_select_legacy_sub_info_target",
+        "fetch_sub_info"
+      ]
+    },
+    "miniapp/server.py:_require_order_receipt_user": {
+      "line": 4387,
+      "function_sha256": "47e94f70d10072e46b19a675a4201b6158b3accaf4dcc7a7de1e47a1a194849a",
+      "guard_contract": [
+        "_select_legacy_order_receipt_target",
+        "_persist_verified_user"
+      ]
+    },
+    "miniapp/server.py:_require_order_invoice_user": {
+      "line": 2207,
+      "function_sha256": "5acfa947df8be4327bd0452698ca2b9b4e1cb3d6096d7aaa46249ca32cdd8713",
+      "guard_contract": [
+        "_select_legacy_order_invoice_target",
+        "_finalize_joined_user"
+      ]
+    },
+    "miniapp/server.py:_admit_callback_invoice": {
+      "line": 3027,
+      "function_sha256": "dee3d12342f5c3c908f41b81122624302d2c453e79970f8f7193f74cc6e23ea1",
+      "guard_contract": [
+        "_reject_composite_callback_invoice",
+        "invoice_is_composite"
+      ]
+    },
+    "miniapp/server.py:api_card_auto_invoice_status": {
+      "line": 3857,
+      "function_sha256": "0a4045b113c2b95776f61ab98bf49cbb77f69c337a29e9719ab0e9016451cd00",
+      "guard_contract": [
+        "_select_legacy_card_auto_invoice_owned",
+        "expire_stale_card_to_card_invoices",
+        "_admit_callback_invoice"
+      ]
+    },
+    "database.py:expire_stale_card_to_card_invoices": {
+      "line": 6388,
+      "function_sha256": "09593278b1e3a11144442dbabdbf60776e1d4c999731eae8f0a894d1b257fa07",
+      "guard_contract": [
+        "_guarded_bulk_invoice_update",
+        "manual_review"
+      ]
+    },
+    "admin_panel/server.py:_build_reseller_self_config": {
+      "line": 2926,
+      "function_sha256": "6d0ed89dc8185e0fba59ba6aaa67072920fcda99654e7b5561555e1a33bbcc65",
+      "guard_contract": [
+        "row_is_composite(product)",
+        "row_is_composite(main_product)"
+      ]
+    },
+    "ai_support.py:_tool_request_purchase_with_wallet": {
+      "line": 864,
+      "function_sha256": "c2d5b1cc0ac4c8a16fcebf8124f45ba3b7a916d7c61331784b6be8ff2a5ed1a4",
+      "guard_contract": [
+        "row_is_composite(product)",
+        "composite_unsupported"
+      ]
+    },
+    "ai_support.py:_prepare_renewal": {
+      "line": 995,
+      "function_sha256": "9ce4713d2b97e93b0dacf576c46cc20d32885d84856f638b23cea341acd4f7f7",
+      "guard_contract": [
+        "_service_target_is_composite",
+        "composite_unsupported"
+      ]
+    },
+    "ai_support.py:_get_custom_service": {
+      "line": 1076,
+      "function_sha256": "8da438eaad09355e2d281fbf60f8cd94e707975d3c73ee282ad8fe0676ac64e5",
+      "guard_contract": [
+        "_service_target_is_composite",
+        "composite_unsupported"
+      ]
+    },
+    "ai_support.py:_tool_request_delete_service": {
+      "line": 1258,
+      "function_sha256": "27afbf7cc744457352e9ad514fa423cc13148a87695f918a8789118b91b90df2",
+      "guard_contract": [
+        "_service_target_is_composite",
+        "composite_unsupported"
+      ]
+    },
+    "handlers_user.py:ai_chat_receive": {
+      "line": 6416,
+      "function_sha256": "0ab8a17677c38eff4e7a38fa212344438781cdc16c1355a98554b44b8c8cedb8",
+      "guard_contract": [
+        "row_is_composite(product)",
+        "raise ValueError(\"composite_unsupported\")"
+      ]
+    },
+    "handlers_user.py:_ai_finalize_wallet_purchase": {
+      "line": 6532,
+      "function_sha256": "8d5c62fb8b526e06ebf604b1ab91ae312d69c9a28c1cae77e4d5d8425dc43284",
+      "guard_contract": [
+        "await message.answer(\"composite_unsupported\")",
+        "row_is_composite(product)"
+      ]
+    },
+    "handlers_user.py:_ai_finalize_wallet_renewal": {
+      "line": 6638,
+      "function_sha256": "9907b71b6282a464f38bde5c9327267be188eba58086b69efb9471c729354327",
+      "guard_contract": [
+        "_require_non_composite_my_orders_item"
+      ]
+    },
+    "handlers_user.py:_ai_toggle_auto_renew": {
+      "line": 6706,
+      "function_sha256": "91ebd8bb4281f71a436c540b77a5f5529e65901fff09a0113e6dda898e8de6b8",
+      "guard_contract": [
+        "_require_non_composite_my_orders_item"
+      ]
+    },
+    "handlers_user.py:_ai_toggle_service_enabled": {
+      "line": 6767,
+      "function_sha256": "db626fc32aa0644d92613c184fc717a89a4950153afb13fb43eba33dca7d4adb",
+      "guard_contract": [
+        "_require_non_composite_my_orders_item"
+      ]
+    },
+    "handlers_user.py:_ai_rename_service": {
+      "line": 6796,
+      "function_sha256": "18a1f19914e9feddd18585f9b8267776908a5ff99d4500f27f866a0cf39df159",
+      "guard_contract": [
+        "_require_non_composite_my_orders_item"
+      ]
+    },
+    "handlers_user.py:_ai_regenerate_service_access": {
+      "line": 6844,
+      "function_sha256": "656d46ff3240244f33f28276ef2b51381d7b630b069e3f54a18eac8af15ded48",
+      "guard_contract": [
+        "_require_non_composite_my_orders_item"
+      ]
+    },
+    "handlers_user.py:_ai_transfer_service": {
+      "line": 6866,
+      "function_sha256": "b4c89fd5c8de843663e2032f7b1a3472495c3d7672fe4cdff80388bf4a44a84c",
+      "guard_contract": [
+        "_require_non_composite_my_orders_item"
+      ]
+    },
+    "handlers_user.py:_ai_delete_service": {
+      "line": 6894,
+      "function_sha256": "b757f204b34861e087736d0a57b1742d87992957c3ff977445718e773601f123",
+      "guard_contract": [
+        "_require_non_composite_my_orders_item"
+      ]
+    }
+  },
+  "T029_cases": 31,
+  "characterization": "588/588",
+  "provider_factory": "53/53",
+  "offline": {
+    "cases": 25442,
+    "passes": 25442,
+    "remaining_failures": 0,
+    "resolved_failures": 190,
+    "resolved_by_packet": {
+      "T053-P19": 49,
+      "T053-P20": 141
+    },
+    "new_tests": 49,
+    "new_failures": 0,
+    "changed_normalized_full_message_reasons": 0,
+    "remaining_by_task": {
+      "T053": 0
+    },
+    "remaining_by_packet": {},
+    "partitions": [
+      3181,
+      3181,
+      3179,
+      3180,
+      3180,
+      3180,
+      3180,
+      3181
+    ],
+    "ids_sha256": "a647aec430067d169b90dad4ba84f7b73a34701906c07fb600b007d0d8e7e8aa",
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "errors": 0,
+    "skips": 0,
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "scratch_cleaned": true,
+    "all_prior_passing_cases_preserved": true,
+    "diagnostics": "/home/nojan/.local/state/t053-batch10-offline-evidence-0xmvu88p",
+    "full_inputs_sha256": "4370b534aba31fe900ebf6321cc65ed705e0056e6b73330ba9d21675add66dad"
+  },
+  "all_inherited_190_resolved": true,
+  "all_prior_passing_tests_preserved": true,
+  "pre_migration_and_secret_controls_preserved": true,
+  "existing_tests_changed": [],
+  "blockers": [],
+  "next_task_not_started": "T054"
+}

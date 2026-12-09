@@ -873,6 +873,8 @@ async def _tool_request_purchase_with_wallet(db, user_tg_id: int, args: dict) ->
 
     def _read():
         product = db.get_product(product_id)
+        if row_is_composite(product):
+            return product, None, None, None
         if not product or not product["is_active"]:
             return None, None, None, None
         stock = None if product["is_auto_provision"] else db.count_available_configs(product_id)
@@ -881,6 +883,8 @@ async def _tool_request_purchase_with_wallet(db, user_tg_id: int, args: dict) ->
         return product, stock, allowed_methods, wallet_credit
 
     product, stock, allowed_methods, wallet_credit = await asyncio.to_thread(_read)
+    if row_is_composite(product):
+        return {"ok": False, "reason": "composite_unsupported"}
     if not product:
         return {"ok": False, "reason": "product_not_found"}
     if stock is not None and stock < quantity:

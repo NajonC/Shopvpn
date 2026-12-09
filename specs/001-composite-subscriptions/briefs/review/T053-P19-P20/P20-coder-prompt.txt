@@ -1,0 +1,103 @@
+# Brief T053-P20: AI renewal, service and typed-parent dispatch admission
+
+- **Status**: approved
+- **Tasks**: T053 final implementation packet
+- **Packet type**: implementation
+- **Orchestrator**: codex/gpt-6.1-sol/xhigh actual and recommended for authority, money, secrets
+- **Coder**: antigravity/gemini-4-hydrogen
+- **Coder options**: thought_level=xhigh
+- **Tests written by**: orchestrator and accepted inherited owner tests
+
+## Goal
+
+Guard remaining independent AI renewal/service tools and Telegram mutation dispatch before pricing/wallet/history/server/target reads, provider actions, writes, secret disclosure or UI effects. Preserve exact ordinary legacy contracts, typed namespaces, ownership opacity and pre-migration support. P19 is already implemented and its regions are protected.
+
+## What already exists
+
+`ai_support.py:_service_target_is_composite(db,user_tg_id,target)` handles owned custom/config target and selected projected stock order through shared `composite/identification.py` classifiers, including typed origins, NULL-forward same-owner reverse bank origins, absent markers and dict/sqlite rows. Reuse this adapter; do not duplicate classification. `handlers_user.py:_require_non_composite_my_orders_item(item,user_id)` raises exact ValueError("composite_unsupported") after owned selection. QR/links, account/catalog/trial, P19 purchase and confirmation guards are already built; preserve them.
+
+## Rules
+
+1. “Server-side checks MUST reject unsupported Mini App/reseller-store/supply/direct endpoint paths and unauthorized staff/customer actions, rather than merely hide controls.” [spec FR-005]
+2. “Existing legacy surfaces remain compatible.” [spec NG-01]
+3. “Customer-built nodes/allowance/duration, unlimited/no-expiry composites, non-30-day paid launch presets, automatic renewal and standalone data/time add-ons are deferred.” [spec NG-02]
+4. “Purchase for another recipient, customer/owner reassignment to another account, personal checkout names and later bot-label/remote-email renaming are deferred.” [spec NG-06]
+5. “No ad hoc sold allowance/expiry grants/resets, arbitrary node/country/protocol/route edits, manual/automatic legacy-to-composite import, generic repair/history browser or teardown/hard-delete feature.” [spec NG-07]
+6. “Panel/subscription secrets and authentication payloads MUST be excluded from source control, general logs, unauthorized responses and fixtures; intentional setup/delivery is restricted to authorized recipients.” [spec FR-084]
+7. “Affected legacy customer, reseller, payment, test, renewal, provider and recovery characterization/regression cases preserve their supported observable contracts; every unsupported composite channel and unauthorized cross-owner/tenant operation is rejected.” [spec SC-012]
+8. Every affected tool returns exactly {"ok":False,"reason":"composite_unsupported"} for a selected owned composite target or selected full-renewal SKU, before restriction checks, rates/wallet/summary/history/server/target-user/name reads. Never include prices/history/events/payloads/secrets in refusal. Foreign/missing services remain service_not_found. Stock noncustom restriction stays not_a_custom_service for ordinary stock, but composite stock is refused before that restriction.
+9. `_prepare_renewal`: after owned target resolution, classify before test/time-only restrictions/rate/SKU/wallet work. Full renewal independently checks actual selected product with row_is_composite before price/summary; no scanning unrelated products. Preserve exact full/volume/time prices, shortfall1 boundaries, missing rate/invalid amount, test restriction and stock time-only rules.
+10. `_get_custom_service`: after owned resolution, classify before kind restriction and before callers read duration/history/server/name/user. This covers set_service_auto_renew,get_service_history,request_toggle_service_enabled,request_rename_service,request_regenerate_service_access,request_transfer_service. `_tool_request_delete_service` independently guards resolved target before actionable success. `_resolve_service_target` retains existing shape/ownership behavior.
+11. Independent Telegram `_ai_finalize_wallet_renewal`, `_ai_toggle_auto_renew`, `_ai_toggle_service_enabled`, `_ai_rename_service` call existing owned-item guard immediately after successful owned selection, before test/duration/rate/name/server/target reads, provider writes/refresh or DB/history/UI. Full renewal independently raises ValueError("composite_unsupported") for actual selected SKU before fields, wallet or shared renewal helper. Preserve ordinary execution, amounts/order/history and existing remote-error behavior. No reliance only on upstream AI tool or downstream renewal/callback guard.
+12. Follow typed custom/test/purchase/order parents, inactive test-plan parents, projected owned stock order and NULL-forward same-owner reverse bank links. Ignore unrelated/foreign composite siblings and numeric-ID collisions in other typed tables. No changes to shared classifier or global AI dispatch/error handling. No debug payload/logging.
+
+## Files
+
+Change only:
+- `ai_support.py`: `_prepare_renewal` near993-1051, `_get_custom_service` near1073-1082, `_tool_request_delete_service` near1250-1257. Small read-only adapter use permitted; reuse `_service_target_is_composite` near1110.
+- `handlers_user.py`: `_ai_finalize_wallet_renewal`6634-6698; `_ai_toggle_auto_renew`6699-6722; `_ai_toggle_service_enabled`6759-6786; `_ai_rename_service`6787-6832. Guard insertions only.
+
+Read only:
+- `composite/identification.py`; handlers_user.py2990-3050 owned-item guards; ai_support.py resolver and service tool callers.
+- `tests/integration/test_composite_ai_{renewal_guards,service_guards,stock_renewal_guards,parent_resolution_guards,mutation_dispatch,renewal_dispatch}.py` and fixtures.
+- `tests/integration/test_composite_telegram_service_and_ai_parent_guards.py` and fixtures.
+- `tests/integration/test_composite_t053_p20_ai_parent_admission.py`, already written/staged. All existing/new tests are protected.
+- `tests/characterization/test_unsupported_surfaces.py`.
+- This brief and `review/T053-P19-P20/focus.py`, `P20-targets.json` explicitly permitted read-only check selectors. No other reviewer artifacts.
+
+Touch nothing else. P19 production regions, tests, skills/configs/schema/classifier protected.
+
+## Interfaces and tests
+
+Keep signatures/target shapes and exact legacy results/messages/buttons. New20owner cases use real migrated rows with no local config markers: seven custom tools x legacy/composite origin order; three bank tools x legacy/composite reverse order with config.order_id=NULL. They assert exact sanitized results, no sensitive DB reads before refusal, unchanged DB and valid legacy response. Inherited tests cover every tool/dispatch, dict/sqlite, full renewal SKU, typed origin parents/collisions, inactive plan, foreign opacity and pre-migration schemas.
+
+## How to check
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B specs/001-composite-subscriptions/briefs/review/T053-P19-P20/focus.py P20 --output /tmp/t053-p20-coder-focused
+```
+
+All697cases must pass. Pre-change baseline697=546passes+151intended failures(141remaining inherited+10new),0errors/skips. P19 already resolves13of154originally assigned P20IDs; preserve those. No full-suite/mutation tooling.
+
+Expected status: modified ai_support.py/handlers_user.py P19; staged P19/P20owner tests; untracked P19/P20briefs/batch review; exact17preserved exclusions. All read-only except listed P20production regions. Orchestrator updates only this brief delegation log during run.
+
+## Out of scope
+
+P19 and all prior guards, code refactors, shared classifier edits, test/config/skill/integration changes, live services/worktrees/pushes/dependencies/commits/subagents/Spec Kit. Final closure audit belongs to orchestrator.
+
+## Open points
+
+None.
+
+---
+
+
+## Rules for this job
+
+You are the coder for the brief above. It has everything you need.
+
+1. **Stay inside the brief.** Read the files it names, and files those import if you need to. Don't read anything else under `specs/`, `docs/`, `.specify/`, `.claude/` or `.agents/`: those files are large and you don't need them. If something seems to be missing, stop and say what.
+2. **Change only the files listed under Files.** Create no other files in the repository; pytest's cache and `__pycache__` folders are fine.
+3. **Tests first.** Write the tests assigned to you and check they fail for the intended missing behavior, then implement until they pass when implementation is in scope. If tests are already written, run them but never change them.
+   - **Test-only packets:** stop after writing and running the assigned tests; the production implementation/DDL belongs to a later task. Report failing test IDs and reasons, distinguishing intended missing behavior from fixture, collection or assertion errors. Do not add production stubs, skips or fake passing implementations to make this packet green. Missing tables or `NotImplementedError` alone do not establish test quality: the orchestrator independently validates against a reference and mutations before acceptance.
+   - **Characterization tests** are different. When the brief says its tests characterize existing code, that code is already there and you write no code: the tests must pass against it as it is. Fake only what the brief says to fake; the code under test runs for real. If a test fails because the code does something other than the brief says, don't change the expected value and don't touch the code: stop and report what the code actually does.
+4. **Never weaken a test.** Don't change, skip, delete or loosen any existing test, don't add `skip` or `xfail` marks, and don't make a test pass by changing what it checks. If an existing test fails because of what the brief asks for, and the brief doesn't say that test was changed for this job, leave it as it is: stop and report the test and the conflict.
+5. **Leave git alone.** `git status` and `git diff` are fine. Don't run `git add`, `commit`, `stash`, `checkout`, `restore`, `reset`, `clean` or anything else that changes git state.
+6. **No network, no real services.** Don't contact real servers, VPN panels, payment services or Telegram. Don't install packages unless the brief says to, and never add a dependency it doesn't list.
+7. **No real secrets.** Use the fake values from the brief, or obviously fake ones. Never print or log a token or password.
+8. **Match the surrounding code**: naming, docstrings, comments and error handling.
+9. **Fix nothing else.** No refactors, renames or fixes outside the brief, even if something looks wrong. Mention it in your report instead.
+10. **Don't guess.** If the brief contradicts the code, is unclear or seems impossible, stop and report. Stopping with a clear question is a good result.
+    Do the work yourself; do not start subagents, child tasks or new threads. Do not inspect or edit the orchestrator's reviewer-only reference/mutation artifacts unless the brief explicitly permits a particular file.
+11. **Finish with the checks.** Run every command under "How to check", then end your reply with this report:
+
+## Report
+
+- Status: done | stopped (why)
+- Files changed: <paths>
+- Commands run: <command>: <result, with the last lines of output>
+- Tests: <N> passed, <N> failed
+- Expected pending failures: <test IDs/reasons and implementing task from the brief, or "none">
+- Unexpected failures: <test IDs/reasons, or "none">
+- Assumptions: <what you decided that the brief didn't say, or "none">
+- Concerns: <anything that looked wrong, or "none">

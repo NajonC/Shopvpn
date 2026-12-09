@@ -1,0 +1,646 @@
+[
+  {
+    "id": "P19-wallet-missing-both",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p19_ai_admission.py::test_wallet_preflight_before_payment_or_balance_reads"
+    ],
+    "rule": "Wallet admission before stock/payment/balance reads and actionable result"
+  },
+  {
+    "id": "P19-wallet-missing-early",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p19_ai_admission.py::test_wallet_preflight_before_payment_or_balance_reads"
+    ],
+    "rule": "Late outer refusal cannot excuse earlier stock/payment/balance reads"
+  },
+  {
+    "id": "P19-wallet-late",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p19_ai_admission.py::test_wallet_preflight_before_payment_or_balance_reads"
+    ],
+    "rule": "Wallet guard before all processing reads"
+  },
+  {
+    "id": "P19-wallet-overstrict",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p19_ai_admission.py::test_wallet_preflight_before_payment_or_balance_reads"
+    ],
+    "rule": "Ordinary stock and automatic wallet purchases remain allowed"
+  },
+  {
+    "id": "P19-show-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_purchase_dispatch.py::test_ai_purchase_dispatch[dict-composite-direct-show_product]"
+    ],
+    "rule": "Selected product preflight before stock/wallet/card disclosure; valid legacy preserved"
+  },
+  {
+    "id": "P19-show-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_purchase_dispatch.py::test_ai_purchase_dispatch[dict-composite-direct-show_product]"
+    ],
+    "rule": "Selected product preflight before stock/wallet/card disclosure; valid legacy preserved"
+  },
+  {
+    "id": "P19-show-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_purchase_dispatch.py::test_ai_purchase_dispatch[dict-legacy-direct-show_product]"
+    ],
+    "rule": "Selected product preflight before stock/wallet/card disclosure; valid legacy preserved"
+  },
+  {
+    "id": "P19-finalize-purchase-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_purchase_dispatch.py::test_ai_purchase_dispatch[dict-composite-direct-funded]",
+      "tests/integration/test_composite_t053_p19_ai_admission.py::test_funded_stock_purchase_dispatch_admission"
+    ],
+    "rule": "Independent finalizer preflight before stock/payment/tier/wallet/order/debit/provider/delivery"
+  },
+  {
+    "id": "P19-finalize-purchase-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_purchase_dispatch.py::test_ai_purchase_dispatch[dict-composite-direct-funded]"
+    ],
+    "rule": "Independent finalizer preflight before stock/payment/tier/wallet/order/debit/provider/delivery"
+  },
+  {
+    "id": "P19-finalize-purchase-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_purchase_dispatch.py::test_ai_purchase_dispatch[dict-legacy-direct-funded]",
+      "tests/integration/test_composite_t053_p19_ai_admission.py::test_funded_stock_purchase_dispatch_admission"
+    ],
+    "rule": "Independent finalizer preflight before stock/payment/tier/wallet/order/debit/provider/delivery"
+  },
+  {
+    "id": "P19-confirm-regenerate-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-composite-regenerate_service_access-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-regenerate-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-composite-regenerate_service_access-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-regenerate-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-legacy-regenerate_service_access-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-regenerate-local-marker-only",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_custom_parent_composite_refused",
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_bank_parent_composite_refused"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-transfer-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-composite-transfer_service-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-transfer-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-composite-transfer_service-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-transfer-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-legacy-transfer_service-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-transfer-local-marker-only",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_custom_parent_composite_refused",
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_bank_parent_composite_refused"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-delete-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-composite-delete_service-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-delete-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-composite-delete_service-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-delete-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_confirmation_dispatch.py::test_ai_confirmation_dispatch[dict-legacy-delete_service-custom]"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P19-confirm-delete-local-marker-only",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_custom_parent_composite_refused",
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_bank_parent_composite_refused"
+    ],
+    "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed"
+  },
+  {
+    "id": "P20-renewal-target-missing",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight",
+      "tests/integration/test_composite_ai_parent_resolution_guards.py::test_ai_custom_tools_parent_composite_refused"
+    ],
+    "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links"
+  },
+  {
+    "id": "P20-renewal-target-late",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight"
+    ],
+    "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links"
+  },
+  {
+    "id": "P20-renewal-target-overstrict",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight"
+    ],
+    "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links"
+  },
+  {
+    "id": "P20-renewal-target-local-marker-only",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight"
+    ],
+    "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links"
+  },
+  {
+    "id": "P20-renewal-sku-missing-both",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_full_sku_preflight_before_wallet_read"
+    ],
+    "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified"
+  },
+  {
+    "id": "P20-renewal-sku-missing-inner",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_full_sku_preflight_before_wallet_read"
+    ],
+    "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified"
+  },
+  {
+    "id": "P20-renewal-sku-missing-outer",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_full_sku_preflight_before_wallet_read"
+    ],
+    "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified"
+  },
+  {
+    "id": "P20-renewal-sku-late",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_full_sku_preflight_before_wallet_read"
+    ],
+    "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified"
+  },
+  {
+    "id": "P20-renewal-sku-overstrict",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_full_sku_preflight_before_wallet_read"
+    ],
+    "rule": "Valid full renewal SKU remains allowed, invalid ordinary products retain not-found"
+  },
+  {
+    "id": "P20-custom-helper-missing",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-helper-late-kind",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_parent_resolution_guards.py::test_ai_stock_tools_parent_composite_refused"
+    ],
+    "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-helper-overstrict",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-helper-local-marker-only",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-late-get_service_history",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-late-request_toggle_service_enabled",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-late-request_rename_service",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-late-request_regenerate_service_access",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads"
+  },
+  {
+    "id": "P20-custom-late-request_transfer_service",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads"
+  },
+  {
+    "id": "P20-delete-tool-missing",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight",
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed"
+  },
+  {
+    "id": "P20-delete-tool-late",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight",
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed"
+  },
+  {
+    "id": "P20-delete-tool-overstrict",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight",
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed"
+  },
+  {
+    "id": "P20-delete-tool-local-marker-only",
+    "changed_paths": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_null_forward_bank_origin_preflight",
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_custom_origin_preflight_before_sensitive_reads"
+    ],
+    "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed"
+  },
+  {
+    "id": "P20-dispatch-renewal-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_telegram_renewal_preflight_before_rate_and_wallet_reads"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-renewal-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_telegram_renewal_preflight_before_rate_and_wallet_reads"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-renewal-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_telegram_renewal_preflight_before_rate_and_wallet_reads"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-renewal-local-marker-only",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_custom_parent_composite_refused",
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_bank_parent_composite_refused"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-autorenew-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-autorenew-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-autorenew-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-autorenew-local-marker-only",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_custom_parent_composite_refused",
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_bank_parent_composite_refused"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-enabled-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-enabled-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-enabled-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-enabled-local-marker-only",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_custom_parent_composite_refused",
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_bank_parent_composite_refused"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-rename-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-rename-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-rename-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_mutation_dispatch.py::test_ai_mutation_dispatch"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-rename-local-marker-only",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_custom_parent_composite_refused",
+      "tests/integration/test_composite_telegram_service_and_ai_parent_guards.py::test_ai_dispatch_bank_parent_composite_refused"
+    ],
+    "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI"
+  },
+  {
+    "id": "P20-dispatch-sku-missing",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_telegram_renewal_preflight_before_rate_and_wallet_reads"
+    ],
+    "rule": "Telegram full renewal independently guards selected SKU before wallet/debit/order/provider"
+  },
+  {
+    "id": "P20-dispatch-sku-late",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_telegram_renewal_preflight_before_rate_and_wallet_reads"
+    ],
+    "rule": "Telegram full renewal independently guards selected SKU before wallet/debit/order/provider"
+  },
+  {
+    "id": "P20-dispatch-sku-overstrict",
+    "changed_paths": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p20_ai_parent_admission.py::test_telegram_renewal_preflight_before_rate_and_wallet_reads"
+    ],
+    "rule": "Telegram full renewal independently guards selected SKU before wallet/debit/order/provider"
+  }
+]

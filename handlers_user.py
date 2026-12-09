@@ -6467,6 +6467,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if ui_action and ui_action.get("type") == "show_product":
             product_id = ui_action.get("product_id")
             product = await asyncio.to_thread(db.get_product, product_id)
+            if row_is_composite(product):
+                raise ValueError("composite_unsupported")
             if product:
                 stock = await asyncio.to_thread(db.count_available_configs, product_id)
                 wallet_credit = await asyncio.to_thread(db.get_wallet_credit, user.id)
@@ -6494,6 +6496,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             # می‌کنیم - دقیقاً با همان توابع دیتابیس/تحویلی که دکمه‌ی واقعیِ
             # «ادامه و ارسال رسید» برای حالتِ «کاملاً با کیف‌پول پوشش داده شده»
             # استفاده می‌کند.
+            product = await asyncio.to_thread(db.get_product, ui_action.get("product_id"))
+            if row_is_composite(product):
+                raise ValueError("composite_unsupported")
             await _ai_finalize_wallet_purchase(
                 message, bot, ui_action.get("product_id"), ui_action.get("quantity", 1)
             )
@@ -6836,6 +6841,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await message.answer("⛔️ این سرویس دیگر یافت نشد (شاید قبلاً حذف شده).")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         if _is_test_item(item):
             await message.answer("⛔️ این قابلیت برای کانفیگ تست در دسترس نیست.")
             return
@@ -6857,6 +6863,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await message.answer("⛔️ این سرویس دیگر یافت نشد (شاید قبلاً حذف/منتقل شده).")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         if _is_test_item(item):
             await message.answer("⛔️ این قابلیت برای کانفیگ تست در دسترس نیست.")
             return
@@ -6884,6 +6891,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item:
             await message.answer("⛔️ این سرویس دیگر یافت نشد.")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         await message.answer(
             "⚠️ این عملیات غیرقابل‌بازگشت است: سرویس برای همیشه حذف می‌شود.\n"
             "برای تایید نهایی روی دکمه‌ی زیر بزن:",

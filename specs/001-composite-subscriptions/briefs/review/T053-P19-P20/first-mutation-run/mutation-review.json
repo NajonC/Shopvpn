@@ -1,0 +1,1066 @@
+{
+  "baseline_passes": 214,
+  "focused_passes": 855,
+  "prechange_cases": 49,
+  "prechange_intended_failures": 23,
+  "prechange_valid_controls": 26,
+  "mutations": 63,
+  "valid_kills": 63,
+  "survivors": 0,
+  "invalids": 0,
+  "scratch_cleaned": true,
+  "raw_logs": "/home/nojan/.local/state/t053-batch10-mutations-n9wmkqmm",
+  "raw_files_rehashed": 134,
+  "records": [
+    {
+      "id": "P19-wallet-missing-both",
+      "rule": "Wallet admission before stock/payment/balance reads and actionable result",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[composite-stock]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[composite-auto]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...oman': 200000} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...oman': 400000} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-wallet-missing-early",
+      "rule": "Late outer refusal cannot excuse earlier stock/payment/balance reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[composite-stock]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[composite-auto]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert (['get_product...allet_credit'] == []",
+        "AssertionError: assert (['get_product...allet_credit'] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-wallet-late",
+      "rule": "Wallet guard before all processing reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[composite-stock]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[composite-auto]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert (['get_product...allet_credit'] == []",
+        "AssertionError: assert (['get_product...allet_credit'] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-wallet-overstrict",
+      "rule": "Ordinary stock and automatic wallet purchases remain allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[None-stock]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[None-auto]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[legacy-stock]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_wallet_preflight_before_payment_or_balance_reads[legacy-auto]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...oman': 200000}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...oman': 400000}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...oman': 200000}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...oman': 400000}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-show-missing",
+      "rule": "Selected product preflight before stock/wallet/card disclosure; valid legacy preserved",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-direct-show_product]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-show-late",
+      "rule": "Selected product preflight before stock/wallet/card disclosure; valid legacy preserved",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-direct-show_product]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ([('count_avai...s', (1,), {})] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-show-overstrict",
+      "rule": "Selected product preflight before stock/wallet/card disclosure; valid legacy preserved",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-legacy-direct-show_product]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-finalize-purchase-missing",
+      "rule": "Independent finalizer preflight before stock/payment/tier/wallet/order/debit/provider/delivery",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-direct-funded]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_funded_stock_purchase_dispatch_admission[composite]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-finalize-purchase-late",
+      "rule": "Independent finalizer preflight before stock/payment/tier/wallet/order/debit/provider/delivery",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-composite-direct-funded]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ([('get_produc...s', (1,), {})] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-finalize-purchase-overstrict",
+      "rule": "Independent finalizer preflight before stock/payment/tier/wallet/order/debit/provider/delivery",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_purchase_dispatch::test_ai_purchase_dispatch[dict-legacy-direct-funded]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_funded_stock_purchase_dispatch_admission[None]",
+        "tests.integration.test_composite_t053_p19_ai_admission::test_funded_stock_purchase_dispatch_admission[legacy]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-regenerate-missing",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-regenerate_service_access-custom]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-regenerate-late",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-regenerate_service_access-custom]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...0c\u06cc \u0632\u06cc\u0631 \u0628\u0632\u0646:'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-regenerate-overstrict",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-legacy-regenerate_service_access-custom]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-regenerate-local-marker-only",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[regenerate_service_access-origin_order_composite-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[regenerate_service_access-ccp_parent-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[regenerate_service_access-test_plan_inactive-None]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-transfer-missing",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-transfer_service-custom]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-transfer-late",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-transfer_service-custom]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...0c\u06cc \u0632\u06cc\u0631 \u0628\u0632\u0646:'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-transfer-overstrict",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-legacy-transfer_service-custom]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-transfer-local-marker-only",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[transfer_service-origin_order_composite-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[transfer_service-ccp_parent-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[transfer_service-test_plan_inactive-None]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-delete-missing",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-delete_service-custom]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-delete-late",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-composite-delete_service-custom]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...0c\u06cc \u0632\u06cc\u0631 \u0628\u0632\u0646:'] == ['\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633...istant reply']"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-delete-overstrict",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_confirmation_dispatch::test_ai_confirmation_dispatch[dict-legacy-delete_service-custom]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P19-confirm-delete-local-marker-only",
+      "rule": "Owned typed-parent confirmation admission precedes all UI; legacy confirmations allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[delete_service-origin_order_composite-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[delete_service-ccp_parent-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[delete_service-test_plan_inactive-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[delete_service-test_plan_active-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_bank_parent_composite_refused[delete_service-bank_cfg_product]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_bank_parent_composite_refused[delete_service-bank_order_product]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_bank_parent_composite_refused[delete_service-bank_cfg_origin_order]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-target-missing",
+      "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-renew_service_with_wallet]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[calculate_renewal_cost-origin_order_composite]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[calculate_renewal_cost-origin_order_product_composite]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[calculate_renewal_cost-ccp_parent]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[calculate_renewal_cost-origin_order_ccp]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[calculate_renewal_cost-test_plan_active]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[calculate_renewal_cost-test_plan_inactive]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[renew_service_with_wallet-origin_order_composite]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[renew_service_with_wallet-origin_order_product_composite]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[renew_service_with_wallet-ccp_parent]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[renew_service_with_wallet-origin_order_ccp]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[renew_service_with_wallet-test_plan_active]",
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_custom_tools_parent_composite_refused[renew_service_with_wallet-test_plan_inactive]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...unt': 10, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...unt': 10, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: ('calculate_renewal_cost', 'origin_order_composite', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('calculate_renewal_cost', 'origin_order_product_composite', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('calculate_renewal_cost', 'ccp_parent', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('calculate_renewal_cost', 'origin_order_ccp', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('calculate_renewal_cost', 'test_plan_active', {'ok': False, 'reason': 'test_service_not_renewable'})",
+        "AssertionError: ('calculate_renewal_cost', 'test_plan_inactive', {'ok': False, 'reason': 'test_service_not_renewable'})",
+        "AssertionError: ('renew_service_with_wallet', 'origin_order_composite', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('renew_service_with_wallet', 'origin_order_product_composite', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('renew_service_with_wallet', 'ccp_parent', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('renew_service_with_wallet', 'origin_order_ccp', {'ok': True, 'service_id': 'x2', 'mode': 'full', 'amount': None, ...})",
+        "AssertionError: ('renew_service_with_wallet', 'test_plan_active', {'ok': False, 'reason': 'test_service_not_renewable'})",
+        "AssertionError: ('renew_service_with_wallet', 'test_plan_inactive', {'ok': False, 'reason': 'test_service_not_renewable'})"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-target-late",
+      "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "assert [(5201,)] == []",
+        "assert [(5201,)] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-target-overstrict",
+      "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[False-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[False-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...unt': 10, ...}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...unt': 10, ...}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-target-local-marker-only",
+      "rule": "Independent renewal typed target before test/stock/rates/SKU/wallet, including NULL-forward reverse links",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...unt': 10, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...unt': 10, ...} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-sku-missing-both",
+      "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-active_auto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-active_auto-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-sku-missing-inner",
+      "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': False,...ct_not_found'} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-sku-missing-outer",
+      "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-active_auto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-active_auto-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...t': None, ...} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-sku-late",
+      "rule": "Actual full renewal SKU before price/summary/wallet; inactive/nonauto composite still classified",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-active_auto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-active_auto-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-inactive-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[True-nonauto-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "assert [(5201,)] == []",
+        "assert [(5201,)] == []",
+        "assert [(5201,)] == []",
+        "assert [(5201,)] == []",
+        "assert [(5201,)] == []",
+        "assert [(5201,)] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-renewal-sku-overstrict",
+      "rule": "Valid full renewal SKU remains allowed, invalid ordinary products retain not-found",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[False-active_auto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[False-active_auto-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[False-inactive-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[False-inactive-renew_service_with_wallet]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[False-nonauto-calculate_renewal_cost]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_full_sku_preflight_before_wallet_read[False-nonauto-renew_service_with_wallet]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...t': None, ...}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...t': None, ...}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': False,...ct_not_found'}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': False,...ct_not_found'}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': False,...ct_not_found'}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': False,...ct_not_found'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-helper-missing",
+      "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...9 19:23:20'}]} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ... 'renamed_ok'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ram_id': 5202} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-helper-late-kind",
+      "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_parent_resolution_guards::test_ai_stock_tools_parent_composite_refused[set_service_auto_renew-cfg_product]"
+      ],
+      "reason_examples": [
+        "AssertionError: ('set_service_auto_renew', 'cfg_product', {'ok': False, 'reason': 'not_a_custom_service'})"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-helper-overstrict",
+      "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[False-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[False-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[False-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[False-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[False-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[False-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...nabled': True}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...9 19:23:26'}]}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...nabled': True}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ... 'renamed_ok'}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...ice_id': 'x1'}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...ram_id': 5202}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-helper-local-marker-only",
+      "rule": "Shared owned target classification before noncustom/test/duration/history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...9 19:23:30'}]} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ... 'renamed_ok'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ram_id': 5202} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-late-get_service_history",
+      "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert ['get_custom_config_history'] == []",
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ... 'renamed_ok'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ram_id': 5202} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-late-request_toggle_service_enabled",
+      "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...9 19:23:38'}]} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert ['get_panel_server'] == []",
+        "AssertionError: assert {'ok': True, ... 'renamed_ok'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ram_id': 5202} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-late-request_rename_service",
+      "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...9 19:23:41'}]} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert ['get_custom_...ername_taken'] == []",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ram_id': 5202} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-late-request_regenerate_service_access",
+      "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...9 19:23:45'}]} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ... 'renamed_ok'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert ['get_panel_server'] == []",
+        "AssertionError: assert {'ok': True, ...ram_id': 5202} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-custom-late-request_transfer_service",
+      "rule": "A sanitized late refusal cannot excuse sensitive history/server/name/user reads",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-set_service_auto_renew]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-get_service_history]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_toggle_service_enabled]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_rename_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_regenerate_service_access]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_transfer_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...9 19:23:49'}]} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...nabled': True} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ... 'renamed_ok'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert ['get_user'] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-delete-tool-missing",
+      "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-request_delete_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_delete_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...ice_id': 'c1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-delete-tool-late",
+      "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-request_delete_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_delete_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...ice_id': 'c1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-delete-tool-overstrict",
+      "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[False-request_delete_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[False-request_delete_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...ice_id': 'c1'}",
+        "AssertionError: assert {'ok': False,..._unsupported'} == {'ok': True, ...ice_id': 'x1'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-delete-tool-local-marker-only",
+      "rule": "Independent delete tool refuses typed/reverse targets before actionable success; legacy allowed",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_null_forward_bank_origin_preflight[True-request_delete_service]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_custom_origin_preflight_before_sensitive_reads[True-request_delete_service]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert {'ok': True, ...ice_id': 'c1'} == {'ok': False,..._unsupported'}",
+        "AssertionError: assert {'ok': True, ...ice_id': 'x1'} == {'ok': False,..._unsupported'}"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-renewal-missing",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-custom-full]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-custom-time]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-custom-volume]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert (['wallet'] == []",
+        "AssertionError: assert (['renewal_pri...ay', 'wallet'] == []",
+        "AssertionError: assert (['renewal_pri...gb', 'wallet'] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-renewal-late",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-custom-full]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-custom-time]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-custom-volume]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert (['wallet'] == []",
+        "AssertionError: assert (['renewal_pri...ay', 'wallet'] == []",
+        "AssertionError: assert (['renewal_pri...gb', 'wallet'] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-renewal-overstrict",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[False-custom-full]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[False-custom-time]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[False-custom-volume]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[False-product-full]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-renewal-local-marker-only",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[finalize_wallet_renewal-test_plan_inactive-None]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-autorenew-missing",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_auto_renew-True]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-autorenew-late",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_auto_renew-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_auto_renew-True]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ([('set_custom... 5101, False)] == []",
+        "AssertionError: assert ([('set_custom..., 5101, True)] == []",
+        "AssertionError: assert ([('set_custom... 5101, False)] == []",
+        "AssertionError: assert ([('set_custom..., 5101, True)] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-autorenew-overstrict",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_auto_renew-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-sqlite-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-sqlite-toggle_auto_renew-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-dict-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-dict-toggle_auto_renew-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-sqlite-toggle_auto_renew-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-sqlite-toggle_auto_renew-True]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-autorenew-local-marker-only",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[toggle_auto_renew-origin_order_composite-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[toggle_auto_renew-ccp_parent-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[toggle_auto_renew-test_plan_inactive-None]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-enabled-missing",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_service_enabled-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_service_enabled-True]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-enabled-late",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-toggle_service_enabled-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-toggle_service_enabled-True]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ([('provider',... 5101, False)] == []",
+        "AssertionError: assert ([('provider',..., 5101, True)] == []",
+        "AssertionError: assert ([('provider',... 5101, False)] == []",
+        "AssertionError: assert ([('provider',..., 5101, True)] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-enabled-overstrict",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-toggle_service_enabled-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-sqlite-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-sqlite-toggle_service_enabled-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-dict-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-dict-toggle_service_enabled-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-sqlite-toggle_service_enabled-False]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-sqlite-toggle_service_enabled-True]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-enabled-local-marker-only",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[toggle_service_enabled-origin_order_composite-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[toggle_service_enabled-ccp_parent-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[toggle_service_enabled-test_plan_inactive-None]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-rename-missing",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-rename_service-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-rename_service-True]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-rename-late",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-dict-rename_service-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[composite-sqlite-rename_service-True]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert ([('provider',..., 'new_name')] == []",
+        "AssertionError: assert ([('provider',..., 'new_name')] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-rename-overstrict",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-dict-rename_service-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[None-sqlite-rename_service-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-dict-rename_service-True]",
+        "tests.integration.test_composite_ai_mutation_dispatch::test_ai_mutation_dispatch[legacy-sqlite-rename_service-True]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-rename-local-marker-only",
+      "rule": "Independent typed-parent Telegram admission before rates/wallet/provider/DB/history/UI",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[rename_service-origin_order_composite-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[rename_service-ccp_parent-None]",
+        "tests.integration.test_composite_telegram_service_and_ai_parent_guards::test_ai_dispatch_custom_parent_composite_refused[rename_service-test_plan_inactive-None]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError",
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-sku-missing",
+      "rule": "Telegram full renewal independently guards selected SKU before wallet/debit/order/provider",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-product-full]"
+      ],
+      "reason_examples": [
+        "Failed: DID NOT RAISE ValueError"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-sku-late",
+      "rule": "Telegram full renewal independently guards selected SKU before wallet/debit/order/provider",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[True-product-full]"
+      ],
+      "reason_examples": [
+        "AssertionError: assert (['wallet'] == []"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    },
+    {
+      "id": "P20-dispatch-sku-overstrict",
+      "rule": "Telegram full renewal independently guards selected SKU before wallet/debit/order/provider",
+      "disposition": "valid kill",
+      "failed_ids": [
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[False-custom-full]",
+        "tests.integration.test_composite_t053_p20_ai_parent_admission::test_telegram_renewal_preflight_before_rate_and_wallet_reads[False-product-full]"
+      ],
+      "reason_examples": [
+        "ValueError: composite_unsupported",
+        "ValueError: composite_unsupported"
+      ],
+      "tracebacks_verified_in_raw_junit": true
+    }
+  ]
+}
