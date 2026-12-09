@@ -1963,6 +1963,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         await _custom_config_finalize_order(message, state, duration_days)
 
     async def _custom_config_finalize_order(message: Message, state: FSMContext, duration_days: int):
+        if await _selected_custom_product_is_composite(state):
+            await message.answer("composite_unsupported")
+            return
         data = await state.get_data()
         volume_gb = data.get("custom_volume_gb")
         price = data.get("custom_price")
@@ -2084,6 +2087,13 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
                 "اگر مبلغی از کیف پول شما کسر شده بود، به‌طور کامل بازگردانده شد. لطفاً دوباره تلاش کنید یا با پشتیبانی تماس بگیرید."
             )
 
+    async def _refuse_if_composite_order(call: CallbackQuery, order) -> bool:
+        """Emit a sanitized alert and return ``True`` when *order* is composite."""
+        if order and (await asyncio.to_thread(order_is_composite, db, order)):
+            await call.answer("composite_unsupported", show_alert=True)
+            return True
+        return False
+
     @router.callback_query(F.data == "pay_card2card", CustomConfigFlow.waiting_receipt)
     async def cb_pay_card2card_custom_config(call: CallbackQuery, state: FSMContext):
         if (await asyncio.to_thread(db.get_setting, "card_to_card_enabled", "1")) != "1":
@@ -2094,6 +2104,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         order = (await asyncio.to_thread(db.get_order, order_id)) if order_id else None
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+            return
+        if await _refuse_if_composite_order(call, order):
             return
         err = await _order_payment_method_error(order, "card")
         if err:
@@ -2123,6 +2135,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        if await _refuse_if_composite_order(call, order):
+            return
         err = await _order_payment_method_error(order, "card_auto")
         if err:
             await call.answer(err, show_alert=True)
@@ -2149,6 +2163,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         order = (await asyncio.to_thread(db.get_order, order_id)) if order_id else None
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+            return
+        if await _refuse_if_composite_order(call, order):
             return
         err = await _order_payment_method_error(order, "crypto")
         if err:
@@ -2180,6 +2196,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         order = (await asyncio.to_thread(db.get_order, order_id)) if order_id else None
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+            return
+        if await _refuse_if_composite_order(call, order):
             return
         err = await _order_payment_method_error(order, "abangateway")
         if err:
@@ -2214,6 +2232,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        if await _refuse_if_composite_order(call, order):
+            return
         err = await _order_payment_method_error(order, "blupal")
         if err:
             await call.answer(err, show_alert=True)
@@ -2246,6 +2266,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         order = (await asyncio.to_thread(db.get_order, order_id)) if order_id else None
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
+            return
+        if await _refuse_if_composite_order(call, order):
             return
         err = await _order_payment_method_error(order, "noapay")
         if err:
@@ -2323,6 +2345,9 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await message.answer("سفارش معتبر یافت نشد. لطفاً دوباره از منو شروع کنید.")
             await state.clear()
+            return
+        if await asyncio.to_thread(order_is_composite, db, order):
+            await message.answer("composite_unsupported")
             return
 
         file_id, receipt_type = _receipt_payload(message)

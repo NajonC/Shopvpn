@@ -1,0 +1,662 @@
+[
+  {
+    "id": "cb_custom_config_start-missing",
+    "rule": "FR081/NG02/NG06: cb_custom_config_start missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_composite_custom_discovery_refused[multiple-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "e006ef3f3a00e157bf0b6ac566cdcf7ad3f8495862b5e8f1ef1123d98038772d"
+    }
+  },
+  {
+    "id": "cb_custom_config_start-late",
+    "rule": "FR081/NG02/NG06: cb_custom_config_start late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_composite_custom_discovery_refused[multiple-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "d3a353ea3ae68d7fd5113dcbf510126b09b40377b1f247a2f54d5af929efd211"
+    }
+  },
+  {
+    "id": "cb_custom_config_start-overstrict",
+    "rule": "FR081/NG02/NG06: cb_custom_config_start overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_legacy_custom_discovery_success[multiple-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "c0f40c1f9865153d61b6e7e48060bca7b32291dfb25c2df342aa9d13b3dc355f"
+    }
+  },
+  {
+    "id": "custom_config_start-missing",
+    "rule": "FR081/NG02/NG06: custom_config_start missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[start-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "bedb794c5f86497bdbcdce5de65e92b10de1e7046cd395419f24e5a0612c4507"
+    }
+  },
+  {
+    "id": "custom_config_start-late",
+    "rule": "FR081/NG02/NG06: custom_config_start late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[start-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "c7a90f38db0882995109b312afa9fb9aee621a21d49da33b4d038e0e00d01182"
+    }
+  },
+  {
+    "id": "custom_config_start-overstrict",
+    "rule": "FR081/NG02/NG06: custom_config_start overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_legacy_custom_discovery_success[multiple-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "9e983e0e10c2d86b494c38de2a7634b4cc8646a90814405a3501e143062928c7"
+    }
+  },
+  {
+    "id": "cb_custom_config_pick_product-missing",
+    "rule": "FR081/NG02/NG06: cb_custom_config_pick_product missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_composite_custom_pick_refused[alpha-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "64fb744bc8f12f5b16fb2acb5e1c446fb8deef2036b6398f86d5e9b71df510d5"
+    }
+  },
+  {
+    "id": "cb_custom_config_pick_product-late",
+    "rule": "FR081/NG02/NG06: cb_custom_config_pick_product late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_composite_custom_pick_refused[alpha-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "104d5238125503e30a1c566af2432d03be4f4af5a4f54e9097c30cc563c88781"
+    }
+  },
+  {
+    "id": "cb_custom_config_pick_product-overstrict",
+    "rule": "FR081/NG02/NG06: cb_custom_config_pick_product overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_legacy_custom_pick_success[alpha-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "0a229b3548cb92a1eae65567b974efeebb75b683e18ebe450ca92c2c47dffbd7"
+    }
+  },
+  {
+    "id": "_custom_config_select_product-missing",
+    "rule": "FR081/NG02/NG06: _custom_config_select_product missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[select-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "276e2e22b108b03f26d32f8d0f806d15808ec5430f2bf3d4e08ece2fdd32e577"
+    }
+  },
+  {
+    "id": "_custom_config_select_product-late",
+    "rule": "FR081/NG02/NG06: _custom_config_select_product late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[select-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "b66744500c3d8914614754b4363e11b156ebc0ceffd6efc931f2d59a7efcf445"
+    }
+  },
+  {
+    "id": "_custom_config_select_product-overstrict",
+    "rule": "FR081/NG02/NG06: _custom_config_select_product overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_legacy_custom_pick_success[alpha-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "659ff8d84b3d25d8aeda325d4b56d9b87c55f42e1392ee610161c298d86b31d8"
+    }
+  },
+  {
+    "id": "cb_custom_config_random_username-missing",
+    "rule": "FR081/NG02/NG06: cb_custom_config_random_username missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[random-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "3fac5632496329d2550c7495c8f6940beb39deca7bc0e123016500473c0f62c9"
+    }
+  },
+  {
+    "id": "cb_custom_config_random_username-late",
+    "rule": "FR081/NG02/NG06: cb_custom_config_random_username late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[random-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "55ac2cf1115a0c25e52326027a2478355e9e90322dbdd729f7d12b45961dc35d"
+    }
+  },
+  {
+    "id": "cb_custom_config_random_username-overstrict",
+    "rule": "FR081/NG02/NG06: cb_custom_config_random_username overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_random_username_guards.py::test_legacy_random_username_exact[0--None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "0feee704790f99d01093ad78e643294927cdbe6c0fc7848f533a75f62d415dad"
+    }
+  },
+  {
+    "id": "custom_config_receive_username-missing",
+    "rule": "FR081/NG02/NG06: custom_config_receive_username missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[username-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "7787d04a6b283b5c7da9c174d1b7ed4574610b875ae2fa1ffc696756985ba367"
+    }
+  },
+  {
+    "id": "custom_config_receive_username-late",
+    "rule": "FR081/NG02/NG06: custom_config_receive_username late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[username-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "9534a4dcbde5c2e37e62e5a7911d0f43b9d5e17b4a89dc77e4b3099d0ee12523"
+    }
+  },
+  {
+    "id": "custom_config_receive_username-overstrict",
+    "rule": "FR081/NG02/NG06: custom_config_receive_username overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_username_guards.py::test_legacy_custom_username_exact[  new_name  --None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "8edd12c3f86a3ffd124fd1308e82cc4f5f1a832bb89585c2a56c4e9f38570552"
+    }
+  },
+  {
+    "id": "_custom_config_apply_username-missing",
+    "rule": "FR081/NG02/NG06: _custom_config_apply_username missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[apply-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "63c6c4312f0c4707a4724e1da5364c7cd5e8e2de70d64f449014bf532c5d55f5"
+    }
+  },
+  {
+    "id": "_custom_config_apply_username-late",
+    "rule": "FR081/NG02/NG06: _custom_config_apply_username late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[apply-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "03a5d75c6628d574c0b8eab7e8bdf157e9c45c6067440d6917632fedff954f00"
+    }
+  },
+  {
+    "id": "_custom_config_apply_username-overstrict",
+    "rule": "FR081/NG02/NG06: _custom_config_apply_username overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_username_guards.py::test_legacy_custom_username_exact[  new_name  --None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "5e73f77fa6332b5994845c3356b77e90c30454fab1b22963fdf9014d3ff0ab37"
+    }
+  },
+  {
+    "id": "custom_config_receive_duration-missing",
+    "rule": "FR081/NG02/NG06: custom_config_receive_duration missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_composite_invalid_custom_terms_refused[duration-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "bb643fb40cd61ebb1932710cf9dd49ce07376910baddb23ea5d0c8b7963a7dfd"
+    }
+  },
+  {
+    "id": "custom_config_receive_duration-late",
+    "rule": "FR081/NG02/NG06: custom_config_receive_duration late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_composite_invalid_custom_terms_refused[duration-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "44e4e61e0736017512c79e3ea994a5c3752824091837ce9282d34a964113ca9f"
+    }
+  },
+  {
+    "id": "custom_config_receive_duration-overstrict",
+    "rule": "FR081/NG02/NG06: custom_config_receive_duration overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_duration_guards.py::test_legacy_duration_exact[limits0-2-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "694abfeab3c178fe3289b2983dcc84f9c6e8e5f862171a2cb807ff34c7b882f4"
+    }
+  },
+  {
+    "id": "custom_config_receive_volume-missing",
+    "rule": "FR081/NG02/NG06: custom_config_receive_volume missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_composite_invalid_custom_terms_refused[volume-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "3ceee4dbe24d5c62e9d24a0cac746a833dc08a9fde6c674ae7738642671b5645"
+    }
+  },
+  {
+    "id": "custom_config_receive_volume-late",
+    "rule": "FR081/NG02/NG06: custom_config_receive_volume late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_composite_invalid_custom_terms_refused[volume-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "55a025977485387ee0361a725ec17ac53d4bfa7da19551e29fdf81d9b18c34dd"
+    }
+  },
+  {
+    "id": "custom_config_receive_volume-overstrict",
+    "rule": "FR081/NG02/NG06: custom_config_receive_volume overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_fixed_checkout_guards.py::test_legacy_fixed_checkout_exact[0-1000-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "1a935845eae4531341df554f6f8195362c7eb09f0ad23712fba68ed15fa539b3"
+    }
+  },
+  {
+    "id": "cb_pay_customgw_custom_config-missing",
+    "rule": "FR081/NG02/NG06: cb_pay_customgw_custom_config missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_customgw_guards.py::test_composite_custom_customgw_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "43de043852ae4fac902db71646f7ce4e6de850cf00da5dd6143a7ed1f1adcd14"
+    }
+  },
+  {
+    "id": "cb_pay_customgw_custom_config-late",
+    "rule": "FR081/NG02/NG06: cb_pay_customgw_custom_config late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_customgw_guards.py::test_composite_custom_customgw_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "9377ba37caaa38e2867c0dce7d860f7f557df4fab2ebfa8b0b1f6d242e7e9bde"
+    }
+  },
+  {
+    "id": "cb_pay_customgw_custom_config-overstrict",
+    "rule": "FR081/NG02/NG06: cb_pay_customgw_custom_config overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_customgw_guards.py::test_legacy_custom_customgw_exact[0-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "22f26ca564eb93cd82e8de59fd050e5af6087760b0609a432472241f00f4c4dd"
+    }
+  },
+  {
+    "id": "_ai_finalize_wallet_purchase-missing",
+    "rule": "FR081/NG02/NG06: _ai_finalize_wallet_purchase missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_inline_stock_alerts.py::test_composite_ai_actual_execution_refuses_before_money[0-0-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "a7fac18124feff70bd3c6e404e276c73586de044c5f54bf3004d0e6d1636df2d"
+    }
+  },
+  {
+    "id": "_ai_finalize_wallet_purchase-late",
+    "rule": "FR081/NG02/NG06: _ai_finalize_wallet_purchase late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_inline_stock_alerts.py::test_composite_ai_actual_execution_refuses_before_money[0-0-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "1ba375b61f4db1359c355ae8246c9d00656b62b97075877419d381ed8e4910f0"
+    }
+  },
+  {
+    "id": "_ai_finalize_wallet_purchase-overstrict",
+    "rule": "FR081/NG02/NG06: _ai_finalize_wallet_purchase overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_inline_stock_alerts.py::test_inline_stock_threshold_success[0-0-0-1-None-dict-ai]"
+    ],
+    "edits": {
+      "handlers_user.py": "361ae7f4f592d0c4810c2f175b730c03393951ab3378197d6a70b4a01bd8f563"
+    }
+  },
+  {
+    "id": "_custom_config_finalize_order-missing",
+    "rule": "FR081/NG02/NG06: _custom_config_finalize_order missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p14_payment_boundaries.py::test_direct_finalizer_before_money_or_provider[composite-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "41a30ef98c0262ef842df02b2f86f2596fd84be4c47c58a23d582ca2633b5e03"
+    }
+  },
+  {
+    "id": "_custom_config_finalize_order-late",
+    "rule": "FR081/NG02/NG06: _custom_config_finalize_order late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p14_payment_boundaries.py::test_direct_finalizer_before_money_or_provider[composite-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "35a567f7f569c93b19aea2a727221c34198c920719768f20a5b30234005835fe"
+    }
+  },
+  {
+    "id": "_custom_config_finalize_order-overstrict",
+    "rule": "FR081/NG02/NG06: _custom_config_finalize_order overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p14_payment_boundaries.py::test_direct_finalizer_before_money_or_provider[None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "58018a4f49c6eba20029dc00a619f0af16416cf4552625bd55fd8207075cb28a"
+    }
+  },
+  {
+    "id": "cb_pay_card2card_custom_config-missing",
+    "rule": "FR081/NG02/NG06: cb_pay_card2card_custom_config missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_entry_guards.py::test_composite_custom_card_entry_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "7323b7f8bb124d78970c083e4d75d7e7330259d34c0f83aa4af33bbe4b10f964"
+    }
+  },
+  {
+    "id": "cb_pay_card2card_custom_config-late",
+    "rule": "FR081/NG02/NG06: cb_pay_card2card_custom_config late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_entry_guards.py::test_composite_custom_card_entry_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "4e8fbb46b0c54ddcd337d24a30d445275f2a075829eb3c4604e091d1734ac99d"
+    }
+  },
+  {
+    "id": "cb_pay_card2card_custom_config-overstrict",
+    "rule": "FR081/NG02/NG06: cb_pay_card2card_custom_config overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_entry_guards.py::test_legacy_custom_card_entry_exact[0-17-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "01f6d76099044f1977205ff0afa19ad54c265b9b79e955ca6b148c8a3e6690a9"
+    }
+  },
+  {
+    "id": "cb_pay_card_auto_custom_config-missing",
+    "rule": "FR081/NG02/NG06: cb_pay_card_auto_custom_config missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_auto_guards.py::test_composite_custom_card_entry_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "6c2d2a5bf1e2a74e39f368a89291ae2f0dedec29665c9f16273939b32cb22fd5"
+    }
+  },
+  {
+    "id": "cb_pay_card_auto_custom_config-late",
+    "rule": "FR081/NG02/NG06: cb_pay_card_auto_custom_config late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_auto_guards.py::test_composite_custom_card_entry_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "70dedc35e5de110ecba1bd4cc6a61c77f4cf135292d5202ac1181cb7f5f0f815"
+    }
+  },
+  {
+    "id": "cb_pay_card_auto_custom_config-overstrict",
+    "rule": "FR081/NG02/NG06: cb_pay_card_auto_custom_config overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_auto_guards.py::test_legacy_custom_card_entry_exact[0-17-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "8c97b5e17f3dbc15874221059092209f425f4980fd4d1c221b1c6dcbe4c2896f"
+    }
+  },
+  {
+    "id": "cb_pay_crypto_custom_config-missing",
+    "rule": "FR081/NG02/NG06: cb_pay_crypto_custom_config missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_crypto_guards.py::test_composite_custom_crypto_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "5de60df0f52e69d40645cbfc19f97dd28e3de47699b9812c383e3afcdef7ccb9"
+    }
+  },
+  {
+    "id": "cb_pay_crypto_custom_config-late",
+    "rule": "FR081/NG02/NG06: cb_pay_crypto_custom_config late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_crypto_guards.py::test_composite_custom_crypto_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "04a2b93d36b6e493ed965190a8526ff6c5495ac9c4c30d8e09d0cfaa01fd3231"
+    }
+  },
+  {
+    "id": "cb_pay_crypto_custom_config-overstrict",
+    "rule": "FR081/NG02/NG06: cb_pay_crypto_custom_config overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_crypto_guards.py::test_legacy_custom_crypto_exact[0-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "532888b6a5e559cedbf515fdf8222a8687e188e48ab96549eef1e9c7f95416d2"
+    }
+  },
+  {
+    "id": "cb_pay_abangateway_custom_config-missing",
+    "rule": "FR081/NG02/NG06: cb_pay_abangateway_custom_config missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_abangateway_guards.py::test_composite_custom_abangateway_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "9689f252a5cf0d6fc5f584a9dfad0f66ea28fb669440bdd964cca2362abbb17b"
+    }
+  },
+  {
+    "id": "cb_pay_abangateway_custom_config-late",
+    "rule": "FR081/NG02/NG06: cb_pay_abangateway_custom_config late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_abangateway_guards.py::test_composite_custom_abangateway_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "6c2074fcace727361f8523e554afe107f1e39040c30d8fab16a2d249f2755274"
+    }
+  },
+  {
+    "id": "cb_pay_abangateway_custom_config-overstrict",
+    "rule": "FR081/NG02/NG06: cb_pay_abangateway_custom_config overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_abangateway_guards.py::test_legacy_custom_abangateway_exact[0-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "fe20d39529445aa76369d6d56328e029882ad3a0857797643d12a7d8e690187d"
+    }
+  },
+  {
+    "id": "cb_pay_blupal_custom_config-missing",
+    "rule": "FR081/NG02/NG06: cb_pay_blupal_custom_config missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_blupal_guards.py::test_composite_custom_blupal_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "184d112fc240cae5ed8372ada6469278c0b0a34d7b81dc9614332e88b1f384f3"
+    }
+  },
+  {
+    "id": "cb_pay_blupal_custom_config-late",
+    "rule": "FR081/NG02/NG06: cb_pay_blupal_custom_config late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_blupal_guards.py::test_composite_custom_blupal_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "c5eef6e03babbde291f4c0ea55fda563e6ead7dd343b2fef94f7d0b81b5dc6af"
+    }
+  },
+  {
+    "id": "cb_pay_blupal_custom_config-overstrict",
+    "rule": "FR081/NG02/NG06: cb_pay_blupal_custom_config overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_blupal_guards.py::test_legacy_custom_blupal_exact[0-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "b7cad86c1d7bf23a596a9a981133704acb724663bd80ffa232d1b7479ba0a595"
+    }
+  },
+  {
+    "id": "cb_pay_noapay_custom_config-missing",
+    "rule": "FR081/NG02/NG06: cb_pay_noapay_custom_config missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_noapay_guards.py::test_composite_custom_noapay_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "d1e5ed8f78136596494611941551821ce695a4191b64c0e777d8a95fa06352b0"
+    }
+  },
+  {
+    "id": "cb_pay_noapay_custom_config-late",
+    "rule": "FR081/NG02/NG06: cb_pay_noapay_custom_config late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_noapay_guards.py::test_composite_custom_noapay_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "89ac157a2a848224a2f8d9c15f9e6fca2c2b8bf5a2d50fc539b162d3b95121b6"
+    }
+  },
+  {
+    "id": "cb_pay_noapay_custom_config-overstrict",
+    "rule": "FR081/NG02/NG06: cb_pay_noapay_custom_config overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_noapay_guards.py::test_legacy_custom_noapay_exact[0-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "7d0208a6575080559983196c22599b68d09f40509ba181261ad0fc7faae2cd2c"
+    }
+  },
+  {
+    "id": "receive_custom_config_receipt-missing",
+    "rule": "FR081/NG02/NG06: receive_custom_config_receipt missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p14_payment_boundaries.py::test_receipt_admission_before_media_read[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "59f30489a893631437dd70fe4afa28ab80ce6ebfacdffe2b376a2a8946882a06"
+    }
+  },
+  {
+    "id": "receive_custom_config_receipt-late",
+    "rule": "FR081/NG02/NG06: receive_custom_config_receipt late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_t053_p14_payment_boundaries.py::test_receipt_admission_before_media_read[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "953efe4c094432030f10f1cd106828ac664252e2c0a39ece9ccc8c44a2c27a33"
+    }
+  },
+  {
+    "id": "receive_custom_config_receipt-overstrict",
+    "rule": "FR081/NG02/NG06: receive_custom_config_receipt overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_receipt_guards.py::test_legacy_custom_receipt_exact[None-both-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "08f14c29d4b2a090173fe875886e080fd54d9d23ab90cba1bb61368ce42d0b7c"
+    }
+  },
+  {
+    "id": "_handle_referral_invite_rewards-missing",
+    "rule": "FR081/NG02/NG06: _handle_referral_invite_rewards missing admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_gift_admin_issuance.py::test_referral_gift[composite-dict-True-helper]"
+    ],
+    "edits": {
+      "handlers_user.py": "69e98b5cca46607927ea37ba6c342e6a6ae90cde8e16699619a7a10610d23be2"
+    }
+  },
+  {
+    "id": "_handle_referral_invite_rewards-late",
+    "rule": "FR081/NG02/NG06: _handle_referral_invite_rewards late admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_gift_admin_issuance.py::test_referral_gift[composite-dict-True-helper]"
+    ],
+    "edits": {
+      "handlers_user.py": "c3d0ed062aff3b897667b40429edb19ff591a764e37999f35d556824570b7e6a"
+    }
+  },
+  {
+    "id": "_handle_referral_invite_rewards-overstrict",
+    "rule": "FR081/NG02/NG06: _handle_referral_invite_rewards overstrict admission; selected legacy/missing markers remain allowed",
+    "tests": [
+      "tests/integration/test_composite_gift_admin_issuance.py::test_referral_gift[None-dict-True-helper]"
+    ],
+    "edits": {
+      "handlers_user.py": "66b9a8b4dedd45c5e4d5cfbf0d1dc6367948a9a7689af3eb1e95d6d6b6ec66b1"
+    }
+  },
+  {
+    "id": "catalog-helper-ignore-markers",
+    "rule": "FR081: shared helper must preserve marker provenance and allowed legacy/global transitions",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_composite_custom_discovery_refused[multiple-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "f6d45d1b978b95df9387c6dce16079d8536cf1060092bf27b3d81586e93af146"
+    }
+  },
+  {
+    "id": "catalog-helper-overstrict",
+    "rule": "FR081: shared helper must preserve marker provenance and allowed legacy/global transitions",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_selection_guards.py::test_legacy_custom_discovery_success[multiple-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "701e005ff2f0d8d81d65ff079fe5d5e701a135ff481307784326436f231697ad"
+    }
+  },
+  {
+    "id": "selected-helper-ignore-marker",
+    "rule": "FR081: shared helper must preserve marker provenance and allowed legacy/global transitions",
+    "tests": [
+      "tests/integration/test_composite_t053_p13_entry_boundaries.py::test_custom_admission_before_namespace_or_fsm[username-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "979e4e7731dcaaea8a8a4030283f22e836cbcb2e23b7b3a8d299e73274382f51"
+    }
+  },
+  {
+    "id": "selected-helper-reject-global",
+    "rule": "FR081: shared helper must preserve marker provenance and allowed legacy/global transitions",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_wallet_guards.py::test_legacy_full_wallet_success[1000-global-None-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "c98c3ecb7f06c78b86632f653997129772db2287c462b47c73252983ec0f9a11"
+    }
+  },
+  {
+    "id": "order-helper-ignore-product",
+    "rule": "FR081: shared helper must preserve marker provenance and allowed legacy/global transitions",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_entry_guards.py::test_composite_custom_card_entry_refused[product-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "437ab61f332f2e5f025b869d6c3d423950c9fffcabec31e89f98f646a5ff257d"
+    }
+  },
+  {
+    "id": "order-helper-ignore-explicit-order",
+    "rule": "FR081: shared helper must preserve marker provenance and allowed legacy/global transitions",
+    "tests": [
+      "tests/integration/test_composite_telegram_custom_card_entry_guards.py::test_composite_custom_card_entry_refused[order-dict]"
+    ],
+    "edits": {
+      "handlers_user.py": "eab821899e8db959460377147061e2ce93dd323ceb8ffe44215e854ff8e12199"
+    }
+  }
+]

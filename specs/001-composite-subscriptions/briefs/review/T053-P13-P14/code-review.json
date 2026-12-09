@@ -1,0 +1,43 @@
+{
+  "production_paths": [
+    "handlers_user.py"
+  ],
+  "changed_functions": [
+    "/create_user_router/cb_custom_config_start",
+    "/create_user_router/custom_config_start",
+    "/create_user_router/cb_custom_config_pick_product",
+    "/create_user_router/_custom_config_select_product",
+    "/create_user_router/cb_custom_config_random_username",
+    "/create_user_router/custom_config_receive_username",
+    "/create_user_router/_custom_config_apply_username",
+    "/create_user_router/custom_config_receive_duration",
+    "/create_user_router/custom_config_receive_volume",
+    "/create_user_router/_custom_config_finalize_order",
+    "/create_user_router/cb_pay_card2card_custom_config",
+    "/create_user_router/cb_pay_card_auto_custom_config",
+    "/create_user_router/cb_pay_crypto_custom_config",
+    "/create_user_router/cb_pay_abangateway_custom_config",
+    "/create_user_router/cb_pay_blupal_custom_config",
+    "/create_user_router/cb_pay_noapay_custom_config",
+    "/create_user_router/cb_pay_customgw_custom_config",
+    "/create_user_router/receive_custom_config_receipt",
+    "/create_user_router/_ai_finalize_wallet_purchase"
+  ],
+  "added_helpers": [
+    "/create_user_router/_custom_catalog_has_composite",
+    "/create_user_router/_refuse_if_composite_order",
+    "/create_user_router/_selected_custom_product_is_composite"
+  ],
+  "removed_functions": [],
+  "all_changed_lines_reviewed": true,
+  "classifier_reused": "composite/identification.py; unchanged",
+  "sensitive_tests_written_and_reviewed_by": "codex/gpt-6.1-sol,xhigh",
+  "no_existing_test_edits": true,
+  "no_logged_or_rendered_secrets": true,
+  "baseline_and_final_runtime_identical": true,
+  "findings_1_4_carry_forward": "All prior passing cases including Mini App origin/reverse,signed receipts/invoice/callbacks,card-status expiry race and owned history passed unchanged. No production changes to those paths.",
+  "owner_test_repairs": "Synthetic bootstrap made explicit; invalid-term/mixed direct catalog and positive AI order-presence assertions strengthened mutation sensitivity; no existing assertion changed",
+  "concerns": [
+    "T053 still747failures in P15-P20; shared add-on RenewalFlow remains mapped P15-P17/P20."
+  ]
+}

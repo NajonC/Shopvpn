@@ -1,0 +1,223 @@
+{
+  "batch": 7,
+  "task": "T053",
+  "accepted_packets": [
+    "T053-P13",
+    "T053-P14"
+  ],
+  "entry_head": "04202732a246acb1bd5438378a0fadc49b519574",
+  "branch": "001-composite-subscriptions-impl",
+  "worker_thread_id": "mcp:launch:e9fe4ae42220e7ea40bd1224d8a11639649c7e911f7a53ab985861136366724b",
+  "worker_thread_link": "[T053 batch 7](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:e9fe4ae42220e7ea40bd1224d8a11639649c7e911f7a53ab985861136366724b)",
+  "supervisor_thread_id": "7f7fecff-cf38-43cc-98d5-37c9cc6bc989",
+  "orchestrator": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "delegation": [
+    {
+      "packet": "T053-P13",
+      "task_id": "node:delegated-task:command%3Amcp%3A58aee2fd-25a2-4941-9fb6-69bbb132973c%3Adelegate-task%3A001-composite-subscriptions-T053-P13-r1",
+      "child_thread_id": "thread:delegated-task:command%3Amcp%3A58aee2fd-25a2-4941-9fb6-69bbb132973c%3Adelegate-task%3A001-composite-subscriptions-T053-P13-r1",
+      "link": "[T053-P13: Telegram custom entry and checkout guards](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A58aee2fd-25a2-4941-9fb6-69bbb132973c%3Adelegate-task%3A001-composite-subscriptions-T053-P13-r1)",
+      "requested_provider": "antigravity",
+      "returned_provider": "antigravity",
+      "requested_model": "gemini-4-hydrogen",
+      "returned_model": "gemini-4-hydrogen",
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "rounds": 1,
+      "status": "completed",
+      "has_pending_child_runs": false,
+      "pending_questions": false,
+      "pending_approvals": false,
+      "protected_tests_unchanged_by_coder": true,
+      "production_file": "handlers_user.py"
+    },
+    {
+      "packet": "T053-P14",
+      "task_id": "node:delegated-task:command%3Amcp%3A462cd635-96c4-41a4-8487-eb0643f75fb3%3Adelegate-task%3A001-composite-subscriptions-T053-P14-r1",
+      "child_thread_id": "thread:delegated-task:command%3Amcp%3A462cd635-96c4-41a4-8487-eb0643f75fb3%3Adelegate-task%3A001-composite-subscriptions-T053-P14-r1",
+      "link": "[T053-P14: custom payment and receipt guards](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A462cd635-96c4-41a4-8487-eb0643f75fb3%3Adelegate-task%3A001-composite-subscriptions-T053-P14-r1)",
+      "requested_provider": "antigravity",
+      "returned_provider": "antigravity",
+      "requested_model": "gemini-4-hydrogen",
+      "returned_model": "gemini-4-hydrogen",
+      "executed_model": "gemini-4-hydrogen-xhigh",
+      "options": {
+        "thought_level": "xhigh"
+      },
+      "rounds": 1,
+      "status": "completed",
+      "has_pending_child_runs": false,
+      "pending_questions": false,
+      "pending_approvals": false,
+      "protected_tests_unchanged_by_coder": true,
+      "production_file": "handlers_user.py"
+    }
+  ],
+  "local_commits": {
+    "T053-P13": "757b61a9e8bea1a7cf4e16ad395290f30eed4e16",
+    "T053-P14": "containing implementation commit; exact SHA recorded by local-settlement.json after commit"
+  },
+  "production_files": [
+    "handlers_user.py"
+  ],
+  "production_sha256": "1777ad13fd566c8b72954cbae13f37408d208761fdddd78ebc87652645fa63da",
+  "full_suite": {
+    "cases": 25321,
+    "passes": 24574,
+    "remaining_failures": 747,
+    "resolved_failures": 110,
+    "resolved_by_packet": {
+      "T053-P14": 80,
+      "T053-P13": 30
+    },
+    "new_tests": 28,
+    "new_failures": 0,
+    "changed_normalized_full_message_reasons": 0,
+    "remaining_by_task": {
+      "T053": 747
+    },
+    "remaining_by_packet": {
+      "T053-P15": 185,
+      "T053-P16": 211,
+      "T053-P17": 92,
+      "T053-P18": 48,
+      "T053-P19": 36,
+      "T053-P20": 175
+    },
+    "partitions": [
+      3168,
+      3166,
+      3164,
+      3165,
+      3165,
+      3164,
+      3165,
+      3164
+    ],
+    "ids_sha256": "07a86cf72514736573d95d1c7b4f47ac71ecf1cb7ac49a235315259b6c6e1db8",
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "errors": 0,
+    "skips": 0,
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "scratch_cleaned": true,
+    "all_prior_passing_cases_preserved": true,
+    "diagnostics": "/home/nojan/.local/state/t053-batch7-offline-evidence-1ohk4smq",
+    "full_inputs_sha256": "ffc29de8e78cf6aa119a1e3e1e0d7dd39b6f3de9218908c894dbea7112e0d3fd"
+  },
+  "mutations": {
+    "baseline_passes": 39,
+    "unique_baseline_cases": 39,
+    "valid_kills": 66,
+    "survivors": 0,
+    "invalids": 0,
+    "prechange_cases": 28,
+    "prechange_intended_failures": 20,
+    "prechange_controls": 8,
+    "scratch_cleaned": true,
+    "raw_assertions_independently_reviewed": true,
+    "source_mutations_only": "handlers_user.py",
+    "scope": "20 caller guards x missing/late/overstrict plus6helper provenance/compatibility mutations",
+    "expected_behavior_exceptions": {
+      "cb_pay_card_auto_custom_config-missing": "ValueError composite_unsupported from existing _send_card_auto_details after caller acknowledgement; violation of one sanitized callback refusal before helper, not setup/import error",
+      "cb_pay_card_auto_custom_config-late": "Same relevant expected-behavior failure after acknowledgement; real lower guard remains intact"
+    }
+  },
+  "runners": [
+    {
+      "run_id": "ae2e70b9a079418dbf697f4aa0af5bae",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/ae2e70b9a079418dbf697f4aa0af5bae",
+      "thread": "mcp:launch:e9fe4ae42220e7ea40bd1224d8a11639649c7e911f7a53ab985861136366724b",
+      "status": "reviewed-failed",
+      "scope": "focused checks, original-source replay,66real-code mutations,complete8partition offline",
+      "timeout": 1800,
+      "kill_grace": 15,
+      "disposition": "excluded bootstrap attempt; source unchanged, no mutants or full suite executed; fix explicit synthetic test bootstrap and rerun",
+      "source_changed": false,
+      "acknowledged": true
+    },
+    {
+      "run_id": "61f17afbb610449fb56366ad54ef846c",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/61f17afbb610449fb56366ad54ef846c",
+      "thread": "mcp:launch:e9fe4ae42220e7ea40bd1224d8a11639649c7e911f7a53ab985861136366724b",
+      "status": "reviewed-failed",
+      "scope": "corrected synthetic bootstrap; focused checks,original replay,66mutations,8partition full",
+      "timeout": 1800,
+      "kill_grace": 15,
+      "source_changed": false,
+      "disposition": "excluded incomplete mutation attempt:32valid kills, then overstrict AI positive TypeError not credited; explicit new order-presence control added; no full",
+      "acknowledged": true
+    },
+    {
+      "run_id": "155819701867412b8889e15c0dee2803",
+      "run_dir": "/home/nojan/.local/state/shopvpn-verification/155819701867412b8889e15c0dee2803",
+      "thread": "mcp:launch:e9fe4ae42220e7ea40bd1224d8a11639649c7e911f7a53ab985861136366724b",
+      "status": "reviewed-passed",
+      "scope": "explicit AI admission assertion;focus384/502,28original replay,66mutations,8partition full",
+      "timeout": 1800,
+      "kill_grace": 15,
+      "source_changed": false,
+      "disposition": "Accepted final campaign after independent raw JUnit/source/hash/union/full-message reconciliation:384/502focus,28original=8controls+20intendedfailures,39baseline,66validkills,full25321=24574pass+747inherited;0errors/skips/regressions/changedreasons",
+      "acknowledged": true
+    }
+  ],
+  "preservation": {
+    "entry_head": "04202732a246acb1bd5438378a0fadc49b519574",
+    "tracked_baseline_paths": 5898,
+    "changed_baseline_paths": [
+      "handlers_user.py"
+    ],
+    "unrelated_tracked_bytes_preserved": true,
+    "17_exclusions_preserved": true,
+    "restored_files_rehashed": 12002,
+    "restored_bytes": 1241807891,
+    "restored_mismatches": [],
+    "prior_evidence_manifests_preserved": true,
+    "prior_external_files_rehashed": 8322,
+    "prior_external_bytes": 1169710485,
+    "prior_external_mismatches": [],
+    "all_entry_commits_preserved_by_ancestry": true,
+    "no_agent_environment_configuration_changes": true,
+    "runtime_baseline_reused": "runtime-baseline-batch5.json",
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "root_checkout_only": true,
+    "no_worktrees_or_pushes": true,
+    "no_live_service_checks": true
+  },
+  "later_external_preservation": {
+    "count": 1818,
+    "bytes": 134969726,
+    "mismatches": []
+  },
+  "findings_1_4": "accepted carry-forward unchanged; all prior passing cases remain passing; no changed normalized full-message failure reasons",
+  "scope": "Custom entry/fixed checkout/inline stock and custom payment/provider invoice/receipt guards. Existing gift behavior retained and mutation-tested. All unsupported gift/custom/add-on callers inventoried; remaining shared RenewalFlow add-ons remain explicitly assigned P15-P17/P20.",
+  "all_coders_settled": true,
+  "all_runners_settled_reviewed_acknowledged": true,
+  "tasks": {
+    "T050": "[X]",
+    "T051": "[X]",
+    "T052": "[X]",
+    "T053": "[ ]"
+  },
+  "next_packets": [
+    "T053-P15",
+    "T053-P16"
+  ],
+  "remaining_packets": {
+    "T053-P15": 185,
+    "T053-P16": 211,
+    "T053-P17": 92,
+    "T053-P18": 48,
+    "T053-P19": 36,
+    "T053-P20": 175
+  },
+  "blockers": [],
+  "forbidden_actions_performed": [],
+  "terminal_marker": "BATCH_COMPLETE + T053_REMAINING"
+}

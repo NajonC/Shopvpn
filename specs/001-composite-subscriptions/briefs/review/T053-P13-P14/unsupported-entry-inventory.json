@@ -1,0 +1,56 @@
+{
+  "gift": {
+    "callers": [
+      "cmd_start",
+      "_handle_referral_invite_rewards"
+    ],
+    "guard": "row_is_composite before provision_direct; database referral gift bookkeeping guarded by accepted T052",
+    "tests": "tests/integration/test_composite_gift_admin_issuance.py::test_referral_gift",
+    "status": "accepted existing safeguard; 24 gift controls/refusals retained"
+  },
+  "custom": {
+    "packet": "T053-P13/P14",
+    "callers": [
+      "custom_config_start",
+      "cb_custom_config_start",
+      "cb_custom_config_pick_product",
+      "_custom_config_select_product",
+      "_custom_config_ask_username",
+      "cb_custom_config_random_username",
+      "custom_config_receive_username",
+      "_custom_config_apply_username",
+      "custom_config_receive_volume",
+      "custom_config_receive_duration",
+      "_custom_config_finalize_order",
+      "cb_pay_card2card_custom_config",
+      "cb_pay_card_auto_custom_config",
+      "cb_pay_crypto_custom_config",
+      "cb_pay_abangateway_custom_config",
+      "cb_pay_blupal_custom_config",
+      "cb_pay_noapay_custom_config",
+      "cb_pay_customgw_custom_config",
+      "receive_custom_config_receipt",
+      "custom_config_receipt_wrong_type"
+    ],
+    "notes": "wrong_type renders only generic media request; no state/metadata/media/payment effects"
+  },
+  "add_on": {
+    "callers": {
+      "cb_service_renew_start": "P15",
+      "receive_renewal_amount": "P16",
+      "cb_service_renew_pick": "P16",
+      "_process_renewal_order": "P16",
+      "cb_pay_card2card_renewal": "P17",
+      "cb_pay_card_auto_renewal": "P17",
+      "cb_pay_crypto_renewal": "P17",
+      "cb_pay_abangateway_renewal": "P17",
+      "cb_pay_blupal_renewal": "P17",
+      "cb_pay_noapay_renewal": "P17",
+      "cb_pay_customgw_renewal": "P17",
+      "receive_customgw_phone_renewal": "P17",
+      "receive_renewal_receipt": "P17",
+      "_ai_finalize_wallet_renewal": "P20"
+    },
+    "notes": "volume/time add-ons use shared RenewalFlow entry/checkout/payment; exact existing missing-guard failures retained in remaining-packet-plan. Inventory complete, future guard acceptance not claimed."
+  }
+}

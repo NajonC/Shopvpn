@@ -1,0 +1,18 @@
+{
+  "baseline_passes": 39,
+  "unique_baseline_cases": 39,
+  "valid_kills": 66,
+  "survivors": 0,
+  "invalids": 0,
+  "prechange_cases": 28,
+  "prechange_intended_failures": 20,
+  "prechange_controls": 8,
+  "scratch_cleaned": true,
+  "raw_assertions_independently_reviewed": true,
+  "source_mutations_only": "handlers_user.py",
+  "scope": "20 caller guards x missing/late/overstrict plus6helper provenance/compatibility mutations",
+  "expected_behavior_exceptions": {
+    "cb_pay_card_auto_custom_config-missing": "ValueError composite_unsupported from existing _send_card_auto_details after caller acknowledgement; violation of one sanitized callback refusal before helper, not setup/import error",
+    "cb_pay_card_auto_custom_config-late": "Same relevant expected-behavior failure after acknowledgement; real lower guard remains intact"
+  }
+}
