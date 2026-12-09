@@ -1,0 +1,804 @@
+[
+  {
+    "id": "P17-card2card-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-card2card]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-card2card-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_cards.py::test_manual_composite_addon_before_details"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-card2card-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_cards.py::test_manual_composite_addon_before_details"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-card2card-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-card2card]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-card2card-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-card2card]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-card_auto-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-card_auto]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-card_auto-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_cards.py::test_auto_composite_renewal_before_reservation"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-card_auto-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_cards.py::test_auto_composite_renewal_before_reservation"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-card_auto-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-card_auto]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-card_auto-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-card_auto]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-crypto-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-crypto]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-crypto-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-crypto-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-crypto-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-crypto]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-crypto-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-crypto]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-abangateway-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-abangateway]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-abangateway-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-abangateway-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-abangateway-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-abangateway]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-abangateway-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-abangateway]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-blupal-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-blupal]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-blupal-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-blupal-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-blupal-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-blupal]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-blupal-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-blupal]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-noapay-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-noapay]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-noapay-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-noapay-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_invoices.py::test_composite_before_renewal_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-noapay-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-noapay]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-noapay-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-noapay]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-customgw-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-customgw]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-customgw-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_phone.py::test_composite_before_phone_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-customgw-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_phone.py::test_composite_before_phone_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-customgw-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-customgw]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-customgw-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-customgw]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-phone-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-phone]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-phone-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_phone.py::test_composite_before_phone_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-phone-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_phone.py::test_composite_before_phone_invoice"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-phone-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-phone]"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-phone-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-phone]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-receipt-missing-both",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[composite-receipt]"
+    ],
+    "rule": "Independent caller must reject before all effects, including same-owner NULL-forward reverse origins"
+  },
+  {
+    "id": "P17-receipt-missing-order",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_receipt.py::test_contextless_composite_receipt_before_effects"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-receipt-missing-projected-target",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_receipt.py::test_contextless_composite_receipt_before_effects"
+    ],
+    "rule": "Explicit renewal order and independently projected/typed service context each require admission"
+  },
+  {
+    "id": "P17-receipt-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_receipt_refused_before_media_access"
+    ],
+    "rule": "Guard precedes callback, phone FSM transition, and receipt media access"
+  },
+  {
+    "id": "P17-receipt-reject-legacy",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p17_payment_boundaries.py::test_reverse_bank_continuation[legacy-receipt]"
+    ],
+    "rule": "Valid ordinary legacy continuation remains allowed"
+  },
+  {
+    "id": "P17-manual-full-overstrict",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_telegram_renewal_cards.py::test_manual_full_composite_target_details_allowed",
+      "tests/integration/test_composite_telegram_renewal_cards.py::test_manual_full_renewal_details_allowed"
+    ],
+    "rule": "FR-005/FR-014 accepted full-renewal manual details exception"
+  },
+  {
+    "id": "P18-account-missing",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_account_guards.py::test_composite_ai_account_refused_before_external_reads",
+      "tests/integration/test_composite_t053_p18_ai_boundaries.py::test_ai_real_origin_preflight[composite-custom_origin-check_account_status]"
+    ],
+    "rule": "Account refusal before all external reads and payload construction"
+  },
+  {
+    "id": "P18-account-late",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_account_guards.py::test_composite_ai_account_refused_before_external_reads"
+    ],
+    "rule": "Preflight all owned records before any legacy/composite coroutine starts"
+  },
+  {
+    "id": "P18-account-overstrict",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_account_guards.py::test_legacy_ai_account_exact"
+    ],
+    "rule": "Legacy response and external summary contract remain allowed"
+  },
+  {
+    "id": "P18-account-omit-pending",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_account_guards.py::test_composite_ai_account_refused_before_external_reads"
+    ],
+    "rule": "All pending, stock and custom contexts must be preflighted"
+  },
+  {
+    "id": "P18-account-omit-stock",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_account_guards.py::test_composite_ai_account_refused_before_external_reads"
+    ],
+    "rule": "All pending, stock and custom contexts must be preflighted"
+  },
+  {
+    "id": "P18-account-omit-custom",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_account_guards.py::test_composite_ai_account_refused_before_external_reads"
+    ],
+    "rule": "All pending, stock and custom contexts must be preflighted"
+  },
+  {
+    "id": "P18-account-omit-selected-renewal-sku",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_parent_resolution_guards.py::test_ai_account_status_parent_composite_refused[pending_renewal_full_product]"
+    ],
+    "rule": "Pending full-renewal SKU independently admits composite even with legacy target"
+  },
+  {
+    "id": "P18-account-secret-debug",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_account_guards.py::test_composite_ai_account_refused_before_external_reads"
+    ],
+    "rule": "Sanitized refusal does not disclose subscription secret canaries"
+  },
+  {
+    "id": "P18-list_products-missing",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_catalog_guards.py::test_composite_ai_catalog_refused"
+    ],
+    "rule": "Independent AI tool refuses unsupported composite discovery/retrieval"
+  },
+  {
+    "id": "P18-list_products-overstrict",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_catalog_legacy.py::test_legacy_ai_catalog_exact"
+    ],
+    "rule": "Valid legacy/missing-marker inputs and isolated siblings remain supported"
+  },
+  {
+    "id": "P18-catalog-late-stock",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_catalog_guards.py::test_composite_ai_catalog_refused"
+    ],
+    "rule": "No stock count before complete visible catalog preflight"
+  },
+  {
+    "id": "P18-catalog-first-category-only",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p18_ai_boundaries.py::test_catalog_preflights_later_category_before_stock"
+    ],
+    "rule": "Later categories must preflight before first-category stock reads"
+  },
+  {
+    "id": "P18-show_purchase_options-missing",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_catalog_guards.py::test_composite_ai_catalog_refused"
+    ],
+    "rule": "Independent AI tool refuses unsupported composite discovery/retrieval"
+  },
+  {
+    "id": "P18-show_purchase_options-overstrict",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_catalog_guards.py::test_selected_legacy_ai_option_with_unrelated_composite"
+    ],
+    "rule": "Valid legacy/missing-marker inputs and isolated siblings remain supported"
+  },
+  {
+    "id": "P18-request_test_config-missing",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_trial_guards.py::test_composite_ai_trial_refused"
+    ],
+    "rule": "Independent AI tool refuses unsupported composite discovery/retrieval"
+  },
+  {
+    "id": "P18-request_test_config-overstrict",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_trial_guards.py::test_legacy_ai_trial_eligibility_preserved"
+    ],
+    "rule": "Valid legacy/missing-marker inputs and isolated siblings remain supported"
+  },
+  {
+    "id": "P18-get_server_countries-missing",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_country_guards.py::test_composite_ai_country_discovery_refused"
+    ],
+    "rule": "Independent AI tool refuses unsupported composite discovery/retrieval"
+  },
+  {
+    "id": "P18-get_server_countries-overstrict",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_country_guards.py::test_legacy_ai_country_discovery_exact"
+    ],
+    "rule": "Valid legacy/missing-marker inputs and isolated siblings remain supported"
+  },
+  {
+    "id": "P18-country-unrelated-composite",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_country_guards.py::test_isolated_composite_ai_country_discovery"
+    ],
+    "rule": "Inactive/noncustom/mirrored server products must remain isolated"
+  },
+  {
+    "id": "P18-request_service_qr-missing",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_stock_retrieval_guards.py::test_composite_ai_stock_retrieval_refused"
+    ],
+    "rule": "Independent AI tool refuses unsupported composite discovery/retrieval"
+  },
+  {
+    "id": "P18-request_service_qr-overstrict",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_stock_retrieval_guards.py::test_legacy_ai_stock_retrieval_preserved"
+    ],
+    "rule": "Valid legacy/missing-marker inputs and isolated siblings remain supported"
+  },
+  {
+    "id": "P18-request_service_qr-late",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p18_ai_boundaries.py::test_composite_empty_link_precedes_link_validation"
+    ],
+    "rule": "Composite admission precedes empty/native link validation"
+  },
+  {
+    "id": "P18-request_individual_configs-missing",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_stock_retrieval_guards.py::test_composite_ai_stock_retrieval_refused"
+    ],
+    "rule": "Independent AI tool refuses unsupported composite discovery/retrieval"
+  },
+  {
+    "id": "P18-request_individual_configs-overstrict",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_stock_retrieval_guards.py::test_legacy_ai_stock_retrieval_preserved"
+    ],
+    "rule": "Valid legacy/missing-marker inputs and isolated siblings remain supported"
+  },
+  {
+    "id": "P18-request_individual_configs-late",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p18_ai_boundaries.py::test_composite_empty_link_precedes_link_validation"
+    ],
+    "rule": "Composite admission precedes empty/native link validation"
+  },
+  {
+    "id": "P18-target-omit-custom",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p18_ai_boundaries.py::test_ai_real_origin_preflight[composite-custom_origin-request_service_qr]"
+    ],
+    "rule": "Typed custom and bank target origins are independently relevant"
+  },
+  {
+    "id": "P18-target-omit-config",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_t053_p18_ai_boundaries.py::test_ai_real_origin_preflight[composite-bank_reverse-request_service_qr]"
+    ],
+    "rule": "Typed custom and bank target origins are independently relevant"
+  },
+  {
+    "id": "P18-target-omit-projected-order",
+    "sources": [
+      "ai_support.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_stock_retrieval_guards.py::test_composite_ai_stock_retrieval_refused"
+    ],
+    "rule": "Selected owned projected order markers cannot be lost"
+  },
+  {
+    "id": "P18-_ai_send_service_qr-missing",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_disclosure_dispatch.py::test_ai_disclosure_dispatch"
+    ],
+    "rule": "Independent Telegram AI dispatch must guard before QR/HTTP/disclosure"
+  },
+  {
+    "id": "P18-_ai_send_service_qr-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_disclosure_dispatch.py::test_ai_disclosure_dispatch"
+    ],
+    "rule": "Late refusal after QR/HTTP remains unsafe"
+  },
+  {
+    "id": "P18-_ai_send_service_qr-overstrict",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_disclosure_dispatch.py::test_ai_disclosure_dispatch"
+    ],
+    "rule": "Legacy Telegram AI disclosure stays available"
+  },
+  {
+    "id": "P18-_ai_send_individual_configs-missing",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_disclosure_dispatch.py::test_ai_disclosure_dispatch"
+    ],
+    "rule": "Independent Telegram AI dispatch must guard before QR/HTTP/disclosure"
+  },
+  {
+    "id": "P18-_ai_send_individual_configs-late",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_disclosure_dispatch.py::test_ai_disclosure_dispatch"
+    ],
+    "rule": "Late refusal after QR/HTTP remains unsafe"
+  },
+  {
+    "id": "P18-_ai_send_individual_configs-overstrict",
+    "sources": [
+      "handlers_user.py"
+    ],
+    "tests": [
+      "tests/integration/test_composite_ai_disclosure_dispatch.py::test_ai_disclosure_dispatch"
+    ],
+    "rule": "Legacy Telegram AI disclosure stays available"
+  }
+]

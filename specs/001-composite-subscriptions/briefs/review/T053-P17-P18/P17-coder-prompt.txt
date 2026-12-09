@@ -1,0 +1,102 @@
+# Brief T053-P17: independent Telegram renewal continuations
+
+- **Status**: approved
+- **Tasks**: T053 (partial; keep unchecked)
+- **Packet type**: implementation
+- **Orchestrator**: codex/gpt-6.1-sol, xhigh (actual and recommended: interacting money/authority guards)
+- **Coder**: antigravity/gemini-4-hydrogen
+- **Coder options**: thought_level=xhigh
+- **Tests written by**: orchestrator and accepted inherited owner tests (money, repeat safety, authority/secrets)
+
+## Goal
+
+Reject unsupported composite renewal/add-on payment, phone and contextless receipt continuations before effects. Preserve all ordinary legacy responses and the accepted manual full-renewal card-details exception. Use the existing shared classifier rather than new ad hoc service-kind logic.
+
+## What already exists
+
+`handlers_user.py:create_user_router(db)` encloses `_require_non_composite_order(order)` (160–163), which delegates to `composite.identification.order_is_composite(db, order)` and raises `ValueError("composite_unsupported")`. The shared classifier traverses renewal target custom/config/stock, typed custom/test origins, owned origin orders and reverse `orders.config_id` links. Dicts, sqlite3.Row, missing service_kind columns and explicit legacy markers are supported. Existing shared `_send_card_auto_details` and `_send_customgw_invoice` already guard their effects but run too late for the caller's UI/FSM effects.
+
+## Rules
+
+1. “Server-side checks MUST reject unsupported Mini App/reseller-store/supply/direct endpoint paths and unauthorized staff/customer actions, rather than merely hide controls. Manual payment decisions are the explicit two-interface exception in FR-014.” [spec FR-005]
+2. “Customer-built nodes/allowance/duration, unlimited/no-expiry composites, non-30-day paid launch presets, automatic renewal and standalone data/time add-ons are deferred.” [spec NG-02]
+3. “Existing legacy surfaces remain compatible.” [spec NG-01]
+4. “Affected legacy customer, reseller, payment, test, renewal, provider and recovery characterization/regression cases preserve their supported observable contracts; every unsupported composite channel and unauthorized cross-owner/tenant operation is rejected.” [spec SC-012]
+5. “Guard Telegram renewal/add-on payment, phone, and receipt continuations in handlers_user.py before wallet debit, order/invoice creation, provider I/O, phone/FSM mutations, or receipt media read/save/forward, covering typed origins and NULL-forward same-owner reverse bank links.” [batch9 owner assignment]
+6. For manual `cb_pay_card2card_renewal` only: full-mode details remain allowed even for composite order/target markers (accepted FR-005/FR-014 exception). Volume/time composite add-ons must reject before callback answer or card-detail reads. This exception does not admit automatic invoices or contextless receipt ingestion. [accepted T050kg and T050-CG-P09 tests]
+7. All other eight callers reject a pending composite-classified order using exact ValueError("composite_unsupported") before callback/UI publication, invoice calls, phone/FSM writes, or `_receipt_payload`. Preserve existing ineligible-order/disabled-method handling and legacy output, invoice amounts (3000 base,1000 wallet,2000 payable), reentry, fault, receipt persistence/notification ordering and media priority. [accepted regression contract]
+
+## Files
+
+Change only:
+- `handlers_user.py` lines 4201–4440: `cb_pay_card2card_renewal`, `cb_pay_card_auto_renewal`, `cb_pay_crypto_renewal`, `cb_pay_abangateway_renewal`, `cb_pay_blupal_renewal`, `cb_pay_noapay_renewal`, `cb_pay_customgw_renewal`, `receive_customgw_phone_renewal`, `receive_renewal_receipt`.
+
+Read only:
+- `composite/identification.py` (whole): shared read-only classifier; no classifier changes are expected.
+- `handlers_user.py` 150–175, 312–417: existing order/payment guards/helpers.
+- `tests/integration/test_composite_t053_p17_payment_boundaries.py`: new staged owner tests.
+- `tests/integration/test_composite_telegram_renewal_{cards,invoices,phone,receipt,parent_guards,checkout}.py` and their imported fixtures: immutable regression contracts.
+- `tests/characterization/test_unsupported_surfaces.py` and imported harness.
+- This brief: read only; orchestrator may update only delegation log while coder runs.
+
+Touch nothing else. Do not read other specs, review tooling or baseline ledgers.
+
+## Interfaces
+
+Keep all existing nested function signatures and shared classifier API. Use `await _require_non_composite_order(order)` at each required boundary. The manual full-mode exception requires a conditional guard. No schema changes, provider calls, dependencies or new standalone classifier.
+
+## Tests
+
+Already written; never change any test. New staged file has 29 cases: nine callers × (same-owner composite reverse origin, valid legacy origin, unrelated foreign composite origin), plus photo/document media-access ordering. Same-owner bank origin uses `configs.order_id=NULL`, assigned_user_id=BUYER, reverse orders.config_id. Refusals leave events/effects/invoices empty and DB/FSM byte-for-byte unchanged. Valid cases assert invoices/receipt persistence and untouched wallet (50000). Inherited tests independently cover explicit order/service markers, typed custom/test/origin products, all invoice methods, repeat invoices, faults, disabled/missing orders and pre-migration schemas.
+
+## How to check
+
+Run from repository root with synthetic fixtures only:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest tests/integration/test_composite_t053_p17_payment_boundaries.py tests/integration/test_composite_telegram_renewal_cards.py tests/integration/test_composite_telegram_renewal_invoices.py tests/integration/test_composite_telegram_renewal_phone.py tests/integration/test_composite_telegram_renewal_receipt.py tests/integration/test_composite_telegram_renewal_parent_guards.py tests/characterization/test_unsupported_surfaces.py --network=deny -q -p no:cacheprovider --tb=short
+```
+
+All selected cases must pass. Before implementation 196 inherited IDs and 11 new owner cases fail for missing/late guards; the 18 valid new cases pass. Other T053 missing behavior is outside this packet; do not run full suite or mutation tooling (orchestrator owns it).
+
+Expected status: staged new owner test; untracked this brief and `specs/001-composite-subscriptions/briefs/review/T053-P17-P18/` artifacts; the exact 17 preserved untracked historical exclusions. No other production edits at delegation. All these files are read-only except the named handler region. Do not stage/commit.
+
+## Out of scope
+
+P18 AI tools and P19/P20 independent AI dispatch; accepted earlier guards; payment associations T211–T214; live services; worktrees; pushes; skill/integration configs. Keep T050/T051/T052 checked and T053 unchecked (orchestrator owns tasks.md).
+
+## Open points
+
+None.
+
+---
+
+## Rules for this job
+
+You are the coder for the brief above. It has everything you need.
+
+1. **Stay inside the brief.** Read the files it names, and files those import if you need to. Don't read anything else under `specs/`, `docs/`, `.specify/`, `.claude/` or `.agents/`: those files are large and you don't need them. If something seems to be missing, stop and say what.
+2. **Change only the files listed under Files.** Create no other files in the repository; pytest's cache and `__pycache__` folders are fine.
+3. **Tests first.** Write the tests assigned to you and check they fail for the intended missing behavior, then implement until they pass when implementation is in scope. If tests are already written, run them but never change them.
+   - **Test-only packets:** stop after writing and running the assigned tests; the production implementation/DDL belongs to a later task. Report failing test IDs and reasons, distinguishing intended missing behavior from fixture, collection or assertion errors. Do not add production stubs, skips or fake passing implementations to make this packet green. Missing tables or `NotImplementedError` alone do not establish test quality: the orchestrator independently validates against a reference and mutations before acceptance.
+   - **Characterization tests** are different. When the brief says its tests characterize existing code, that code is already there and you write no code: the tests must pass against it as it is. Fake only what the brief says to fake; the code under test runs for real. If a test fails because the code does something other than the brief says, don't change the expected value and don't touch the code: stop and report what the code actually does.
+4. **Never weaken a test.** Don't change, skip, delete or loosen any existing test, don't add `skip` or `xfail` marks, and don't make a test pass by changing what it checks. If an existing test fails because of what the brief asks for, and the brief doesn't say that test was changed for this job, leave it as it is: stop and report the test and the conflict.
+5. **Leave git alone.** `git status` and `git diff` are fine. Don't run `git add`, `commit`, `stash`, `checkout`, `restore`, `reset`, `clean` or anything else that changes git state.
+6. **No network, no real services.** Don't contact real servers, VPN panels, payment services or Telegram. Don't install packages unless the brief says to, and never add a dependency it doesn't list.
+7. **No real secrets.** Use the fake values from the brief, or obviously fake ones. Never print or log a token or password.
+8. **Match the surrounding code**: naming, docstrings, comments and error handling.
+9. **Fix nothing else.** No refactors, renames or fixes outside the brief, even if something looks wrong. Mention it in your report instead.
+10. **Don't guess.** If the brief contradicts the code, is unclear or seems impossible, stop and report. Stopping with a clear question is a good result.
+    Do the work yourself; do not start subagents, child tasks or new threads. Do not inspect or edit the orchestrator's reviewer-only reference/mutation artifacts unless the brief explicitly permits a particular file.
+11. **Finish with the checks.** Run every command under "How to check", then end your reply with this report:
+
+## Report
+
+- Status: done | stopped (why)
+- Files changed: <paths>
+- Commands run: <command>: <result, with the last lines of output>
+- Tests: <N> passed, <N> failed
+- Expected pending failures: <test IDs/reasons and implementing task from the brief, or "none">
+- Unexpected failures: <test IDs/reasons, or "none">
+- Assumptions: <what you decided that the brief didn't say, or "none">
+- Concerns: <anything that looked wrong, or "none">

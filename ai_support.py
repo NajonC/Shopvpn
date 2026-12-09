@@ -27,6 +27,7 @@
 """
 
 import asyncio
+from collections.abc import Mapping
 import logging
 import json
 from datetime import datetime, timezone
@@ -34,6 +35,7 @@ from datetime import datetime, timezone
 import aiohttp
 
 import config
+from composite.identification import order_is_composite, row_is_composite, service_is_composite
 from sub_info import fetch_sub_info
 from jalali import to_jalali_str
 from panel_providers import get_provider, PanelError
@@ -572,25 +574,69 @@ def _summarize_sub_info(info: dict) -> dict:
     return out
 
 
+def _row_value(row, key: str, default=None):
+    """Safely read *key* from a dict-like mapping or ``sqlite3.Row``."""
+    if row is None:
+        return default
+    if isinstance(row, Mapping):
+        return row.get(key, default)
+    try:
+        return row[key]
+    except (KeyError, IndexError, TypeError):
+        return default
+
+
+def _pending_renewal_product_is_composite(db, order) -> bool:
+    """Return ``True`` when a pending full renewal names a composite product SKU."""
+    if not _row_value(order, "is_renewal") or _row_value(order, "renewal_mode") != "full":
+        return False
+    product_id = _row_value(order, "product_id")
+    if not product_id or isinstance(product_id, bool):
+        return False
+    get_product = getattr(db, "get_product", None)
+    if not callable(get_product):
+        return False
+    return row_is_composite(get_product(product_id))
+
+
 async def _tool_check_account_status(db, user_tg_id: int) -> dict:
     def _read():
         wallet = db.get_wallet_credit(user_tg_id)
         orders = db.get_user_orders(user_tg_id)
         custom_configs = db.get_custom_configs_for_user(user_tg_id)
-        return wallet, orders, custom_configs
+        pending_orders = [o for o in orders if o["status"] not in ("approved", "rejected")]
+        approved_items = [
+            (o, db.get_config_by_id(o["config_id"]))
+            for o in orders
+            if o["status"] == "approved" and o["config_id"]
+        ]
+        has_composite = (
+            any(
+                order_is_composite(db, o) or _pending_renewal_product_is_composite(db, o)
+                for o in pending_orders
+            )
+            or any(
+                order_is_composite(db, o)
+                or (cfg is not None and service_is_composite(db, "config", o["config_id"], row=cfg))
+                for o, cfg in approved_items
+            )
+            or any(
+                service_is_composite(db, "custom", cc["id"], row=cc)
+                for cc in custom_configs
+            )
+        )
+        return wallet, pending_orders, approved_items, custom_configs, has_composite
 
-    wallet, orders, custom_configs = await asyncio.to_thread(_read)
+    wallet, pending_orders, approved_items, custom_configs, has_composite = await asyncio.to_thread(_read)
+    if has_composite:
+        return {"ok": False, "reason": "composite_unsupported"}
 
     pending = [
         {"order_id": o["id"], "status": o["status"]}
-        for o in orders
-        if o["status"] not in ("approved", "rejected")
+        for o in pending_orders
     ]
 
-    approved_with_config = [o for o in orders if o["status"] == "approved" and o["config_id"]]
-
-    async def _plan_service(o):
-        cfg = await asyncio.to_thread(db.get_config_by_id, o["config_id"])
+    async def _plan_service(o, cfg):
         if not cfg or not cfg["link"]:
             return None
         try:
@@ -643,7 +689,7 @@ async def _tool_check_account_status(db, user_tg_id: int) -> dict:
     # شبکه قبل از اینکه دستیار حتی بتواند شروع به جواب‌دادن کند. با gather
     # همه‌ی این I/O های مستقل هم‌زمان اجرا می‌شوند.
     results = await asyncio.gather(
-        *[_plan_service(o) for o in approved_with_config],
+        *[_plan_service(o, cfg) for o, cfg in approved_items],
         *[_custom_service(cc) for cc in custom_configs],
     )
     services = [r for r in results if r is not None]
@@ -658,9 +704,17 @@ async def _tool_check_account_status(db, user_tg_id: int) -> dict:
 async def _tool_list_products(db) -> dict:
     def _read():
         categories = db.get_categories(active_only=True)
+        cat_products = [
+            (cat, db.get_products(cat["id"], active_only=True))
+            for cat in categories
+        ]
+        if any(
+            row_is_composite(cat) or any(row_is_composite(p) for p in products)
+            for cat, products in cat_products
+        ):
+            return True, []
         out = []
-        for cat in categories:
-            products = db.get_products(cat["id"], active_only=True)
+        for cat, products in cat_products:
             items = []
             for p in products:
                 stock = db.count_available_configs(p["id"]) if not p["is_auto_provision"] else None
@@ -675,9 +729,11 @@ async def _tool_list_products(db) -> dict:
                 })
             if items:
                 out.append({"category": cat["name"], "products": items})
-        return out
+        return False, out
 
-    categories = await asyncio.to_thread(_read)
+    has_composite, categories = await asyncio.to_thread(_read)
+    if has_composite:
+        return {"ok": False, "reason": "composite_unsupported"}
     if not categories:
         return {"categories": [], "note": "در حال حاضر هیچ محصول فعالی در فروشگاه ثبت نشده."}
     return {"categories": categories}
@@ -690,6 +746,8 @@ async def _tool_show_purchase_options(db, args: dict) -> dict:
     except (TypeError, ValueError):
         return {"error": "product_id نامعتبر است."}
     product = await asyncio.to_thread(db.get_product, product_id)
+    if row_is_composite(product):
+        return {"ok": False, "reason": "composite_unsupported"}
     if not product or not product["is_active"]:
         return {"error": "محصولی با این شناسه پیدا نشد یا غیرفعال است. اول list_products را صدا بزن."}
     return {"ok": True, "product_id": product_id, "name": product["name"]}
@@ -738,6 +796,8 @@ async def _tool_request_test_config(db, user_tg_id: int) -> dict:
         # اینجا محافظه‌کارانه eligible=False برمی‌گردانیم - در بدترین حالت
         # مدل کاربر را به پشتیبانی/پلن‌های واقعی هدایت می‌کند، نه اشتباه.
         return {"eligible": False, "reason": "no_plan_defined"}
+    if any(row_is_composite(p) for p in plans):
+        return {"eligible": False, "reason": "composite_unsupported"}
     return {"eligible": True}
 
 
@@ -853,6 +913,12 @@ async def _tool_get_server_countries(db) -> dict:
     by_server = {}
     for p in products:
         by_server.setdefault(p["panel_server_id"], []).append(p)
+
+    if any(
+        row_is_composite(s) or any(row_is_composite(p) for p in by_server.get(s["id"], []))
+        for s in servers
+    ):
+        return {"ok": False, "reason": "composite_unsupported"}
 
     countries = []
     for s in servers:
@@ -1039,11 +1105,42 @@ async def _tool_get_service_history(db, user_tg_id: int, args: dict) -> dict:
     }
 
 
+def _service_target_is_composite(db, user_tg_id: int, target: dict) -> bool:
+    """Classify a resolved AI service target plus its selected owned stock order."""
+    if not target:
+        return False
+    kind = target.get("kind")
+    if kind == "custom":
+        cc = target.get("custom")
+        return service_is_composite(db, "custom", _row_value(cc, "id"), row=cc)
+    if kind == "config":
+        cfg = target.get("config")
+        cfg_id = _row_value(cfg, "id")
+        if service_is_composite(db, "config", cfg_id, row=cfg):
+            return True
+        get_user_orders = getattr(db, "get_user_orders", None)
+        if callable(get_user_orders):
+            selected_order = next(
+                (
+                    o
+                    for o in get_user_orders(user_tg_id)
+                    if _row_value(o, "config_id") == cfg_id
+                    and _row_value(o, "status") == "approved"
+                ),
+                None,
+            )
+            if selected_order is not None and order_is_composite(db, selected_order):
+                return True
+    return False
+
+
 async def _tool_request_service_qr(db, user_tg_id: int, args: dict) -> dict:
     service_id = args.get("service_id")
     target = await _resolve_service_target(db, user_tg_id, service_id)
     if not target:
         return {"ok": False, "reason": "service_not_found"}
+    if await asyncio.to_thread(_service_target_is_composite, db, user_tg_id, target):
+        return {"ok": False, "reason": "composite_unsupported"}
     link = target["config"]["link"] if target["kind"] == "config" else target["custom"]["subscription_url"]
     if not link:
         return {"ok": False, "reason": "no_link_available"}
@@ -1055,6 +1152,8 @@ async def _tool_request_individual_configs(db, user_tg_id: int, args: dict) -> d
     target = await _resolve_service_target(db, user_tg_id, service_id)
     if not target:
         return {"ok": False, "reason": "service_not_found"}
+    if await asyncio.to_thread(_service_target_is_composite, db, user_tg_id, target):
+        return {"ok": False, "reason": "composite_unsupported"}
     link = target["config"]["link"] if target["kind"] == "config" else target["custom"]["subscription_url"]
     if not link or not str(link).startswith(("http://", "https://")):
         return {"ok": False, "reason": "no_individual_configs_available"}

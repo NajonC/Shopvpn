@@ -6724,6 +6724,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item:
             await message.answer("⛔️ این سرویس دیگر یافت نشد.")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         link = _item_sub_link(item)
         if not link:
             await message.answer("⛔️ لینکی برای ساخت کیوآر پیدا نشد.")
@@ -6737,6 +6738,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item:
             await message.answer("⛔️ این سرویس دیگر یافت نشد.")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         link = _item_sub_link(item)
         if not link.startswith(("http://", "https://")):
             await message.answer("⛔️ کانفیگ تکی‌ای برای این سرویس موجود نیست.")

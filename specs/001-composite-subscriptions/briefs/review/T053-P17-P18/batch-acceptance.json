@@ -1,0 +1,236 @@
+{
+  "status": "accepted",
+  "batch": 9,
+  "packets": [
+    "T053-P17",
+    "T053-P18"
+  ],
+  "entry_head": "49f38e88dbde2f0edb8c0299744907cfdcda5ee7",
+  "worker_thread_id": "mcp:launch:a2ad70ad97fc6358e1c85246f6f2ec9ab59f84c150b42218c749ca38deed01fb",
+  "worker_link": "[T053 batch 9](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/mcp:launch:a2ad70ad97fc6358e1c85246f6f2ec9ab59f84c150b42218c749ca38deed01fb)",
+  "orchestrator": "codex/gpt-6.1-sol/xhigh",
+  "delegation": {
+    "orchestrator": "codex/gpt-6.1-sol",
+    "effort": "xhigh",
+    "capability_check": "once before first delegation; exact provider/model/thought_level supported",
+    "all_children_settled": true,
+    "children": [
+      {
+        "packet": "T053-P17",
+        "rounds": 1,
+        "task_id": "node:delegated-task:command%3Amcp%3A53d5d5df-4ee8-4099-a155-285741960a11%3Adelegate-task%3A001-composite-subscriptions-T053-P17-r1",
+        "child_thread_id": "thread:delegated-task:command%3Amcp%3A53d5d5df-4ee8-4099-a155-285741960a11%3Adelegate-task%3A001-composite-subscriptions-T053-P17-r1",
+        "link": "[T053-P17: independent Telegram renewal continuations](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A53d5d5df-4ee8-4099-a155-285741960a11%3Adelegate-task%3A001-composite-subscriptions-T053-P17-r1)",
+        "requested_model": "gemini-4-hydrogen",
+        "provider": "antigravity",
+        "returned_model": "gemini-4-hydrogen",
+        "executed_model": "gemini-4-hydrogen-xhigh",
+        "options": [
+          {
+            "id": "thought_level",
+            "value": "xhigh"
+          }
+        ],
+        "status": "completed",
+        "work_state": "result_available",
+        "has_pending_children": false,
+        "has_pending_question": false,
+        "pending_approval": null
+      },
+      {
+        "packet": "T053-P18",
+        "rounds": 1,
+        "task_id": "node:delegated-task:command%3Amcp%3A991921ec-5361-44f3-ac1b-5a334e3c6e22%3Adelegate-task%3A001-composite-subscriptions-T053-P18-r1",
+        "child_thread_id": "thread:delegated-task:command%3Amcp%3A991921ec-5361-44f3-ac1b-5a334e3c6e22%3Adelegate-task%3A001-composite-subscriptions-T053-P18-r1",
+        "link": "[T053-P18: AI account, discovery and disclosure guards](t3-thread://v2/6702b80d-8413-4716-8002-71572e618486/thread:delegated-task:command%3Amcp%3A991921ec-5361-44f3-ac1b-5a334e3c6e22%3Adelegate-task%3A001-composite-subscriptions-T053-P18-r1)",
+        "requested_model": "gemini-4-hydrogen",
+        "provider": "antigravity",
+        "returned_model": "gemini-4-hydrogen",
+        "executed_model": "gemini-4-hydrogen-xhigh",
+        "options": [
+          {
+            "id": "thought_level",
+            "value": "xhigh"
+          }
+        ],
+        "status": "completed",
+        "work_state": "result_available",
+        "has_pending_children": false,
+        "has_pending_question": false,
+        "pending_approval": null
+      }
+    ]
+  },
+  "offline": {
+    "cases": 25393,
+    "passes": 25203,
+    "remaining_failures": 190,
+    "resolved_failures": 291,
+    "resolved_by_packet": {
+      "T053-P18": 95,
+      "T053-P17": 196
+    },
+    "new_tests": 50,
+    "new_failures": 0,
+    "changed_normalized_full_message_reasons": 0,
+    "remaining_by_task": {
+      "T053": 190
+    },
+    "remaining_by_packet": {
+      "T053-P19": 36,
+      "T053-P20": 154
+    },
+    "partitions": [
+      3175,
+      3175,
+      3174,
+      3172,
+      3175,
+      3172,
+      3175,
+      3175
+    ],
+    "ids_sha256": "f58c2d9c6cc7bd6fd53a460658c70bb5285bdbd49aab34eef3addc2b8cff06a0",
+    "characterization_passes": 588,
+    "provider_factory_passes": 53,
+    "errors": 0,
+    "skips": 0,
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "scratch_cleaned": true,
+    "all_prior_passing_cases_preserved": true,
+    "diagnostics": "/home/nojan/.local/state/t053-batch9-offline-evidence-_xe8bb2b",
+    "full_inputs_sha256": "79fa269eb3ca3c89c5ae20280224e8e42a253ce31ad14ad9188535a7325d300e"
+  },
+  "mutations": {
+    "baseline_passes": 283,
+    "prechange_cases": 50,
+    "prechange_intended_failures": 23,
+    "prechange_valid_controls": 27,
+    "mutations": 80,
+    "valid_kills": 80,
+    "survivors": 0,
+    "invalids": 0,
+    "scratch_cleaned": true,
+    "raw_logs": "/home/nojan/.local/state/t053-batch9-mutations-g7yz3b7m",
+    "raw_files_rehashed": 164
+  },
+  "runner_settlement": {
+    "runs": [
+      {
+        "run_id": "07014b8efba7416689ac19f6f9285d58",
+        "run_dir": "/home/nojan/.local/state/shopvpn-verification/07014b8efba7416689ac19f6f9285d58",
+        "purpose": "P17 prechange tests",
+        "disposition": "reviewed: 196 inherited missing guards and 11 new intended missing/late guards; 3 positive fixture issues corrected and all 18 controls pass",
+        "result": "failed",
+        "exit_code": 1,
+        "source_changed": false,
+        "acknowledged": true,
+        "notification": "delivered",
+        "file_hashes": {
+          "manifest.json": "1ae03c629db5cafe1049c75266e69a050ac07b36c122d3b8da77dd7d3d21a551",
+          "result.json": "6a1587e7fc069fb8d4770795c20a353721c9092abfaada82773620367deb5e12",
+          "check.log": "8cf8003026db7f14fc776b669f8693ed25551cc9bf1da14a0982014d72cc65c6",
+          "notification.json": "2879a85a4d9fdcac476b5ee12b845a63d360c26a81164a6d9d664758d3cca365",
+          "reviewed.json": "011860fd28c1614d65affa04cc8b6868464c7e522e837854460d2239b8e46c1d"
+        }
+      },
+      {
+        "run_id": "bdb9419b5d754e69b7ce2d8737d64317",
+        "run_dir": "/home/nojan/.local/state/shopvpn-verification/bdb9419b5d754e69b7ce2d8737d64317",
+        "purpose": "80 real production guard mutations and original-code 50-case replay",
+        "disposition": "reviewed: source unchanged, original source50=23 intended failures+27 controls; production baseline283pass; 80 valid real-source kills, 0 survivors/invalids; raw diagnostics independently audited and scratch cleaned",
+        "result": "passed",
+        "exit_code": 0,
+        "source_changed": false,
+        "acknowledged": true,
+        "notification": "delivered",
+        "file_hashes": {
+          "manifest.json": "70e013666ef300a575b1abaca25d6635115a3fac73a40d8f039c31fb18d77689",
+          "result.json": "a6650b9262b7c18f9551026e239d8f2f0b3c087a18b375b512c66875d60b431b",
+          "check.log": "e09c72f98fe6dae748660750793a20884cb4ee37a997af107eb614cfabd2d2ed",
+          "notification.json": "8bfef19edfe9860f6b5cc2d788ca2301222a44db659a52410d40a122850e4ce4",
+          "reviewed.json": "2b564882fb516097e4de8135fd8ba014a0ac6a235977852eb8d202a2d2de2360"
+        }
+      },
+      {
+        "run_id": "8173aceacfed405abecf16ebe651a021",
+        "run_dir": "/home/nojan/.local/state/shopvpn-verification/8173aceacfed405abecf16ebe651a021",
+        "purpose": "complete 8-partition offline suite, NOFILE=1048576, exact collection union",
+        "disposition": "reviewed: source_changed=false; independent eight-partition union25393=25203passes+190exact inherited T053 failures;291resolved,50newpass,588char53factorypass;0errors/skips/regressions/normalized full-message reason changes; runtime stable and scratch cleaned",
+        "result": "passed",
+        "exit_code": 0,
+        "source_changed": false,
+        "acknowledged": true,
+        "notification": "delivered",
+        "file_hashes": {
+          "manifest.json": "9012194ac3544ae2f27dc37ea20e5b1a67e5a42f99acb0590eb8cf9973dede58",
+          "result.json": "28f078c6f73bee4f75c592f15257d703ee088e9b79f9767902aa9b4fe0d67e45",
+          "check.log": "8e808ce6813844056eb61986de0578fda5ef7695908379ca9d85f99d69ff2965",
+          "notification.json": "31a47623c3ce40f76ab0c04688d6596f498346f0d86559be443b90c409f2bc91",
+          "reviewed.json": "f49fa6278819757b9ed2a256aca00fa2655a620d8474bed32c60084700c88097"
+        }
+      }
+    ],
+    "all_reviewed_and_acknowledged": true,
+    "active_recorded_runner_workers": []
+  },
+  "preservation": {
+    "entry_head": "49f38e88dbde2f0edb8c0299744907cfdcda5ee7",
+    "tracked_baseline_paths": 6060,
+    "changed_baseline_paths": [
+      "ai_support.py",
+      "handlers_user.py"
+    ],
+    "unrelated_tracked_bytes_preserved": true,
+    "17_exclusions_preserved": true,
+    "restored_files_rehashed": 12002,
+    "restored_bytes": 1241807891,
+    "restored_mismatches": [],
+    "prior_evidence_manifests_preserved": true,
+    "prior_external_files_rehashed": 8322,
+    "prior_external_bytes": 1169710485,
+    "prior_external_mismatches": [],
+    "all_entry_commits_preserved_by_ancestry": true,
+    "no_agent_environment_configuration_changes": true,
+    "runtime_baseline_reused": "runtime-baseline-batch5.json",
+    "runtime_identity": "4eb4faa1ca50335849e5a73c342f1bf8045c8459b777b240db5b0c9139e9065f",
+    "root_checkout_only": true,
+    "no_worktrees_or_pushes": true,
+    "no_live_service_checks": true
+  },
+  "later_prior_evidence": {
+    "count": 2236,
+    "bytes": 158956308,
+    "mismatches": []
+  },
+  "findings_1_to_4": "accepted carry-forwards preserved; complete suite has no regression and relevant prior source/characterization files unchanged",
+  "task_status": {
+    "T050": "[X]",
+    "T051": "[X]",
+    "T052": "[X]",
+    "T053": "[ ]"
+  },
+  "next_packets": {
+    "T053-P19": 36,
+    "T053-P20": 154
+  },
+  "implementation_commits": {
+    "T053-P17": "ba24df47a7aad8eaf950d6dbe8c7de6b6326b287",
+    "T053-P18": "recorded by local-settlement.json after commit"
+  },
+  "source_test_hashes": {
+    "handlers_user.py": "edb18a97a700bf996172786b84af9c98e789b61c7717f796193b8f6335570438",
+    "ai_support.py": "1de78d5083f96d43b20b39c2267ad1db4d93c2b8dbcfeb5414f6d8db7aea4cf4",
+    "composite/identification.py": "ec564c09c5d4e3eb9765b598c5412aaf6a1d333fd31750f3f170840df036415a",
+    "tests/integration/test_composite_t053_p17_payment_boundaries.py": "3cbe42a4ccad44f2a99ab804a80ca0add3874fe79e389374574dbd373bc288c0",
+    "tests/integration/test_composite_t053_p18_ai_boundaries.py": "6ddc38ae7b5dc86a796902bc0b0ef8025c512ff091df6e6db503781a6eb95cfe"
+  },
+  "blockers": [],
+  "scope_limits": {
+    "no_worktrees": true,
+    "no_pushes": true,
+    "no_live_services": true,
+    "no_skill_or_integration_edits": true,
+    "no_successor_thread": true
+  }
+}
