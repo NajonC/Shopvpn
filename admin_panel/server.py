@@ -2925,6 +2925,19 @@ class ResellerSelfFixedBody(BaseModel):
 
 async def _build_reseller_self_config(owner_id: int, product, volume_gb: int, duration_days: int,
                                       username: Optional[str], consume_fixed: bool, quantity: int = 1):
+    if product is not None:
+        if row_is_composite(product):
+            logger.warning("composite_unsupported")
+            raise HTTPException(403, "composite_unsupported")
+        try:
+            product_id = product["id"]
+        except (KeyError, IndexError, TypeError):
+            product_id = None
+        if product_id and not isinstance(product_id, bool):
+            main_product = await asyncio.to_thread(main_db.get_product, product_id)
+            if row_is_composite(main_product):
+                logger.warning("composite_unsupported")
+                raise HTTPException(403, "composite_unsupported")
     if volume_gb < 0:
         raise HTTPException(400, "حجم نامعتبر است.")
     if duration_days < 0 or duration_days > 3650:

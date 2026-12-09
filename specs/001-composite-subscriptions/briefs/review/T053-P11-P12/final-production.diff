@@ -1,0 +1,290 @@
+diff --git a/admin_panel/server.py b/admin_panel/server.py
+index 3f582945..4d14101f 100644
+--- a/admin_panel/server.py
++++ b/admin_panel/server.py
+@@ -2925,6 +2925,19 @@ class ResellerSelfFixedBody(BaseModel):
+ 
+ async def _build_reseller_self_config(owner_id: int, product, volume_gb: int, duration_days: int,
+                                       username: Optional[str], consume_fixed: bool, quantity: int = 1):
++    if product is not None:
++        if row_is_composite(product):
++            logger.warning("composite_unsupported")
++            raise HTTPException(403, "composite_unsupported")
++        try:
++            product_id = product["id"]
++        except (KeyError, IndexError, TypeError):
++            product_id = None
++        if product_id and not isinstance(product_id, bool):
++            main_product = await asyncio.to_thread(main_db.get_product, product_id)
++            if row_is_composite(main_product):
++                logger.warning("composite_unsupported")
++                raise HTTPException(403, "composite_unsupported")
+     if volume_gb < 0:
+         raise HTTPException(400, "حجم نامعتبر است.")
+     if duration_days < 0 or duration_days > 3650:
+diff --git a/miniapp/server.py b/miniapp/server.py
+index b33d608a..6fd97e3a 100644
+--- a/miniapp/server.py
++++ b/miniapp/server.py
+@@ -492,21 +492,87 @@ def api_me(auth=Depends(get_verified_user)):
+     }
+ 
+ 
+-@app.get("/api/reseller/overview")
+-def api_reseller_overview(auth=Depends(get_verified_user)):
+-    tg_id, db, tenant = auth
++def _row_field(row, key: str, default=None):
++    """Safely read a field from a mapping or sqlite3.Row without triggering unrelated key hooks."""
++    if row is None:
++        return default
++    if isinstance(row, dict):
++        return row.get(key, default)
++    try:
++        return row[key]
++    except (KeyError, IndexError, TypeError):
++        return default
++
++
++def _admit_reseller_overview_selection(supply, inventory) -> None:
++    """Reject composite configured fixed supply or positive owned inventory without exporting item names."""
++    if row_is_composite(supply):
++        raise HTTPException(403, "composite_unsupported")
++    checked_products: dict[int, bool] = {}
++
++    def _product_is_composite(raw_pid) -> bool:
++        if isinstance(raw_pid, bool):
++            return False
++        try:
++            pid = int(raw_pid or 0)
++        except (TypeError, ValueError):
++            return False
++        if pid <= 0:
++            return False
++        if pid not in checked_products:
++            checked_products[pid] = row_is_composite(main_db.get_product(pid))
++        return checked_products[pid]
++
++    if _row_field(supply, "model") == "fixed_product" and _product_is_composite(_row_field(supply, "product_id")):
++        raise HTTPException(403, "composite_unsupported")
++
++    for item in inventory or ():
++        if int(_row_field(item, "qty_remaining") or 0) <= 0:
++            continue
++        if row_is_composite(item) or _product_is_composite(_row_field(item, "product_id")):
++            raise HTTPException(403, "composite_unsupported")
++
++
++def _select_legacy_reseller_overview(tg_id: int, tenant: Tenant):
++    """Resolve reseller tenant owner and validate supply/inventory before auth writes or overview reads."""
+     if not tenant.tenant_id:
+-        raise HTTPException(404, "این بخش فقط برای پنل نمایندگی است.")
++        return None
+     try:
+         rb = main_db.get_reseller_bot_by_slug(tenant.tenant_id)
+         if not rb and str(tenant.tenant_id).isdigit():
+             rb = main_db.get_reseller_bot(int(tenant.tenant_id))
+         if not rb or int(rb["owner_telegram_id"]) != tg_id:
++            return None
++        supply = main_db.get_reseller_supply(tg_id)
++        inventory = main_db.get_reseller_product_inventory(tg_id)
++        _admit_reseller_overview_selection(supply, inventory)
++        return rb, supply, inventory
++    except HTTPException:
++        raise
++    except Exception:
++        logging.getLogger("miniapp.reseller").exception("داشبورد نمایندگی ناموفق بود.")
++        raise HTTPException(500, "اطلاعات داشبورد نمایندگی موقتاً در دسترس نیست.")
++
++
++def _require_reseller_overview_user(identity=Depends(_get_verified_identity)):
++    """پذیرش داشبورد نمایندگی پیش از ثبت کاربر در دیتابیس."""
++    tg_user, _, tenant = identity
++    _select_legacy_reseller_overview(tg_user["id"], tenant)
++    return _persist_verified_user(tenant, tg_user)
++
++
++@app.get("/api/reseller/overview")
++def api_reseller_overview(auth=Depends(_require_reseller_overview_user)):
++    tg_id, db, tenant = auth
++    if not tenant.tenant_id:
++        raise HTTPException(404, "این بخش فقط برای پنل نمایندگی است.")
++    try:
++        selected = _select_legacy_reseller_overview(tg_id, tenant)
++        if not selected:
+             raise HTTPException(403, "این داشبورد فقط برای مالک نمایندگی است.")
++        _, supply, inventory = selected
+         tier_code = main_db.get_agent_tier(tg_id) or "gold"
+         tier = main_db.get_reseller_tier(tier_code)
+-        supply = main_db.get_reseller_supply(tg_id)
+-        inventory = main_db.get_reseller_product_inventory(tg_id)
+         credit_log = main_db.get_reseller_credit_log(tg_id, 8)
+         local_configs = db.get_custom_configs_for_user(tg_id)
+         sales = {"configs": len(local_configs), "volume_gb": sum(int(x["volume_gb"] or 0) for x in local_configs)}
+@@ -2942,6 +3008,40 @@ async def api_extra_gateway_return_page(gateway: str):
+     )
+ 
+ 
++_ADMISSION_INVOICE_SOURCES = {
++    "noapay": ("noapay_invoices", "invoice_token", "get_noapay_invoice_by_token"),
++    "card_to_card": ("card_to_card_invoices", "id", "get_card_to_card_invoice"),
++}
++
++
++def _read_invoice_row_for_admission(db: Database, source: str, reference):
++    """Read current invoice metadata without perturbing legacy getter call ordering."""
++    table, column, getter = _ADMISSION_INVOICE_SOURCES[source]
++    get_conn = getattr(db, "_get_conn", None)
++    if callable(get_conn):
++        with get_conn() as conn:
++            return conn.execute(f"SELECT * FROM {table} WHERE {column} = ?", (reference,)).fetchone()
++    return getattr(db, getter)(reference)
++
++
++def _admit_callback_invoice(db: Database, invoice, *, detail: str = "composite_unsupported") -> None:
++    """Reject composite-linked callback or status invoices before verification, expiry, logging, or effects."""
++    if not invoice:
++        return
++    try:
++        _reject_composite_callback_invoice(db, invoice)
++        try:
++            kind = invoice["kind"]
++        except (KeyError, IndexError, TypeError):
++            kind = None
++        if kind == "reseller_request" and invoice_is_composite(db, invoice):
++            raise HTTPException(status_code=403, detail="composite_unsupported")
++    except HTTPException as exc:
++        if detail != "composite_unsupported" and exc.status_code == 403 and exc.detail == "composite_unsupported":
++            raise HTTPException(status_code=403, detail=detail) from exc
++        raise
++
++
+ @app.post("/api/webhooks/nowpayments")
+ async def api_nowpayments_ipn(request: Request, tenant: Tenant = Depends(get_tenant)):
+     db = tenant.db
+@@ -2959,11 +3059,13 @@ async def api_nowpayments_ipn(request: Request, tenant: Tenant = Depends(get_ten
+     order_number = str(body.get("order_id") or "")
+     payment_id = body.get("payment_id")
+     invoice = await asyncio.to_thread(db.get_extra_invoice_by_order_number, order_number) if order_number else None
+-    if invoice and invoice["gateway"] == "nowpayments" and payment_id:
+-        await asyncio.to_thread(
+-            db.merge_extra_invoice_meta, invoice["id"],
+-            {"payment_id": str(payment_id), "payment_status": str(body.get("payment_status") or "")},
+-        )
++    if invoice and invoice["gateway"] == "nowpayments":
++        await asyncio.to_thread(_admit_callback_invoice, db, invoice)
++        if payment_id:
++            await asyncio.to_thread(
++                db.merge_extra_invoice_meta, invoice["id"],
++                {"payment_id": str(payment_id), "payment_status": str(body.get("payment_status") or "")},
++            )
+     return {"ok": True}
+ 
+ 
+@@ -3000,7 +3102,13 @@ async def api_noapay_webhook(request: Request, tenant: Tenant = Depends(get_tena
+                               raw_body=raw_body.decode("utf-8", "ignore"))
+         return {"status": "ignored"}
+ 
++    _admit_callback_invoice(db, invoice)
++
+     result = await noapay_payment.try_verify_and_finalize(db, invoice)
++    current_invoice = _read_invoice_row_for_admission(db, "noapay", invoice_token)
++    _admit_callback_invoice(db, current_invoice or invoice)
++    if result == "error:composite_unsupported":
++        raise HTTPException(status_code=403, detail="composite_unsupported")
+     db.log_webhook_event(gateway="noapay", txn_id=invoice_token, verified=(result == "verified_now"),
+                           status=result, raw_body=raw_body.decode("utf-8", "ignore"))
+     if result != "verified_now":
+@@ -3343,7 +3451,21 @@ async def _complete_custom_gateway_payment(db: Database, tenant: "Tenant", invoi
+ async def _complete_reseller_gateway_payment(db: Database, tenant: "Tenant", invoice) -> bool:
+     """اثر پرداخت موفق هزینه نمایندگی را اعمال می‌کند. برای برنزی/نقره‌ای
+     فعال‌سازی کامل است؛ برای طلایی/VIP مرحله بعد دریافت Token بات است."""
++    if row_is_composite(invoice):
++        raise ValueError("composite_unsupported")
++    try:
++        kind = invoice["kind"]
++    except (KeyError, IndexError, TypeError):
++        kind = None
+     request_id = int(invoice["ref_id"])
++    typed_invoice = {"kind": "reseller_request", "ref_id": request_id}
++    get_conn = getattr(db, "_get_conn", None)
++    if callable(get_conn):
++        with get_conn() as conn:
++            if (kind not in (None, "reseller_request") and invoice_is_composite(db, invoice, conn=conn)) or invoice_is_composite(db, typed_invoice, conn=conn):
++                raise ValueError("composite_unsupported")
++    elif (kind not in (None, "reseller_request") and invoice_is_composite(db, invoice)) or invoice_is_composite(db, typed_invoice):
++        raise ValueError("composite_unsupported")
+     if not await asyncio.to_thread(db.complete_reseller_request_gateway_payment, request_id):
+         return False
+     req = await asyncio.to_thread(db.get_reseller_request, request_id)
+@@ -3713,14 +3835,35 @@ async def api_wallet_card_auto_invoice(body: CardAutoWalletInvoiceRequest, auth=
+     return result
+ 
+ 
++def _select_legacy_card_auto_invoice_owned(db: Database, invoice_id: int, tg_id: int):
++    """فاکتور کارت‌به‌کارت متعلق به کاربر را پیش از ثبت کاربر و انقضا از نظر composite بررسی می‌کند."""
++    invoice = db.get_card_to_card_invoice(invoice_id)
++    if invoice and invoice["user_id"] == tg_id:
++        _admit_callback_invoice(db, invoice, detail="Composite Mini App retrieval is unsupported")
++    return invoice
++
++
++def _require_card_auto_status_user(
++    invoice_id: int,
++    identity=Depends(_get_verified_identity),
++):
++    """پذیرش فاکتور کارت‌به‌کارت انتخاب‌شده پیش از ثبت کاربر در دیتابیس."""
++    tg_user, db, tenant = identity
++    _select_legacy_card_auto_invoice_owned(db, invoice_id, tg_user["id"])
++    return _persist_verified_user(tenant, tg_user)
++
++
+ @app.get("/api/card-auto-invoice/{invoice_id}/status")
+-def api_card_auto_invoice_status(invoice_id: int, auth=Depends(get_verified_user)):
++def api_card_auto_invoice_status(invoice_id: int, auth=Depends(_require_card_auto_status_user)):
+     tg_id, db, tenant = auth
+-    invoice = db.get_card_to_card_invoice(invoice_id)
++    invoice = _select_legacy_card_auto_invoice_owned(db, invoice_id, tg_id)
+     if not invoice or invoice["user_id"] != tg_id:
+         raise HTTPException(status_code=404, detail="فاکتور یافت نشد.")
+     db.expire_stale_card_to_card_invoices()
+     invoice = db.get_card_to_card_invoice(invoice_id)
++    if not invoice or invoice["user_id"] != tg_id:
++        raise HTTPException(status_code=404, detail="فاکتور یافت نشد.")
++    _admit_callback_invoice(db, invoice, detail="Composite Mini App retrieval is unsupported")
+     return {"status": invoice["status"], "amount_toman": invoice["amount_toman"]}
+ 
+ 
+@@ -3755,15 +3898,29 @@ async def api_sms_forwarder_webhook(request: Request, tenant: Tenant = Depends(g
+                               raw_body=json.dumps(body, ensure_ascii=False))
+         return {"status": "ignored"}
+ 
+-    invoice = card_to_card_payment.match_and_complete(
+-        db, amount_toman, sender=body.get("sender"), body=body.get("body"),
+-        device_id=body.get("device_id"),
+-    )
++    candidate = db.get_pending_card_to_card_invoice_by_amount(amount_toman)
++    if candidate:
++        _admit_callback_invoice(db, candidate)
++
++    try:
++        invoice = card_to_card_payment.match_and_complete(
++            db, amount_toman, sender=body.get("sender"), body=body.get("body"),
++            device_id=body.get("device_id"),
++        )
++    except card_to_card_payment.CardToCardError as exc:
++        if str(exc) == "composite_unsupported":
++            raise HTTPException(status_code=403, detail="composite_unsupported") from exc
++        raise
+     if not invoice:
+         db.log_webhook_event(gateway="card_to_card_sms", verified=True, status="no_match",
+                               raw_body=json.dumps(body, ensure_ascii=False))
+         return {"status": "ignored"}
+ 
++    if row_is_composite(invoice):
++        raise HTTPException(status_code=403, detail="composite_unsupported")
++    current_invoice = _read_invoice_row_for_admission(db, "card_to_card", invoice["id"])
++    _admit_callback_invoice(db, current_invoice or invoice)
++
+     db.log_webhook_event(gateway="card_to_card_sms", txn_id=str(invoice["id"]), verified=True,
+                           status="matched", raw_body=json.dumps(body, ensure_ascii=False))
+     await _complete_generic_gateway_payment(db, tenant, invoice)

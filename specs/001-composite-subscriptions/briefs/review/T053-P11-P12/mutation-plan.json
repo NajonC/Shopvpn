@@ -1,0 +1,409 @@
+[
+  {
+    "id": "noapay-missing-entry",
+    "edits": {
+      "miniapp/server.py": "09ea76ad65148ae1f1b1b72c490993de4d866e63d6ff0e7851433e309967e41c"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "Findings1\u20132: before provider verification"
+  },
+  {
+    "id": "noapay-late-after-verify",
+    "edits": {
+      "miniapp/server.py": "e8e0de53e41b260f6269d617c1f5f5a0c1054dd8549443b500ea5c915cf14cd1"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "FR005: entry precedes provider effect"
+  },
+  {
+    "id": "noapay-missing-recheck",
+    "edits": {
+      "miniapp/server.py": "5aace3d4c20cedd58c3e823675dc7aed7a3c7598eee0f51269c47f2824987076"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_noapay_recheck_after_provider_await[bank_reverse]"
+    ],
+    "rule": "Findings1\u20132: origin changes during provider await"
+  },
+  {
+    "id": "noapay-stale-invoice",
+    "edits": {
+      "miniapp/server.py": "94cbcc377406d1ce56172fb8f7007c8e11ffc11f96a6fcddc755e1e3ff2f9b24"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_fresh_metadata_boundaries[noapay_invoice_marked-dict]"
+    ],
+    "rule": "FR005: reread invoice marker after await"
+  },
+  {
+    "id": "noapay-ignore-engine-refusal",
+    "edits": {
+      "miniapp/server.py": "3b946533d137d97556a11209147b621e4070c11d3155bb630546adb0da64ae45"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_fresh_metadata_boundaries[noapay_error_result-dict]"
+    ],
+    "rule": "FR005: propagate engine refusal before log"
+  },
+  {
+    "id": "noapay-reject-disappeared-legacy",
+    "edits": {
+      "miniapp/server.py": "e316f15b1839e0ab512864f0d5e7a85bb6a2cc742e41d612a0eefe1e3c5ef2dc"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_fresh_metadata_boundaries[noapay_invoice_disappears-dict]"
+    ],
+    "rule": "FR081: native disappeared-row legacy handoff remains allowed"
+  },
+  {
+    "id": "noapay-extra-public-getter",
+    "edits": {
+      "miniapp/server.py": "40f7d3e9fe4701e7ac752a409b1e10129946410f56507278860886ecbc946fdb"
+    },
+    "tests": [
+      "tests/integration/test_composite_noapay_webhook_upstream.py::test_signed_settlement"
+    ],
+    "rule": "FR081: public getter observation order"
+  },
+  {
+    "id": "ipn-missing-entry",
+    "edits": {
+      "miniapp/server.py": "604a47b7d456a35823246c01797ae832529b661852b81a9fc01d211b9a97a7e5"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[ipn-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "FR005: before metadata write"
+  },
+  {
+    "id": "ipn-late-after-meta",
+    "edits": {
+      "miniapp/server.py": "21bab710f1b2da44ef02d9993f865a49cb53f0268f27beee540a61fa1bf57ae4"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[ipn-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "FR005: late check cannot undo metadata effect"
+  },
+  {
+    "id": "sms-missing-entry",
+    "edits": {
+      "miniapp/server.py": "a2a05e03b8c3ac070fc6ae097ed3d5c8ed416a10ab810ffe3fa58e4c04f46ac2"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[sms-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "FR005: before matcher and global expiry"
+  },
+  {
+    "id": "sms-late-after-match",
+    "edits": {
+      "miniapp/server.py": "a989617dcd5d50ba5aea6dfeb03c8a79ce9b18111d04acafa6e1c69f984bf91d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[sms-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "FR005: matcher must not run for protected selection"
+  },
+  {
+    "id": "sms-missing-fresh-recheck",
+    "edits": {
+      "miniapp/server.py": "f1b26f01a7d9a320e207ebac231db671280460699c3f9bd972b5cf7755f0a45d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_fresh_metadata_boundaries[sms_origin_after_match-dict]"
+    ],
+    "rule": "FR005: matcher handoff must recheck before log/fulfillment"
+  },
+  {
+    "id": "sms-no-error-translation",
+    "edits": {
+      "miniapp/server.py": "d23d414ff0267ca8f4986a0d023537eaa0720a06acec1a38ebc479e475cf2bb2"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_fresh_metadata_boundaries[sms_origin_before_match-dict]"
+    ],
+    "rule": "FR005: race refusal maps to HTTP403"
+  },
+  {
+    "id": "status-missing-before-auth",
+    "edits": {
+      "miniapp/server.py": "c32871fe6f62764adc733980e73d7bf13b5f7bba9e469abd6af1cecff78dc79f"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[status-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "FR005: signed status refusal before auth sequence write"
+  },
+  {
+    "id": "status-late-after-auth",
+    "edits": {
+      "miniapp/server.py": "7d9da236cad16d2db45af2cfffdb60cf9bf6047ea20ec6827ba9469bafd6a626"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[status-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "FR005: auth write cannot precede refusal"
+  },
+  {
+    "id": "status-no-post-expiry-check",
+    "edits": {
+      "miniapp/server.py": "206569d5ff2e72c2f80d86ebfc301eba42ad0e3862169fb072fb0cadbfe196bd"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_fresh_metadata_boundaries[status_origin_after_expiry-dict]"
+    ],
+    "rule": "FR005: current eligibility before status publication"
+  },
+  {
+    "id": "callbacks-overstrict-legacy",
+    "edits": {
+      "miniapp/server.py": "54e68506a6a2567da0dc47183080935ad90c9ef5cca8290873195f80cc4896af"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-bank_reverse-premigration-dict]",
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[ipn-bank_reverse-premigration-dict]",
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[sms-bank_reverse-premigration-dict]",
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[status-bank_reverse-premigration-dict]"
+    ],
+    "rule": "FR081: all four callbacks allow pre-migration rows"
+  },
+  {
+    "id": "classifier-no-bank-reverse",
+    "edits": {
+      "composite/identification.py": "8816c74ce5c3f28aa551f804c11ab61ca46d62f460e583918be03121213dfdf1"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-bank_reverse-origin_order-dict]",
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[ipn-bank_reverse-origin_order-dict]",
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[sms-bank_reverse-origin_order-dict]",
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[status-bank_reverse-origin_order-dict]"
+    ],
+    "rule": "Findings1\u20132: NULL-forward reverse orders.config_id proof on all remaining entries"
+  },
+  {
+    "id": "classifier-no-bank-forward",
+    "edits": {
+      "composite/identification.py": "f403a7b083a5f82be77ef6853cd6d38d70b6052c15621fb6da6672113a9e4ee9"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-bank_forward-origin_order-dict]"
+    ],
+    "rule": "Findings1\u20132: forward originating purchase proof"
+  },
+  {
+    "id": "classifier-no-custom-origin",
+    "edits": {
+      "composite/identification.py": "d1f977f99811c1101836312dfbb14e0aedf78937ab312278544e1e95f32297ad"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-custom-origin_order-dict]",
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-test-origin_order-dict]"
+    ],
+    "rule": "Findings1\u20132: custom and test originating purchase proof"
+  },
+  {
+    "id": "classifier-ignore-origin-owner",
+    "edits": {
+      "composite/identification.py": "9cf0f6933c0467297159020f166d32390495ea84b9cd2074b5f8c9cb98abec4d"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-bank_reverse-foreign_origin-dict]"
+    ],
+    "rule": "FR081: foreign originating purchase cannot block owned legacy service"
+  },
+  {
+    "id": "classifier-ignore-origin-product",
+    "edits": {
+      "composite/identification.py": "7efbebccd268e354c6e8eeb09b76aaee59e6ff3dcfafa0a772a6aad96a26faa6"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_callback_origin_admission[noapay-bank_reverse-origin_product-dict]"
+    ],
+    "rule": "Findings1\u20132: originating product as sole discriminator"
+  },
+  {
+    "id": "finding3-no-bulk-classifier",
+    "edits": {
+      "database.py": "72a4d61f2fb391073c1122be9a06ff546afc40b2b1007cd6920d91ab4c43a557"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_signed_ordinary_status_finding3[same_conn-secondary_composite]"
+    ],
+    "rule": "Finding3: another owner's protected secondary-item invoice status/updated_at"
+  },
+  {
+    "id": "finding3-broad-post-enumeration-update",
+    "edits": {
+      "database.py": "aeda37c692434de93d25fa2eb94fc3e51e7c504e39ff59b33aec71ed91f020b0"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_signed_ordinary_status_finding3[same_conn-secondary_composite]"
+    ],
+    "rule": "Finding3: post-enumeration eligibility race retains candidate ID scope"
+  },
+  {
+    "id": "finding3-overstrict-expiry",
+    "edits": {
+      "database.py": "24db3e32a6fdf2a5161ba66bb84a5f9093de15a04e9fe37ea471eeb16df8f415"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p11_callback_origins.py::test_signed_ordinary_status_finding3[same_conn-secondary_composite]"
+    ],
+    "rule": "Finding3/FR081: ordinary signed caller and sibling still expire to manual_review"
+  },
+  {
+    "id": "selfbuild-no-explicit-marker",
+    "edits": {
+      "admin_panel/server.py": "1a28ecc602327c43b155d1aeeb1c7e8960afded60ec4be26a5c90598971a2269"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_web_builder_admission[row-dict]"
+    ],
+    "rule": "T053 explicit self-build obligation: before all effects"
+  },
+  {
+    "id": "selfbuild-no-main-marker",
+    "edits": {
+      "admin_panel/server.py": "c7d046e0e95e7530e958ea3dde0ef2aa935641cff346e3293f4618de2925c252"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_web_builder_admission[main-dict]"
+    ],
+    "rule": "FR005: main-store product marker cannot be hidden by passed legacy projection"
+  },
+  {
+    "id": "selfbuild-late-after-prefix",
+    "edits": {
+      "admin_panel/server.py": "4e17116f12dfbf0a4ae614dab0b07de1aae59af800dba24f0bd6b59d77ff55df"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_web_builder_admission[row-dict]"
+    ],
+    "rule": "FR005: prefix generation must follow admission"
+  },
+  {
+    "id": "selfbuild-overstrict-volume",
+    "edits": {
+      "admin_panel/server.py": "3d378242f926e052957efff9a89b61e75ac6696f4747cab553751960bd1301de"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_web_builder_admission[volume-dict]"
+    ],
+    "rule": "FR081: ordinary volume credit build allowed"
+  },
+  {
+    "id": "selfbuild-overstrict-premigration",
+    "edits": {
+      "admin_panel/server.py": "65b54219f015db49024c0d50979a4013392d8f0aff6179cb49df319fa2d71a7c"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_web_builder_admission[premigration-dict]"
+    ],
+    "rule": "FR081: missing discriminator legacy build allowed"
+  },
+  {
+    "id": "overview-no-before-auth",
+    "edits": {
+      "miniapp/server.py": "d498c5df67dcac54b1c593fe7feb12bbbe97a7fa241c94b774c47fe2596165f5"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_customer_gets.py::test_customer_get[composite-overview]"
+    ],
+    "rule": "FR005: overview before tenant auth write"
+  },
+  {
+    "id": "overview-late-after-auth",
+    "edits": {
+      "miniapp/server.py": "0368682053b40497a4614650b93724ee8be4d2f7bc03817d270237c64669168e"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_customer_gets.py::test_customer_get[composite-overview]"
+    ],
+    "rule": "FR005: auth write cannot precede overview refusal"
+  },
+  {
+    "id": "overview-ignore-zero-configured",
+    "edits": {
+      "miniapp/server.py": "fbfe56d95a32731b62738ac053ad904a1fb470578a34268615dc4adb3d927eb8"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_customer_gets.py::test_overview_configured_zero_balance[composite]"
+    ],
+    "rule": "FR005: configured fixed product protected at zero balance"
+  },
+  {
+    "id": "overview-ignore-retained-inventory",
+    "edits": {
+      "miniapp/server.py": "5f4f244f7cfb7b1d130f242a7dd43f65f5a72e41f82621d5fb5d4453bdf5f7ff"
+    },
+    "tests": [
+      "tests/integration/test_composite_reseller_supply_native_guards.py::test_native_reseller_overview_retained_composite_inventory_refused[volume_credit_retained_positive_composite]"
+    ],
+    "rule": "FR005: positive retained inventory protected under volume_credit"
+  },
+  {
+    "id": "overview-overstrict-foreign",
+    "edits": {
+      "miniapp/server.py": "13c1efadff7219d74ca3d23bd72031909d45dd81b1d9412bb2c29c7db352cc72"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_customer_gets.py::test_foreign_overview_no_composite_disclosure"
+    ],
+    "rule": "SC012: foreign selector opacity"
+  },
+  {
+    "id": "overview-overstrict-legacy",
+    "edits": {
+      "miniapp/server.py": "a300236f51ae5840505c37afe1342d858578473276d55ea6199c661299776753"
+    },
+    "tests": [
+      "tests/integration/test_composite_miniapp_customer_gets.py::test_customer_get[legacy-overview]"
+    ],
+    "rule": "FR081: ordinary fixed overview allowed"
+  },
+  {
+    "id": "reseller-missing-entry",
+    "edits": {
+      "miniapp/server.py": "a7d175044b6eff3ffd833af482cef7025af52c5e60dd9ac187378feeff2d2f01"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_reseller_settlement_admission[secondary-dict]"
+    ],
+    "rule": "FR005: direct settlement guard independent of DB protection"
+  },
+  {
+    "id": "reseller-late-after-sql",
+    "edits": {
+      "miniapp/server.py": "73eb06a2cb76fb1036f3172ae2109fa1f593b16a0de17792e2aa02df11288aa2"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_reseller_settlement_admission[secondary-dict]"
+    ],
+    "rule": "FR005: settlement SQL cannot precede admission"
+  },
+  {
+    "id": "reseller-no-invoice-marker",
+    "edits": {
+      "miniapp/server.py": "32c60873d2aeeba38e91b28846278ad1077f579ccf2173c77851c203962343b3"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_reseller_settlement_admission[invoice-dict]"
+    ],
+    "rule": "FR005: explicit invoice marker independent of ordinary typed reference"
+  },
+  {
+    "id": "reseller-overstrict-nonfixed",
+    "edits": {
+      "miniapp/server.py": "899d080d79c34d9626e5608a2594e908eeab9dc58d21c1b9ec74033190f8e818"
+    },
+    "tests": [
+      "tests/integration/test_composite_t053_p12_reseller_supply.py::test_direct_reseller_settlement_admission[nonfixed-dict]"
+    ],
+    "rule": "FR081: nonfixed secondary markers not in fixed-supply namespace"
+  }
+]
