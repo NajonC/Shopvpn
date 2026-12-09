@@ -75,7 +75,7 @@ def main():
     }
     t029 = sorted(k for k in ids if k.startswith("tests.characterization.test_unsupported_surfaces::"))
     assert t029
-    for index in range(1, 19):
+    for index in range(1, 21):
         text = (HERE.parents[1] / f"T053-P{index:02}.md").read_text()
         assert "Status**: accepted" in text or "Status: accepted" in text
     mutations = read(HERE / "mutation-review.json")
