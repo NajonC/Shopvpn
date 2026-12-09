@@ -2998,6 +2998,50 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
                 return it
         return None
 
+    def _row_matches_owner(row, owner_col: str, user_tg_id: int, *, allow_unowned: bool = False) -> bool:
+        """Return whether *row* is owned by *user_tg_id* (or unowned when *allow_unowned* is set)."""
+        if row is None:
+            return False
+        owner = row[owner_col] if owner_col in row.keys() else None
+        if owner is None:
+            return allow_unowned
+        return owner == user_tg_id
+
+    def _classify_my_orders_item(item, user_tg_id: int) -> bool:
+        """Classify a resolved ``_my_orders_items`` entry via the shared composite classifiers."""
+        if not item:
+            return False
+        kind = item.get("kind")
+        if kind == "order":
+            order = item.get("order")
+            return _row_matches_owner(order, "user_id", user_tg_id) and order_is_composite(db, order)
+        if kind == "custom":
+            cc = item.get("custom")
+            return _row_matches_owner(cc, "user_id", user_tg_id) and service_is_composite(db, "custom", cc["id"], row=cc)
+        if kind == "config":
+            cfg = item.get("config")
+            if _row_matches_owner(cfg, "assigned_user_id", user_tg_id, allow_unowned=True) and service_is_composite(db, "config", cfg["id"], row=cfg):
+                return True
+            selected_order = item.get("order")
+            return _row_matches_owner(selected_order, "user_id", user_tg_id) and order_is_composite(db, selected_order)
+        return False
+
+    async def _is_composite_my_orders_item(item, user_tg_id: int) -> bool:
+        """Asynchronously classify a resolved ``_my_orders_items`` entry as composite."""
+        return await asyncio.to_thread(_classify_my_orders_item, item, user_tg_id)
+
+    async def _require_non_composite_my_orders_item(item, user_tg_id: int) -> None:
+        """Raise ``ValueError('composite_unsupported')`` when *item* classifies as composite."""
+        if await _is_composite_my_orders_item(item, user_tg_id):
+            raise ValueError("composite_unsupported")
+
+    async def _refuse_if_composite_my_orders_item(call: CallbackQuery, item, user_tg_id: int) -> bool:
+        """Emit a sanitized alert and return ``True`` when *item* classifies as composite."""
+        if await _is_composite_my_orders_item(item, user_tg_id):
+            await call.answer("composite_unsupported", show_alert=True)
+            return True
+        return False
+
     def _svc_kb_kwargs(item) -> dict:
         if item["kind"] != "custom":
             return {}
@@ -3110,6 +3154,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             await call.answer("این مورد یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
             await _show_my_orders_list(call.message, call.from_user.id, edit=True, exclude_composite=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         await call.answer()
         try:
             text = await _my_orders_item_text(item)
@@ -3143,6 +3188,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             await call.answer("این مورد یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
             await _show_my_orders_list(call.message, call.from_user.id, edit=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         try:
             text = await _my_orders_item_text(item)
         except Exception:
@@ -3176,6 +3222,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             await call.answer("این مورد یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
             await _show_my_orders_list(call.message, call.from_user.id, edit=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         cc = item["custom"]
         if not cc["panel_server_id"] or not cc["subscription_url"]:
             await call.answer("این سرویس به پنل VPN متصل نیست.", show_alert=True)
@@ -3247,6 +3294,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item:
             await call.answer("این مورد یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         link = _item_sub_link(item)
         if not link.startswith(("http://", "https://")):
             await call.answer("کانفیگ تکی‌ای برای این لینک موجود نیست.", show_alert=True)
@@ -3391,6 +3439,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item:
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         link = None
         if item["kind"] == "config":
             link = item["config"]["link"]
@@ -3413,6 +3462,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
             return
@@ -3439,6 +3489,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             await call.answer("این مورد یافت نشد (شاید قبلاً حذف شده).", show_alert=True)
             await _show_my_orders_list(call.message, user_tg_id, edit=True)
             return
+        await _require_non_composite_my_orders_item(item, user_tg_id)
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
             return
@@ -3503,6 +3554,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_my_orders_item(item, user_tg_id)
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
             return
@@ -3535,6 +3587,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        if await _refuse_if_composite_my_orders_item(call, item, call.from_user.id):
+            return
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
             return
@@ -3562,12 +3616,15 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
     async def service_rename_receive(message: Message, state: FSMContext):
         data = await state.get_data()
         cb_id = data.get("cb_id")
+        user_tg_id = message.from_user.id
+        item = _find_my_orders_item(user_tg_id, cb_id)
+        if item and (await _is_composite_my_orders_item(item, user_tg_id)):
+            await message.answer("composite_unsupported")
+            return
         suffix = (message.text or "").strip()
         if not re.fullmatch(r"[A-Za-z0-9_]{3,20}", suffix):
             await message.answer("❌ نامعتبر است. فقط حروف انگلیسی، عدد و آندرلاین، بین ۳ تا ۲۰ کاراکتر.")
             return
-        user_tg_id = message.from_user.id
-        item = _find_my_orders_item(user_tg_id, cb_id)
         if not item or item["kind"] != "custom":
             await state.clear()
             await message.answer("این مورد دیگر یافت نشد.")
@@ -3612,6 +3669,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        if await _refuse_if_composite_my_orders_item(call, item, user_tg_id):
+            return
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
             return
@@ -3640,6 +3699,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        if await _refuse_if_composite_my_orders_item(call, item, call.from_user.id):
+            return
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
             return
@@ -3654,14 +3715,18 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
 
     @router.message(ServiceTransferFlow.waiting_target_id)
     async def service_transfer_receive(message: Message, state: FSMContext):
+        data = await state.get_data()
+        cb_id = data.get("cb_id")
+        user_tg_id = message.from_user.id
+        item = _find_my_orders_item(user_tg_id, cb_id)
+        if item and (await _is_composite_my_orders_item(item, user_tg_id)):
+            await message.answer("composite_unsupported")
+            return
         text = (message.text or "").strip()
         if not text.isdigit():
             await message.answer("❌ فقط آی‌دی عددی تلگرام را ارسال کنید.")
             return
         target_id = int(text)
-        data = await state.get_data()
-        cb_id = data.get("cb_id")
-        user_tg_id = message.from_user.id
         if target_id == user_tg_id:
             await message.answer("این کانفیگ همین الان مال شماست.")
             return
@@ -3669,7 +3734,6 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not target_user:
             await message.answer("❌ این کاربر بات را استارت نکرده یا آی‌دی نادرست است.")
             return
-        item = _find_my_orders_item(user_tg_id, cb_id)
         if not item or item["kind"] != "custom":
             await state.clear()
             await message.answer("این مورد دیگر یافت نشد.")
@@ -3694,6 +3758,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await call.answer("این مورد یافت نشد (شاید قبلاً حذف/منتقل شده).", show_alert=True)
             await _show_my_orders_list(call.message, user_tg_id, edit=True)
+            return
+        if await _refuse_if_composite_my_orders_item(call, item, user_tg_id):
             return
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
@@ -3727,6 +3793,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         cc = item["custom"]
         rows = (await asyncio.to_thread(db.get_custom_config_history, cc["id"]))
         _EVENT_LABEL = {
@@ -3841,6 +3908,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] not in ("config", "custom"):
             await call.answer("این مورد یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_my_orders_item(item, call.from_user.id)
         if _is_test_item(item):
             await call.answer("این قابلیت برای کانفیگ تست در دسترس نیست.", show_alert=True)
             return
