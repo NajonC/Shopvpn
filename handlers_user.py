@@ -4208,6 +4208,13 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        if order["renewal_mode"] != "full":
+            await _require_non_composite_order(order)
+            await _require_non_composite_renewal_service(
+                order["user_id"],
+                target_kind=order["renewal_target_kind"],
+                target_id=order["renewal_target_id"],
+            )
         await call.answer()
         intro_lines = [f"🔄 {_RENEW_MODE_LABEL[order['renewal_mode']]}"]
         if order["wallet_used"]:
@@ -4225,6 +4232,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         await call.answer()
         intro_lines = [f"🔄 {_RENEW_MODE_LABEL[order['renewal_mode']]}"]
         if order["wallet_used"]:
@@ -4241,6 +4254,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         await call.answer("در حال ساخت فاکتور...")
         tenant_id = (await asyncio.to_thread(db.get_setting, "miniapp_tenant_id", ""))
         try:
@@ -4268,6 +4287,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         await call.answer("در حال ساخت فاکتور...")
         tenant_id = (await asyncio.to_thread(db.get_setting, "miniapp_tenant_id", ""))
         try:
@@ -4297,6 +4322,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         await call.answer("در حال ساخت فاکتور...")
         tenant_id = (await asyncio.to_thread(db.get_setting, "miniapp_tenant_id", ""))
         try:
@@ -4326,6 +4357,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         await call.answer("در حال ساخت فاکتور...")
         tenant_id = (await asyncio.to_thread(db.get_setting, "miniapp_tenant_id", ""))
         try:
@@ -4355,6 +4392,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not order or order["status"] != "pending":
             await call.answer("سفارش معتبر یافت نشد.", show_alert=True)
             return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         gw_row = (await asyncio.to_thread(db.get_custom_gateway, int(call.data.split(":", 1)[1])))
         if not gw_row or not gw_row["enabled"]:
             await call.answer("این درگاه در دسترس نیست.", show_alert=True)
@@ -4381,8 +4424,18 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         order_id = data.get("order_id")
         gw_id = data.get("customgw_gateway_id")
         order = (await asyncio.to_thread(db.get_order, order_id)) if order_id else None
+        if not order or order["status"] != "pending":
+            await message.answer("سفارش معتبر یافت نشد.", reply_markup=ReplyKeyboardRemove())
+            await state.clear()
+            return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         gw_row = (await asyncio.to_thread(db.get_custom_gateway, gw_id)) if gw_id else None
-        if not order or order["status"] != "pending" or not gw_row or not gw_row["enabled"]:
+        if not gw_row or not gw_row["enabled"]:
             await message.answer("سفارش معتبر یافت نشد.", reply_markup=ReplyKeyboardRemove())
             await state.clear()
             return
@@ -4422,6 +4475,12 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
             await message.answer("سفارش معتبر یافت نشد. لطفاً دوباره از منو شروع کنید.")
             await state.clear()
             return
+        await _require_non_composite_order(order)
+        await _require_non_composite_renewal_service(
+            order["user_id"],
+            target_kind=order["renewal_target_kind"],
+            target_id=order["renewal_target_id"],
+        )
         file_id, receipt_type = _receipt_payload(message)
         if not file_id:
             await message.answer("لطفاً عکس یا فایل رسید پرداخت را ارسال کنید.")
