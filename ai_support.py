@@ -1003,6 +1003,8 @@ async def _prepare_renewal(db, user_tg_id: int, args: dict) -> dict:
     target = await _resolve_service_target(db, user_tg_id, service_id)
     if not target:
         return {"ok": False, "reason": "service_not_found"}
+    if await asyncio.to_thread(_service_target_is_composite, db, user_tg_id, target):
+        return {"ok": False, "reason": "composite_unsupported"}
 
     def _is_test():
         return target["kind"] == "custom" and target["custom"]["source"] == "test"
@@ -1020,9 +1022,13 @@ async def _prepare_renewal(db, user_tg_id: int, args: dict) -> dict:
 
         def _read_product():
             p = db.get_product(product_id)
+            if row_is_composite(p):
+                return p
             return p if p and p["is_active"] and p["is_auto_provision"] else None
 
         product = await asyncio.to_thread(_read_product)
+        if row_is_composite(product):
+            return {"ok": False, "reason": "composite_unsupported"}
         if not product:
             return {"ok": False, "reason": "product_not_found"}
         price = product["price"]
@@ -1074,6 +1080,8 @@ async def _get_custom_service(db, user_tg_id: int, service_id: str):
     target = await _resolve_service_target(db, user_tg_id, service_id)
     if not target:
         return None, "service_not_found"
+    if await asyncio.to_thread(_service_target_is_composite, db, user_tg_id, target):
+        return None, "composite_unsupported"
     if target["kind"] != "custom":
         return None, "not_a_custom_service"
     return target["custom"], None
@@ -1252,6 +1260,8 @@ async def _tool_request_delete_service(db, user_tg_id: int, args: dict) -> dict:
     target = await _resolve_service_target(db, user_tg_id, service_id)
     if not target:
         return {"ok": False, "reason": "service_not_found"}
+    if await asyncio.to_thread(_service_target_is_composite, db, user_tg_id, target):
+        return {"ok": False, "reason": "composite_unsupported"}
     return {"ok": True, "service_id": service_id}
 
 

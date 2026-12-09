@@ -6647,6 +6647,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] not in ("config", "custom"):
             await message.answer("⛔️ این سرویس دیگر یافت نشد (شاید قبلاً حذف شده).")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         if _is_test_item(item):
             await message.answer("⛔️ این قابلیت برای کانفیگ تست در دسترس نیست.")
             return
@@ -6658,6 +6659,8 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
 
         if mode == "full":
             product = await asyncio.to_thread(db.get_product, product_id)
+            if row_is_composite(product):
+                raise ValueError("composite_unsupported")
             if not product or not product["is_active"] or not product["is_auto_provision"]:
                 await message.answer("⛔️ این پلن دیگر برای تمدید در دسترس نیست.")
                 return
@@ -6708,6 +6711,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await message.answer("⛔️ این سرویس دیگر یافت نشد (شاید قبلاً حذف شده).")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         if _is_test_item(item):
             await message.answer("⛔️ این قابلیت برای کانفیگ تست در دسترس نیست.")
             return
@@ -6766,6 +6770,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await message.answer("⛔️ این سرویس دیگر یافت نشد (شاید قبلاً حذف شده).")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         if _is_test_item(item):
             await message.answer("⛔️ این قابلیت برای کانفیگ تست در دسترس نیست.")
             return
@@ -6794,6 +6799,7 @@ def create_user_router(db, is_main_bot: bool = True, bot_manager=None) -> Router
         if not item or item["kind"] != "custom":
             await message.answer("⛔️ این سرویس دیگر یافت نشد (شاید قبلاً حذف شده).")
             return
+        await _require_non_composite_my_orders_item(item, user_id)
         if _is_test_item(item):
             await message.answer("⛔️ این قابلیت برای کانفیگ تست در دسترس نیست.")
             return
