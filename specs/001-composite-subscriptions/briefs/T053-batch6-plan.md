@@ -24,3 +24,5 @@ Exact remaining857IDs/reasons/callers:review/T053-P11-P12/offline-failures.json,
 T050/T051/T052 remain[X];T053 remains[ ]because857failures remain and later unsupported Telegram/AI surfaces are unimplemented. Next recommendation:P13/P14 | Orchestrator:codex/gpt-6.1-sol/xhigh | Coder:antigravity/gemini-4-hydrogen,thought_level=xhigh | Verification:sensitive regressions first,real-code missing/late/overstrict mutations,unchanged-tree8partition reconciliation | Blockers:none in authorized offline scope. Batch6 stops here;no successor thread launched.
 
 P11 local implementation commit: `826dc0c3d0635a3d087f20a9f8581cdf64d7d3a7`. P12 is the containing implementation commit; local-settlement.json records both exact SHAs after commit.
+
+Local implementation commits: P11 `826dc0c3d0635a3d087f20a9f8581cdf64d7d3a7`; P12 `02346ef9b1935a453c0b870aeb7818042f883019`. Metadata-only settlement follows; tested production/test/support bytes are unchanged.
